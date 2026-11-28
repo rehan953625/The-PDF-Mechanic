@@ -1,0 +1,35 @@
+name: Auto Fix and Update Sitemap
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'sitemap.xml'  # Taaki infinite loop na bane
+
+permissions:
+  contents: write  # Sitemap ko wapas repo mein save karne ke liye zaroori
+
+jobs:
+  build-sitemap:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Git history se sahi lastmod date lene ke liye
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Generate Sitemap
+        run: python generate_sitemap.py
+
+      - name: Commit and Push updated sitemap
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add sitemap.xml
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update sitemap.xml" && git push)
