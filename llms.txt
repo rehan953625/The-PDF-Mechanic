@@ -1,0 +1,162 @@
+# The PDF Mechanic
+
+
+
+> The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Every PDF, image, OCR, translation, and e-commerce shipping label tool runs directly on the user's device using JavaScript and WebAssembly Python—with zero server file uploads, no account signup, no daily limits, and no watermarks.
+
+
+
+- Website: https://www.thepdfmechanic.com/
+
+- About Us: https://www.google.com/search?q=https://www.thepdfmechanic.com/about.html
+
+- Windows App (Microsoft Store): https://apps.microsoft.com/detail/9nkmjhhm37x9
+
+- Privacy Policy: https://www.thepdfmechanic.com/privacy.html
+
+- Terms of Use: https://www.thepdfmechanic.com/terms.html
+
+- Contact: rehan953625@gmail.com
+
+- Pricing: Free (USD 0, no signup, no daily caps)
+
+
+
+## Core Architecture
+
+- **100% Client-Side Processing**: Documents stay inside browser memory on the user's own computer or phone. You can verify zero document uploads via the browser DevTools Network tab.
+
+- **Browser WebAssembly Python Engine**: Complex tools (Compress PDF, Compress Image, OCR PDF, PDF to Word, PDF to Excel, PDF to PowerPoint, Translate PDF, and Edit PDF) run Python inside a background Web Worker via WebAssembly. Runtime and libraries download once and are cached by the browser.
+
+- **Optional Cloud File Import**: Users can optionally import files directly from Google Drive or Dropbox into browser memory—processing still happens 100% locally on the device.
+
+- **Offline Capability**: Static browser tools work without an internet connection once loaded.
+
+- **Mobile & Desktop Ready**: Built for screens from 250px ultra-narrow phones up to full desktop monitors, with Dark/Light mode support.
+
+
+
+## PDF Editing, Compression & Organization Tools
+
+- [Compress PDF](https://www.thepdfmechanic.com/compress-pdf.html): Shrink a PDF to a target size in KB (such as 100 KB or 200 KB) locally with a Python engine.
+
+- [Edit PDF](https://www.thepdfmechanic.com/pdf-editor.html): Change existing text, add new text, draw, highlight, place shapes, sign, and rearrange pages on your device.
+
+- [Merge PDF](https://www.thepdfmechanic.com/merger.html): Combine multiple PDFs into one document offline.
+
+- [Split PDF](https://www.thepdfmechanic.com/splitter.html): Separate large PDFs or extract selected pages locally.
+
+- [Delete Pages](https://www.thepdfmechanic.com/delete-pages.html): Remove extra or unwanted pages from any PDF.
+
+- [Reorder Pages](https://www.thepdfmechanic.com/reorder-pages.html): Rearrange PDF page sequence with drag and drop.
+
+- [Rotate PDF](https://www.thepdfmechanic.com/rotate-pdf.html): Fix sideways or upside-down scanned PDF pages.
+
+- [Crop PDF](https://www.thepdfmechanic.com/crop-pdf.html): Trim scanner edges, margins, and excess whitespace.
+
+- [Add Page Numbers](https://www.thepdfmechanic.com/add-page-numbers.html): Add clean page numbering across PDF headers or footers.
+
+- [Watermark PDF](https://www.thepdfmechanic.com/watermark.html): Stamp text or brand marks across PDF pages.
+
+- [eSign PDF](https://www.thepdfmechanic.com/esign-pdf.html): Add signatures directly onto PDF documents locally.
+
+- [Flatten PDF](https://www.thepdfmechanic.com/flatten-pdf.html): Lock filled form fields and annotations into static pages.
+
+- [Redact PDF](https://www.thepdfmechanic.com/redact-pdf.html): Permanently black out and remove sensitive details before sharing.
+
+- [Protect PDF](https://www.thepdfmechanic.com/protect-pdf.html): Add password encryption to sensitive PDF files.
+
+- [Unlock PDF](https://www.thepdfmechanic.com/unlock-pdf.html): Remove passwords from PDFs you have the right to open locally.
+
+- [Compare PDF](https://www.thepdfmechanic.com/compare-pdf.html): Spot additions, deletions, and text differences across two PDFs.
+
+
+
+## Convert, Extract, OCR & Translation Tools
+
+- [PDF to Excel](https://www.thepdfmechanic.com/pdf-to-excel.html): Extract tables from text-based bank statements and invoices into XLSX files with real Excel numbers.
+
+- [Excel to PDF](https://www.thepdfmechanic.com/excel-to-pdf.html): Convert XLSX spreadsheets into structured PDF pages.
+
+- [PDF to Word](https://www.thepdfmechanic.com/pdf-to-word.html): Convert PDF documents into editable DOCX files locally.
+
+- [Word to PDF](https://www.thepdfmechanic.com/word-to-pdf.html): Turn Word documents into clean, shareable PDFs.
+
+- [PDF to PowerPoint](https://www.thepdfmechanic.com/pdf-to-pptx.html): Make PPTX slides from a PDF, with editable text or exact page images.
+
+- [PowerPoint to PDF](https://www.thepdfmechanic.com/pptx-to-pdf.html): Export presentation content into a clean PDF document.
+
+- [PDF to JPG](https://www.thepdfmechanic.com/pdf-to-images.html): Convert each PDF page into high-resolution images.
+
+- [JPG to PDF](https://www.thepdfmechanic.com/images-to-pdf.html): Combine photos and images into a single PDF file.
+
+- [HTML to PDF](https://www.thepdfmechanic.com/html-to-pdf.html): Render HTML content into a clean PDF document.
+
+- [Translate PDF](https://www.thepdfmechanic.com/translate-pdf.html): Translate PDF text across 25 languages using an on-device AI model (one-time ~900 MB download).
+
+- [OCR PDF](https://www.thepdfmechanic.com/ocr.html): Turn scanned PDFs and receipts into editable, searchable text on your device.
+
+- [Extract Images from PDF](https://www.thepdfmechanic.com/extract-images-from-pdf.html): Pull embedded photos out of PDFs as JPG images.
+
+
+
+## Image Optimization Tools
+
+- [Compress Image](https://www.thepdfmechanic.com/image-compressor.html): Shrink JPG and PNG photos or signatures to a target size in KB (such as 20 KB or 50 KB) locally.
+
+- [Web Image Optimizer](https://www.thepdfmechanic.com/web-image-optimizer.html): Resize and compress images for faster website loading.
+
+- [Photo Quality Enhancer](https://www.thepdfmechanic.com/photo-quality-enhancer.html): Sharpen, denoise, and AI upscale photos 2x or 4x locally in the browser.
+
+
+
+## Indian E-Commerce Shipping Label Croppers (4x6 Thermal)
+
+- [Flipkart Label Cropper](https://www.thepdfmechanic.com/flipkart-shipping-label-crop-tool.html): Crop Flipkart A4 PDFs into 4x6" thermal labels, split invoices, and sort by SKU/Ekart.
+
+- [Amazon Label Cropper](https://www.thepdfmechanic.com/amazon-shipping-label-crop-tool.html): Format Amazon Easy Ship and FBA PDFs into 4x6" thermal labels and separate invoices.
+
+- [Meesho Label Cropper](https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html): Crop Meesho 4x6" thermal stickers, separate invoices, and sort Valmo/SKU lists.
+
+- [E-Commerce Label Cropper & Guide](https://www.thepdfmechanic.com/ecommerce-shipping-label-crop-guide.html): Crop multi-marketplace shipping labels to 4x6" thermal format and follow the seller setup guide.
+
+
+
+## Custom Development
+
+- [Custom PDF Tools Development](https://www.thepdfmechanic.com/custom-pdf-tools-development.html): Request a bespoke browser-based PDF, shipping label, or document workflow.
+
+
+
+## Quick-Start Landing Pages
+
+- [Compress PDF to 100KB](https://www.thepdfmechanic.com/compress-pdf-100kb/): Fast offline compression workflow for 100 KB government and portal uploads.
+
+- [Free Offline OCR Tool](https://www.thepdfmechanic.com/free-ocr-tool/): Extract text from scanned PDFs and images locally in the browser.
+
+- [Merge PDF Offline on Android](https://www.thepdfmechanic.com/merge-pdf-offline-android/): Combine PDFs on mobile devices without installing an app or uploading files.
+
+- [PDF to Word Without Upload](https://www.thepdfmechanic.com/pdf-to-word-no-upload/): Convert confidential PDFs into editable Word files privately on your device.
+
+
+
+## Practical Guides & Knowledge Base
+
+- [All Guides](https://www.thepdfmechanic.com/guides.html): Complete index of offline PDF tutorials, exam sizing guides, and privacy walkthroughs.
+
+- [Resize Photos, Signatures & PDFs for Indian Govt Jobs](https://www.thepdfmechanic.com/resize-for-govt-jobs.html): Exact KB and pixel guidelines for SSC, IBPS, Railway RRB, and UPSC forms.
+
+- [Reduce PDF Size for Email & Portals](https://www.thepdfmechanic.com/reduce-pdf-size.html): Practical steps to shrink PDFs without losing legibility.
+
+- [How to Merge PDF Files Offline](https://www.thepdfmechanic.com/how-to-merge-pdf.html): Combine reports and statements locally without cloud uploads.
+
+- [How to Split a PDF into Separate Pages](https://www.thepdfmechanic.com/how-to-split-pdf.html): Extract selected pages or divide large PDFs.
+
+- [Merge Bank Statements Privately](https://www.thepdfmechanic.com/merge-bank-statements.html): Combine multi-month financial statements safely on your device.
+
+- [Why Client-Side PDF Tools Are Safer](https://www.thepdfmechanic.com/pdf-security-explained.html): How local browser execution protects confidential documents.
+
+- [Private, Offline PDF Tools Explained](https://www.thepdfmechanic.com/private-offline-pdf-tools.html): What client-side processing guarantees and how to verify it.
+
+- [How PDFs Work Under the Hood](https://www.thepdfmechanic.com/what-is-a-pdf.html): Fonts, vector text, embedded images, and PDF internals explained simply.
+

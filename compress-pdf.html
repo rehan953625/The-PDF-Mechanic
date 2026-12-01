@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <title>Compress PDF Offline Free Without Upload | The PDF Mechanic</title>
+  <meta name="description" content="Compress PDF offline in your browser without uploading files. Shrink scans and photos under 100KB, 500KB, 1MB, or 2MB while text stays sharp and selectable." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/compress-pdf.html" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Compress PDF Offline Free Without Upload | The PDF Mechanic" />
+  <meta property="og:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Shrink PDFs locally while keeping text sharp and selectable with zero uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/compress-pdf.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Compress PDF Offline Free Without Upload | The PDF Mechanic" />
+  <meta name="twitter:description" content="Free offline PDF compressor running Python in your browser. Text stays selectable, files never leave your device." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Compress PDF - The PDF Mechanic",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "url": "https://www.thepdfmechanic.com/compress-pdf.html",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Compress PDF files offline in your browser without uploading them",
+      "Selective image downsampling via Python + Pillow while text stays selectable",
+      "One-tap presets (Max Shrink, Balanced, High Quality) and live size-estimate slider",
+      "Ideal for 100KB, 500KB, 1MB, and 2MB email, visa, and govt exam portal limits",
+      "No signup, no watermark, and no daily cap"
+    ],
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Compress PDF files locally inside your browser using Python and WebAssembly while keeping text sharp and selectable."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Compress a PDF Offline Without Losing Text Quality",
+    "description": "Shrink PDF file size locally in your browser using selective image downsampling while keeping text sharp and selectable.",
+    "totalTime": "PT1M",
+    "tool": {
+      "@type": "HowToTool",
+      "name": "The PDF Mechanic Compress PDF Tool"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Select your PDF file",
+        "text": "Click or drag a PDF into the upload box. The file stays in your browser's local memory and is never uploaded to a server."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Pick a preset or drag the live size-estimate slider",
+        "text": "Choose Max Shrink, Balanced Size, or High Quality, or move the slider until the floating estimate bubble sits under your target limit (such as 100KB, 500KB, 1MB, or 2MB)."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Compress and download locally",
+        "text": "Click Compress PDF Now to downsample heavy embedded images while keeping vector text untouched, then download your smaller PDF."
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/index.html" },
+      { "@type": "ListItem", "position": 2, "name": "Compress PDF", "item": "https://www.thepdfmechanic.com/compress-pdf.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How does this tool keep text sharp and selectable after compressing a PDF?", "acceptedAnswer": { "@type": "Answer", "text": "It does not turn pages into pictures. The Python engine finds the large embedded images, such as photos and scans, shrinks only those, and leaves text, fonts and vector graphics exactly as they were. Because the words stay real text, you can still search, select and copy them." } },
+      { "@type": "Question", "name": "Is my PDF uploaded to a server when I compress it?", "acceptedAnswer": { "@type": "Answer", "text": "No. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Your file is read into your browser's memory and processed there by Python running in WebAssembly. No upload request is made for the document itself." } },
+      { "@type": "Question", "name": "What is the difference between the one-tap presets and the slider?", "acceptedAnswer": { "@type": "Answer", "text": "The presets are shortcuts to three slider positions: Max Shrink at 20 percent, Balanced at 50 percent and High Quality at 82 percent. The slider lets you pick any level between 10 and 100 percent, and the floating bubble shows an estimated output size for that level." } },
+      { "@type": "Question", "name": "Why is a scanned PDF so much bigger than a PDF exported from Word?", "acceptedAnswer": { "@type": "Answer", "text": "A scanned page is a full-page photograph, often 2,480 by 3,508 pixels at 300 DPI, while a Word export stores letters as compact text instructions. That is why a one-page scan can weigh a few megabytes and a text page only tens of kilobytes. Compressing a scan means reducing its image resolution." } },
+      { "@type": "Question", "name": "Why did my PDF barely shrink, or stay the same size?", "acceptedAnswer": { "@type": "Answer", "text": "Usually the file has no large images to shrink, because it is mostly text and vector content, or its images were already compact. CMYK print images, 1-bit black-and-white scans, JPEG 2000, JBIG2 and fax-style images, and images with stencil masks are skipped on purpose. If the result would not be smaller, the tool keeps your original file." } },
+      { "@type": "Question", "name": "Can I compress a PDF to a specific size such as 100 KB, 500 KB, 1 MB, or 2 MB?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in practice. Move the slider until the estimate bubble shows a size just under your target, then compress and check the result. The estimate comes from real test encodes of your largest images, so it is close but not exact to the byte. For very small targets such as 100 KB, use the dedicated 100 KB page on this site." } },
+      { "@type": "Question", "name": "Will compression affect links, bookmarks or form fields?", "acceptedAnswer": { "@type": "Answer", "text": "Links, bookmarks and form fields stay in place because only embedded images and file structure are changed. One exception is digital signatures: rewriting a PDF invalidates them, so compress the file before you sign it, not afterwards." } },
+      { "@type": "Question", "name": "Does the tool work on password-protected PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "PDFs that require a password to open are not supported, so unlock the file first with our Unlock PDF tool. PDFs that only restrict printing or editing and open without a password usually work normally." } },
+      { "@type": "Question", "name": "Why does the first compression take a few extra seconds?", "acceptedAnswer": { "@type": "Answer", "text": "The first time in a browser tab, the page downloads the Python runtime, Pillow and pypdf. That needs an internet connection and takes a few seconds. After that the engine stays loaded in the tab, so later files start much faster." } },
+      { "@type": "Question", "name": "Is there a file size limit?", "acceptedAnswer": { "@type": "Answer", "text": "There is no fixed limit and no daily cap, but everything runs in your browser's memory. Files up to about 50 MB work best. Very large or image-heavy files can be slow or run out of memory on phones and older computers." } },
+      { "@type": "Question", "name": "Can I compress standalone JPG or PNG photos with this tool?", "acceptedAnswer": { "@type": "Answer", "text": "This tool is built for PDF files. For individual JPG, PNG or WebP photos, use the separate Image Compressor on this site, then combine the photos into a PDF if you need one." } }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>.inline-alert.hidden,.cloud-actions.hidden,#controlsPanel.hidden,#resultBox.hidden,#statusBox.hidden,#uploadBox.hidden{display:none!important}</style>
+</head>
+<body class="font-sans page-bg flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-700 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex min-h-16 py-2 gap-2 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 group min-w-0" aria-label="The PDF Mechanic home">
+          <div class="w-9 h-9 shrink-0 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 shrink-0 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-10 pb-8 text-center px-4">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="index.html#tools">PDF Tools</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">Compress PDF</span>
+    </nav>
+    <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 dark:bg-rose-900/20 text-red-600 dark:text-slate-200 text-xs font-semibold mb-5 border border-slate-200 dark:border-slate-700">
+      <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> Browser Python Engine &bull; Text Stays Selectable &bull; Zero Uploads
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
+      Compress PDF <span class="text-brand-600">Offline</span> Without Losing Text Quality
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      Shrink PDFs under <strong>100 KB, 500 KB, 1 MB, or 2 MB</strong> directly in your browser without uploading files. Embedded photos and scans are downsampled locally while vector text, fonts, and links stay sharp and selectable.
+    </p>
+  </header>
+
+  <main class="flex-grow w-full px-4 pb-16">
+    <!-- Main Interactive Compressor Card -->
+    <div class="tool-shell surface-card border shadow-xl">
+
+      <div id="toolAlert" class="hidden inline-alert inline-alert-error" role="alert">
+        <i class="fa-solid fa-circle-exclamation mt-1 shrink-0" aria-hidden="true"></i>
+        <span id="toolAlertText"></span>
+      </div>
+
+      <!-- Step 1: Upload Box -->
+      <div id="uploadBox">
+        <div
+          id="dropZone"
+          class="upload-dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="Click or drag a PDF file here to compress"
+        >
+          <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" class="hidden" aria-label="Choose a PDF file to compress" />
+          <div class="w-16 h-16 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center text-3xl mx-auto mb-4">
+            <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+          </div>
+          <p class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">
+            Click or Drag PDF Here
+          </p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">
+            Processed 100% locally in your browser &bull; Works best under 50 MB
+          </p>
+        </div>
+        <!-- Cloud Import Actions (managed by cloud-import.js) -->
+        <div class="cloud-actions" data-cloud-actions-for="pdfFileInput">
+          <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="pdfFileInput" aria-label="Import from Google Drive">
+            <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+            <span>Google Drive</span>
+          </button>
+          <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="pdfFileInput" aria-label="Import from Dropbox">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+            <span>Dropbox</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Step 2: Settings -->
+      <div id="controlsPanel" class="hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 mb-6">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 shrink-0 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+            </div>
+            <div class="min-w-0">
+              <p id="selectedFileName" class="font-bold text-base text-slate-900 dark:text-white truncate"></p>
+              <p id="selectedFileMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+            </div>
+          </div>
+          <button type="button" id="changeFileBtn" class="btn-remove">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i> Change File
+          </button>
+        </div>
+
+        <div id="engineInfoBanner" class="inline-alert inline-alert-info">
+          <i class="fa-solid fa-wand-magic-sparkles mt-1 shrink-0" aria-hidden="true"></i>
+          <span id="engineInfoText">Smart Python compression: embedded images are downsampled &amp; re-encoded while selectable text and vector lines stay sharp.</span>
+        </div>
+
+        <div class="mb-6">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 text-center">
+            One-Tap Compression Presets
+          </p>
+          <div class="preset-grid" role="group" aria-label="One-tap compression presets">
+            <button type="button" class="preset-btn" data-level="0.20">
+              <span class="block font-bold text-sm">Max Shrink</span>
+              <span class="block text-xs opacity-90 mt-1">Smallest size &bull; Strict portals</span>
+            </button>
+            <button type="button" class="preset-btn is-active" data-level="0.50">
+              <span class="block font-bold text-sm">Balanced Size</span>
+              <span class="block text-xs opacity-90 mt-1">Best mix of size &amp; clarity</span>
+            </button>
+            <button type="button" class="preset-btn" data-level="0.82">
+              <span class="block font-bold text-sm">High Quality</span>
+              <span class="block text-xs opacity-90 mt-1">Crisp photos &amp; print-ready</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="mb-8">
+          <label for="compressionSlider" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 text-center">
+            Adjust Compression Level (Live Size Estimate)
+          </label>
+          <div class="range-wrap" id="rangeWrap">
+            <div class="size-bubble" id="bubble" aria-live="polite">Est: --</div>
+            <input
+              type="range"
+              id="compressionSlider"
+              min="0.1"
+              max="1.0"
+              step="0.01"
+              value="0.50"
+              class="comp-slider"
+              aria-label="Compression level from smaller size to better quality"
+            />
+          </div>
+          <div class="flex justify-between text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span>Smaller Size</span>
+            <span>Better Quality</span>
+          </div>
+        </div>
+
+        <button type="button" id="runCompressBtn" class="btn-primary">
+          <i class="fa-solid fa-compress" aria-hidden="true"></i> Compress PDF Now
+        </button>
+
+        <div id="statusBox" class="hidden mt-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4" aria-live="polite">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
+            <span id="statusLabel">Loading Python + Pillow engine...</span>
+            <span id="statusPercent">15%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+            <div id="progressFill" class="h-2 bg-brand-600 transition-all duration-300" style="width: 15%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Result -->
+      <div id="resultBox" class="hidden text-center py-4">
+        <div class="w-16 h-16 rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-3xl mx-auto mb-4">
+          <i class="fa-solid fa-check" aria-hidden="true"></i>
+        </div>
+        <p class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-2">Compression Complete!</p>
+
+        <div class="size-pill-box">
+          <span id="oldSizeDisplay" class="text-slate-400 line-through font-medium"></span>
+          <i class="fa-solid fa-arrow-right text-slate-400" aria-hidden="true"></i>
+          <span id="newSizeDisplay" class="text-green-600 font-bold text-lg"></span>
+          <span id="savingsBadge" class="text-xs font-bold bg-green-50 dark:bg-green-900/20 text-green-600 px-2 py-0.5 rounded-full"></span>
+        </div>
+
+        <p id="resultNote" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto mb-6"></p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <a id="downloadCompressedBtn" class="btn-download">
+            <i class="fa-solid fa-download" aria-hidden="true"></i> Download Compressed PDF
+          </a>
+          <button type="button" id="compressAnotherBtn" class="btn-secondary">
+            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Compress Another File
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="max-w-4xl mx-auto mb-12" aria-label="On this page">
+      <div class="toc-pills">
+        <a class="toc-pill" href="#how-to-compress">How to compress</a>
+        <a class="toc-pill" href="#why-text-stays-sharp">Why text stays sharp</a>
+        <a class="toc-pill" href="#presets-and-dpi">Presets &amp; DPI</a>
+        <a class="toc-pill" href="#size-limits">Email &amp; portal limits</a>
+        <a class="toc-pill" href="#scanned-pdf">Scanned PDFs</a>
+        <a class="toc-pill" href="#not-shrinking">Not shrinking?</a>
+        <a class="toc-pill" href="#privacy-comparison">Privacy vs Cloud</a>
+        <a class="toc-pill" href="#related-tools">Related tools</a>
+        <a class="toc-pill" href="#faq">FAQ</a>
+      </div>
+    </nav>
+
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700" id="how-to-compress">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-4 text-slate-900 dark:text-white font-display">
+        How Do You Compress a PDF Offline Without Uploading It?
+      </h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Drop your PDF into the box above, choose a preset (<strong>Max Shrink</strong>, <strong>Balanced</strong>, or <strong>High Quality</strong>) or drag the slider until the live estimate sits under your target size, and click <strong>Compress PDF Now</strong>. Python and Pillow shrink embedded images locally inside your browser while keeping text sharp and selectable.
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+        <div class="surface-card border rounded-2xl p-6 text-center shadow-sm">
+          <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-xl flex items-center justify-center text-xl mx-auto mb-4">
+            <i class="fa-solid fa-upload" aria-hidden="true"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">1. Select Your PDF</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Pick a file on Windows, Mac, Chromebook, Android, or iPhone. It stays in local browser RAM.</p>
+        </div>
+        <div class="surface-card border rounded-2xl p-6 text-center shadow-sm">
+          <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-xl flex items-center justify-center text-xl mx-auto mb-4">
+            <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">2. Pick a Preset or Size</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Slide until the live bubble sits under 100 KB, 500 KB, 1 MB, or 2 MB before running.</p>
+        </div>
+        <div class="surface-card border rounded-2xl p-6 text-center shadow-sm">
+          <div class="w-12 h-12 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-xl flex items-center justify-center text-xl mx-auto mb-4">
+            <i class="fa-solid fa-download" aria-hidden="true"></i>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">3. Download Locally</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Save the compressed PDF straight from memory with zero watermarks or sign-ups.</p>
+        </div>
+      </div>
+      <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mt-6">
+        Need an exact strict limit like 100 KB for an exam or scholarship portal? Use our dedicated <a href="compress-pdf-100kb/" class="content-link">Compress PDF to 100 KB</a> page or read our <a href="resize-for-govt-jobs.html" class="content-link">Govt Job PDF Resize Guide</a> and <a href="reduce-pdf-size.html" class="content-link">Reduce PDF Size Guide</a>.
+      </p>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700" id="why-text-stays-sharp">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+        Why Does Text Stay Sharp and Selectable After Compression?
+      </h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Unlike quick compressors that flatten every page into a blurry JPEG picture, this Python WebAssembly engine uses <strong>selective image downsampling</strong>. It resizes only heavy embedded photos and scans while leaving typed text, fonts, vector lines, links, and bookmarks completely untouched.
+      </div>
+      <div class="callout-box mt-5">
+        <div class="callout-box-title"><i class="fa-solid fa-list-check" aria-hidden="true"></i> What the engine changes vs. what it leaves untouched</div>
+        <p class="mt-3 text-sm font-semibold text-slate-800 dark:text-slate-200">Optimized for smaller size</p>
+        <ul class="mt-1 space-y-1 text-sm text-slate-600 dark:text-slate-400 list-disc">
+          <li>Large embedded photos and scans: downsampled to target DPI and re-encoded as JPEG only when smaller</li>
+          <li>Uncompressed page content streams: compressed losslessly with zlib</li>
+          <li>Duplicate objects, page thumbnails, and leftover metadata: removed</li>
+        </ul>
+        <p class="mt-4 text-sm font-semibold text-slate-800 dark:text-slate-200">Left untouched</p>
+        <ul class="mt-1 space-y-1 text-sm text-slate-600 dark:text-slate-400 list-disc">
+          <li>Selectable text, embedded fonts, and vector graphics</li>
+          <li>Hyperlinks, bookmarks, form fields, page size, and orientation</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed guide-stack">
+      <div id="presets-and-dpi">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+          What DPI and Quality Should You Choose for Your PDF?
+        </h2>
+        <div class="answer-box">
+          <strong>Short answer:</strong> Choose <strong>Max Shrink (20%, ~122 DPI)</strong> for strict 100 KB–500 KB job, visa, and exam uploads; <strong>Balanced (50%, ~189 DPI)</strong> for everyday email attachments and reports; and <strong>High Quality (82%, ~260 DPI)</strong> for print-ready brochures and client proposals.
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Slider / Preset</th>
+                <th>Target Image DPI</th>
+                <th>JPEG Quality</th>
+                <th>Best Use Case</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>20% (Max Shrink)</strong></td><td>~122 DPI</td><td>42</td><td>Strict portal caps (SSC, UPSC, IBPS, NSP, USCIS, UKVI, Schengen)</td></tr>
+              <tr><td><strong>50% (Balanced)</strong></td><td>~189 DPI</td><td>60</td><td>Email attachments, bank statements, reports, resumes</td></tr>
+              <tr><td><strong>82% (High Quality)</strong></td><td>~260 DPI</td><td>79</td><td>Client proposals, portfolios, print-ready brochures</td></tr>
+              <tr><td><strong>100%</strong></td><td>300 DPI</td><td>90</td><td>Lossless stream cleanup with near-zero visual change</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="size-limits">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+          What Are the Common PDF Size Limits for Email, Visa, and Exam Portals?
+        </h2>
+        <div class="answer-box">
+          <strong>Short answer:</strong> Most email providers cap attachments between <strong>10 MB and 25 MB</strong>, while international immigration portals (USCIS, UKVI, IRCC, Schengen) typically cap uploads at <strong>2 MB–6 MB</strong>, and Indian government or scholarship portals (SSC, UPSC, IBPS, RRB, NSP, EPFO) often enforce <strong>100 KB–500 KB</strong> per PDF.
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Portal / Service</th>
+                <th>Typical Limit</th>
+                <th>Recommended Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Gmail</strong></td><td>25 MB per message</td><td>Keep PDFs under ~18 MB to account for MIME encoding</td></tr>
+              <tr><td><strong>Outlook (Web / Work Exchange)</strong></td><td>10 MB – 20 MB</td><td>Use Balanced (50%) or <a href="splitter.html" class="content-link">Split PDF</a> into parts</td></tr>
+              <tr><td><strong>Visa &amp; Immigration (USCIS, UKVI, IRCC, Schengen)</strong></td><td>2 MB – 6 MB per PDF</td><td>Combine with <a href="merger.html" class="content-link">Merge PDF</a>, then slide bubble under cap</td></tr>
+              <tr><td><strong>Indian Govt Exams &amp; Scholarships (SSC, UPSC, IBPS, NSP, EPFO)</strong></td><td>100 KB – 500 KB</td><td>Try Max Shrink or our <a href="compress-pdf-100kb/" class="content-link">100 KB PDF workflow</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="scanned-pdf">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+          How Do You Compress a Scanned PDF Without Making Small Print Blurry?
+        </h2>
+        <div class="answer-box">
+          <strong>Short answer:</strong> Trim dark scanner borders with <a href="crop-pdf.html" class="content-link">Crop PDF</a> and drop blank pages with <a href="delete-pages.html" class="content-link">Delete Pages</a> first, then compress from the original file starting at Balanced (50%) and stepping down only as needed. Zoom in on seals, signatures, and decimal numbers before uploading.
+        </div>
+        <p class="mt-3">
+          A 300 DPI color scan is roughly 2,480 &times; 3,508 pixels per page (1–3 MB even after JPEG). Stepping down to 150–189 DPI cuts pixel area by over 60% while staying clear on screen. If you need searchable text from a compressed scan, run it through <a href="ocr.html" class="content-link">OCR &amp; Text Extractor</a>. For phone camera photos, shrink JPGs first with <a href="image-compressor.html" class="content-link">Image Compressor</a> and combine them via <a href="images-to-pdf.html" class="content-link">Images to PDF</a>.
+        </p>
+      </div>
+
+      <div id="not-shrinking">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+          Why Did Your PDF Barely Shrink After Compression?
+        </h2>
+        <div class="answer-box">
+          <strong>Short answer:</strong> If a PDF is mostly typed text, vector graphics, or already heavily compressed images, there is little excess image weight to remove—so the tool keeps your original file instead of returning a larger one. CMYK print images, 1-bit scans, and JPEG 2000/JBIG2 streams are also skipped intentionally to prevent color shifts.
+        </div>
+        <ul class="space-y-2 list-disc">
+          <li><strong class="text-slate-800 dark:text-slate-200">Encrypted PDFs:</strong> Files requiring an open password must be unlocked first with <a href="unlock-pdf.html" class="content-link">Unlock PDF</a>.</li>
+          <li><strong class="text-slate-800 dark:text-slate-200">Digital signatures:</strong> Rewriting any PDF invalidates cryptographic signatures—always compress before signing.</li>
+          <li><strong class="text-slate-800 dark:text-slate-200">Mobile memory limits:</strong> On Android or iPhone, keep files under 50 MB and keep the browser tab active until the green download button appears.</li>
+        </ul>
+      </div>
+
+      <div id="privacy-comparison">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+          Is Browser-Based PDF Compression Safer Than Cloud PDF Sites?
+        </h2>
+        <div class="answer-box">
+          <strong>Short answer:</strong> Yes. <strong>The PDF Mechanic is a client-side, browser-based offline PDF toolkit.</strong> Your bank statements, tax returns, ID scans, and contracts stay inside your browser's local RAM via Python WebAssembly (Pyodide) with zero server uploads, no watermarks, and no daily file cap.
+        </div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>The PDF Mechanic (Browser Python)</th>
+                <th>Cloud-Based PDF Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Server File Upload</strong></td><td>Never (100% local in browser RAM)</td><td>Required before compression</td></tr>
+              <tr><td><strong>Selectable Text Preserved</strong></td><td>Yes (selective image downsampling)</td><td>Varies (many flatten pages to JPEGs)</td></tr>
+              <tr><td><strong>Daily File Limit &amp; Watermark</strong></td><td>Unlimited &amp; zero watermark</td><td>Often capped at 2–3 files/day on free tier</td></tr>
+              <tr><td><strong>Live Size Estimate Before Running</strong></td><td>Yes (real sample encodes via slider)</td><td>Rarely shown before uploading</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">
+          Learn more on our <a href="about.html" class="content-link">About Us</a> page and in our <a href="private-offline-pdf-tools.html" class="content-link">Private Offline PDF Tools guide</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto pb-12 border-t border-slate-200 dark:border-slate-700 pt-12" id="related-tools">
+      <h2 class="text-2xl font-bold text-center mb-3 text-slate-900 dark:text-white font-display">Related PDF and Image Tools</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 text-center max-w-2xl mx-auto mb-8">Combine, trim, or optimize files locally in your browser before or after compression.</p>
+      <div class="related-grid">
+        <a class="related-card" href="compress-pdf-100kb/"><strong>Compress PDF to 100 KB</strong><span>Dedicated workflow for strict form and exam limits.</span></a>
+        <a class="related-card" href="reduce-pdf-size.html"><strong>Reduce PDF Size Guide</strong><span>Step-by-step ways to shrink heavy documents.</span></a>
+        <a class="related-card" href="merger.html"><strong>Merge PDF</strong><span>Combine files first, then compress once.</span></a>
+        <a class="related-card" href="splitter.html"><strong>Split PDF</strong><span>Divide oversized documents into smaller parts.</span></a>
+        <a class="related-card" href="delete-pages.html"><strong>Delete PDF Pages</strong><span>Remove blank or unneeded pages before shrinking.</span></a>
+        <a class="related-card" href="image-compressor.html"><strong>Image Compressor</strong><span>Shrink photos and signatures to exact KB limits.</span></a>
+        <a class="related-card" href="images-to-pdf.html"><strong>Images to PDF</strong><span>Turn compressed photos into one clean PDF.</span></a>
+        <a class="related-card" href="ocr.html"><strong>OCR &amp; Text Extractor</strong><span>Extract searchable text from scanned pages locally.</span></a>
+        <a class="related-card" href="resize-for-govt-jobs.html"><strong>Govt Job Resize Guide</strong><span>Photo, signature, and PDF size chart for Indian exams.</span></a>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto pb-8 border-t border-slate-200 dark:border-slate-700 pt-12" id="faq">
+      <h2 class="text-2xl font-bold text-center mb-8 text-slate-900 dark:text-white font-display">Frequently Asked Questions About Compressing PDFs</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>How does this tool keep text sharp and selectable after compressing a PDF?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It does not turn pages into pictures. The Python engine finds the large embedded images, such as photos and scans, shrinks only those, and leaves text, fonts and vector graphics exactly as they were. Because the words stay real text, you can still search, select and copy them.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Is my PDF uploaded to a server when I compress it?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Your file is read into your browser&#x27;s memory and processed there by Python running in WebAssembly. No upload request is made for the document itself.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>What is the difference between the one-tap presets and the slider?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The presets are shortcuts to three slider positions: Max Shrink at 20 percent, Balanced at 50 percent and High Quality at 82 percent. The slider lets you pick any level between 10 and 100 percent, and the floating bubble shows an estimated output size for that level.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Why is a scanned PDF so much bigger than a PDF exported from Word?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A scanned page is a full-page photograph, often 2,480 by 3,508 pixels at 300 DPI, while a Word export stores letters as compact text instructions. That is why a one-page scan can weigh a few megabytes and a text page only tens of kilobytes. Compressing a scan means reducing its image resolution.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Why did my PDF barely shrink, or stay the same size?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Usually the file has no large images to shrink, because it is mostly text and vector content, or its images were already compact. CMYK print images, 1-bit black-and-white scans, JPEG 2000, JBIG2 and fax-style images, and images with stencil masks are skipped on purpose. If the result would not be smaller, the tool keeps your original file.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Can I compress a PDF to a specific size such as 100 KB, 500 KB, 1 MB, or 2 MB?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes, in practice. Move the slider until the estimate bubble shows a size just under your target, then compress and check the result. The estimate comes from real test encodes of your largest images, so it is close but not exact to the byte. For very small targets such as 100 KB, use the dedicated 100 KB page on this site.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Will compression affect links, bookmarks or form fields?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Links, bookmarks and form fields stay in place because only embedded images and file structure are changed. One exception is digital signatures: rewriting a PDF invalidates them, so compress the file before you sign it, not afterwards.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Does the tool work on password-protected PDFs?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">PDFs that require a password to open are not supported, so unlock the file first with our Unlock PDF tool. PDFs that only restrict printing or editing and open without a password usually work normally.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Why does the first compression take a few extra seconds?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The first time in a browser tab, the page downloads the Python runtime, Pillow and pypdf. That needs an internet connection and takes a few seconds. After that the engine stays loaded in the tab, so later files start much faster.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Is there a file size limit?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">There is no fixed limit and no daily cap, but everything runs in your browser&#x27;s memory. Files up to about 50 MB work best. Very large or image-heavy files can be slow or run out of memory on phones and older computers.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Can I compress standalone JPG or PNG photos with this tool?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">This tool is built for PDF files. For individual JPG, PNG or WebP photos, use the separate Image Compressor on this site, then combine the photos into a PDF if you need one.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Optional: paste a Dropbox app key here to show the "Pick from Dropbox" button. Leave empty to keep it hidden.
+      var CLOUD_CONFIG = {
+        dropboxAppKey: ''
+      };
+
+      var PYODIDE_VERSION = 'v0.26.4';
+      var PYODIDE_BASE = 'https://cdn.jsdelivr.net/pyodide/' + PYODIDE_VERSION + '/full/';
+      var PYPDF_SPEC = 'pypdf==6.17.0';
+      var PY_SOURCE_URL = 'compress-pdf.py?v=4';
+      var MAX_SAFE_BYTES = 50 * 1024 * 1024;
+
+      var pyodideInstance = null;
+      var enginePromise = null;
+      var currentFile = null;
+      var currentFileBytes = null;
+      var sessionLoaded = false;
+      var pdfAnalysis = null;
+      var estimateTimer = null;
+      var latestObjectUrl = null;
+      var analysisToken = 0;
+
+      var dropZone = document.getElementById('dropZone');
+      var fileInput = document.getElementById('pdfFileInput');
+      var uploadBox = document.getElementById('uploadBox');
+      var cloudActions = document.getElementById('cloudActions');
+      var controlsPanel = document.getElementById('controlsPanel');
+      var resultBox = document.getElementById('resultBox');
+      var alertBox = document.getElementById('toolAlert');
+      var alertText = document.getElementById('toolAlertText');
+      var selectedFileName = document.getElementById('selectedFileName');
+      var selectedFileMeta = document.getElementById('selectedFileMeta');
+      var engineInfoText = document.getElementById('engineInfoText');
+      var slider = document.getElementById('compressionSlider');
+      var bubble = document.getElementById('bubble');
+      var presetButtons = Array.prototype.slice.call(document.querySelectorAll('.preset-btn'));
+      var runCompressBtn = document.getElementById('runCompressBtn');
+      var statusBox = document.getElementById('statusBox');
+      var statusLabel = document.getElementById('statusLabel');
+      var statusPercent = document.getElementById('statusPercent');
+      var progressFill = document.getElementById('progressFill');
+      var oldSizeDisplay = document.getElementById('oldSizeDisplay');
+      var newSizeDisplay = document.getElementById('newSizeDisplay');
+      var savingsBadge = document.getElementById('savingsBadge');
+      var resultNote = document.getElementById('resultNote');
+      var downloadBtn = document.getElementById('downloadCompressedBtn');
+
+      function showAlert(msg) {
+        alertText.textContent = msg;
+        alertBox.classList.remove('hidden');
+      }
+
+      function hideAlert() {
+        alertBox.classList.add('hidden');
+        alertText.textContent = '';
+      }
+
+      function nextPaint() {
+        // Lets the browser paint progress text before a long synchronous Python call blocks the tab.
+        return new Promise(function (resolve) {
+          setTimeout(resolve, 60);
+        });
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes || bytes <= 0) return '0 B';
+        var units = ['B', 'KB', 'MB', 'GB'];
+        var idx = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)));
+        var val = bytes / Math.pow(1024, idx);
+        return val.toFixed(idx === 0 ? 0 : 2) + ' ' + units[idx];
+      }
+
+      function setProgress(pct, label) {
+        statusBox.classList.remove('hidden');
+        progressFill.style.width = pct + '%';
+        statusPercent.textContent = pct + '%';
+        if (label) statusLabel.textContent = label;
+      }
+
+      function positionBubble(num) {
+        var min = parseFloat(slider.min);
+        var max = parseFloat(slider.max);
+        var pct = ((num - min) * 100) / (max - min);
+        bubble.style.left = 'calc(' + pct + '% + (' + (8 - pct * 0.16) + 'px))';
+
+        for (var i = 0; i < presetButtons.length; i++) {
+          var pVal = parseFloat(presetButtons[i].dataset.level);
+          presetButtons[i].classList.toggle('is-active', Math.abs(pVal - num) < 0.09);
+        }
+      }
+
+      function runAccurateEstimate(num) {
+        if (!currentFile) {
+          bubble.textContent = 'Est: --';
+          return;
+        }
+        if (!sessionLoaded || !pyodideInstance) {
+          bubble.textContent = 'Calculating...';
+          return;
+        }
+        try {
+          pyodideInstance.globals.set('js_est_level', num);
+          var estBytes = pyodideInstance.runPython('estimate_size_for_level(float(js_est_level))');
+          bubble.textContent = 'Est: ' + formatBytes(Number(estBytes));
+        } catch (e) {
+          console.error(e);
+          bubble.textContent = 'Est: --';
+        }
+      }
+
+      function updateSliderAndBubble(val) {
+        var num = Math.max(0.1, Math.min(1.0, parseFloat(val) || 0.5));
+        slider.value = String(num);
+        positionBubble(num);
+
+        if (!currentFile) {
+          bubble.textContent = 'Est: --';
+          return;
+        }
+
+        if (!sessionLoaded) {
+          if (bubble.textContent !== 'Est: n/a') bubble.textContent = 'Analyzing PDF...';
+          return;
+        }
+
+        bubble.textContent = 'Estimating...';
+        if (estimateTimer) clearTimeout(estimateTimer);
+        estimateTimer = setTimeout(function () {
+          runAccurateEstimate(num);
+        }, 220);
+      }
+
+      function cleanupDownloadUrl() {
+        if (latestObjectUrl) {
+          URL.revokeObjectURL(latestObjectUrl);
+          latestObjectUrl = null;
+        }
+      }
+
+      function loadScriptOnce(src) {
+        return new Promise(function (resolve, reject) {
+          var existing = document.querySelector('script[src="' + src + '"]');
+          if (existing) {
+            if (existing.dataset.loaded === 'true') return resolve();
+            existing.addEventListener('load', function () { resolve(); });
+            existing.addEventListener('error', function () { reject(new Error('Failed to load ' + src)); });
+            return;
+          }
+          var s = document.createElement('script');
+          s.src = src;
+          s.async = true;
+          s.onload = function () {
+            s.dataset.loaded = 'true';
+            resolve();
+          };
+          s.onerror = function () { reject(new Error('Failed to load ' + src)); };
+          document.head.appendChild(s);
+        });
+      }
+
+      function ensurePythonEngine(showProgressUI) {
+        if (enginePromise) return enginePromise;
+
+        enginePromise = (async function () {
+          try {
+            if (showProgressUI) setProgress(18, 'Downloading Python WebAssembly runtime...');
+            await loadScriptOnce(PYODIDE_BASE + 'pyodide.js');
+
+            if (showProgressUI) setProgress(42, 'Initializing Python & Pillow...');
+            var py = await window.loadPyodide({ indexURL: PYODIDE_BASE });
+            await py.loadPackage(['micropip', 'pillow']);
+
+            if (showProgressUI) setProgress(65, 'Installing pypdf library...');
+            var micropip = py.pyimport('micropip');
+            await micropip.install(PYPDF_SPEC);
+
+            if (showProgressUI) setProgress(78, 'Loading compress-pdf.py...');
+            var pyResp = await fetch(PY_SOURCE_URL, { cache: 'no-store' });
+            if (!pyResp.ok) throw new Error('FETCH_PY_FAILED');
+            var pySource = await pyResp.text();
+            py.runPython(pySource);
+
+            pyodideInstance = py;
+            return py;
+          } catch (e) {
+            enginePromise = null;
+            pyodideInstance = null;
+            throw e;
+          }
+        })();
+
+        return enginePromise;
+      }
+
+      function engineErrorMessage(err) {
+        var msg = String(err && err.message || '');
+        if (msg.indexOf('ENCRYPTED_PDF') !== -1) {
+          return 'This PDF is password-protected. Please unlock it first, then compress it.';
+        }
+        if (msg.indexOf('INVALID_PDF') !== -1 || msg.indexOf('EMPTY_PDF') !== -1) {
+          return 'This file could not be read as a valid PDF. It may be damaged. Try opening and re-saving it, or choose another file.';
+        }
+        if (window.location.protocol === 'file:' || msg.indexOf('FETCH_PY_FAILED') !== -1) {
+          return 'Could not load compress-pdf.py. If you opened this page as a file, run it through a local server (python -m http.server 8000) or publish it, then try again.';
+        }
+        if (msg.indexOf('Failed to load') !== -1 || msg.indexOf('fetch') !== -1 || msg.indexOf('NetworkError') !== -1 || msg.indexOf('micropip') !== -1) {
+          return 'The Python engine could not be downloaded. Check your internet connection and try again. It is only needed the first time in each tab.';
+        }
+        return 'Compression could not finish. Try another PDF, or reload the page and try again.';
+      }
+
+      async function warmUpAndAnalyze() {
+        if (!currentFileBytes) return;
+        var token = ++analysisToken;
+        sessionLoaded = false;
+        try {
+          var pyodide = await ensurePythonEngine(false);
+          if (token !== analysisToken) return;
+
+          await nextPaint();
+          pyodide.globals.set('js_analyze_bytes', currentFileBytes);
+          var infoProxy = pyodide.runPython('load_pdf_for_session(bytes(js_analyze_bytes))');
+          var info = infoProxy.toJs({ dict_converter: Object.fromEntries });
+          infoProxy.destroy();
+          try { pyodide.runPython('del js_analyze_bytes'); } catch (ignore) {}
+          if (token !== analysisToken) return;
+
+          pdfAnalysis = info;
+          sessionLoaded = true;
+
+          if (pdfAnalysis && currentFile) {
+            selectedFileMeta.textContent =
+              formatBytes(currentFile.size) + ' • ' +
+              pdfAnalysis.pages + ' pages • Compressible images: ' + formatBytes(pdfAnalysis.image_bytes) +
+              ' • Everything else: ' + formatBytes(pdfAnalysis.non_image_bytes);
+
+            if (pdfAnalysis.compressible_images === 0) {
+              engineInfoText.textContent =
+                'No large photos or scans found to shrink. This PDF is mostly text and vector content, so expect little or no reduction.';
+            } else if (pdfAnalysis.has_text) {
+              engineInfoText.textContent =
+                'Vector text & page layout stay untouched. ' + pdfAnalysis.compressible_images +
+                ' large embedded image(s) will be optimized while text remains selectable.';
+            } else {
+              engineInfoText.textContent =
+                'Scanned PDF detected (' + pdfAnalysis.compressible_images +
+                ' image(s) ready to optimize). Page size and orientation stay unchanged.';
+            }
+            runAccurateEstimate(parseFloat(slider.value) || 0.5);
+          }
+        } catch (err) {
+          if (token !== analysisToken) return;
+          console.error(err);
+          sessionLoaded = false;
+          bubble.textContent = 'Est: n/a';
+          engineInfoText.textContent = 'Live size estimate is unavailable for this file, but you can still compress it.';
+          showAlert(engineErrorMessage(err));
+        }
+      }
+
+      async function acceptPdfFile(file) {
+        hideAlert();
+        cleanupDownloadUrl();
+        pdfAnalysis = null;
+        sessionLoaded = false;
+        analysisToken++;
+        if (!file) return;
+
+        var isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+        if (!isPdf) {
+          showAlert('"' + file.name + '" does not look like a PDF file. Please choose a .pdf file.');
+          return;
+        }
+        if (file.size === 0) {
+          showAlert('The selected PDF file is empty.');
+          return;
+        }
+        if (file.size > MAX_SAFE_BYTES) {
+          showAlert('This file is ' + formatBytes(file.size) + '. Files over 50 MB may be slow or run out of browser memory.');
+        }
+
+        currentFile = file;
+        try {
+          currentFileBytes = new Uint8Array(await file.arrayBuffer());
+        } catch (e) {
+          currentFile = null;
+          showAlert('Could not read this file from your device. Please try again.');
+          return;
+        }
+
+        selectedFileName.textContent = file.name;
+        selectedFileMeta.textContent = formatBytes(file.size) + ' • Measuring real compression size...';
+        engineInfoText.textContent = 'Analyzing PDF structure & images in browser Python for an accurate size estimate...';
+
+        uploadBox.classList.add('hidden');
+        resultBox.classList.add('hidden');
+        statusBox.classList.add('hidden');
+        runCompressBtn.disabled = false;
+        controlsPanel.classList.remove('hidden');
+
+        updateSliderAndBubble(slider.value);
+        warmUpAndAnalyze();
+      }
+
+      function resetAll() {
+        if (estimateTimer) clearTimeout(estimateTimer);
+        analysisToken++;
+        hideAlert();
+        cleanupDownloadUrl();
+        if (pyodideInstance) {
+          try { pyodideInstance.runPython('clear_session()'); } catch (ignore) {}
+        }
+        currentFile = null;
+        currentFileBytes = null;
+        pdfAnalysis = null;
+        sessionLoaded = false;
+        fileInput.value = '';
+        controlsPanel.classList.add('hidden');
+        resultBox.classList.add('hidden');
+        statusBox.classList.add('hidden');
+        uploadBox.classList.remove('hidden');
+      }
+
+      async function runCompression() {
+        if (!currentFile || !currentFileBytes) {
+          showAlert('Please select a PDF file first.');
+          return;
+        }
+
+        hideAlert();
+        cleanupDownloadUrl();
+        runCompressBtn.disabled = true;
+        if (estimateTimer) clearTimeout(estimateTimer);
+
+        try {
+          setProgress(10, 'Preparing...');
+          var pyodide = await ensurePythonEngine(true);
+          setProgress(86, 'Compressing embedded photos & streams (keeping text & layout untouched)...');
+          await nextPaint();
+
+          var levelValue = parseFloat(slider.value) || 0.5;
+          pyodide.globals.set('js_pdf_bytes', currentFileBytes);
+          pyodide.globals.set('js_level', levelValue);
+
+          var metaProxy = pyodide.runPython(
+            'res = compress_pdf_bytes(bytes(js_pdf_bytes), level=float(js_level), strip_metadata=True)\n' +
+            'js_out_bytes = res["bytes"]\n' +
+            '{"pages": res["pages"], "images_compressed": res["images_compressed"], "images_found": res["images_found"]}'
+          );
+          var meta = metaProxy.toJs({ dict_converter: Object.fromEntries });
+          metaProxy.destroy();
+
+          var outProxy = pyodide.globals.get('js_out_bytes');
+          var outputBytes = outProxy.toJs({ create_proxies: false });
+          outProxy.destroy();
+          try { pyodide.runPython('del res, js_out_bytes, js_pdf_bytes'); } catch (ignore) {}
+
+          setProgress(100, 'Compression finished!');
+
+          var useOriginal = outputBytes.length >= currentFile.size;
+          var finalBytes = useOriginal ? currentFileBytes : outputBytes;
+          var blob = new Blob([finalBytes], { type: 'application/pdf' });
+          latestObjectUrl = URL.createObjectURL(blob);
+
+          var baseName = currentFile.name.replace(/\.pdf$/i, '') || 'document';
+          downloadBtn.href = latestObjectUrl;
+          downloadBtn.download = baseName + '_compressed.pdf';
+
+          oldSizeDisplay.textContent = formatBytes(currentFile.size);
+          newSizeDisplay.textContent = formatBytes(finalBytes.length);
+
+          if (useOriginal) {
+            savingsBadge.textContent = 'Original Kept';
+            resultNote.textContent = 'This PDF was already compact at this quality level, so your original file was kept unchanged. Try a lower slider position if you need it smaller.';
+          } else {
+            var pctSaved = Math.round(((currentFile.size - finalBytes.length) / currentFile.size) * 100);
+            savingsBadge.textContent = '-' + pctSaved + '% smaller';
+            if (meta.images_compressed > 0) {
+              resultNote.textContent =
+                'Optimized ' + meta.images_compressed + ' large embedded image(s) across ' + meta.pages +
+                ' page(s). Text, fonts, vector lines and page layout were left untouched.';
+            } else {
+              resultNote.textContent =
+                'No large images needed shrinking in this file. The size was reduced by compressing page data and removing duplicate objects and metadata. Text and layout are unchanged.';
+            }
+          }
+
+          controlsPanel.classList.add('hidden');
+          statusBox.classList.add('hidden');
+          resultBox.classList.remove('hidden');
+        } catch (err) {
+          console.error(err);
+          statusBox.classList.add('hidden');
+          runCompressBtn.disabled = false;
+          showAlert(engineErrorMessage(err));
+        }
+      }
+
+      dropZone.addEventListener('click', function () { fileInput.click(); });
+      dropZone.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', function (e) {
+        if (e.target.files && e.target.files[0]) acceptPdfFile(e.target.files[0]);
+      });
+
+      dropZone.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        dropZone.classList.add('drag-active');
+      });
+      dropZone.addEventListener('dragleave', function () {
+        dropZone.classList.remove('drag-active');
+      });
+      dropZone.addEventListener('drop', function (e) {
+        e.preventDefault();
+        dropZone.classList.remove('drag-active');
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+          acceptPdfFile(e.dataTransfer.files[0]);
+        }
+      });
+
+      for (var i = 0; i < presetButtons.length; i++) {
+        presetButtons[i].addEventListener('click', function () {
+          updateSliderAndBubble(this.dataset.level);
+        });
+      }
+
+      slider.addEventListener('input', function () {
+        updateSliderAndBubble(this.value);
+      });
+
+      runCompressBtn.addEventListener('click', runCompression);
+      document.getElementById('changeFileBtn').addEventListener('click', resetAll);
+      document.getElementById('compressAnotherBtn').addEventListener('click', resetAll);
+
+      // Dropbox Chooser: only wired up when an app key is configured above
+      if (CLOUD_CONFIG.dropboxAppKey) {
+        cloudActions.classList.remove('hidden');
+        document.getElementById('dropboxPickBtn').addEventListener('click', function () {
+          loadScriptOnce('https://www.dropbox.com/static/api/2/dropins.js')
+            .then(function () {
+              if (!window.Dropbox || !window.Dropbox.choose) {
+                showAlert('Dropbox Chooser could not start.');
+                return;
+              }
+              window.Dropbox.choose({
+                linkType: 'direct',
+                multiselect: false,
+                extensions: ['.pdf'],
+                success: function (files) {
+                  if (!files || !files[0] || !files[0].link) return;
+                  fetch(files[0].link)
+                    .then(function (r) { return r.blob(); })
+                    .then(function (blob) {
+                      var pickedFile = new File([blob], files[0].name || 'dropbox-file.pdf', { type: 'application/pdf' });
+                      acceptPdfFile(pickedFile);
+                    })
+                    .catch(function () {
+                      showAlert('Could not download the file from Dropbox.');
+                    });
+                }
+              });
+            })
+            .catch(function () {
+              showAlert('Failed to load the Dropbox Chooser.');
+            });
+        });
+      }
+
+      positionBubble(parseFloat(slider.value) || 0.5);
+    })();
+  </script>
+</body>
+</html>
