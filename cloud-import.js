@@ -22,7 +22,7 @@
     googleApiKey: 'AIzaSyDDP0nmtsb8id71F1Fn9X7aMcQlFfvrvuI',
     // Numeric Google Cloud Project Number (auto-derived from googleClientId if left blank)
     googleAppId: '104689911142',
-    googleScopes: 'https://www.googleapis.com/auth/drive.fills',
+    googleScopes: 'https://www.googleapis.com/auth/drive.file',
     dropboxAppKey: 'tmwsv5o70l5lndh',
     scriptTimeoutMs: 15000
   };
