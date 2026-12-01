@@ -1,134 +1,253 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>How to Split PDF Offline Free | Extract Pages Securely</title>
-    <meta name="description" content="Learn how to split PDF pages offline and extract specific pages securely in your browser. A complete guide to client-side PDF separation without software." />
-    <meta name="keywords" content="split pdf offline free, extract pdf pages securely, separate pdf pages without internet, client-side pdf splitter, remove pages from pdf browser, how to split pdf offline, types of pdf splitting, offline vs online pdf tools" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/blog/how-to-split-pdf-offline.html" />
-    
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <meta property="og:type" content="article" />
-    <meta property="og:title" content="How to Split PDF Offline Free | Extract Pages Securely" />
-    <meta property="og:description" content="Discover the safest way to separate and extract PDF pages entirely offline using client-side technology. The ultimate 2026 guide." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-image.png" />
+  <title>How to Split PDF Offline Free | The PDF Mechanic</title>
+  <meta name="description" content="Step-by-step guide to split PDF files and extract specific pages offline in your browser with zero uploads. Works on Windows, Mac, Android, and iPhone." />
+  <meta name="author" content="Mohd Rehan" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/how-to-split-pdf.html" />
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <script>
-      tailwind.config = {
-        darkMode: 'class', 
-        theme: {
-          extend: {
-            colors: { 
-                brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
-                dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } 
-            },
-            fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] }
-          }
-        }
-      }
-    </script>
-    
-    <!-- FAQ Schema Markup for SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "Is it safe to split PDF documents offline?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, splitting PDFs offline using a client-side tool is the safest method. Your files never leave your device, ensuring maximum privacy for sensitive documents like bank statements or legal contracts."
-        }
-      },{
-        "@type": "Question",
-        "name": "Does extracting pages reduce the quality of the PDF?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Extracting pages preserves the exact original quality, resolution, and text formatting of the source PDF document."
-        }
-      },{
-        "@type": "Question",
-        "name": "Can I extract multiple non-consecutive pages at once?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Absolutely. You can select any combination of pages (for example, page 1, page 4, and page 7) and extract them together into a single new PDF file."
-        }
-      },{
-        "@type": "Question",
-        "name": "Do I need to install software like Adobe Acrobat to split a PDF?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No installation is required. You can split and extract PDF pages directly in your modern web browser using client-side processing tools."
-        }
-      },{
-        "@type": "Question",
-        "name": "Will my original PDF file be deleted or modified?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Your original PDF file remains completely untouched and safe on your device. The tool simply creates a new copy containing only the pages you selected."
-        }
-      },{
-        "@type": "Question",
-        "name": "Is there a file size limit for splitting PDFs offline?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "While offline tools process files using your device's memory, modern browsers can easily handle PDFs up to 50MB or more without any performance issues."
-        }
-      },{
-        "@type": "Question",
-        "name": "Does this offline PDF splitter work on mobile devices?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, our client-side PDF splitter is fully responsive and works perfectly on Android and iOS browsers, allowing you to extract pages on the go without an app."
-        }
-      }]
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="How to Split PDF Offline Free | The PDF Mechanic" />
+  <meta property="og:description" content="Separate PDF pages or extract exact page ranges locally in your browser without uploading sensitive files." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/how-to-split-pdf.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How to Split PDF Offline Free | The PDF Mechanic" />
+  <meta name="twitter:description" content="Extract specific PDF pages offline on desktop and mobile with 100% browser privacy and zero watermarks." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
-    </script>
-    <script type="application/ld+json">
-[
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .guide-cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+    }
+    .dark .guide-cta-box {
+      border-color: #1e3a8a;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.28) 0%, #1e293b 100%);
+    }
+    .step-card {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .step-card {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .step-num {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 9999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-card {
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .info-card {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .table-wrap {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.9rem;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .dark .compare-table th,
+    .dark .compare-table td {
+      border-bottom-color: #334155;
+    }
+    .compare-table thead th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .dark .compare-table thead th {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .compare-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .pro-tip-box {
+      padding: 1.25rem 1.35rem;
+      border-radius: 1rem;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      background: #eff6ff;
+    }
+    .dark .pro-tip-box {
+      border-color: #1e3a8a;
+      border-left-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .dark .meta-bar {
+      color: #94a3b8;
+    }
+  </style>
+
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": "https://www.thepdfmechanic.com/blog/how-to-split-pdf-offline.html"
-    },
-    "headline": "How to Split PDF Offline Free | Extract Pages Securely",
-    "description": "Learn how to split PDF pages offline and extract specific pages securely in your browser. A complete guide to client-side PDF separation without software.",
-    "image": "https://www.thepdfmechanic.com/og-image.png",
+    "@type": "Article",
+    "headline": "How to Split PDF Pages Offline and Extract Securely",
+    "description": "Step-by-step guide to split PDF files and extract specific pages offline in your browser with zero uploads. Works on Windows, Mac, Android, and iPhone.",
+    "image": "https://www.thepdfmechanic.com/og-home.png",
+    "datePublished": "2026-07-28",
+    "dateModified": "2026-11-30",
     "author": {
       "@type": "Person",
-      "name": "Rehan Saifi",
-      "url": "https://www.thepdfmechanic.com/"
+      "name": "Mohd Rehan",
+      "url": "https://www.thepdfmechanic.com/about.html"
     },
     "publisher": {
       "@type": "Organization",
       "name": "The PDF Mechanic",
+      "url": "https://www.thepdfmechanic.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://www.thepdfmechanic.com/favicon-192x192.png"
+        "url": "https://www.thepdfmechanic.com/android-icon-192.png"
       }
     },
-    "datePublished": "2026-07-28",
-    "dateModified": "2026-07-28"
-  },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.thepdfmechanic.com/how-to-split-pdf.html"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Split a PDF and Extract Pages Offline",
+    "description": "Extract specific pages or separate a multi-page PDF locally in your web browser using The PDF Mechanic without uploading files to any server.",
+    "totalTime": "PT1M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic Offline PDF Splitter"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Open the Offline Split PDF Tool",
+        "text": "Visit the Split PDF page on The PDF Mechanic in Chrome, Edge, Safari, or Firefox. Once loaded, all page separation runs locally inside your browser."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Load Your Source PDF",
+        "text": "Click Choose File or drag and drop your multi-page PDF into the workspace. Your file opens immediately in local browser memory with zero upload wait."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Select Pages or Enter a Page Range",
+        "text": "Click individual page thumbnails or choose the exact page range you want to keep—consecutive chapters or non-consecutive pages like 1, 4, and 9."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Extract and Download Locally",
+        "text": "Click Extract Selected Pages to generate a new lossless PDF in local RAM and save it to your Downloads folder while leaving your original file untouched."
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -142,472 +261,600 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Blog",
-        "item": "https://www.thepdfmechanic.com/blog/"
+        "name": "Guides",
+        "item": "https://www.thepdfmechanic.com/guides.html"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "How to Split PDF Offline"
+        "name": "How to Split PDF Offline",
+        "item": "https://www.thepdfmechanic.com/how-to-split-pdf.html"
       }
     ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "The PDF Mechanic",
-    "url": "https://www.thepdfmechanic.com/",
-    "logo": "https://www.thepdfmechanic.com/favicon-192x192.png",
-    "founder": {
-      "@type": "Person",
-      "name": "Rehan Saifi"
-    },
-    "sameAs": [
-      "https://github.com/rehan-saifi", 
-      "https://linkedin.com/in/rehan-saifi" 
-    ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "The PDF Mechanic",
-    "url": "https://www.thepdfmechanic.com/",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://www.thepdfmechanic.com/?s={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
   }
-]
-</script>
-</head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen transition-colors duration-300">
+  </script>
 
-    <!-- Header / Nav -->
-    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <div class="flex items-center gap-4">
-              <a href="/index.html" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-md group-hover:bg-brand-700 transition">
-                    <i class="fa-solid fa-wrench"></i>
-                </div>
-                <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-              </a>
-          </div>
-          <div class="flex items-center gap-4">
-             <a href="/index.html" class="text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 transition hidden md:block">
-                <i class="fa-solid fa-arrow-left mr-1"></i> Back Home
-             </a>
-             <button id="themeToggle" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
-             </button>
-             <a href="/splitter.html" class="bg-brand-600 text-white px-4 py-2 rounded-lg font-bold text-sm hover:bg-brand-700 transition shadow-md hidden sm:block">Use Tool</a>
-          </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is it safe to split sensitive PDF documents offline in a browser?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Splitting runs entirely inside your device memory, so bank statements, legal exhibits, HR reports, and medical records never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does extracting pages reduce the quality of the PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Client-side PDF splitting copies the exact original page objects, vector text, fonts, and embedded images into a new PDF without rasterizing or re-compressing them, preserving full source sharpness."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I extract multiple non-consecutive pages at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can pick any mix of pages—such as page 1, page 4, and page 12—from the visual thumbnail grid and extract them together into a single clean PDF file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need to install paid desktop PDF software to split a PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No installation or subscription is required. You can split and extract PDF pages directly in modern browsers like Chrome, Edge, Safari, and Firefox using client-side JavaScript."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my original PDF file be deleted or modified?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Your original PDF stays completely untouched on your storage drive. The splitter reads your file locally and creates a brand-new download containing only the pages you selected."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a file size limit for splitting PDFs offline?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There are no artificial upload caps or hourly task paywalls. Because processing runs in local RAM, modern laptops and smartphones comfortably split 50MB to 100MB+ PDFs depending on available device memory."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the offline PDF splitter work on Android and iPhone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Split PDF tool is mobile-responsive and runs natively in Chrome on Android and Safari on iPhone or iPad, letting you tap thumbnails and save extracted pages straight to Downloads without installing an app."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I split a password-protected PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Encrypted PDFs lock their page streams against modification. Unlock the document locally with your valid password using our offline Unlock PDF tool first, then split and extract the pages you need."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
+
+  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+        <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-sm shadow-md group-hover:bg-brand-700 transition flex-shrink-0">
+          <i class="fa-solid fa-wrench" aria-hidden="true"></i>
         </div>
+        <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white truncate">The PDF Mechanic</span>
+      </a>
+
+      <div class="flex items-center gap-5">
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+          <a href="guides.html" class="text-brand-600 dark:text-brand-400 font-semibold">Guides</a>
+          <a href="about.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+        </div>
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500 flex-shrink-0">
+          <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+        </button>
       </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="guides.html">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span>How to Split PDF Offline</span>
     </nav>
 
-    <!-- Main Content -->
-    <main class="flex-grow max-w-4xl mx-auto px-4 py-12 w-full">
-        
-        <!-- Blog Header -->
-        <header class="text-center mb-12">
-            <span class="inline-block py-1 px-3 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-300 text-xs font-bold uppercase tracking-wider mb-4">PDF Tips & Tricks</span>
-            <h1 class="font-display text-4xl md:text-5xl font-extrabold mb-6 text-slate-900 dark:text-white leading-tight">The Ultimate Guide: How to Split PDF Pages Offline & Extract Securely</h1>
-            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8">
-                Master document management in 2026. Learn the fastest, most secure way to separate PDF pages without an internet connection. Discover how client-side processing keeps your sensitive data 100% safe, bypassing traditional cloud tools.
-            </p>
-            <div class="flex justify-center items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
-                <span><i class="fa-solid fa-calendar-days mr-1"></i> Updated 2026</span>
-                <span>&bull;</span>
-                <span><i class="fa-solid fa-clock mr-1"></i> 12 min read</span>
-            </div>
-        </header>
+    <header class="text-center max-w-3xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-slate-800 border border-brand-100 dark:border-slate-700 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+        Complete Tutorial &middot; 100% Client-Side
+      </div>
 
-        <!-- CTA Section Top -->
-        <div class="bg-white dark:bg-dark-card rounded-2xl p-6 md:p-8 shadow-sm border border-slate-200 dark:border-dark-border flex flex-col md:flex-row items-center justify-between gap-6 mb-12">
-            <div>
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Ready to split your PDF right now?</h2>
-                <p class="text-slate-600 dark:text-slate-400">Skip the reading and use our free, offline-first PDF extractor directly in your browser.</p>
-            </div>
-            <a href="/splitter.html" class="shrink-0 bg-brand-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center gap-2">
-                <i class="fa-solid fa-scissors"></i> Open Splitter Tool
-            </a>
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+        How to Split PDF Pages <span class="text-brand-600">Offline</span> &amp; Extract Securely
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Learn how to separate chapters, extract exact pages, and isolate confidential sheets locally on Windows, Mac, Android, or iPhone with zero server uploads.
+      </p>
+
+      <div class="meta-bar">
+        <span><i class="fa-regular fa-clock mr-1" aria-hidden="true"></i> 6 min read</span>
+        <span><i class="fa-regular fa-calendar mr-1" aria-hidden="true"></i> Updated Nov 2026</span>
+        <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i> Zero File Uploads</span>
+      </div>
+    </header>
+
+    <div class="guide-cta-box mb-8">
+      <div class="min-w-0">
+        <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1">Need to extract pages right now?</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300">Open the offline PDF Splitter directly in your browser — click visual thumbnails and download in seconds.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="splitter.html" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md transition">
+          <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+          Open Split PDF Tool
+        </a>
+        <a href="delete-pages.html" class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold text-sm px-4 py-3 rounded-xl transition">
+          <i class="fa-solid fa-trash-can text-rose-500" aria-hidden="true"></i>
+          Delete Pages
+        </a>
+      </div>
+    </div>
+
+    <nav class="toc-pills mb-10" aria-label="On this page">
+      <a href="#step-by-step">Step-by-Step</a>
+      <a href="#splitting-types">Splitting Methods</a>
+      <a href="#comparison">Offline vs Cloud</a>
+      <a href="#use-cases">Real-World Uses</a>
+      <a href="#mistakes">Common Mistakes</a>
+      <a href="#performance">Performance &amp; Devices</a>
+      <a href="#related-tools">Related Tools</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+
+    <article class="space-y-12">
+
+      <section id="step-by-step">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Do You Split a PDF and Extract Pages Offline Step by Step?</h2>
+        <div class="answer-box mb-6">
+          <p>To split a PDF offline, open the <a href="splitter.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Split PDF tool</a> on The PDF Mechanic, load your document from your device, visually select the page thumbnails or range you want to keep, and click <strong>Extract Selected Pages</strong>. Your browser creates a lossless new PDF locally while keeping your original file untouched.</p>
         </div>
 
-        <!-- Article Body -->
-        <article class="prose prose-lg dark:prose-invert prose-brand max-w-none text-slate-700 dark:text-slate-300">
-            
-            <p class="lead text-xl text-slate-800 dark:text-slate-200 font-medium">
-                In today's digital workflow, handling massive PDF documents is a daily reality. From 100-page corporate financial reports to extensive academic textbooks, finding and sharing just the information you need can be a frustrating bottleneck. Most users immediately search for a "split PDF online free" tool, unwittingly uploading highly sensitive data to unknown third-party servers. 
-            </p>
-            <p>
-                This comprehensive guide explores everything you need to know about PDF splitting, why offline client-side tools are revolutionizing document security, and how to effectively extract pages across various industries.
-            </p>
-        <!-- Table of Contents Section -->
-<div class="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-200 dark:border-slate-700 my-10 shadow-sm w-full md:w-3/4">
-    <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2 font-display">
-        <i class="fa-solid fa-list-ul text-brand-600 dark:text-brand-400"></i> Table of Contents
-    </h2>
-    <ul class="space-y-3 text-slate-700 dark:text-slate-300 list-none pl-0 font-medium">
-        <li><a href="#what-is" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">1. What is PDF Splitting?</a></li>
-        <li><a href="#types" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">2. Types of PDF Splitting Operations</a></li>
-        <li><a href="#offline-vs-online" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">3. Offline vs Online Splitters</a></li>
-        <li><a href="#security" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">4. Deep Dive: The Security Imperative</a></li>
-        <li><a href="#use-cases" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">5. Real-World Use Cases</a></li>
-        <li><a href="#step-by-step" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">6. How to Extract Pages (Step-by-Step)</a></li>
-        <li><a href="#common-mistakes" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">7. Common Mistakes to Avoid</a></li>
-        <li><a href="#performance" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">8. Performance & Browser Compatibility</a></li>
-        <li><a href="#best-practices" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">9. Best Practices</a></li>
-        <li><a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-400 transition inline-block">10. Frequently Asked Questions</a></li>
-    </ul>
-</div>
-
-            <!-- 1. What is PDF Splitting -->
-            <h2 id="what-is" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">What is PDF Splitting?</h2>
-            <p>
-                At its core, <strong>PDF splitting</strong> is the process of breaking down a single, multi-page Portable Document Format (PDF) file into multiple, smaller PDF files, or extracting a specific subset of pages to form a new document. Unlike simple text documents where you can easily copy and paste paragraphs, the PDF format is designed to be immutable and preserve layout exactly as printed. 
-            </p>
-            <p>
-                Therefore, splitting a PDF requires manipulating the underlying document structure (the object tree, cross-reference tables, and resource dictionaries). When you split a PDF, a capable tool identifies the byte-range of the selected pages, isolates their associated fonts, images, and formatting instructions, and reconstructs a brand-new, compliant PDF file containing only the requested information. 
-            </p>
-            <p>
-                This process does not degrade the quality of the text or images. An extracted page remains a mathematically perfect clone of the original page, maintaining vector graphics, searchable text, and high-resolution images.
-            </p>
-
-            <!-- 2. Types of PDF Splitting -->
-            <h2 id="types" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">Types of PDF Splitting Operations</h2>
-            <p>
-                Not all splitting requirements are the same. Depending on your workflow, you might need different separation methods:
-            </p>
-            <ul class="space-y-4">
-                <li>
-                    <strong>Custom Page Extraction:</strong> The most common requirement. You manually select non-consecutive pages (e.g., page 2, page 7, and page 15) to create a single new document containing just those three pages. This is highly useful for creating summaries or highlight reels of larger documents.
-                </li>
-                <li>
-                    <strong>Fixed Range Splitting:</strong> Dividing a document by consecutive chunks. For instance, extracting pages 10 through 25 to send a specific chapter of a book to a colleague.
-                </li>
-                <li>
-                    <strong>Bursting (Extract All):</strong> This aggressive splitting method takes a 50-page document and automatically generates 50 individual single-page PDF files. This is often used in automated billing systems where a master batch file needs to be divided into individual invoices.
-                </li>
-                <li>
-                    <strong>Odd/Even Splitting:</strong> Primarily used for manual duplex printing corrections or processing scanned books. It separates all odd pages into one file and even pages into another.
-                </li>
-            </ul>
-
-            <!-- 3. Offline vs Online Splitter -->
-            <h2 id="offline-vs-online" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">Offline vs Online Splitters: The Great Debate</h2>
-            <p>
-                For the past decade, cloud-based (online) PDF tools dominated the market. However, advancements in web browser technology have shifted the paradigm toward client-side (offline) web applications. Here is a deep dive into the differences:
-            </p>
-            
-            <div class="overflow-x-auto my-8">
-                <table class="min-w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden shadow-sm text-sm">
-                    <thead class="bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300">
-                        <tr>
-                            <th class="py-4 px-6 text-left font-bold border-b dark:border-slate-700">Feature</th>
-                            <th class="py-4 px-6 text-left font-bold border-b dark:border-slate-700 border-l">Traditional Cloud Online Tools</th>
-                            <th class="py-4 px-6 text-left font-bold border-b dark:border-slate-700 border-l text-brand-600 dark:text-brand-400">Client-Side Offline Tools (Like Ours)</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-slate-600 dark:text-slate-400">
-                        <tr>
-                            <td class="py-4 px-6 font-semibold text-slate-800 dark:text-slate-200">Data Upload</td>
-                            <td class="py-4 px-6 border-l dark:border-slate-700">Requires uploading file to a remote server.</td>
-                            <td class="py-4 px-6 border-l dark:border-slate-700 bg-brand-50/50 dark:bg-brand-900/10 font-medium">Zero uploads. File stays on your device.</td>
-                        </tr>
-                        <tr>
-                            <td class="py-4 px-6 font-semibold text-slate-800 dark:text-slate-200">Speed</td>
-                            <td class="py-4 px-6 border-l dark:border-slate-700">Dependent on your internet upload/download speeds. Slow for large files.</td>
-                            <td class="py-4 px-6 border-l dark:border-slate-700 bg-brand-50/50 dark:bg-brand-900/10 font-medium">Instantaneous. Uses local RAM and CPU.</td>
-                        </tr>
-                        <tr>
-                            <td class="py-4 px-6 font-semibold text-slate-800 dark:text-slate-200">Security Risk</td>
-                            <td class="py-4 px-6 border-l dark:border-slate-700">High. Subject to man-in-the-middle attacks and server data breaches.</td>
-                            <td class="py-4 px-6 border-l dark:border-slate-700 bg-brand-50/50 dark:bg-brand-900/10 font-medium">None. Impossible to intercept as data never traverses the network.</td>
-                        </tr>
-                        <tr>
-                            <td class="py-4 px-6 font-semibold text-slate-800 dark:text-slate-200">File Size Limits</td>
-                            <td class="py-4 px-6 border-l dark:border-slate-700">Usually capped (e.g., 10MB or 20MB) unless you buy a premium subscription.</td>
-                            <td class="py-4 px-6 border-l dark:border-slate-700 bg-brand-50/50 dark:bg-brand-900/10 font-medium">Limited only by your device's available memory.</td>
-                        </tr>
-                    </tbody>
-                </table>
+        <div class="space-y-4">
+          <div class="step-card">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Open the Offline PDF Splitter</h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">Navigate to the <a href="splitter.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Split PDF tool</a> in Chrome, Edge, Safari, or Firefox. Once the page loads, you can even disconnect Wi-Fi and still extract pages completely offline.</p>
             </div>
+          </div>
 
-            <!-- 4. Security Comparison -->
-            <h2 id="security" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">Deep Dive: The Security Imperative</h2>
-            <p>
-                When you search for "extract PDF pages", security should be your primary concern. Let's look at why client-side processing is superior:
-            </p>
-            <p>
-                <strong>The Cloud Vulnerability:</strong> When you use a standard online PDF splitter, your browser encrypts the file and sends it to an API server. The server decrypts it, processes it, temporarily stores the output on an Amazon S3 bucket (or similar), and sends you a download link. Even if the service promises to "delete files after 1 hour," your unencrypted document existed on a machine you do not control. If that server is compromised, your data is compromised.
-            </p>
-            <p>
-                <strong>The Client-Side Advantage:</strong> Tools like The PDF Mechanic utilize modern JavaScript libraries (like <code>pdf-lib</code>) and WebAssembly. When you select a file, the browser reads it directly into your device's volatile RAM. The splitting logic happens entirely inside your local browser tab. No network requests are made. Once you close the tab, the memory is wiped. This naturally complies with strict data protection regulations like GDPR in Europe and HIPAA in the United States, making it the only viable choice for professionals handling sensitive data.
-            </p>
-
-            <!-- 5. Use Cases -->
-            <h2 id="use-cases" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">Real-World Use Cases</h2>
-            <p>PDF splitting is a universal requirement, but the stakes and applications vary drastically across different sectors.</p>
-
-            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-6 mb-3">1. Business & Corporate Documents</h3>
-            <p>
-                In the corporate world, data minimization is key to efficient communication and compliance. 
-            </p>
-            <ul>
-                <li><strong>Invoicing:</strong> Accounting software often exports a massive daily batch file containing 200 individual invoices. Accounts Receivable teams need to burst this file to email individual invoices to respective clients.</li>
-                <li><strong>HR and Onboarding:</strong> HR departments frequently receive comprehensive employee background check reports. They must extract just the "clearance" page to forward to hiring managers while keeping the detailed personal history pages secured and confidential.</li>
-                <li><strong>Financial Reports:</strong> Sharing just the "Q3 Executive Summary" page from a 150-page annual prospectus with stakeholders, rather than overwhelming them with the entire document.</li>
-            </ul>
-
-            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-6 mb-3">2. Students and Academia</h3>
-            <p>
-                For students, managing digital textbooks and research papers is crucial for organization and focus.
-            </p>
-            <ul>
-                <li><strong>Chapter Extraction:</strong> Heavy PDF textbooks consume massive storage on tablets. Students frequently split a 500-page textbook into 10 smaller PDFs, one for each chapter, making them faster to open on older iPads and easier to annotate.</li>
-                <li><strong>Assignment Submission:</strong> When a professor asks for proof of research, a student might have a 40-page journal article but only needs to submit the 2 pages containing the specific data tables and bibliography.</li>
-                <li><strong>Removing Blank Pages:</strong> Scanned library materials often contain useless blank pages or copyright filler that distracts from the core study material.</li>
-            </ul>
-
-            <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200 mt-6 mb-3">3. Legal Documents</h3>
-            <p>
-                The legal sector arguably benefits the most from secure, offline PDF manipulation due to attorney-client privilege.
-            </p>
-            <ul>
-                <li><strong>Redaction by Omission:</strong> Instead of digitally redacting a page (which can sometimes be reversed if done poorly), legal clerks often choose to completely extract and remove the pages containing highly sensitive PII (Personally Identifiable Information) before submitting documents to the opposing counsel during discovery.</li>
-                <li><strong>Exhibit Preparation:</strong> Assembling a court brief requires pulling specific pages from various source documents (police reports, affidavits, medical records) to create a concise, focused "Exhibit A" file for the judge.</li>
-            </ul>
-
-            <!-- Step by Step -->
-            <h2 id="step-by-step" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">How to Extract Pages from a PDF (Step-by-Step Guide)</h2>
-            
-            <div class="bg-slate-50 dark:bg-slate-800/50 rounded-xl p-8 border border-slate-100 dark:border-slate-700 mb-8">
-                <p class="mb-4 text-slate-600 dark:text-slate-400">Using our client-side tool is incredibly straightforward. You don't need to be tech-savvy to maintain your document privacy.</p>
-                <ol class="list-decimal list-inside space-y-5 marker:text-brand-600 marker:font-bold marker:text-lg">
-                    <li class="pl-2">
-                        <strong>Open the Offline Splitter:</strong> Navigate to the <a href="/splitter.html" class="text-brand-600 hover:underline font-medium">Split PDF tool page</a> on your preferred web browser.
-                    </li>
-                    <li class="pl-2">
-                        <strong>Select Your Document:</strong> Click the "Choose File" button or drag and drop your large PDF into the upload zone. Notice how fast it loads? Because it's an offline process, there's no waiting for upload bars.
-                    </li>
-                    <li class="pl-2">
-                        <strong>Visually Pick Pages:</strong> Our tool utilizes PDF.js to generate crisp visual thumbnails for every single page in your document. Instead of guessing page numbers, simply click on the thumbnails you want to keep. A distinct blue border and checkmark will confirm your selection.
-                    </li>
-                    <li class="pl-2">
-                        <strong>Extract & Download:</strong> Click the <em>"Extract Selected Pages"</em> button. The browser's JavaScript engine instantly creates a brand new PDF file in memory containing only your chosen pages, triggering an immediate, secure download.
-                    </li>
-                </ol>
+          <div class="step-card">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Load Your Multi-Page PDF</h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">Click <strong>Choose File</strong> or drag and drop your PDF onto the drop zone. Because nothing is uploaded to a remote server, even large 50MB+ reports open directly in local browser memory.</p>
             </div>
+          </div>
 
-            <!-- 6. Common Mistakes -->
-            <h2 id="common-mistakes" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">Common Mistakes to Avoid When Splitting PDFs</h2>
-            <p>Even with great tools, user error can lead to frustrating results. Avoid these common pitfalls:</p>
-            <ul class="space-y-3">
-                <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> <strong>Using Public Computers for Cloud Processing:</strong> Never use a cybercafe or hotel lobby computer to upload a bank statement to a random "Free PDF" website. If you must use a public PC, <em>only</em> use client-side offline tools where no upload occurs.</li>
-                <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> <strong>Forgetting About File Size:</strong> Sometimes, extracting 5 pages from a 100MB heavily-compressed PDF results in a 10MB file, which is surprisingly large for 5 pages. This happens because embedded fonts and color profiles are duplicated into the new file. (Tip: Use our <a href="/compressor.html" class="text-brand-600 hover:underline">Compress PDF</a> tool afterward).</li>
-                <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> <strong>Losing Interactive Elements:</strong> Be aware that highly interactive PDFs (like XFA forms built in Adobe LiveCycle) often break when split because the internal JavaScript logic relies on the entire document structure. Flatten your forms before splitting.</li>
-                <li><i class="fa-solid fa-xmark text-red-500 mr-2"></i> <strong>Overwriting the Original:</strong> Always ensure you are saving the newly extracted pages under a new file name (e.g., adding "_extracted" to the filename) to avoid permanently destroying your master document.</li>
-            </ul>
-
-            <!-- 7. Performance -->
-            <h2 id="performance" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">Performance: Handling Massive Documents in the Browser</h2>
-            <p>
-                A common question is: <em>"Can my web browser really handle splitting a 500-page PDF?"</em>
-            </p>
-            <p>
-                The short answer is <strong>Yes</strong>. A decade ago, JavaScript in the browser was too slow for heavy file manipulation. Today, modern engines like Google V8 (used in Chrome) and Apple's WebKit are incredibly powerful. When you load a PDF into The PDF Mechanic, it doesn't load the entire uncompressed visual layout into memory at once. It parses the document's binary tree. 
-            </p>
-            <p>
-                Extracting pages is essentially a "cherry-picking" operation at the binary level. Even for a 100MB file, identifying and isolating 10 pages takes modern smartphones and laptops less than a second. The only performance bottleneck might be the initial visual rendering of the thumbnails, which we optimize by loading them progressively.
-            </p>
-
-            <!-- 8. Browser Compatibility -->
-            <h2 id="browser-compatibility" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">Browser Compatibility for Client-Side Tools</h2>
-            <p>
-                Because offline PDF manipulation relies on standard Web APIs (like <code>FileReader</code>, <code>ArrayBuffer</code>, and <code>Blob</code>), it boasts universal compatibility across modern ecosystems.
-            </p>
-            <ul class="list-disc pl-5 space-y-2">
-                <li><strong>Desktop:</strong> Google Chrome (v60+), Mozilla Firefox, Microsoft Edge, Safari, and Brave all fully support client-side PDF processing.</li>
-                <li><strong>Mobile (iOS):</strong> Safari on iPhone and iPad handles PDF splitting beautifully, though Safari has strict memory limits compared to desktop. It easily handles documents up to 50-70MB.</li>
-                <li><strong>Mobile (Android):</strong> Chrome for Android performs exceptionally well, utilizing Android's robust file system to instantly save your extracted documents directly to your Downloads folder.</li>
-            </ul>
-
-            <!-- 9. Best Practices -->
-            <h2 id="best-practices" class="font-display text-3xl font-bold text-slate-900 dark:text-white mt-12 mb-6 border-b border-slate-200 dark:border-slate-700 pb-2">Best Practices for PDF Document Management</h2>
-            <p>
-                To maintain a clean and professional digital filing system, adopt these habits when splitting documents:
-            </p>
-            <ol class="list-decimal pl-5 space-y-2">
-                <li><strong>Strict Naming Conventions:</strong> Instead of "document_split_1.pdf", use descriptive names like <code>YYYY-MM-DD_ClientName_Contract_Pages_1-5.pdf</code>. This makes searching your hard drive infinitely easier later.</li>
-                <li><strong>Verify After Splitting:</strong> Always open your newly extracted file to ensure formatting didn't shift and that you selected the correct page ranges before deleting or archiving the original.</li>
-                <li><strong>Combine with Compression:</strong> If you are extracting pages specifically to email them, get into the habit of running the extracted file through a compressor to ensure it falls well below the standard 25MB email attachment limit.</li>
-            </ol>
-
-            <!-- 10. Related Tools -->
-            <div class="bg-brand-50 dark:bg-brand-900/20 p-8 rounded-2xl mt-16 mb-8 border border-brand-100 dark:border-brand-800">
-                <h3 class="font-display text-2xl font-bold text-brand-900 dark:text-brand-300 mb-4">Enhance Your Workflow with Related Tools</h3>
-                <p class="text-slate-700 dark:text-slate-300 mb-6">Splitting is just one part of the document puzzle. The PDF Mechanic offers a full suite of client-side, 100% offline tools to handle any requirement:</p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <a href="/merger.html" class="flex items-center gap-4 bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm hover:shadow-md transition border border-slate-200 dark:border-slate-700 group">
-                        <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition"><i class="fa-solid fa-layer-group"></i></div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 dark:text-white">Merge PDF</h4>
-                            <p class="text-xs text-slate-500">Combine multiple files into one.</p>
-                        </div>
-                    </a>
-                    <a href="/compressor.html" class="flex items-center gap-4 bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm hover:shadow-md transition border border-slate-200 dark:border-slate-700 group">
-                        <div class="w-12 h-12 bg-green-100 dark:bg-green-900/40 text-green-600 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition"><i class="fa-solid fa-compress"></i></div>
-                        <div>
-                            <h4 class="font-bold text-slate-900 dark:text-white">Compress PDF</h4>
-                            <p class="text-xs text-slate-500">Reduce file size instantly.</p>
-                        </div>
-                    </a>
-                </div>
+          <div class="step-card">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Pick Exact Pages Visually</h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">Click the visual page thumbnails you want to extract — whether consecutive chapters (e.g., pages 10–18) or scattered sheets (e.g., pages 1, 5, and 12). If you only want to remove a few unwanted pages instead, try <a href="delete-pages.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Delete PDF Pages</a>.</p>
             </div>
+          </div>
 
-        </article>
-
-        <!-- FAQ Section (Minimum 7 FAQs) -->
-        <section id="faq" class="mt-20">
-            <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white mb-8 text-center">Frequently Asked Questions</h2>
-            <div class="space-y-4 max-w-3xl mx-auto">
-                
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                    <summary class="flex justify-between items-center font-bold text-lg text-slate-800 dark:text-white">
-                        <span>1. Is it safe to split PDF documents offline?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">Yes, splitting PDFs offline using a client-side tool is the safest possible method. Because the processing happens entirely within your web browser's local memory, your files never leave your device, ensuring absolute privacy for highly sensitive documents like financial records, legal contracts, or medical files.</p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                    <summary class="flex justify-between items-center font-bold text-lg text-slate-800 dark:text-white">
-                        <span>2. Does extracting pages reduce the quality of the PDF?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">No, extracting pages does not reduce the quality. The process mathematically isolates the exact binary data of the selected pages. This means the extracted pages preserve the exact original vector quality, image resolution, typography, and text formatting of the source PDF document without any degradation.</p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                    <summary class="flex justify-between items-center font-bold text-lg text-slate-800 dark:text-white">
-                        <span>3. Can I extract multiple non-consecutive pages at once?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">Absolutely. Our visual interface allows you to select any random combination of pages (for example, clicking on page 1, page 5, and page 12) from the generated thumbnails. The tool will perfectly combine those specific pages and extract them together into a single, cohesive new PDF file.</p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                    <summary class="flex justify-between items-center font-bold text-lg text-slate-800 dark:text-white">
-                        <span>4. Do I need to install software like Adobe Acrobat to split a PDF?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">No installation is required. While desktop software used to be necessary, you can now split and extract PDF pages directly in your modern web browser (like Chrome, Edge, or Safari) using powerful client-side processing JavaScript, saving you both device storage and the high cost of software subscriptions.</p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                    <summary class="flex justify-between items-center font-bold text-lg text-slate-800 dark:text-white">
-                        <span>5. Will my original PDF file be deleted or modified?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">Your original PDF file remains completely untouched and safe on your local storage drive. The splitting tool reads the original file as a template and simply creates a brand new copy containing only the pages you selected for extraction, preventing accidental data loss.</p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                    <summary class="flex justify-between items-center font-bold text-lg text-slate-800 dark:text-white">
-                        <span>6. Is there a file size limit for splitting PDFs offline?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">Unlike online tools that restrict uploads to 10MB or 20MB, offline tools process files using your device's internal memory (RAM). Modern browsers on decent smartphones and computers can comfortably handle, render, and split PDFs up to 50MB, 100MB, or even more without any significant performance issues.</p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                    <summary class="flex justify-between items-center font-bold text-lg text-slate-800 dark:text-white">
-                        <span>7. Does this offline PDF splitter work on mobile devices?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">Yes, our client-side PDF splitter is designed with a fully responsive architecture. It works flawlessly natively within standard Android (Chrome) and iOS (Safari) web browsers, allowing you to easily tap thumbnails and extract pages on the go without cluttering your phone with bulky apps.</p>
-                </details>
-
+          <div class="step-card">
+            <div class="step-num" aria-hidden="true">4</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Extract &amp; Save Locally</h3>
+              <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">Click <strong>Extract Selected Pages</strong>. The tool copies the exact vector text, fonts, and embedded images into a fresh PDF and saves it directly to your Downloads folder with zero watermarks.</p>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- CTA Section Bottom -->
-        <div class="mt-20 text-center bg-brand-50 dark:bg-brand-900/20 py-16 px-6 rounded-3xl border border-brand-100 dark:border-brand-800/50">
-            <h2 class="text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-6">Start Extracting Pages Now</h2>
-            <p class="text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto text-lg">No sign-up required. Completely free and secure. Keep your documents private with lightning-fast offline processing.</p>
-            <a href="/splitter.html" class="inline-flex items-center justify-center gap-3 bg-brand-600 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-brand-700 shadow-xl shadow-brand-500/20 transition transform hover:-translate-y-1">
-                <i class="fa-solid fa-bolt"></i> Split PDF Offline Now
-            </a>
+      <section id="splitting-types">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">What Are the Main Ways to Split a PDF Document?</h2>
+        <div class="answer-box mb-6">
+          <p>PDF splitting isolates specific page objects from a document's internal structure without degrading text or image quality. Depending on your goal, you can extract custom non-consecutive pages, slice fixed chapter ranges, burst a batch file into single-page PDFs, or separate odd and even pages from double-sided scans.</p>
         </div>
 
-    </main>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Custom Page Extraction</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Select non-consecutive pages (like pages 2, 7, and 15) to build a compact highlight packet or executive summary from a long report.</p>
+          </div>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-                </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Organize & Edit</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="/merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="/compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="/splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-                    <li><a href="/rotate-pdf.html" class="hover:text-brand-500 transition">Rotate PDF</a></li>
-                </ul>
-            </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Fixed Range Splitting</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Extract consecutive chunks (such as pages 10–25) to share one textbook chapter, quarterly section, or specific contract schedule.</p>
+          </div>
 
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="/pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="/images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                    <li><a href="/excel-to-pdf.html" class="hover:text-brand-500 transition">Excel to PDF</a></li>
-                    <li><a href="/html-to-pdf.html" class="hover:text-brand-500 transition">HTML to PDF</a></li>
-                </ul>
-            </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Batch Bursting (Single Pages)</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Break a multi-invoice billing export or bulk shipping-label pack into individual sheets so each customer or order gets only its own page.</p>
+          </div>
 
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Legal & More</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="/privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="/terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                </ul>
-            </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Clean-Up &amp; Reordering</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Strip blank scanned pages or rearrange extracted sheets afterward using <a href="reorder-pages.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Reorder Pages</a> and <a href="rotate-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Rotate PDF</a>.</p>
+          </div>
         </div>
-        
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
+      </section>
 
-    <script>
-        // Theme Logic
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          html.classList.add('dark');
-        } else { html.classList.remove('dark'); }
-        themeToggle.addEventListener('click', () => {
-          html.classList.toggle('dark');
-          localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-        });
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+      <section id="comparison">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Does an Offline PDF Splitter Compare to Cloud-Based PDF Tools?</h2>
+        <div class="answer-box mb-6">
+          <p>Cloud-based PDF splitters upload your full source document to remote third-party servers before returning extracted pages, introducing breach exposure, upload wait times, and strict file caps. The PDF Mechanic splits files locally in browser RAM with zero network transfers, making it safer for GDPR, HIPAA, and financial privacy.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">The PDF Mechanic (Offline)</th>
+                <th scope="col">Cloud-Based PDF Tools</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Data Privacy</td>
+                <td>Zero uploads — stays in local browser memory</td>
+                <td>Full source PDF uploaded to remote cloud servers</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Processing Speed</td>
+                <td>Instant local extraction using your CPU &amp; RAM</td>
+                <td>Depends on upload &amp; download internet speed</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">File Size &amp; Task Limits</td>
+                <td>No artificial upload caps or hourly paywalls</td>
+                <td>Often capped at 10–20MB or 2 free tasks/day</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Output Quality</td>
+                <td>Lossless page copy (text, fonts &amp; vectors intact)</td>
+                <td>May re-encode or watermark on free tiers</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Offline Capability</td>
+                <td>Works with Wi-Fi off once loaded (or via Windows App)</td>
+                <td>Fails immediately without internet access</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="use-cases">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">When Should You Extract Pages from a PDF Offline?</h2>
+        <div class="answer-box mb-6">
+          <p>Offline page extraction is ideal whenever you need to share only selected pages from a confidential master file — including isolating a single bank statement month, pulling a court exhibit, slicing textbook chapters for mobile study, or separating individual tax, KYC, and HR clearance pages.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Finance, Tax &amp; Corporate Reports</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Pull a Q3 executive summary from a 150-page prospectus, separate individual client invoices from a batch export, or extract a single quarter's statement for loan or ITR review (see <a href="merge-bank-statements.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Merge Bank Statements</a> for combining packets).</p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Legal Discovery &amp; HR Privacy</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Isolate specific exhibit pages for court briefs or forward only an HR clearance sheet while withholding full personal history. For masking sensitive fields on kept pages, pair with <a href="redact-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Redact PDF</a> and <a href="pdf-security-explained.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">PDF Security Explained</a>.</p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Students, Exams &amp; Government Portals</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Break a 500-page textbook into light chapter PDFs for tablets, submit only required bibliography pages, or extract individual marksheets for SSC, UPSC, IBPS, or USCIS/IRCC uploads (then resize with <a href="resize-for-govt-jobs.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Govt Job PDF Resize Guide</a>).</p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">E-Commerce &amp; Shipping Manifests</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Separate selected order slips from bulk dispatch PDFs before printing, or automate thermal 4&times;6 label cropping with our <a href="ecommerce-shipping-label-crop-guide.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">E-Commerce Label Guide</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="mistakes">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">What Common Mistakes Should You Avoid When Splitting PDFs?</h2>
+        <div class="answer-box mb-6">
+          <p>Avoid uploading confidential PDFs on public computers, forgetting to unlock password-protected statements first, leaving interactive form fields unflattened before splitting, or emailing extracted scans without checking if duplicated embedded fonts kept the file size larger than expected.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">1. Uploading on Shared or Public PCs</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Never upload ID proofs or bank PDFs to cloud sites on cybercafe or shared office computers. Use offline browser tools and clear your Downloads folder afterward.</p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">2. Ignoring Surprisingly Large Extracted Files</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Shared fonts and color profiles can keep a 5-page extract heavier than expected. Run the output through <a href="compress-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Compress PDF</a> or <a href="compress-pdf-100kb/" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Compress PDF to 100KB</a>.</p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">3. Splitting Dynamic Form PDFs Unflattened</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Complex interactive forms with cross-page scripts can lose field appearances when split. Lock filled values first with <a href="flatten-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Flatten PDF</a>.</p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">4. Forgetting Descriptive File Names</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Rename extracted copies clearly (e.g., <code>2026-11_Contract_Pages_1-5.pdf</code>) and verify every page before archiving or sharing.</p>
+          </div>
+        </div>
+
+        <div class="pro-tip-box">
+          <p class="text-sm sm:text-base text-slate-700 dark:text-slate-200 leading-relaxed">
+            <strong>Pro Tip:</strong> Need to combine extracted pages from two different PDFs into one final packet? Split each source file locally first, then join your clean extracts in seconds with <a href="merger.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Merge PDF</a> (or read <a href="how-to-merge-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">How to Merge PDFs</a>).
+          </p>
+        </div>
+      </section>
+
+      <section id="performance">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Which Browsers and Devices Support Offline PDF Splitting?</h2>
+        <div class="answer-box mb-6">
+          <p>Client-side PDF splitting uses standard Web APIs supported across all modern browsers on Windows, macOS, Linux, Android, and iOS. Because extraction copies page binary structures rather than re-rendering full documents, modern laptops and phones split 50MB to 100MB+ PDFs in under a second.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5"><i class="fa-solid fa-laptop text-brand-600 mr-1.5" aria-hidden="true"></i>Desktop Browsers</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Chrome, Microsoft Edge, Firefox, Safari, and Brave on Windows, macOS, and Linux handle large multi-hundred-page PDFs effortlessly. Also available as our <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Windows App</a>.</p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5"><i class="fa-brands fa-android text-emerald-600 mr-1.5" aria-hidden="true"></i>Android Phones</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Chrome and Edge on Android let you tap page thumbnails and save extracted PDFs straight into your Downloads folder without installing bulky apps.</p>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5"><i class="fa-brands fa-apple text-slate-800 dark:text-slate-200 mr-1.5" aria-hidden="true"></i>iPhone &amp; iPad</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Safari on iOS and iPadOS opens files from the Files app or iCloud Drive and saves extracted PDFs back to Downloads locally.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-cta-box">
+        <div class="min-w-0">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1">Extract the exact pages you need privately</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">No signup, no watermarks, 100% offline-ready in your browser.</p>
+        </div>
+        <a href="splitter.html" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-6 py-3 rounded-xl shadow-md transition">
+          <i class="fa-solid fa-scissors" aria-hidden="true"></i>
+          Split PDF Offline Now
+        </a>
+      </div>
+
+      <section id="related-tools">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Related Offline PDF Tools &amp; Guides</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="splitter.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Split PDF Tool</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Visually pick thumbnails and extract pages offline in seconds.</span>
+          </a>
+          <a href="delete-pages.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Delete PDF Pages</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Remove blank or unwanted sheets from any PDF locally.</span>
+          </a>
+          <a href="reorder-pages.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Reorder PDF Pages</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Drag and rearrange page sequence inside your document.</span>
+          </a>
+          <a href="merger.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Merge PDF Offline</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Combine extracted PDFs back into one unified file.</span>
+          </a>
+          <a href="how-to-merge-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">How to Merge PDFs</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Step-by-step guide to combining documents securely offline.</span>
+          </a>
+          <a href="compress-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Compress PDF Offline</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Shrink extracted PDFs for email and portal size caps.</span>
+          </a>
+          <a href="unlock-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Unlock PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Remove known passwords before splitting encrypted files.</span>
+          </a>
+          <a href="flatten-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Flatten PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Lock interactive form fields and annotations before splitting.</span>
+          </a>
+          <a href="pdf-security-explained.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">PDF Security Explained</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">See how client-side browser processing protects private files.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="faq-item">
+            <summary>Is it safe to split sensitive PDF documents offline in a browser?</summary>
+            <div class="faq-body">Yes. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Splitting runs entirely inside your device memory, so bank statements, legal exhibits, HR reports, and medical records never leave your device.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does extracting pages reduce the quality of the PDF?</summary>
+            <div class="faq-body">No. Client-side PDF splitting copies the exact original page objects, vector text, fonts, and embedded images into a new PDF without rasterizing or re-compressing them, preserving full source sharpness.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I extract multiple non-consecutive pages at once?</summary>
+            <div class="faq-body">Yes. You can pick any mix of pages—such as page 1, page 4, and page 12—from the visual thumbnail grid and extract them together into a single clean PDF file.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do I need to install paid desktop PDF software to split a PDF?</summary>
+            <div class="faq-body">No installation or subscription is required. You can split and extract PDF pages directly in modern browsers like Chrome, Edge, Safari, and Firefox using client-side JavaScript.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will my original PDF file be deleted or modified?</summary>
+            <div class="faq-body">No. Your original PDF stays completely untouched on your storage drive. The splitter reads your file locally and creates a brand-new download containing only the pages you selected.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Is there a file size limit for splitting PDFs offline?</summary>
+            <div class="faq-body">There are no artificial upload caps or hourly task paywalls. Because processing runs in local RAM, modern laptops and smartphones comfortably split 50MB to 100MB+ PDFs depending on available device memory.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does the offline PDF splitter work on Android and iPhone?</summary>
+            <div class="faq-body">Yes. The Split PDF tool is mobile-responsive and runs natively in Chrome on Android and Safari on iPhone or iPad, letting you tap thumbnails and save extracted pages straight to Downloads without installing an app.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I split a password-protected PDF?</summary>
+            <div class="faq-body">Encrypted PDFs lock their page streams against modification. Unlock the document locally with your valid password using our offline Unlock PDF tool first, then split and extract the pages you need.</div>
+          </details>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js" defer></script>
 </body>
 </html>

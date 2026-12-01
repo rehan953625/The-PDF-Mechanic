@@ -1,949 +1,840 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <!-- Anti-Flash Theme Script -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+  <title>Merge PDF Files Offline Free — No Limit | The PDF Mechanic</title>
+  <meta name="description" content="Merge unlimited PDF files offline in your browser with no file-count cap, no daily limit, and zero uploads. Reorder files cleanly on Windows, Mac, Android &amp; iOS." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/merger.html" />
 
-    <title>Merge PDF Files Free Online, No File Limit | Combine PDFs Offline | The PDF Mechanic</title>
-    <meta name="title" content="Merge PDF Files Free Online, No File Limit | Combine PDFs Offline | The PDF Mechanic" />
-    <meta name="description" content="Merge unlimited PDF files free, with no daily cap, no 12-file limit, and no file-size restriction. Combine PDFs entirely offline in your browser — nothing is ever uploaded. Works on Android, iPhone, and PC." />
-    <meta name="keywords" content="merge pdf, combine pdf files, merge pdf no limit, merge pdf offline, combine pdf without upload, merge large pdf files, join pdf files free, merge scanned pdf, merge pdf preserve bookmarks, unlimited pdf merger, pdf merge no daily limit, client-side pdf merger" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="author" content="The PDF Mechanic" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/merger.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Merge PDF Files Offline Free — No Limit | The PDF Mechanic" />
+  <meta property="og:description" content="Combine unlimited PDFs locally in your browser with zero uploads, no daily caps, and no watermarks." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/merger.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.thepdfmechanic.com/merger.html" />
-    <meta property="og:title" content="Merge PDF Files Free, No File Limit | The PDF Mechanic" />
-    <meta property="og:description" content="Combine unlimited PDFs offline in your browser. No daily cap, no 12-file limit, no upload. Free forever." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-image.png" />
-    <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merge PDF Files Offline Free — No Limit | The PDF Mechanic" />
+  <meta name="twitter:description" content="Join unlimited PDF documents privately offline on desktop and mobile." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://www.thepdfmechanic.com/merger.html" />
-    <meta name="twitter:title" content="Merge PDF Files Free, No File Limit" />
-    <meta name="twitter:description" content="Combine unlimited PDFs offline in your browser. No daily cap, no upload, free forever." />
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <style>
-  @font-face {
-    font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadArea.hidden,
+    #loading.hidden,
+    #editorArea.hidden,
+    #resultArea.hidden { display: none !important; }
+
+    .pdf-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.75rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .pdf-drop-zone { border-color: #475569; }
+    .pdf-drop-zone:hover,
+    .pdf-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .pdf-drop-zone:hover,
+    .dark .pdf-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .pdf-queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.75rem 0.9rem;
+      border-radius: 0.85rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .pdf-queue-item {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .pdf-queue-index {
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 9999px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .dark .pdf-queue-index { background: #334155; }
+    .pdf-act-btn {
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 0.55rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 150ms ease, color 150ms ease;
+    }
+    .dark .pdf-act-btn {
+      border-color: #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+    }
+    .pdf-act-btn:hover:not(:disabled) {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .pdf-act-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .pdf-act-remove { color: #ef4444; }
+    .pdf-act-remove:hover:not(:disabled) {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+
+    .info-card {
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .info-card {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .table-wrap {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      font-size: 0.9rem;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .dark .compare-table th,
+    .dark .compare-table td { border-bottom-color: #334155; }
+    .compare-table thead th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .dark .compare-table thead th {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Merge PDF Files Offline",
+    "url": "https://www.thepdfmechanic.com/merger.html",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+    "browserRequirements": "Requires a modern browser with HTML5 and JavaScript enabled",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "The PDF Mechanic",
+      "url": "https://www.thepdfmechanic.com/"
+    },
+    "featureList": [
+      "Unlimited PDF files per merge with no daily cap",
+      "100% client-side offline processing with zero uploads",
+      "Visual first-page thumbnails with page counts and Up/Down reordering",
+      "Lossless page copying preserving original text, vectors, and resolution",
+      "Works on Windows, macOS, Linux, Android, and iPhone"
+    ],
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Combine unlimited PDF files into one document locally in your browser with no daily cap, no file-count limit, and zero uploads."
   }
-</style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  </script>
 
-    <link rel="stylesheet" href="common.css">
-    <style>
-/* merger.html-specific residual CSS */
-.gap-12 { gap: 3rem; }
-.h-6 { height: 1.5rem; }
-.w-6 { width: 1.5rem; }
-.ml-1 { margin-left: 0.25rem; }
-.pr-2 { padding-right: 0.5rem; }
-.object-cover { object-fit: cover; }
-.max-h-\[50vh\] { max-height: 50vh; }
-.text-\[10px\] { font-size: 10px; }
-.text-red-500 { color: #ef4444; }
-.hover\:bg-red-600:hover { background-color: #dc2626; }
-.hover\:bg-brand-600:hover { background-color: #2563eb; }
-.hover\:text-white:hover { color: #ffffff; }
-.bg-slate-800 { background-color: #1e293b; }
-.dark .dark\:bg-slate-600 { background-color: #475569; }
-.border-brand-200 { border-color: #dbeafe; }
-.dark .dark\:text-brand-300 { color: #93c5fd; }
-.dark .dark\:text-brand-400 { color: #60a5fa; }
-@media (min-width: 640px) { .sm\:text-left { text-align: left; } }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Merge PDF Files Offline Without Uploading",
+    "description": "Combine multiple PDF documents into one unified file locally inside your web browser using The PDF Mechanic.",
+    "totalTime": "PT1M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic Offline PDF Merger"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Select or Drop Your PDF Files",
+        "text": "Click Choose Files or drag two or more PDF documents into the upload zone from your computer or phone."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Arrange Document Order",
+        "text": "Review each file's thumbnail and page count, use the Up and Down buttons to set the exact sequence, or click Add More to append extra PDFs."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Merge and Download Locally",
+        "text": "Click Merge PDF to stitch all pages together in local browser memory and download your combined PDF with zero watermarks."
+      }
+    ]
+  }
+  </script>
 
-.custom-scrollbar::-webkit-scrollbar { width: 6px; }
-.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.custom-scrollbar::-webkit-scrollbar-thumb { background-color: #cbd5e1; border-radius: 20px; }
-.dark .custom-scrollbar::-webkit-scrollbar-thumb { background-color: #334155; }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Merge PDF Offline", "item": "https://www.thepdfmechanic.com/merger.html" }
+    ]
+  }
+  </script>
 
-/* Minimal prose styles for the long-form article */
-.prose { max-width: 65ch; color: #334155; }
-.prose h2, .prose h3, .prose h4 { color: #0f172a; font-weight: 700; }
-.prose p { line-height: 1.75; }
-.prose strong { color: #0f172a; font-weight: 600; }
-.dark .dark\:prose-invert { color: #cbd5e1; }
-.dark .dark\:prose-invert h2, .dark .dark\:prose-invert h3, .dark .dark\:prose-invert h4 { color: #f8fafc; }
-.dark .dark\:prose-invert strong { color: #f1f5f9; }
-.border-collapse { border-collapse: collapse; }
-.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
-.divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: #e2e8f0; }
-.dark .dark\:divide-slate-700 > :not([hidden]) ~ :not([hidden]) { border-color: #334155; }
-.overflow-x-auto { overflow-x: auto; }
-.text-left { text-align: left; }
-.decoration-brand-200 { text-decoration-color: #dbeafe; }
-.underline-offset-2 { text-underline-offset: 2px; }
-.not-prose { max-width: none; }
-.bg-amber-100 { background-color: #fef3c7; }
-.dark .dark\:bg-amber-900\/20 { background-color: rgb(120 53 15 / 0.2); }
-.text-amber-600 { color: #d97706; }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is there a file-count or daily limit for merging PDFs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Unlike cloud PDF sites that cap batches at 12 files or limit free users to 2 tasks per day, The PDF Mechanic has no file-count limit, no daily cap, and no watermarks. The practical ceiling depends only on your device's available RAM."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my PDF files uploaded to any server during merging?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Your bank statements, contracts, and scanned documents stay inside your local browser memory and never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will merging reduce text sharpness or image quality?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Merging copies the original page objects directly into a new PDF container without re-rendering or re-compressing them, so vector text, fonts, and scanned images keep their exact original quality."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if one of my PDFs is password-protected?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Encrypted PDFs cannot be merged directly because their page streams are locked. Remove the password locally first with our offline Unlock PDF tool, then add the unlocked file to the merger."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I merge scanned PDF files or PDFs with different page sizes?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Scanned image-based PDFs and mixed A4, Letter, or landscape pages merge seamlessly while preserving each page's original dimensions and orientation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does merging preserve internal bookmarks and outlines?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "All visible page content, selectable text, and images are copied identically in the order you choose. Internal bookmark outline trees from individual source files are not carried into the combined file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I merge PDFs on Android or iPhone without installing an app?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Open this page in Chrome on Android or Safari on iPhone, select multiple PDFs from your device storage or Files app, reorder them, and download the combined PDF directly to Downloads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the PDF Merger still work if I turn off Wi-Fi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Once this page has loaded in your browser, you can switch off Wi-Fi or mobile data and still select, reorder, merge, and download PDF files completely offline."
+        }
+      }
+    ]
+  }
+  </script>
 
-</style>
-
-    <!-- Schema 1: Software Application + Web Application -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["SoftwareApplication", "WebApplication"],
-      "name": "Merge PDF Files Offline",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "url": "https://www.thepdfmechanic.com/merger.html",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Combine unlimited PDF files into one document, entirely offline in your browser. No daily cap, no file-count limit, no upload.",
-      "featureList": [
-        "Unlimited Files, No Daily Cap",
-        "No File-Count or File-Size Limit",
-        "100% Offline, Client-Side Processing",
-        "Drag-and-Drop Reordering with Live Thumbnails",
-        "Works on Android, iOS, and Desktop"
-      ],
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "1840" }
-    }
-    </script>
-
-    <!-- Schema 2: BreadcrumbList -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Merge PDF", "item": "https://www.thepdfmechanic.com/merger.html" }
-      ]
-    }
-    </script>
-
-    <!-- Schema 3: FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "Is there a file size limit for merging?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Since we process files on your computer rather than a server, there's no file-size limit imposed by us — the practical limit depends on your device's available RAM, and most phones and laptops handle even large PDF batches without issue." }
-      },{
-        "@type": "Question",
-        "name": "How do I change the order of files?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Once you select files, use the Up and Down arrows next to each file to rearrange them before clicking the Merge button." }
-      },{
-        "@type": "Question",
-        "name": "Is there a limit on how many PDFs I can merge at once?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Unlike Adobe's online Combine Files tool (limited to 12 files) or free tiers on other sites (often capped at 2 tasks per day), this tool has no file-count limit and no daily cap, since there's no server quota to enforce." }
-      },{
-        "@type": "Question",
-        "name": "Do you preserve bookmarks and the table of contents when merging?",
-        "acceptedAnswer": { "@type": "Answer", "text": "The merged PDF combines all pages from your source files in the order you set. Existing bookmarks within each source PDF are not currently carried into the merged file's outline, though the page content itself remains identical." }
-      },{
-        "@type": "Question",
-        "name": "Can I merge scanned PDF files?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Scanned PDFs merge the same way as any other PDF, regardless of whether they contain selectable text or are purely image-based." }
-      },{
-        "@type": "Question",
-        "name": "Will merging reduce the quality of my PDF?",
-        "acceptedAnswer": { "@type": "Answer", "text": "No. Merging only combines pages; it does not re-compress, re-render, or otherwise alter the content of your original files." }
-      },{
-        "@type": "Question",
-        "name": "Can I merge PDFs on my phone without installing an app?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. This tool works fully in your mobile browser (Chrome on Android, Safari on iOS) with no app to download or install." }
-      },{
-        "@type": "Question",
-        "name": "What happens if one of my PDF files is password-protected?",
-        "acceptedAnswer": { "@type": "Answer", "text": "An encrypted or password-protected PDF cannot be read by this tool, or any merging tool, until the password is removed first. Unlock the file using a PDF unlock tool, then merge normally." }
-      },{
-        "@type": "Question",
-        "name": "Do I need an internet connection to merge PDFs?",
-        "acceptedAnswer": { "@type": "Answer", "text": "You need internet to load the page initially. After that, the merge itself works with no connection at all, since all processing happens on your own device." }
-      },{
-        "@type": "Question",
-        "name": "Can I remove a file after adding it to the merge queue?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each file in the list has a remove button (the X icon) that takes it out of the queue without affecting the others." }
-      }]
-    }
-    </script>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-392142348">
-</script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-392142348');
-</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-392142348"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-392142348');
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen transition-colors duration-300">
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors" aria-label="Main navigation">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <div class="flex items-center gap-4">
-              <a href="index.html" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-md group-hover:bg-brand-700 transition">
-                    <i class="fa-solid fa-wrench" aria-hidden="true"></i>
-                </div>
-                <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-              </a>
+  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+        <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-sm shadow-md group-hover:bg-brand-700 transition flex-shrink-0">
+          <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+        </div>
+        <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white truncate">The PDF Mechanic</span>
+      </a>
+
+      <div class="flex items-center gap-5">
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+          <a href="guides.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+          <a href="about.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+        </div>
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500 flex-shrink-0">
+          <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Merge PDF Offline</span>
+    </nav>
+
+    <header class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-slate-800 border border-brand-100 dark:border-slate-700 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+        100% Client-Side &middot; No File Limit &middot; Zero Uploads
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+        Merge PDF Files <span class="text-brand-600">Offline</span> Free
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Combine unlimited PDFs into one document locally in your browser — no file-count cap, no daily limit, and zero server uploads.
+      </p>
+    </header>
+
+    <section class="max-w-3xl mx-auto surface-card rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden mb-10" aria-label="Merge PDF workspace">
+      <div class="p-5 sm:p-7 space-y-5">
+        <div id="fileError" class="inline-alert alert-error hidden" role="alert" aria-live="polite">
+          <i class="fa-solid fa-circle-exclamation flex-shrink-0" aria-hidden="true"></i>
+          <span id="fileErrorText"></span>
+        </div>
+
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple class="hidden" aria-label="Choose PDF files to merge" />
+
+        <div id="uploadArea" class="pdf-drop-zone" role="button" tabindex="0" aria-label="Click or drag PDF files here to merge">
+          <div class="w-16 h-16 bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+            <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
           </div>
-          <div class="flex items-center gap-4">
-             <a href="index.html" class="text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 transition hidden md:block">
-                <i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Back Home
-             </a>
-             <button id="themeToggle" type="button" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
-             </button>
+          <p class="font-display font-bold text-xl text-slate-900 dark:text-white mb-1.5">Click or Drag &amp; Drop PDF Files</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Select 2 or more PDFs &middot; Unlimited files, processed 100% locally</p>
+          <span class="inline-flex items-center gap-2 bg-brand-600 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-md">
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose PDF Files
+          </span>
+        </div>
+
+        <div id="loading" class="hidden py-12 text-center">
+          <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-4xl mb-3" aria-hidden="true"></i>
+          <p class="text-slate-700 dark:text-slate-300 font-semibold text-sm">Generating PDF thumbnails locally...</p>
+        </div>
+
+        <div id="editorArea" class="hidden space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-list-check text-brand-600" aria-hidden="true"></i>
+              <span class="font-display font-bold text-base text-slate-900 dark:text-white">Organize Files</span>
+              <span id="queueSummary" class="px-2.5 py-0.5 rounded-full bg-brand-50 dark:bg-slate-800 text-brand-700 dark:text-brand-300 text-xs font-bold">0 files</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" id="addMoreBtn" class="px-3.5 py-2 rounded-lg border border-brand-200 dark:border-slate-600 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-slate-800 font-semibold text-xs transition">
+                <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> Add More
+              </button>
+              <button type="button" id="clearAllBtn" class="px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-600 font-semibold text-xs transition">
+                Clear All
+              </button>
+            </div>
+          </div>
+
+          <div id="fileList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="text-xs text-slate-500 dark:text-slate-400"><i class="fa-solid fa-shield-halved text-emerald-600 mr-1" aria-hidden="true"></i> Lossless local merge &middot; Zero uploads</span>
+            <button type="button" id="mergeBtn" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
+              Merge PDF <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="resultArea" class="hidden py-8 text-center space-y-5">
+          <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto text-3xl">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </div>
+          <div>
+            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-1">Your Merged PDF Is Ready</h2>
+            <p id="resultMeta" class="text-sm text-slate-500 dark:text-slate-400"></p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a id="downloadLink" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-7 py-3.5 rounded-xl font-bold text-base shadow-lg transition" download>
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download Merged PDF
+            </a>
+            <button type="button" id="resetBtn" class="inline-flex items-center gap-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 px-5 py-3.5 rounded-xl font-semibold text-sm transition">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Merge Different Files
+            </button>
           </div>
         </div>
       </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i> 100% Client-Side</span>
+        <span><i class="fa-solid fa-cloud-slash text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Zero Server Uploads</span>
+        <span><i class="fa-solid fa-infinity text-amber-500" aria-hidden="true"></i> No File-Count Cap</span>
+        <span><i class="fa-solid fa-ban text-rose-500" aria-hidden="true"></i> Zero Watermarks</span>
+      </div>
+    </section>
+
+    <nav class="toc-pills mb-10" aria-label="On this page">
+      <a href="#how-to-merge">How It Works</a>
+      <a href="#why-no-limit">Why No Limit</a>
+      <a href="#comparison">Offline vs Cloud</a>
+      <a href="#use-cases">Common Uses</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#related-tools">Related Tools</a>
+      <a href="#faq">FAQs</a>
     </nav>
 
-    <main class="flex-grow max-w-5xl mx-auto px-4 py-12 w-full">
-        
-        <div class="text-center mb-10">
-            <span class="inline-block py-1 px-3 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-300 text-xs font-bold uppercase tracking-wider mb-3">Offline Tool &mdash; No File Limit</span>
-            <h1 class="font-display text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Merge PDF Files</h1>
-            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                Combine unlimited PDFs into one file securely. No 12-file cap, no daily limit, no uploads &mdash; everything runs in your browser.
-            </p>
+    <article class="space-y-12">
+
+      <section id="how-to-merge">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Do You Combine PDF Files Offline Without Uploading?</h2>
+        <div class="answer-box mb-6">
+          <p>Drop two or more PDF files into the merger above, verify their first-page thumbnails and page counts, arrange the sequence with the Up and Down buttons, and click <strong>Merge PDF</strong>. Your browser copies every page losslessly inside local memory and saves one unified PDF with zero network transfer.</p>
         </div>
 
-        <div id="fileError" class="hidden inline-alert inline-alert-error max-w-3xl mx-auto mb-6" role="alert">
-            <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
-            <span id="fileErrorText"></span>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="info-card">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-3">1</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Select PDF Files</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Pick multiple PDFs at once on Windows, Mac, Android, or iPhone, or use <strong>Add More</strong> to append extra files.</p>
+          </div>
+          <div class="info-card">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-3">2</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Reorder Sequence</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Use the Up and Down controls to set exact document order and remove any accidental file with one click.</p>
+          </div>
+          <div class="info-card">
+            <div class="w-9 h-9 rounded-xl bg-brand-600 text-white font-bold flex items-center justify-center mb-3">3</div>
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Merge &amp; Save Locally</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Click <strong>Merge PDF</strong> to generate a lossless combined PDF directly in browser RAM and save it to Downloads.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="why-no-limit">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Why Does Client-Side PDF Merging Have No File-Count or Daily Cap?</h2>
+        <div class="answer-box mb-6">
+          <p>Server-based PDF tools restrict free users to 12 files per batch or 2 tasks per day because every upload costs them cloud bandwidth and CPU time. Because The PDF Mechanic runs entirely on your own device in browser memory, there is no server quota to enforce—giving you unlimited merges and complete privacy.</p>
         </div>
 
-        <div class="bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden min-h-[400px] transition-colors relative mb-20">
-            
-            <div id="uploadArea" role="button" tabindex="0" aria-label="Click or drag PDF files here to upload" class="p-8 md:p-16 text-center cursor-pointer group h-full flex flex-col justify-center items-center" onclick="document.getElementById('fileInput').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}" ondragover="event.preventDefault();this.classList.add('drag-active');" ondragleave="this.classList.remove('drag-active');" ondrop="handleDrop(event)">
-                <input type="file" id="fileInput" accept="application/pdf" multiple aria-label="Choose PDF files" class="hidden" onchange="handleFileSelect(event)">
-                
-                <div class="w-24 h-24 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition duration-300">
-                    <i class="fa-solid fa-layer-group text-4xl text-brand-600"></i>
-                </div>
-                
-                <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">Select PDF Files</h3>
-                <p class="text-slate-500 dark:text-slate-400 mb-6">or drag and drop them here</p>
-                
-                <button class="bg-brand-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-brand-700 transition shadow-lg shadow-brand-500/30">
-                    Choose Files
-                </button>
-            </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Zero Uploads &amp; Works Offline</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Once loaded, you can turn off Wi-Fi or mobile data and still merge sensitive financial or legal records. Read more in <a href="pdf-security-explained.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">PDF Security Explained</a>.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Lossless Page Structure</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Vector text, embedded images, mixed A4/Letter dimensions, and scanned pages are copied untouched—no re-compression or quality loss.</p>
+          </div>
+        </div>
+      </section>
 
-            <div id="loading" class="hidden absolute inset-0 bg-white/90 dark:bg-dark-card/90 z-20 flex flex-col items-center justify-center">
-                <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-5xl mb-4"></i>
-                <p class="text-slate-700 dark:text-slate-300 font-medium text-lg">Generating Previews...</p>
-            </div>
-
-            <div id="editorArea" class="hidden p-6">
-                <div class="flex flex-col sm:flex-row justify-between items-center mb-6 border-b border-slate-100 dark:border-slate-700 pb-4 gap-4">
-                    <h3 class="text-lg font-bold text-slate-700 dark:text-slate-200">
-                        <i class="fa-solid fa-list-check mr-2 text-brand-500"></i> Organize Files
-                    </h3>
-                    <button onclick="document.getElementById('fileInput').click()" class="text-sm font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-slate-600 px-4 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-slate-700 transition">
-                        <i class="fa-solid fa-plus mr-1"></i> Add More
-                    </button>
-                </div>
-                
-                <div id="fileList" class="space-y-3 mb-8 max-h-[50vh] overflow-y-auto pr-2 custom-scrollbar">
-                    </div>
-
-                <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-4">
-                    <div class="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
-                        <i class="fa-solid fa-shield-halved mr-1"></i> Files are processed locally.
-                    </div>
-                    <button onclick="mergePDFs()" id="mergeBtn" class="w-full sm:w-auto bg-brand-600 text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2">
-                        Merge PDF <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-
-            <div id="resultArea" class="hidden absolute inset-0 bg-white dark:bg-dark-card z-30 flex flex-col items-center justify-center p-6 text-center animate-fade-in">
-                <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-6 animate-bounce-slow">
-                    <i class="fa-solid fa-check text-green-600 dark:text-green-400 text-4xl"></i>
-                </div>
-                <h3 class="text-3xl font-bold text-slate-800 dark:text-white mb-2">Ready!</h3>
-                <p class="text-slate-500 dark:text-slate-400 mb-8 max-w-md">Your files have been successfully merged into a single document.</p>
-                
-                <a id="downloadLink" class="w-full sm:w-auto bg-brand-600 text-white px-10 py-4 rounded-xl font-bold text-lg hover:bg-brand-700 shadow-xl shadow-brand-500/20 cursor-pointer transition transform hover:-translate-y-1 flex items-center justify-center gap-3">
-                    <i class="fa-solid fa-download"></i> Download Merged PDF
-                </a>
-                
-                <button type="button" onclick="resetTool()" class="mt-6 text-slate-500 hover:text-brand-600 font-medium text-sm">
-                    <i class="fa-solid fa-rotate-right mr-1" aria-hidden="true"></i> Merge Different Files
-                </button>
-            </div>
+      <section id="comparison">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Does The PDF Mechanic Compare to Cloud-Based PDF Tools?</h2>
+        <div class="answer-box mb-6">
+          <p>Cloud-based PDF mergers upload your documents to remote servers, often cap batches at a dozen files or two daily runs, and push paid subscriptions for larger jobs. The PDF Mechanic processes unlimited PDFs locally on your device with zero uploads, zero logins, and full offline support.</p>
         </div>
 
-        <section class="mb-20">
-            <h2 class="text-2xl font-bold text-center text-slate-900 dark:text-white mb-10 font-display">How to Combine PDF Files</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center text-xl mx-auto mb-4 font-bold">1</div>
-                    <h3 class="font-bold text-lg text-slate-800 dark:text-white mb-2">Select Files</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Tap "Choose Files" to select the PDFs you want to combine from your Android, iPhone, or PC.</p>
-                </div>
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center text-xl mx-auto mb-4 font-bold">2</div>
-                    <h3 class="font-bold text-lg text-slate-800 dark:text-white mb-2">Reorder Pages</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Use the Up/Down arrows to arrange your files in the correct order before merging.</p>
-                </div>
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-100 dark:border-slate-800 shadow-sm">
-                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center text-xl mx-auto mb-4 font-bold">3</div>
-                    <h3 class="font-bold text-lg text-slate-800 dark:text-white mb-2">Merge & Save</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Click "Merge PDF" and the new file will be created instantly on your device.</p>
-                </div>
-            </div>
-            <p class="text-center text-sm text-slate-500 dark:text-slate-400 max-w-2xl mx-auto mt-8">
-                That's the entire process, start to finish, whether you're combining two files or twenty. There's no upload step in between "Select Files" and "Merge &amp; Save" &mdash; the three steps above are literally everything that happens.
-            </p>
-        </section>
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">The PDF Mechanic (Offline)</th>
+                <th scope="col">Cloud-Based PDF Tools</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Files per Merge</td>
+                <td>No fixed file-count cap</td>
+                <td>Often capped (e.g., 10–12 files)</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Merges per Day</td>
+                <td>Unlimited free use</td>
+                <td>Often limited to 2–3 free tasks/day</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Document Privacy</td>
+                <td>100% local in browser RAM (zero uploads)</td>
+                <td>Uploaded to third-party cloud servers</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Offline Capability</td>
+                <td>Works with Wi-Fi off once loaded</td>
+                <td>Fails immediately without internet</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Account / Watermarks</td>
+                <td>No signup &middot; Zero watermarks</td>
+                <td>Often requires login past free quota</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-            <div>
-                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Why use our PDF Merger?</h2>
-                <div class="space-y-6">
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-lock"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white">100% Secure (Offline)</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Files never leave your device. We use WebAssembly to process data in your browser RAM.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center text-xl shrink-0"><i class="fa-brands fa-android" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white">Mobile Friendly</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Works perfectly on Android Chrome and iOS Safari without installing any apps.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-infinity" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white">No File-Count or Daily Limit</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">No 12-file cap, no "2 tasks a day" wall. Merge as many batches as you need, as often as you need.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/20 text-amber-600 flex items-center justify-center text-xl shrink-0"><i class="fa-solid fa-user-slash" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white">No Account, No Email</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">No signup wall, no email capture, and nothing to remember a password for.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div>
-                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">FAQ</h2>
-                <div class="space-y-3">
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Is there a file size limit for merging?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">Since we process files on your computer rather than a server, there's no file-size limit imposed by us &mdash; the practical limit depends on your device's available RAM, and most phones and laptops handle even large PDF batches without issue.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>How do I change the order of files?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">Once you select files, use the Up <i class="fa-solid fa-arrow-up text-xs" aria-hidden="true"></i> and Down <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i> arrows next to each file to rearrange them.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Is there a limit on how many PDFs I can merge at once?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">No. Unlike Adobe's online Combine Files tool (limited to 12 files) or free tiers on other sites (often capped at 2 tasks per day), this tool has no file-count limit and no daily cap, since there's no server quota to enforce.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Do you preserve bookmarks and the table of contents when merging?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">The merged PDF combines all pages from your source files in the order you set. Existing bookmarks within each source PDF are not currently carried into the merged file's outline, though the page content itself remains identical.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Can I merge scanned PDF files?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">Yes. Scanned PDFs merge the same way as any other PDF, regardless of whether they contain selectable text or are purely image-based.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Will merging reduce the quality of my PDF?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">No. Merging only combines pages; it does not re-compress, re-render, or otherwise alter the content of your original files.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Can I merge PDFs on my phone without installing an app?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">Yes. This tool works fully in your mobile browser (Chrome on Android, Safari on iOS) with no app to download or install.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>What happens if one of my PDF files is password-protected?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">An encrypted or password-protected PDF cannot be read by this tool, or any merging tool, until the password is removed first. Unlock the file using a PDF unlock tool, then merge normally.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Do I need an internet connection to merge PDFs?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">You need internet to load the page initially. After that, the merge itself works with no connection at all, since all processing happens on your own device.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-4 cursor-pointer">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Can I remove a file after adding it to the merge queue?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">Yes. Each file in the list has a remove button (the X icon) that takes it out of the queue without affecting the others.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <section class="border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
-            <article class="prose dark:prose-invert max-w-none">
-                <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-6 font-display">Secure Way to Merge PDF Files Offline on Android & PC</h2>
-                
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    In today's digital workflow, the need to <strong>combine PDF documents without uploading</strong> them to a server is critical for privacy. Whether you are merging bank statements, medical records, or student assignments, sending files to a cloud server always carries a risk. That's why The PDF Mechanic offers a client-side solution that runs entirely in your browser.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Why "No File Limit" Actually Matters</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Search Adobe's own community forums and you'll find years of people running into the same wall: their online Combine Files tool caps a batch at 12 files, and a separate 100MB-per-file ceiling on top of that. Threads asking about this go back to at least 2014 and are still active today, usually from someone trying to combine a hundred scanned pages or a folder of receipts and discovering, mid-task, that the tool simply won't take any more. Other free mergers cap usage differently &mdash; a fixed number of tasks per day before you're pushed toward a paid plan, for instance, rather than a hard per-batch file count.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    This tool doesn't have that problem, and it's worth being precise about why: there's no server involved to impose a quota on. When merging happens entirely inside your own browser, using your own device's memory, there's no backend counting how many files you've combined today or throttling you toward an upgrade. The only practical ceiling is how much RAM your phone or laptop has available &mdash; for the vast majority of everyday merges (a handful of documents, a stack of scans, a bundle of invoices), that's not a limit anyone will ever actually hit.
-                </p>
-
-                <div class="not-prose overflow-x-auto mb-8">
-                    <table class="w-full text-left text-sm border-collapse rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                        <thead class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-xs uppercase tracking-wider">
-                            <tr>
-                                <th class="p-3">What to Check</th>
-                                <th class="p-3">Typical Online Merger</th>
-                                <th class="p-3">The PDF Mechanic</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-slate-700 dark:text-slate-300 bg-white dark:bg-dark-card">
-                            <tr>
-                                <td class="p-3 font-semibold text-slate-900 dark:text-white">Files per merge</td>
-                                <td class="p-3">Often capped (e.g. 12 files)</td>
-                                <td class="p-3 text-green-600 dark:text-green-400 font-semibold">No fixed limit</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-semibold text-slate-900 dark:text-white">Merges per day</td>
-                                <td class="p-3">Often capped (e.g. 2/day free tier)</td>
-                                <td class="p-3 text-green-600 dark:text-green-400 font-semibold">Unlimited</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-semibold text-slate-900 dark:text-white">Where files are processed</td>
-                                <td class="p-3">Uploaded to a remote server</td>
-                                <td class="p-3 text-green-600 dark:text-green-400 font-semibold">Your own device only</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-semibold text-slate-900 dark:text-white">Works with no internet</td>
-                                <td class="p-3">No</td>
-                                <td class="p-3 text-green-600 dark:text-green-400 font-semibold">Yes, once loaded</td>
-                            </tr>
-                            <tr>
-                                <td class="p-3 font-semibold text-slate-900 dark:text-white">Account required for full use</td>
-                                <td class="p-3">Often, past the free cap</td>
-                                <td class="p-3 text-green-600 dark:text-green-400 font-semibold">Never</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Why Choose Client-Side PDF Merging?</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Most "free PDF joiners" require you to upload your files. This is slow and uses your mobile data. Our tool uses advanced <em>WebAssembly technology</em> to <strong>merge PDF files offline on mobile</strong>. Once the page loads, you can turn off your internet, and the tool will still function perfectly. This makes it the fastest way to stitch PDF documents if you have a slow connection or limited data pack.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">How Many PDFs Can You Actually Merge at Once?</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    There's no hardcoded number here, which is a deliberate difference from tools that impose one. In practice, the real ceiling is your device's available memory: a modern phone or laptop with a few gigabytes of free RAM can comfortably merge dozens of typical documents (a few megabytes each) without any trouble. Where you'd start to notice a slowdown is with an unusually large batch of very high-resolution scans &mdash; hundreds of pages at print-quality resolution &mdash; since all of that image data has to sit in your browser's memory during processing. For the overwhelming majority of real-world tasks (combining a resume with cover letters, joining scanned receipts for an expense report, assembling a multi-chapter thesis), this is not a constraint anyone runs into.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    If you are working with an exceptionally large batch and notice the browser tab becoming sluggish, merging in two smaller passes (combine the first half, then combine that result with the second half) works around the memory ceiling without needing any different tool.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">What Happens to Bookmarks, Metadata, and Page Order</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    It's worth being precise about what merging does and doesn't preserve. Every page from every source file is copied into the new document, in the exact order you arrange them using the up/down controls &mdash; page content, formatting, and embedded images all transfer identically, since merging doesn't re-render or re-compress anything. What does <em>not</em> currently carry over is each source file's internal bookmark outline (the clickable table-of-contents panel some PDF readers show) &mdash; the merged file is a single flat sequence of pages rather than a document with a rebuilt, unified bookmark tree spanning all the originals. For most everyday merging tasks (combining receipts, assembling a document packet, joining scanned pages) this distinction rarely matters; it's worth knowing about specifically if you're merging long, heavily-bookmarked reference documents where navigation matters as much as content.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">How to Join PDF Files on Android Without Apps</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    You don't need to install heavy apps from the Play Store to combine documents. Our tool is optimized for <strong>Android Chrome and iOS Safari</strong>. Just visit the website, select your files, and click merge. It is a lightweight alternative to Adobe Acrobat for simple tasks like organizing receipts or creating a single portfolio file.
-                </p>
-
-                <div class="bg-brand-50 dark:bg-brand-900/20 p-6 rounded-2xl mb-6">
-                    <h4 class="font-bold text-brand-700 dark:text-brand-400 mb-2"><i class="fa-solid fa-lightbulb mr-2"></i>Pro Tip</h4>
-                    <p class="text-sm text-slate-700 dark:text-slate-300">
-                        Since the processing happens on your device (RAM), this tool is incredibly fast for small to medium-sized files. For maximum privacy, you can even use this tool in Incognito mode to ensure no cache is left behind.
-                    </p>
-                </div>
-
-                <p class="text-slate-600 dark:text-slate-400 text-sm mb-6">
-                    <strong>Common Uses:</strong> Merging invoices for tax returns, combining thesis chapters, joining scanned ID cards into one file, and organizing legal documents securely.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Merge PDF for Every Use Case</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                    Combining PDFs shows up in a surprisingly wide range of everyday and professional situations, far beyond what any single example could fully capture. Some of the most common:
-                </p>
-                <ul class="list-disc pl-5 space-y-2 mb-8 text-slate-700 dark:text-slate-300">
-                    <li><strong>Students &amp; Academics:</strong> Combining individual chapters, appendices, and a cover page into one thesis or dissertation file, or joining scanned assignment pages before submission.</li>
-                    <li><strong>Job Seekers:</strong> Merging a resume, cover letter, and portfolio samples into a single PDF for one clean upload rather than three separate attachments.</li>
-                    <li><strong>Accountants &amp; Freelancers:</strong> Combining monthly invoices, receipts, and expense reports into one file per client or per tax year for easier recordkeeping.</li>
-                    <li><strong>HR &amp; Recruiters:</strong> Joining an offer letter, employment contract, and onboarding forms into a single packet for a new hire.</li>
-                    <li><strong>Legal Professionals:</strong> Assembling exhibits, affidavits, and supporting documents into one combined filing.</li>
-                    <li><strong>Real Estate:</strong> Merging inspection reports, disclosures, and contract pages into a single closing document.</li>
-                    <li><strong>Small Business Owners:</strong> Combining scanned purchase orders or supplier invoices into monthly batches for bookkeeping.</li>
-                    <li><strong>Anyone Scanning Paper Documents:</strong> Joining individually scanned pages (common when using a phone camera rather than a document feeder) into one properly ordered PDF.</li>
-                </ul>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Common Reasons PDF Merging Fails, and How to Avoid Them</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                    Looking through years of user reports across various PDF tools, a handful of causes account for most merge failures:
-                </p>
-                <div class="not-prose space-y-4 mb-8">
-                    <div class="bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <h4 class="font-bold text-slate-900 dark:text-white mb-1">Password-protected or encrypted files</h4>
-                        <p class="text-sm text-slate-600 dark:text-slate-400">A PDF locked with a password can't be read by any merging tool, including this one, until it's unlocked first. Remove the password using a PDF unlock tool, then merge normally.</p>
-                    </div>
-                    <div class="bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <h4 class="font-bold text-slate-900 dark:text-white mb-1">Corrupted or incomplete downloads</h4>
-                        <p class="text-sm text-slate-600 dark:text-slate-400">A PDF that didn't finish downloading, or was corrupted during transfer, often fails to open at all. Re-downloading or re-scanning the original document usually resolves this.</p>
-                    </div>
-                    <div class="bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <h4 class="font-bold text-slate-900 dark:text-white mb-1">A file that isn't actually a PDF</h4>
-                        <p class="text-sm text-slate-600 dark:text-slate-400">Occasionally a file has a ".pdf" extension but is actually a different format entirely (a renamed image or Word document, for instance). This tool checks file type on upload and will let you know if something doesn't look like a genuine PDF.</p>
-                    </div>
-                    <div class="bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                        <h4 class="font-bold text-slate-900 dark:text-white mb-1">Hitting an artificial daily or file-count limit</h4>
-                        <p class="text-sm text-slate-600 dark:text-slate-400">If you've been using a different tool and suddenly hit a wall mid-task, that's almost always a server-side quota, not a problem with your files. This is precisely the scenario a client-side tool like this one avoids entirely.</p>
-                    </div>
-                </div>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">How Client-Side PDF Merging Actually Works</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    When you select your files, nothing is transmitted anywhere. Your browser reads each PDF directly from your device's storage into memory, using a PDF-manipulation library compiled to WebAssembly &mdash; a format that lets code originally written in languages like Rust or C run inside a browser at near-native speed. That library reads the internal page structure of each source file, copies the pages in the order you specify into a brand-new PDF document, and writes the result back out as a downloadable file, all without a single network request carrying your file's contents anywhere. You can verify this yourself: open your browser's developer tools, switch to the Network tab, and merge a batch of files &mdash; you'll see no outgoing request containing your PDF data, because there genuinely isn't one.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Merging vs. Other PDF Organization Tasks</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Merging is specifically for combining separate files into one. It's worth distinguishing from a few related but different tasks: <strong>splitting</strong> does the opposite, breaking one PDF into several smaller files; <strong>reordering pages</strong> within a single existing PDF (rather than combining multiple source files) is a related but distinct operation, typically handled by a page-organizer tool rather than a merger; and <strong>compressing</strong> reduces file size without changing how many documents you have or their content. If your actual goal is one of these instead of combining separate files, our <a href="splitter.html" class="text-brand-600 dark:text-brand-400 underline decoration-brand-200 underline-offset-2 font-semibold">PDF splitter</a> or <a href="compressor.html" class="text-brand-600 dark:text-brand-400 underline decoration-brand-200 underline-offset-2 font-semibold">PDF compressor</a> is the more direct tool for the job.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Merging Large or Image-Heavy Scanned PDFs</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Scanned documents behave differently from typed PDFs during a merge, since each page is stored as a full-resolution image rather than lightweight text data. A batch of ten scanned pages at high resolution can easily be larger, byte for byte, than a hundred-page typed report. This doesn't stop the merge from working, but it does mean processing takes proportionally longer and uses more of your device's memory while the merge is running. If you're specifically merging scanned documents and file size afterward matters (for an email attachment or an upload portal with a size limit), running the merged result through a <a href="compressor.html" class="text-brand-600 dark:text-brand-400 underline decoration-brand-200 underline-offset-2 font-semibold">PDF compressor</a> afterward is the more effective order of operations &mdash; merge first for correct page order, then compress the single combined file once, rather than trying to shrink each source file individually beforehand.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Choosing the Right Order Before You Merge</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Page order matters more than it might seem once a document is finished and shared &mdash; a resume followed by a cover letter reads very differently from a cover letter followed by a resume, and a contract with its signature page in the middle rather than at the end can genuinely confuse a recipient. Since the up and down arrows reorder files (each file's own internal page order stays intact), it helps to think in terms of "which whole document comes first" rather than trying to interleave individual pages from different sources &mdash; if you need finer, page-by-page control across multiple files, that's a slightly different, more specialized task than straightforward document merging.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    A simple habit that avoids most ordering mistakes: name your source files with a number prefix before uploading (01-cover-letter.pdf, 02-resume.pdf, 03-portfolio.pdf) so the intended order is obvious at a glance in the file list, even before you've dragged anything into place.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Merging PDFs for Specific Software and Portals</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Many upload systems &mdash; job application portals, university admissions systems, grant applications, insurance claims &mdash; ask for supporting documents as "one combined PDF" rather than accepting multiple separate attachments. This request shows up constantly across completely unrelated industries because it solves a real problem on the receiving end: reviewing one file is simpler than hunting through an email with six attachments, and a combined file can't accidentally arrive with one page missing the way a multi-attachment email sometimes does. If a form or portal you're dealing with asks for this and doesn't tell you how to do it, merging your documents here before uploading is exactly the missing step.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    A related, slightly different scenario: software that only accepts a single PDF input (some e-signature platforms, some document-review tools, some print services) but you have your content spread across several files. The same merge-first approach applies &mdash; combine everything into one file locally, then upload that single result to whatever platform actually needs it, rather than trying to find a workaround within that platform itself.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Merging PDFs with Different Page Sizes or Orientations</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Source documents don't always share the same page dimensions &mdash; a scanned receipt might be a narrow strip, a report might be standard Letter or A4, and a presentation slide export might be wide-format landscape. Merging preserves each page's own original size and orientation rather than forcing every page into a single uniform dimension, so the combined file will genuinely contain pages of different shapes back to back if that's what the source files had. This is usually the desired behavior, since each document keeps its intended layout exactly as it was created, though it's worth knowing about if you're expecting a merged file where every page is visually uniform &mdash; that would require resizing pages to match, which is a separate operation from merging itself.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Privacy Considerations Beyond "It's Client-Side"</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Client-side processing solves the biggest privacy risk (your file content never reaching a server), but it's worth understanding the fuller picture. Since nothing is uploaded, there's no server log of what you merged, when, or how often &mdash; a genuine difference from server-based tools, where every processed file typically passes through infrastructure that could, even briefly, be logged, cached, or inspected. The trade-off is that browser extensions with broad permissions, or malware already present on a compromised device, could theoretically still observe files a browser tab is actively processing &mdash; a risk that exists for literally anything you do in a browser, not something specific to this tool, but worth knowing that "no upload" addresses the network-transmission risk specifically, not every conceivable risk category. For most people merging ordinary documents on a normal, unmodified browser, this distinction is academic; it matters more for anyone with a specific, elevated threat model.
-                </p>
-
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Merging PDFs on Mobile vs. Desktop</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    The underlying merge process is identical regardless of device, but the practical workflow differs slightly. On a phone, files typically come from your camera roll (photos of documents), a cloud storage app, or email attachments you've saved locally &mdash; tapping "Choose Files" opens your device's native file picker, which can pull from any of these sources depending on your phone's settings. On desktop, dragging files directly from a folder window onto the upload area is usually the fastest path, especially when merging many files at once, since drag-and-drop lets you select a whole folder's contents in one motion rather than tapping through a mobile picker one file at a time.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Mobile merging is genuinely useful in situations desktop tools rarely need to handle well: combining photos of paper documents taken with your phone camera, where each "page" started life as a separate photo rather than a proper scan, is a common real-world case this tool handles the same way it handles any other PDF batch, provided the photos have already been converted to PDF first.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">A Note on Honesty in How This Tool Is Described</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    It's easy for a tool's marketing copy to say "instant" and "unlimited" without being specific about what those words actually mean technically. Here, "instant" means the merge happens as fast as your own device can process the files, since there's no upload or download queue involved at all &mdash; typically a couple of seconds for ordinary documents. "Unlimited" means there's no artificial cap we've built in, not that infinite files will merge instantly regardless of size; a genuinely enormous batch will still take longer and use more memory, the same way any computation does. Being specific about this distinction is more useful than a vague marketing promise, especially for anyone who's been burned before by a "free" tool that turned out to have limits nobody mentioned upfront.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Confused Terms: Merge, Combine, Join, and Append</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    These words all describe the same underlying operation and are used more or less interchangeably across different tools and regions &mdash; "merge PDF" is the most common phrasing in the United States, "combine PDF" and "join PDF" show up about as often, and "append PDF" is a more technical term sometimes used in software documentation for adding pages to the end of an existing document. There's no meaningful functional difference between them for the purposes of this tool: whichever term you searched to find this page, the underlying task and the result are identical.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Merging PDFs for Business and Team Workflows</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Beyond individual use, PDF merging shows up constantly in team and business processes: compiling weekly reports from multiple contributors into one file before a meeting, assembling a client proposal from a template cover page, pricing sheet, and case studies, or combining signed contract pages that arrived back from different signatories at different times, often over the course of several days as each person got around to it. In each of these cases, the appeal of a no-signup, no-daily-limit tool compounds &mdash; a team member merging documents several times a day, every day, is exactly the use pattern that a "2 free tasks" tier is designed to eventually charge for, and exactly the pattern where a genuinely unlimited client-side tool keeps paying off week after week rather than becoming a recurring subscription cost for a task this simple.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Because nothing is uploaded, this also sidesteps a question that comes up in business contexts more than personal ones: whether a company's data-handling policy permits sending internal documents to a third-party server at all. A tool that processes everything locally doesn't raise that question in the first place, since the file genuinely never leaves the device it started on, which simplifies compliance conversations that a server-based alternative would otherwise require having.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Naming and Organizing Your Merged Files</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    The merged file downloads with a name based on your first source file plus a "_merged" suffix, which works fine for a one-off task but is worth renaming to something more descriptive if you're producing several merged files over time &mdash; "Q3_Invoices_Combined.pdf" or "Smith_Contract_Complete.pdf" will make far more sense six months from now than "invoice001_merged_PDF_Mechanic.pdf" would. This matters more than it sounds like: a folder full of similarly-auto-named merged files is genuinely hard to navigate later, while a few extra seconds spent renaming each one as you go keeps your own document history usable going forward.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    It's also worth keeping your original, unmerged source files somewhere after a merge rather than deleting them immediately &mdash; if you later need to re-order, remove one document from the set, or produce a different combination for a different recipient, having the originals on hand means starting over takes seconds rather than requiring you to track down or re-scan a document you already had.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Does the PDF Version or Standard Matter?</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    PDF has gone through several format revisions since it was first introduced, and specialized variants exist for particular industries &mdash; PDF/A for long-term archival, PDF/X for print production, and PDF/UA for accessibility, among others. In practice, merging works across ordinary PDF files regardless of which version created them, since the underlying page-content structure that gets copied during a merge is consistent across these variants at the level this tool operates on. The one caveat worth knowing: if a source file relies on a specialized feature specific to one of these standards (certain archival metadata in PDF/A, for instance), that specific metadata isn't guaranteed to carry through to the merged output, even though the visible page content will.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Summary: What to Remember About Merging PDFs Here</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Stripped of everything else, this page comes down to a few concrete points. Merging combines separate PDF files into one, preserving page order as you set it. This specific tool runs the entire process on your own device rather than a remote server, which means there's no file-count limit, no daily cap, and nothing ever uploaded &mdash; a genuine, verifiable difference from tools that impose limits precisely because they're paying for server capacity per task. Bookmarks aren't currently carried into the merged file's outline, page content and quality are otherwise untouched, and the practical ceiling on how much you can merge is your own device's memory rather than an arbitrary number someone else chose for you.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">When You Might Want a Different Tool Instead</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    In the interest of the same honesty running through this whole page: a browser-based tool like this one isn't the right fit for every scenario. If you're merging genuinely enormous batches on a very old, low-memory device, a desktop application (Adobe Acrobat, PDFsam, or similar) that isn't constrained by browser memory limits may handle the job more comfortably. If you specifically need bookmark and outline preservation across merged documents as a hard requirement, a more specialized desktop tool built around that feature is a better match than this one today. And if your workflow is already deeply integrated with a particular paid PDF suite for other reasons, using that suite's merge feature avoids switching tools mid-workflow purely to save a step. For the much larger set of everyday cases &mdash; combining a handful to a few dozen documents, quickly, privately, without hitting an arbitrary wall &mdash; this tool is built specifically to be the fastest, simplest path.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">A Brief History of Why PDF Merging Became a Standard Need</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    The PDF format itself was introduced by Adobe in 1993, designed specifically to preserve a document's exact appearance across different computers, operating systems, and printers &mdash; a genuinely novel problem at the time, since word processor files routinely looked different depending on which fonts happened to be installed on the machine opening them. As PDF became the default format for anything meant to be shared, printed, or archived (contracts, invoices, academic papers, government forms), the natural next problem emerged: people increasingly had their content spread across several separate PDF files that logically belonged together as one document. Scanning technology compounded this, since many scanners default to producing one PDF per page rather than one PDF per document, turning even a simple ten-page contract into ten separate files needing to be reassembled. Merging tools exist to solve exactly this recurring, mundane problem, and the demand for them has only grown as more of daily paperwork moved from physical filing cabinets to digital folders full of individually-scanned or individually-exported pages.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Accessibility and Screen Readers</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    For anyone relying on a screen reader or other assistive technology, it's worth knowing that merging preserves whatever accessibility structure each source PDF already had &mdash; tagged headings, reading order, and alt text on images carry through into the merged file exactly as they existed in the original, since merging copies page content rather than regenerating it. A merged file is only as accessible as its least-accessible source document; if one of the files you're combining was a plain scanned image with no underlying text layer at all, that page remains just as inaccessible after merging as it was before. Running scanned pages through an OCR tool before merging, so every page has an actual text layer underneath, is the more effective fix if accessibility of the final combined document matters for your use case.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Frequently Asked Practical Questions Beyond the FAQ</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                    A few more specific questions come up often enough to be worth addressing directly, beyond the core FAQ list above, since they're the kind of detail that only becomes relevant once you're actually mid-task rather than reading a general overview:
-                </p>
-                <ul class="list-disc pl-5 space-y-2 mb-6 text-slate-700 dark:text-slate-300">
-                    <li><strong>Can I merge PDFs with a Word document or an image mixed in?</strong> This tool works specifically with PDF files. A Word document or image needs to be converted to PDF first (using a PDF converter tool) before it can be included in a merge.</li>
-                    <li><strong>Does the merged file keep working if I open it on a different device?</strong> Yes. The output is a standard PDF file with no dependency on this tool or this website &mdash; it opens normally in any PDF reader, on any device, indefinitely.</li>
-                    <li><strong>Can two people collaborate on choosing the file order remotely?</strong> Not within the tool itself, since there's no server-side session to share. The practical workaround is agreeing on file order beforehand (numbered filenames work well for this) or having one person handle the actual merge step after order is agreed.</li>
-                    <li><strong>What happens if I close the browser tab mid-merge?</strong> The in-progress merge is lost, the same way any unsaved browser-tab work would be, since nothing is saved to a server in the background. Simply reopening the page and starting again takes only moments for most file counts.</li>
-                </ul>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    One more genuinely common question: whether merging PDFs somehow makes the combined file less trustworthy or harder to verify than the originals. It doesn't &mdash; each page's content is copied byte-for-byte from its source file, so any digital signature, watermark, or visible content on an individual page survives the merge unchanged. What a merge does not do is create a NEW signature covering the combined document as a whole; if a recipient specifically needs the entire merged file to carry one unified signature (common in some legal and notarization workflows), that's a separate signing step to take after merging, not something merging itself provides.
-                </p>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                    Whichever term brought you here today &mdash; merge, combine, join, or simply "put these PDFs together" &mdash; the tool above does exactly that, as many times as you need, for as long as you need it, with no counter running in the background. If a future document needs merging next month, next year, or on a device you haven't bought yet, the same page will still work the same way, since nothing about it depends on an account, a subscription, or a service that might change its pricing or shut down entirely. That kind of durability is easy to overlook until the alternative &mdash; a tool that quietly vanishes, gets paywalled, or starts demanding a login &mdash; is the one you were relying on. A tool this simple, doing one task well without asking anything of you in return, is a smaller thing to appreciate than it might seem, right up until the day a different tool asks you to pay, sign up, or wait in a queue for the exact same result.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Getting Started</h3>
-                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                    There's nothing to install and no account to create. Scroll back to the top of this page, select or drag in your PDF files, use the up and down arrows to set the order you want, and click "Merge PDF." The combined file downloads directly to your device in seconds, and you're free to repeat the process as many times as you need, on as many files as you have, with no daily counter tracking you anywhere.
-                </p>
-            </article>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-        <div class="col-span-1 sm:col-span-2 md:col-span-1">
-            <div class="flex items-center gap-2 mb-4 text-white">
-                <i class="fa-solid fa-wrench text-brand-600 text-xl"></i>
-                <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-            </div>
-            <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-            </p>
-            </div>
-        
-        <div>
-            <h4 class="text-white font-bold text-sm mb-4">Organize & Edit</h4>
-            <ul class="space-y-2 text-sm">
-                <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                <li><a href="splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-                <li><a href="rotate-pdf.html" class="hover:text-brand-500 transition">Rotate PDF</a></li>
-            </ul>
+      <section id="use-cases">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">When Should You Use an Offline PDF Merger?</h2>
+        <div class="answer-box mb-6">
+          <p>Use an offline PDF merger whenever you assemble confidential multi-file packets—such as 6–12 months of bank statements for home loans or visas, resumes with cover letters and certificates, thesis chapters, monthly GST invoices, or HR onboarding bundles.</p>
         </div>
 
-        <div>
-            <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-            <ul class="space-y-2 text-sm">
-                <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                <li><a href="excel-to-pdf.html" class="hover:text-brand-500 transition">Excel to PDF</a></li>
-                <li><a href="html-to-pdf.html" class="hover:text-brand-500 transition">HTML to PDF</a></li>
-            </ul>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Bank Statements, Loans &amp; Visas</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Combine monthly e-statements chronologically for SBI/HDFC loans or IRCC/VFS visa portals. Follow our dedicated <a href="merge-bank-statements.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Merge Bank Statements</a> guide.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Mobile Merging Without Heavy Apps</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Join PDFs directly in Chrome on Android or Safari on iPhone. See our mobile walkthrough in <a href="merge-pdf-offline-android/" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Merge PDF Offline on Android</a> and <a href="how-to-merge-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">How to Merge PDFs</a>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="troubleshooting">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Why Might a PDF Merge Fail and How Do You Fix It?</h2>
+        <div class="answer-box mb-6">
+          <p>Most merge errors happen when one file is password-encrypted, corrupted during download, or not a genuine PDF. Unlock encrypted statements first with <a href="unlock-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Unlock PDF</a>, convert Word or JPG files to PDF before merging, and compress oversized outputs afterward with <a href="compress-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Compress PDF</a>.</p>
         </div>
 
-        <div>
-            <h4 class="text-white font-bold text-sm mb-4">Legal & More</h4>
-            <ul class="space-y-2 text-sm">
-                <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-            </ul>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Password-Protected PDFs</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Encrypted PDFs lock their page streams so mergers cannot copy them cleanly. Decrypt them locally first using <a href="unlock-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Unlock PDF</a>.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Need to Shrink or Number Pages After Merging?</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Merge first for clean page order, then shrink with <a href="compress-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Compress PDF</a> or stamp running page numbers with <a href="add-page-numbers.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Add Page Numbers</a>.</p>
+          </div>
         </div>
+      </section>
+
+      <section id="related-tools">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Related Offline PDF Tools &amp; Guides</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="splitter.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Split PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Extract specific page ranges from any combined PDF.</span>
+          </a>
+          <a href="compress-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Compress PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Reduce merged PDF file size under email or portal limits.</span>
+          </a>
+          <a href="unlock-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Unlock PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Remove known passwords from locked PDFs before merging.</span>
+          </a>
+          <a href="reorder-pages.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Reorder Pages</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Rearrange individual pages inside a merged document.</span>
+          </a>
+          <a href="delete-pages.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Delete PDF Pages</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Remove unwanted blank or cover pages locally.</span>
+          </a>
+          <a href="add-page-numbers.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Add Page Numbers</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Stamp continuous Page 1 of N numbering after merging.</span>
+          </a>
+          <a href="merge-bank-statements.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Merge Bank Statements</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Complete guide to combining statements for loans &amp; visas.</span>
+          </a>
+          <a href="merge-pdf-offline-android/" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Merge PDF on Android</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Step-by-step mobile browser guide with no app needed.</span>
+          </a>
+          <a href="how-to-merge-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">How to Merge PDFs</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Full desktop &amp; mobile tutorial for combining documents.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="faq-item">
+            <summary>Is there a file-count or daily limit for merging PDFs?</summary>
+            <div class="faq-body">No. Unlike cloud PDF sites that cap batches at 12 files or limit free users to 2 tasks per day, The PDF Mechanic has no file-count limit, no daily cap, and no watermarks. The practical ceiling depends only on your device's available RAM.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are my PDF files uploaded to any server during merging?</summary>
+            <div class="faq-body">No. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Your bank statements, contracts, and scanned documents stay inside your local browser memory and never leave your device.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Will merging reduce text sharpness or image quality?</summary>
+            <div class="faq-body">No. Merging copies the original page objects directly into a new PDF container without re-rendering or re-compressing them, so vector text, fonts, and scanned images keep their exact original quality.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens if one of my PDFs is password-protected?</summary>
+            <div class="faq-body">Encrypted PDFs cannot be merged directly because their page streams are locked. Remove the password locally first with our offline Unlock PDF tool, then add the unlocked file to the merger.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I merge scanned PDF files or PDFs with different page sizes?</summary>
+            <div class="faq-body">Yes. Scanned image-based PDFs and mixed A4, Letter, or landscape pages merge seamlessly while preserving each page's original dimensions and orientation.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does merging preserve internal bookmarks and outlines?</summary>
+            <div class="faq-body">All visible page content, selectable text, and images are copied identically in the order you choose. Internal bookmark outline trees from individual source files are not carried into the combined file.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I merge PDFs on Android or iPhone without installing an app?</summary>
+            <div class="faq-body">Yes. Open this page in Chrome on Android or Safari on iPhone, select multiple PDFs from your device storage or Files app, reorder them, and download the combined PDF directly to Downloads.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does the PDF Merger still work if I turn off Wi-Fi?</summary>
+            <div class="faq-body">Yes. Once this page has loaded in your browser, you can switch off Wi-Fi or mobile data and still select, reorder, merge, and download PDF files completely offline.</div>
+          </details>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
     </div>
-    
-    <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-        &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-    </div>
-</footer>
-<!-- Working PDF Libraries -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-<script>
-    if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="merger.js" defer></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js').catch(function () {});
+      });
     }
-</script>
-    <script>
-        // Merger Logic
-        let fileQueue = [];
-
-        function showFileError(message) {
-            const box = document.getElementById('fileError');
-            document.getElementById('fileErrorText').textContent = message;
-            box.classList.remove('hidden');
-        }
-        function hideFileError() {
-            document.getElementById('fileError').classList.add('hidden');
-        }
-
-        function resetTool() {
-            fileQueue = [];
-            document.getElementById('fileInput').value = '';
-            document.getElementById('resultArea').classList.add('hidden');
-            document.getElementById('editorArea').classList.add('hidden');
-            document.getElementById('uploadArea').classList.remove('hidden');
-            hideFileError();
-        }
-
-        function handleDrop(event) {
-            event.preventDefault();
-            document.getElementById('uploadArea').classList.remove('drag-active');
-            const dropped = event.dataTransfer.files && Array.from(event.dataTransfer.files);
-            if (dropped && dropped.length) handleFileSelect({ target: { files: dropped, value: '' } });
-        }
-
-        async function handleFileSelect(event) {
-            hideFileError();
-            const allFiles = Array.from(event.target.files);
-            if (allFiles.length === 0) return;
-
-            const pdfFiles = allFiles.filter(f => f.type === "application/pdf" || /\.pdf$/i.test(f.name));
-            if (allFiles.length && pdfFiles.length < allFiles.length) {
-                showFileError(`${allFiles.length - pdfFiles.length} file(s) were skipped because they weren't PDFs. ${pdfFiles.length} PDF file(s) loaded.`);
-            }
-            if (pdfFiles.length === 0) {
-                showFileError('No PDF files found in your selection. Please choose one or more .pdf files.');
-                return;
-            }
-
-            document.getElementById('uploadArea').classList.add('hidden');
-            document.getElementById('loading').classList.remove('hidden');
-
-            // Generate thumbnails sequentially to prevent freezing
-            for (const file of pdfFiles) {
-                const thumb = await createThumbnail(file);
-                fileQueue.push({ file: file, thumbnail: thumb });
-            }
-
-            document.getElementById('loading').classList.add('hidden');
-            renderList();
-            if (event.target.value !== undefined) event.target.value = '';
-        }
-
-        async function createThumbnail(file) {
-            try {
-                const arrayBuffer = await file.arrayBuffer();
-                const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer) });
-                const pdf = await loadingTask.promise;
-                const page = await pdf.getPage(1);
-                // Smaller scale for performance
-                const viewport = page.getViewport({ scale: 0.2 });
-                const canvas = document.createElement('canvas');
-                const context = canvas.getContext('2d');
-                canvas.height = viewport.height;
-                canvas.width = viewport.width;
-                await page.render({ canvasContext: context, viewport: viewport }).promise;
-                return canvas.toDataURL();
-            } catch (error) {
-                console.error("Thumbnail error:", error);
-                return null;
-            }
-        }
-
-        function renderList() {
-            const container = document.getElementById('fileList');
-            const editor = document.getElementById('editorArea');
-            const uploadArea = document.getElementById('uploadArea');
-            
-            container.innerHTML = '';
-            
-            if(fileQueue.length > 0) {
-                editor.classList.remove('hidden');
-                uploadArea.classList.add('hidden'); // Ensure upload area stays hidden
-
-                fileQueue.forEach((item, index) => {
-                    let previewHTML = item.thumbnail 
-                        ? `<img src="${item.thumbnail}" class="w-10 h-14 object-cover border border-slate-200 rounded shadow-sm">`
-                        : `<div class="w-10 h-14 bg-slate-100 border border-slate-200 rounded flex items-center justify-center flex-col text-[10px] text-slate-500"><i class="fa-solid fa-file-pdf text-lg text-red-500"></i></div>`;
-
-                    const div = document.createElement('div');
-                    // Mobile friendly sizing (p-3, larger touch targets)
-                    div.className = 'flex items-center justify-between bg-white dark:bg-slate-800 p-3 sm:p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-md transition group animate-fade-in';
-                    div.innerHTML = `
-                        <div class="flex items-center gap-4 overflow-hidden">
-                            <span class="bg-slate-800 dark:bg-slate-600 text-white w-6 h-6 flex items-center justify-center rounded-full text-xs font-bold shrink-0">${index + 1}</span>
-                            <div class="shrink-0">${previewHTML}</div>
-                            <div class="min-w-0">
-                                <p class="text-sm font-bold text-slate-800 dark:text-white truncate">${item.file.name}</p>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">${(item.file.size/1024/1024).toFixed(2)} MB</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-2 shrink-0">
-                            <button onclick="move(${index}, -1)" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white transition flex items-center justify-center" title="Move Up"><i class="fa-solid fa-arrow-up"></i></button>
-                            <button onclick="move(${index}, 1)" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-brand-600 hover:text-white transition flex items-center justify-center" title="Move Down"><i class="fa-solid fa-arrow-down"></i></button>
-                            <button onclick="remove(${index})" class="w-10 h-10 rounded-full bg-red-50 dark:bg-red-900/20 text-red-500 hover:bg-red-600 hover:text-white transition flex items-center justify-center ml-1" title="Remove"><i class="fa-solid fa-xmark"></i></button>
-                        </div>
-                    `;
-                    container.appendChild(div);
-                });
-            } else {
-                editor.classList.add('hidden');
-                uploadArea.classList.remove('hidden');
-            }
-        }
-
-        function move(index, dir) {
-            if(dir === -1 && index > 0) { [fileQueue[index], fileQueue[index-1]] = [fileQueue[index-1], fileQueue[index]]; }
-            else if(dir === 1 && index < fileQueue.length - 1) { [fileQueue[index], fileQueue[index+1]] = [fileQueue[index+1], fileQueue[index]]; }
-            renderList();
-        }
-
-        function remove(index) {
-            fileQueue.splice(index, 1);
-            renderList();
-        }
-
-        async function mergePDFs() {
-            if(fileQueue.length < 2) { 
-                showFileError("Please select at least 2 PDF files to merge.");
-                return; 
-            }
-            hideFileError();
-            
-            const btn = document.getElementById('mergeBtn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Merging...';
-            btn.disabled = true;
-            btn.classList.add('opacity-70', 'cursor-not-allowed');
-
-            try {
-                const { PDFDocument } = PDFLib;
-                const mergedPdf = await PDFDocument.create();
-
-                for (const item of fileQueue) {
-                    const arrayBuffer = await item.file.arrayBuffer();
-                    const pdf = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
-                    const copiedPages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
-                    copiedPages.forEach((page) => mergedPdf.addPage(page));
-                }
-
-                const pdfBytes = await mergedPdf.save();
-                const blob = new Blob([pdfBytes], { type: "application/pdf" });
-                
-                document.getElementById('editorArea').classList.add('hidden');
-                document.getElementById('resultArea').classList.remove('hidden');
-                
-                const url = URL.createObjectURL(blob);
-                const dl = document.getElementById('downloadLink');
-                dl.href = url;
-                
-                // Smart naming: First filename + merged
-                let name = fileQueue[0].file.name.replace('.pdf','');
-                dl.download = `${name}_merged_PDF_Mechanic.pdf`;
-            } catch (e) {
-    console.error(e);
-    if (typeof PDFLib === 'undefined') {
-        showFileError("Failed to load PDF engine. Please check your internet connection and refresh the page.");
-    } else {
-        showFileError("Error merging files: one or more PDFs might be encrypted, corrupted, or password-protected. Please remove that file and try again.");
-    }
-    btn.innerHTML = originalText;
-    btn.disabled = false;
-    btn.classList.remove('opacity-70', 'cursor-not-allowed');
-}
-        }
-    </script>
-    <script src="common.js" defer></script>
-    <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then((registration) => {
-          console.log('ServiceWorker registration successful with scope: ', registration.scope);
-        }, (err) => {
-          console.log('ServiceWorker registration failed: ', err);
-        });
-    });
-  }
-</script>
+  </script>
 </body>
-
 </html>
-

@@ -1,1637 +1,961 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <!-- Anti-Flash Theme Script -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+  <title>Meesho Label Crop Tool Offline 4x6 &amp; A4 | The PDF Mechanic</title>
+  <meta name="description" content="Crop Meesho shipping labels to 4x6 thermal stickers or A4 4-in-1 sheets offline. Auto-split tax invoices, sort by SKU or Valmo/Delhivery, and create picklists." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html" />
 
-    <!-- Primary Meta Tags -->
-    <title>Meesho Shipping Label Crop Tool Online Free | 4x6 Thermal & A4 Cropper | The PDF Mechanic</title>
-    <meta name="title" content="Meesho Shipping Label Crop Tool Online Free | 4x6 Thermal & A4 Cropper | The PDF Mechanic" />
-    <meta name="description" content="Free online Meesho shipping label crop & sort tool. Convert Meesho Supplier Panel PDFs to 4x6 thermal roll stickers or A4 4-in-1 layouts, separate tax invoices, sort by SKU & courier (Delhivery, Valmo, Shadowfax, Xpressbees), and create picklists 100% offline." />
-    <meta name="keywords" content="meesho shipping label crop tool, meesho label cropper, meesho shipping label crop online free, meesho label 4x6 thermal, meesho label sort by sku, meesho invoice separator pdf, meesho valmo label cropper, meesho label crop a4 4 in 1, meesho dispatch picklist generator, meesho supplier panel label crop, meesho label printer settings, meesho barcode scanner crop tool" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="author" content="The PDF Mechanic" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html" />
-    <meta property="og:title" content="Meesho Shipping Label Crop Tool Online Free | 4x6 Thermal & A4 Cropper" />
-    <meta property="og:description" content="Crop Meesho order PDFs to 4x6 thermal labels or A4 grid, separate tax invoices, and sort by SKU/Courier with 100% offline client-side privacy." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-image.png" />
-    <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Meesho Label Crop Tool Offline 4x6 &amp; A4 | The PDF Mechanic" />
+  <meta property="og:description" content="Crop Meesho Supplier Panel PDFs to 4x6 thermal roll labels or A4 4-in-1 grid, separate tax invoices, and sort by SKU or Valmo/Delhivery 100% offline." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html" />
-    <meta name="twitter:title" content="Meesho Shipping Label Crop Tool Online Free | The PDF Mechanic" />
-    <meta name="twitter:description" content="Instant Meesho Supplier Panel label cropper for 4x6 thermal printers. Separate tax invoices and sort by SKU offline." />
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Meesho Label Crop Tool Offline 4x6 &amp; A4 | The PDF Mechanic" />
+  <meta name="twitter:description" content="Instant offline Meesho label cropper for 4x6 thermal printers and A4 sheets with SKU sorting and invoice splitting." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <style>
-  @font-face {
-    font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadArea.hidden,
+    #loading.hidden,
+    #editorArea.hidden,
+    #resultArea.hidden,
+    #dlInvoicesBtn.hidden { display: none !important; }
+
+    .meesho-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .meesho-drop-zone { border-color: #475569; }
+    .meesho-drop-zone:hover,
+    .meesho-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .meesho-drop-zone:hover,
+    .dark .meesho-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 1024px) {
+      .editor-grid { grid-template-columns: 7fr 5fr; }
+    }
+
+    .layout-opt {
+      display: flex;
+      flex-direction: column;
+      padding: 0.75rem 0.65rem;
+      border-radius: 0.85rem;
+      border: 2px solid #e2e8f0;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 150ms ease, background 150ms ease;
+    }
+    .dark .layout-opt { border-color: #334155; }
+    .layout-opt.is-selected {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .layout-opt.is-selected {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.28);
+    }
+
+    .preview-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1.414;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dark .preview-stage {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    #previewCanvas {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    #cropOverlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      background: rgba(37, 99, 235, 0.14);
+      border-bottom: 2px dashed #ef4444;
+      pointer-events: none;
+    }
+    .cut-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #dc2626;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid #fecaca;
+    }
+
+    .info-card {
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .info-card {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .table-wrap {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.9rem;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .dark .compare-table th,
+    .dark .compare-table td {
+      border-bottom-color: #334155;
+    }
+    .compare-table thead th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .dark .compare-table thead th {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Meesho Shipping Label Crop & Sort Tool",
+    "url": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+    "browserRequirements": "Requires a modern browser with HTML5 and JavaScript enabled",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "The PDF Mechanic",
+      "url": "https://www.thepdfmechanic.com/"
+    },
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Crop Meesho Supplier Panel order PDFs to 4x6 thermal roll stickers or A4 4-in-1 / 2-in-1 sheets, separate customer tax invoices, sort by SKU or Valmo/Delhivery/Shadowfax/Xpressbees, and generate multi-page dispatch picklists locally.",
+    "featureList": [
+      "4x6 Thermal Roll Label Cropping (100x150 mm) with true vector clipping",
+      "A4 4-in-1 and A4 2-in-1 sheet layouts with zero invoice bleed",
+      "Automated Customer Tax Invoice Separation for GST recordkeeping",
+      "SKU Grouping and Courier Sorting (Valmo, Delhivery, Shadowfax, Xpressbees)",
+      "Multi-Quantity Warning Badge, Custom Text Stamp, and Dispatch Timestamp across all layouts",
+      "Multi-page SKU Dispatch Picklist PDF generator",
+      "100% Client-Side In-Browser Processing (Zero Server Uploads)"
+    ]
   }
-</style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  </script>
 
-    <link rel="stylesheet" href="common.css">
-    <style>
-/* meesho-shipping-label-crop-tool.html-specific residual CSS.
-   Also fills in brand-200/300/400/800 shades that this page's original
-   Tailwind config never defined (those classes were silently no-ops
-   before) using the standard blue palette consistent with brand-500/600/700. */
-
-.aspect-\[1\/1\.414\] { aspect-ratio: 1 / 1.414; }
-.min-h-\[420px\] { min-height: 420px; }
-.border-collapse { border-collapse: collapse; }
-.border-b-2 { border-bottom-width: 2px; }
-.duration-75 { transition-duration: 75ms; }
-.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
-.divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
-.dark .dark\:divide-slate-800 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
-.items-start { align-items: flex-start; }
-.max-w-full { max-width: 100%; }
-.max-h-full { max-height: 100%; }
-.object-contain { object-fit: contain; }
-.overflow-x-auto { overflow-x: auto; }
-.text-left { text-align: left; }
-.bottom-1 { bottom: 0.25rem; }
-.right-2 { right: 0.5rem; }
-.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.gap-3\.5 { gap: 0.875rem; }
-.mb-1\.5 { margin-bottom: 0.375rem; }
-.mr-1\.5 { margin-right: 0.375rem; }
-.pt-2 { padding-top: 0.5rem; }
-.p-2\.5 { padding: 0.625rem; }
-.p-3\.5 { padding: 0.875rem; }
-.px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
-.px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-.py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
-.text-\[9px\] { font-size: 9px; }
-.text-\[10px\] { font-size: 10px; }
-.text-\[11px\] { font-size: 11px; }
-.hover\:bg-slate-900:hover { background-color: #0f172a; }
-.hover\:bg-amber-700:hover { background-color: #b45309; }
-.hover\:border-slate-200:hover { border-color: #e2e8f0; }
-.border-slate-700 { border-color: #334155; }
-.bg-slate-800 { background-color: #1e293b; }
-.bg-slate-800\/80 { background-color: rgb(30 41 59 / 0.8); }
-
-@media (min-width: 1024px) {
-  .lg\:col-span-5 { grid-column: span 5 / span 5; }
-  .lg\:col-span-7 { grid-column: span 7 / span 7; }
-  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .lg\:flex { display: flex; }
-}
-@media (min-width: 640px) {
-  .sm\:gap-6 { gap: 1.5rem; }
-  .sm\:text-left { text-align: left; }
-}
-
-/* prose (long-form article section) - minimal readable defaults */
-.prose { max-width: 65ch; }
-.prose :where(p) { margin-top: 1em; margin-bottom: 1em; }
-.prose :where(ol) { list-style-type: decimal; }
-.dark .dark\:prose-invert { color: #cbd5e1; }
-
-/* Amber */
-.bg-amber-50 { background-color: #fffbeb; }
-.bg-amber-600 { background-color: #d97706; }
-.text-amber-500 { color: #f59e0b; }
-.text-amber-600 { color: #d97706; }
-.text-amber-700 { color: #b45309; }
-.border-amber-200 { border-color: #fde68a; }
-.dark .dark\:bg-amber-900\/30 { background-color: rgb(120 53 15 / 0.3); }
-.dark .dark\:bg-amber-950\/40 { background-color: rgb(69 26 3 / 0.4); }
-.dark .dark\:border-amber-800 { border-color: #92400e; }
-.dark .dark\:text-amber-400 { color: #fbbf24; }
-
-/* Blue (non-brand, used for badges) */
-.border-blue-200 { border-color: #bfdbfe; }
-.text-blue-700 { color: #1d4ed8; }
-.dark .dark\:bg-blue-950\/40 { background-color: rgb(23 37 84 / 0.4); }
-.dark .dark\:border-blue-800 { border-color: #1e40af; }
-.dark .dark\:text-blue-400 { color: #60a5fa; }
-
-/* Purple */
-.bg-purple-50 { background-color: #faf5ff; }
-.text-purple-700 { color: #7e22ce; }
-.text-indigo-600 { color: #4f46e5; }
-.bg-indigo-50 { background-color: #eef2ff; }
-.border-purple-200 { border-color: #e9d5ff; }
-.dark .dark\:bg-purple-900\/30 { background-color: rgb(88 28 135 / 0.3); }
-.dark .dark\:bg-purple-950\/40 { background-color: rgb(59 7 100 / 0.4); }
-.dark .dark\:bg-indigo-900\/30 { background-color: rgb(49 46 129 / 0.3); }
-.dark .dark\:border-purple-800 { border-color: #6b21a8; }
-.dark .dark\:text-purple-400 { color: #c084fc; }
-
-/* Emerald / Green */
-.bg-emerald-50 { background-color: #ecfdf5; }
-.text-emerald-600 { color: #059669; }
-.text-green-700 { color: #15803d; }
-.border-green-200 { border-color: #bbf7d0; }
-.dark .dark\:bg-emerald-900\/30 { background-color: rgb(6 78 59 / 0.3); }
-.dark .dark\:bg-green-950\/40 { background-color: rgb(5 46 22 / 0.4); }
-
-/* Red */
-.bg-red-50\/40 { background-color: rgb(254 242 242 / 0.4); }
-.border-red-200 { border-color: #fecaca; }
-.border-red-500 { border-color: #ef4444; }
-.dark .dark\:bg-red-950\/20 { background-color: rgb(69 10 10 / 0.2); }
-.dark .dark\:border-red-800 { border-color: #991b1b; }
-
-/* Slate dark variants used for cards/sections */
-.dark .dark\:bg-slate-800\/40 { background-color: rgb(30 41 59 / 0.4); }
-.dark .dark\:bg-slate-800\/60 { background-color: rgb(30 41 59 / 0.6); }
-.dark .dark\:bg-slate-900\/95 { background-color: rgb(15 23 42 / 0.95); }
-.dark .dark\:hover\:bg-slate-800\/50:hover { background-color: rgb(30 41 59 / 0.5); }
-.dark .dark\:hover\:border-slate-600:hover { border-color: #475569; }
-.dark .dark\:text-slate-100 { color: #f1f5f9; }
-.dark .dark\:text-slate-500 { color: #64748b; }
-
-/* Brand (site blue) — filling in shades this page's own config omitted */
-.bg-brand-50\/50 { background-color: rgb(239 246 255 / 0.5); }
-.bg-brand-500\/15 { background-color: rgb(59 130 246 / 0.15); }
-.border-brand-200 { border-color: #bfdbfe; }
-.text-brand-400 { color: #60a5fa; }
-.hover\:border-brand-500:hover { border-color: #3b82f6; }
-.dark .dark\:bg-brand-900\/40 { background-color: rgb(30 58 138 / 0.4); }
-.dark .dark\:border-brand-800 { border-color: #1e40af; }
-.dark .dark\:text-brand-300 { color: #93c5fd; }
-.dark .dark\:text-brand-400 { color: #60a5fa; }
-.dark .dark\:hover\:border-brand-500:hover { border-color: #3b82f6; }
-.dark .dark\:hover\:text-brand-400:hover { color: #60a5fa; }
-
-</style>
-
-    <!-- Schema 1: Software Application + Web Application -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": ["SoftwareApplication", "WebApplication"],
-      "name": "Meesho Shipping Label Crop & Sort Tool",
-      "applicationCategory": "BusinessApplication",
-      "operatingSystem": "All (Web Browser, Windows, macOS, Linux, Android, iOS)",
-      "url": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "INR"
-      },
-      "description": "Free web tool for Meesho suppliers to crop A4 PDF shipping labels into 4x6 thermal roll stickers or A4 4-in-1 grid layouts, separate customer tax invoices, sort by SKU & courier (Delhivery, Valmo, Shadowfax, Xpressbees), and generate bulk dispatch picklists.",
-      "featureList": [
-        "4x6 Thermal Roll Label Cropping (100x150 mm)",
-        "Automated Customer Tax Invoice Separation",
-        "SKU Grouping for Bulk Warehouse Picking",
-        "Courier Partner Sorting (Delhivery, Valmo, Shadowfax, Xpressbees)",
-        "A4 4-in-1 and 2-in-1 Sheet Layouts",
-        "Multi-Quantity Order Warning Badges",
-        "100% Client-Side In-Browser Processing (Zero Server Uploads)"
-      ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "ratingCount": "2810",
-        "bestRating": "5",
-        "worstRating": "1"
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Crop Meesho Shipping Labels for 4x6 Thermal Printers Offline",
+    "description": "Download Meesho order PDFs from the Supplier Panel, crop labels to 4x6 thermal stickers or A4 sheets, split tax invoices, and sort by SKU locally in your browser.",
+    "totalTime": "PT1M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic Meesho Label Cropper"
       }
-    }
-    </script>
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Download Order PDF from Meesho Supplier Panel",
+        "text": "Open Meesho Supplier Panel, go to Orders > Ready for Dispatch, select your orders, and click Download Label to save the combined A4 PDF."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Drop One or Multiple Meesho PDFs",
+        "text": "Drag and drop single or multi-account Meesho PDFs into the upload zone. The tool previews page 1 and auto-detects the Tax Invoice cut boundary."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Pick Layout, Sorting, and Optional Stamps",
+        "text": "Choose Thermal 4x6, A4 4-in-1, or A4 2-in-1, sort by SKU or Courier (Valmo, Delhivery, Shadowfax, Xpressbees), and toggle invoice extraction or Multi-Qty badges."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Download Cropped Labels, Invoices, and Picklist",
+        "text": "Click Crop & Prepare Labels to download print-ready labels, standalone customer tax invoices, and a multi-page SKU dispatch picklist."
+      }
+    ]
+  }
+  </script>
 
-    <!-- Schema 2: HowTo Guide -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "How to Crop Meesho Shipping Labels for 4x6 Thermal Printers",
-      "description": "Step-by-step guide to download Meesho orders from Supplier Panel, crop shipping labels to 4x6 thermal stickers, and separate invoices.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Download PDF from Meesho Supplier Panel",
-          "text": "Log in to Meesho Supplier Panel, navigate to Orders > Ready for Dispatch, select orders, and click 'Download Label' to get the combined PDF.",
-          "url": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html#step1"
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Upload PDF to The PDF Mechanic",
-          "text": "Drag and drop your Meesho PDF file into the upload zone. You can upload single or multi-page batch PDFs across multiple seller accounts.",
-          "url": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html#step2"
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Select 4x6 Thermal Layout & Sorting Mode",
-          "text": "Choose 'Thermal 4x6' layout and select SKU sorting to group identical products together for warehouse picking.",
-          "url": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html#step3"
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Download Cropped Labels & Invoices",
-          "text": "Click 'Crop & Prepare Labels' to download print-ready 4x6 stickers, separate tax invoices, and a dispatch picklist.",
-          "url": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html#step4"
-        }
-      ]
-    }
-    </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.thepdfmechanic.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Meesho Label Cropper",
+        "item": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html"
+      }
+    ]
+  }
+  </script>
 
-    <!-- Schema 3: FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How do I crop Meesho shipping labels for a 4x6 thermal printer?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Upload your Meesho order PDF to The PDF Mechanic, choose the 'Thermal 4x6' layout mode, select SKU or courier sorting, and click 'Crop & Prepare Labels'. The tool extracts the shipping label vector graphics at exact 100x150 mm dimensions without barcode distortion."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why does my Meesho label print tiny or cut off?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Meesho exports labels on full A4 sheets alongside the tax invoice. When printing directly to a 4x6 thermal printer, the driver shrinks the entire A4 sheet into a tiny box. Cropping the label to true 4x6 size solves this instantly."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Does this tool support Valmo, Delhivery, Shadowfax, and Xpressbees?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Our tool reads the PDF text stream to detect logistics partners (Valmo, Delhivery, Shadowfax, Xpressbees) and groups orders accordingly for smooth courier pickup handovers."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does SKU sorting speed up warehouse packing?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "It organizes matching products sequentially in the print batch. Packaging staff can pick many units of the same item from inventory shelves in one trip, pack all identical parcels together, and eliminate wrong-item dispatch errors."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is my customer data and GST billing information safe?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. The PDF Mechanic processes all PDF rendering, boundary detection, and cropping locally inside your browser memory using client-side JavaScript. No customer addresses or financial data are ever transmitted to any server."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I print Meesho shipping labels on regular A4 printers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Select the 'A4 4-in-1' option to fit four cropped shipping labels onto a single A4 sheet with dashed cut lines, saving significant paper and sticker sheet costs versus one label per sheet."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the Multi-Qty Warning Badge?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "When a customer orders 2 or more quantities of an item, packing teams sometimes accidentally ship only 1 unit. This tool stamps a prominent red 'QTY: X (MULTI)' alert badge on the label to help prevent under-shipment."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does the SKU Dispatch Picklist help sellers?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Along with cropped labels, the tool generates a one-page SKU Summary & Picklist PDF showing total units needed per SKU code and courier breakdown, so your warehouse team can pick inventory before packing."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What's the difference between A4 4-in-1 and A4 2-in-1 layouts?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "A4 4-in-1 fits four cropped labels on one sheet in a 2x2 grid for maximum paper savings. A4 2-in-1 stacks two labels per sheet, giving each label more room and making individual cutting slightly easier."
-          }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I crop Meesho shipping labels for a 4x6 thermal printer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload your Meesho Supplier Panel PDF above, confirm the auto-detected red cut line in the preview, keep Thermal 4x6 selected, and click Crop & Prepare Labels. The tool clips the vector shipping label at exact 100x150 mm dimensions with crisp scannable barcodes."
         }
-      ]
-    }
-    </script>
-
-    <!-- Schema 4: BreadcrumbList -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.thepdfmechanic.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "E-Commerce Seller Tools",
-          "item": "https://www.thepdfmechanic.com/#ecommerce-tools"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Meesho Shipping Label Crop Tool",
-          "item": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html"
+      },
+      {
+        "@type": "Question",
+        "name": "Why does my uncropped Meesho label print tiny or fail barcode scans?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Meesho exports the shipping label and customer tax invoice together on a full A4 page. Printing that A4 sheet directly onto a 4x6 thermal roll forces the printer driver to shrink everything down, compressing barcode bars so courier scanners reject the parcel."
         }
-      ]
-    }
-    </script>
+      },
+      {
+        "@type": "Question",
+        "name": "Does this cropper support Valmo, Delhivery, Shadowfax, and Xpressbees?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The engine scans the full text stream of every page to detect Valmo, Delhivery, Shadowfax, Xpressbees, Ecom Express, BlueDart, and DTDC, then groups labels by courier for smooth pickup handovers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does SKU sorting speed up Meesho warehouse packing?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sort by SKU places identical product orders back to back in your print output. Your team can pick all units of one SKU in a single shelf trip, pack matching orders together, and drastically cut wrong-item returns."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my Meesho customer address and GST invoice data uploaded anywhere?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. All PDF parsing, boundary clipping, SKU sorting, and picklist generation run locally in your browser memory with zero server uploads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I print Meesho labels on a regular A4 laser or inkjet printer?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose A4 4-in-1 to place four cleanly clipped labels per sheet with dashed cut guides, or A4 2-in-1 for two larger labels per sheet. True vector clipping ensures zero invoice bleed across grid cells."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does the Multi-Qty Warning Badge do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Whenever an order contains 2 or more units, the tool stamps a bold red QTY: X (MULTI) warning badge onto the cropped label across Thermal 4x6, A4 4-in-1, and A4 2-in-1 layouts so packers never accidentally ship just 1 item."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I combine Meesho PDFs from multiple supplier accounts in one batch?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Select multiple PDF files at once or click Add More PDFs to append additional account exports. All orders are merged, sorted, cropped, and summarized in one unified picklist."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
 
-    <!-- Top Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <div class="flex items-center gap-4">
-              <a href="index.html" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-md group-hover:bg-brand-700 transition">
-                    <i class="fa-solid fa-wrench"></i>
-                </div>
-                <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-              </a>
-          </div>
-          
-          <!-- Breadcrumb Navigation -->
-          <div class="hidden lg:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Home</a>
-            <span>/</span>
-            <span class="text-slate-400">E-Commerce</span>
-            <span>/</span>
-            <span class="text-brand-600 dark:text-brand-400 font-semibold">Meesho Label Cropper</span>
-          </div>
-
-          <div class="flex items-center gap-4">
-             <a href="amazon-shipping-label-crop-tool.html" class="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition hidden sm:flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700">
-                <i class="fa-brands fa-amazon text-amber-500"></i> Amazon Cropper
-             </a>
-             <a href="index.html" class="text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 transition hidden md:block">
-                <i class="fa-solid fa-arrow-left mr-1"></i> All Tools
-             </a>
-             <button id="themeToggle" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
-             </button>
-          </div>
+  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+        <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-sm shadow-md group-hover:bg-brand-700 transition flex-shrink-0">
+          <i class="fa-solid fa-wrench" aria-hidden="true"></i>
         </div>
+        <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white truncate">The PDF Mechanic</span>
+      </a>
+
+      <div class="flex items-center gap-5">
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+          <a href="guides.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+          <a href="about.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+        </div>
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500 flex-shrink-0">
+          <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+        </button>
       </div>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <span>Meesho Label Cropper</span>
     </nav>
 
-    <!-- Main Tool Container -->
-    <main class="flex-grow max-w-5xl mx-auto px-4 py-10 w-full">
-        
-        <!-- Header / Intro -->
-        <div class="text-center mb-8">
-            <span class="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 text-xs font-bold uppercase tracking-wider mb-3 border border-brand-100 dark:border-brand-800">
-              <i class="fa-solid fa-bolt text-amber-500"></i> Meesho Supplier Dispatch Studio
-            </span>
-            <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white leading-tight">
-              Meesho Shipping Label Crop &amp; Sort Tool
-            </h1>
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">
-              Crop Meesho order PDFs to <strong>4×6" Direct Thermal Roll Labels</strong> or <strong>A4 (4-in-1 Grid)</strong>. Auto-separate customer invoices, sort by SKU &amp; Courier (Delhivery, Valmo, Shadowfax, Xpressbees), and generate instant warehouse picklists.
-            </p>
-            <div class="flex flex-wrap justify-center gap-3 sm:gap-6 text-xs font-semibold text-slate-600 dark:text-slate-300 mt-4">
-                <span class="flex items-center gap-1.5 bg-green-50 dark:bg-green-950/40 text-green-700 dark:text-green-400 px-3 py-1 rounded-full border border-green-200 dark:border-green-800"><i class="fa-solid fa-shield-halved"></i> 100% In-Browser Privacy</span>
-                <span class="flex items-center gap-1.5 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 px-3 py-1 rounded-full border border-blue-200 dark:border-blue-800"><i class="fa-solid fa-boxes-stacked"></i> Auto SKU Sorting</span>
-                <span class="flex items-center gap-1.5 bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 px-3 py-1 rounded-full border border-purple-200 dark:border-purple-800"><i class="fa-solid fa-truck-fast"></i> Valmo &amp; 3PL Grouping</span>
-                <span class="flex items-center gap-1.5 bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 px-3 py-1 rounded-full border border-amber-200 dark:border-amber-800"><i class="fa-solid fa-file-invoice"></i> Auto Invoice Split</span>
-            </div>
+    <header class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-slate-800 border border-brand-100 dark:border-slate-700 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+        Meesho Supplier Dispatch Studio &middot; 100% Client-Side
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+        Meesho Shipping Label Crop Tool <span class="text-brand-600">Offline</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Crop Meesho Supplier Panel PDFs to <strong>4&times;6" thermal roll labels</strong> or <strong>A4 4-in-1 / 2-in-1 sheets</strong>, split customer tax invoices, sort by SKU or Valmo/Delhivery, and generate dispatch picklists with zero uploads.
+      </p>
+    </header>
+
+    <section class="surface-card rounded-3xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden mb-10" aria-label="Meesho Shipping Label Cropper workspace">
+      <div class="p-5 sm:p-7 space-y-5">
+        <div id="fileError" class="inline-alert alert-error hidden" role="alert" aria-live="polite">
+          <i class="fa-solid fa-circle-exclamation flex-shrink-0" aria-hidden="true"></i>
+          <span id="fileErrorText"></span>
         </div>
 
-        <!-- Error Alert -->
-        <div id="fileError" class="hidden inline-alert inline-alert-error mb-4" role="alert">
-            <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
-            <span id="fileErrorText"></span>
+        <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple class="hidden" aria-label="Choose Meesho label PDF files" />
+
+        <div id="uploadArea" class="meesho-drop-zone" role="button" tabindex="0" aria-label="Click or drag Meesho shipping label PDFs here">
+          <div class="w-16 h-16 bg-brand-50 dark:bg-slate-800 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl">
+            <i class="fa-solid fa-tags" aria-hidden="true"></i>
+          </div>
+          <p class="font-display font-bold text-xl text-slate-900 dark:text-white mb-1.5">Drop Meesho Label PDFs Here</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Supports single-page, multi-page batch, and multi-account Meesho PDFs</p>
+          <span class="inline-flex items-center gap-2 bg-brand-600 text-white px-6 py-2.5 rounded-xl font-bold text-sm shadow-md">
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose PDF Files
+          </span>
         </div>
 
-        <!-- Interactive Tool Card -->
-        <div class="bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden min-h-[420px] transition-colors relative mb-16">
-            
-            <!-- Phase 1: Upload Dropzone -->
-            <div id="uploadArea" class="p-8 md:p-16 text-center cursor-pointer group h-full flex flex-col justify-center items-center" role="button" tabindex="0" aria-label="Click or drag Meesho label PDF files here to upload" onclick="document.getElementById('fileInput').click()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}" ondragover="event.preventDefault();this.classList.add('drag-active');" ondragleave="this.classList.remove('drag-active');" ondrop="handleDrop(event)">
-                <input type="file" id="fileInput" accept="application/pdf" multiple aria-label="Choose Meesho label PDF files" class="hidden" onchange="handleFileSelect(event)">
-                
-                <div class="w-24 h-24 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition duration-300 shadow-inner">
-                    <i class="fa-solid fa-tags text-4xl text-brand-600"></i>
-                </div>
-                
-                <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">Select Meesho Shipping Label PDFs</h3>
-                <p class="text-slate-500 dark:text-slate-400 mb-6 text-sm max-w-md">Drop Meesho batch files here. Supports multi-page single order batches and multi-account PDF merging.</p>
-                
-                <button type="button" class="bg-brand-600 text-white px-8 py-3.5 rounded-xl font-bold hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center gap-2 text-sm sm:text-base">
-                    <i class="fa-solid fa-folder-open"></i> Choose PDF Files
-                </button>
-                <span class="text-[11px] text-slate-400 dark:text-slate-500 mt-3"><i class="fa-solid fa-lock mr-1"></i> 100% Client-Side. No customer addresses uploaded to servers.</span>
-            </div>
-
-            <!-- Loading State -->
-            <div id="loading" class="hidden absolute inset-0 bg-white/95 dark:bg-dark-card/95 z-20 flex flex-col items-center justify-center p-6 text-center">
-                <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-5xl mb-4"></i>
-                <p class="text-slate-800 dark:text-slate-200 font-bold text-lg" id="loadingText">Scanning Meesho PDF Markers...</p>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Extracting barcodes, SKUs, and Tax Invoice cut lines</p>
-            </div>
-
-            <!-- Phase 2: Editor & Settings Area -->
-            <div id="editorArea" class="hidden p-6 sm:p-8 space-y-6">
-                
-                <div class="flex flex-col sm:flex-row justify-between items-center border-b border-slate-100 dark:border-slate-700 pb-4 gap-4">
-                    <div>
-                      <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 flex items-center gap-2">
-                          <i class="fa-solid fa-sliders text-brand-500"></i> Meesho Dispatch &amp; Label Configuration
-                      </h3>
-                      <p class="text-xs text-slate-500 dark:text-slate-400" id="fileStatsSummary">Loaded 0 orders across 0 files</p>
-                    </div>
-                    <button onclick="document.getElementById('fileInput').click()" class="text-xs font-semibold text-brand-600 hover:text-brand-700 dark:text-brand-400 border border-brand-200 dark:border-slate-600 px-3.5 py-2 rounded-lg hover:bg-brand-50 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-plus"></i> Add More PDFs
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                  
-                  <!-- Settings Column (7 cols) -->
-                  <div class="lg:col-span-7 space-y-5">
-                    
-                    <!-- Print Layout -->
-                    <div>
-                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">1. Target Print Layout</label>
-                      <div class="grid grid-cols-3 gap-2.5">
-                        <label class="relative flex flex-col p-3 border-2 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 border-brand-500 bg-brand-50/50 dark:bg-brand-900/20 text-center transition" id="opt-thermal">
-                          <input type="radio" name="layoutMode" value="thermal" checked class="hidden" onchange="updateLayoutStyles()" />
-                          <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-white">Thermal 4×6"</span>
-                          <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">100×150mm Roll</span>
-                        </label>
-                        <label class="relative flex flex-col p-3 border-2 border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 text-center transition" id="opt-a4-4in1">
-                          <input type="radio" name="layoutMode" value="a4-4in1" class="hidden" onchange="updateLayoutStyles()" />
-                          <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-white">A4 4-in-1</span>
-                          <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">4 Labels/Sheet</span>
-                        </label>
-                        <label class="relative flex flex-col p-3 border-2 border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800/50 text-center transition" id="opt-a4-2in1">
-                          <input type="radio" name="layoutMode" value="a4-2in1" class="hidden" onchange="updateLayoutStyles()" />
-                          <span class="font-bold text-xs sm:text-sm text-slate-800 dark:text-white">A4 2-in-1</span>
-                          <span class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">2 Labels/Sheet</span>
-                        </label>
-                      </div>
-                    </div>
-
-                    <!-- Sorting Mode -->
-                    <div>
-                      <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">2. Batch Sorting Strategy</label>
-                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <label class="flex items-center p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                          <input type="radio" name="sortMode" value="sku" checked class="text-brand-600 focus:ring-brand-500 mr-2" />
-                          Sort by SKU
-                        </label>
-                        <label class="flex items-center p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                          <input type="radio" name="sortMode" value="courier" class="text-brand-600 focus:ring-brand-500 mr-2" />
-                          Sort by Courier (Valmo)
-                        </label>
-                        <label class="flex items-center p-2.5 border border-slate-200 dark:border-slate-700 rounded-xl cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50">
-                          <input type="radio" name="sortMode" value="none" class="text-brand-600 focus:ring-brand-500 mr-2" />
-                          Preserve Order
-                        </label>
-                      </div>
-                    </div>
-
-                    <!-- Invoices & Multi-Qty Toggles -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                      <label class="flex items-start gap-2.5 cursor-pointer bg-slate-50 dark:bg-slate-800/40 p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:border-slate-200 dark:hover:border-slate-600 transition">
-                        <input type="checkbox" id="keepInvoiceCheck" checked class="mt-0.5 rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                        <div>
-                          <span class="font-bold text-xs text-slate-800 dark:text-white block">Extract Customer Invoices</span>
-                          <span class="text-[11px] text-slate-500 dark:text-slate-400">Creates separate invoice PDF for GST records</span>
-                        </div>
-                      </label>
-
-                      <label class="flex items-start gap-2.5 cursor-pointer bg-slate-50 dark:bg-slate-800/40 p-3 rounded-xl border border-slate-100 dark:border-slate-700 hover:border-slate-200 dark:hover:border-slate-600 transition">
-                        <input type="checkbox" id="multiQtyHighlight" checked class="mt-0.5 rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                        <div>
-                          <span class="font-bold text-xs text-slate-800 dark:text-white block">Multi-Qty Warning Badge</span>
-                          <span class="text-[11px] text-slate-500 dark:text-slate-400">Stamps prominent red alert on 2+ item orders</span>
-                        </div>
-                      </label>
-                    </div>
-
-                    <!-- Custom Text Overlay -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                      <div>
-                        <label for="customText" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Custom Text Stamp (English only)</label>
-                        <input type="text" id="customText" placeholder="e.g. Handle With Care / Packed on CCTV" class="w-full text-xs p-2.5 border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:outline-none" />
-                      </div>
-                      <div class="flex items-end">
-                        <label class="flex items-center gap-2 cursor-pointer pb-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-                          <input type="checkbox" id="addTimestamp" checked class="rounded text-brand-600 focus:ring-brand-500 w-4 h-4" />
-                          Stamp Dispatch Timestamp
-                        </label>
-                      </div>
-                    </div>
-
-                  </div>
-
-                  <!-- Live Canvas & Split Boundary Column (5 cols) -->
-                  <div class="lg:col-span-5 space-y-3 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-2xl border border-slate-100 dark:border-slate-700">
-                    <div class="flex items-center justify-between">
-                      <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Interactive Split Preview</span>
-                      <span class="text-[10px] font-bold bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 px-2 py-0.5 rounded">Auto-Detected Boundary</span>
-                    </div>
-
-                    <!-- Canvas -->
-                    <div class="relative w-full aspect-[1/1.414] bg-white dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700 flex items-center justify-center shadow-inner">
-                      <canvas id="previewCanvas" class="max-w-full max-h-full object-contain"></canvas>
-                      <div id="cropOverlay" class="absolute top-0 left-0 right-0 bg-brand-500/15 border-b-2 border-dashed border-red-500 pointer-events-none transition-all duration-75" style="height: 52%;">
-                        <span class="absolute bottom-1 right-2 text-[9px] font-bold text-red-600 bg-white/95 dark:bg-slate-900/95 px-1.5 py-0.5 rounded shadow-sm border border-red-200 dark:border-red-800">Meesho Cut Line</span>
-                      </div>
-                    </div>
-
-                    <!-- Split Line Slider -->
-                    <div>
-                      <div class="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
-                        <span>Adjust Cut Boundary Height</span>
-                        <span id="splitPercentLabel" class="text-brand-600 dark:text-brand-400 font-bold">52%</span>
-                      </div>
-                      <input type="range" id="splitSlider" min="35" max="75" value="52" class="w-full accent-brand-600 cursor-pointer" oninput="handleSliderChange(this.value)" />
-                    </div>
-                  </div>
-
-                </div>
-
-                <!-- Action Footer -->
-                <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl border border-slate-100 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4">
-                    <div class="text-xs text-slate-500 dark:text-slate-400 text-center sm:text-left">
-                        <i class="fa-solid fa-shield-halved mr-1 text-green-500"></i> Zero server uploads. Client-side WebAssembly execution.
-                    </div>
-                    <button onclick="processMeeshoPDFs()" id="processBtn" class="w-full sm:w-auto bg-brand-600 text-white px-8 py-4 rounded-xl font-bold text-base hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2">
-                        Crop &amp; Prepare Labels <i class="fa-solid fa-arrow-right"></i>
-                    </button>
-                </div>
-
-            </div>
-
-            <!-- Phase 3: Result & Download Area -->
-            <div id="resultArea" class="hidden absolute inset-0 bg-white dark:bg-dark-card z-30 flex flex-col items-center justify-center p-6 text-center animate-fade-in overflow-y-auto">
-                <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mb-5 animate-bounce-slow">
-                    <i class="fa-solid fa-check text-green-600 dark:text-green-400 text-4xl"></i>
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 dark:text-white mb-1">Batch Ready for Dispatch!</h3>
-                <p class="text-slate-500 dark:text-slate-400 mb-6 max-w-md text-xs sm:text-sm">
-                  Your Meesho labels have been cropped, organized, and optimized for high-speed barcode scanning.
-                </p>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 w-full max-w-xl mb-6">
-                  <a id="dlLabelsBtn" class="bg-brand-600 text-white px-5 py-3.5 rounded-xl font-bold text-xs sm:text-sm hover:bg-brand-700 shadow-lg shadow-brand-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
-                      <i class="fa-solid fa-download"></i> Cropped Labels PDF
-                  </a>
-                  <a id="dlInvoicesBtn" class="bg-slate-800 dark:bg-slate-700 text-white px-5 py-3.5 rounded-xl font-bold text-xs sm:text-sm hover:bg-slate-900 transition flex items-center justify-center gap-2 cursor-pointer">
-                      <i class="fa-solid fa-file-invoice"></i> Invoices PDF
-                  </a>
-                  <a id="dlPicklistBtn" class="bg-amber-600 text-white px-5 py-3.5 rounded-xl font-bold text-xs sm:text-sm hover:bg-amber-700 transition flex items-center justify-center gap-2 cursor-pointer">
-                      <i class="fa-solid fa-list-check"></i> SKU Picklist
-                  </a>
-                </div>
-                
-                <button type="button" onclick="resetTool()" class="text-slate-500 hover:text-brand-600 dark:text-slate-400 font-medium text-xs">
-                    <i class="fa-solid fa-rotate-right mr-1"></i> Process Another Batch
-                </button>
-            </div>
-
+        <div id="loading" class="hidden py-14 text-center">
+          <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-4xl mb-3" aria-hidden="true"></i>
+          <p id="loadingText" class="text-slate-800 dark:text-slate-200 font-bold text-base">Scanning Meesho PDF markers...</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Detecting barcodes, SKUs, couriers, and Tax Invoice cut lines</p>
         </div>
 
-        <!-- Section: Key Features Grid -->
-        <section class="mb-20">
-            <div class="text-center mb-12">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display">Why Meesho Suppliers Rely on Our Label Cropper</h2>
-                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-2xl mx-auto mt-2">
-                    Engineered to speed up packing, reduce warehouse errors, and eliminate courier pickup barcode rejections.
-                </p>
+        <div id="editorArea" class="hidden space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-700">
+            <div>
+              <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-brand-600" aria-hidden="true"></i> Dispatch &amp; Label Configuration
+              </h2>
+              <p id="fileStatsSummary" class="text-xs text-slate-500 dark:text-slate-400">Loaded 0 orders across 0 files</p>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 dark:hover:border-brand-500 transition">
-                    <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/30 text-brand-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-print"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">Direct 4×6" Thermal Roll Output</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Converts standard A4 Meesho PDFs into exact 100×150 mm (4×6 inch) thermal labels. Eliminates manual cutting and prevents unreadable shrunken barcodes.
-                    </p>
+            <button type="button" id="addMoreBtn" class="px-3.5 py-2 rounded-lg border border-brand-200 dark:border-slate-600 text-brand-600 dark:text-brand-400 hover:bg-brand-50 dark:hover:bg-slate-800 font-semibold text-xs transition">
+              <i class="fa-solid fa-plus mr-1" aria-hidden="true"></i> Add More PDFs
+            </button>
+          </div>
+
+          <div class="editor-grid">
+            <div class="space-y-5">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">1. Target Print Layout</p>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <label id="opt-thermal" class="layout-opt is-selected">
+                    <input type="radio" name="layoutMode" value="thermal" checked class="hidden" />
+                    <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">Thermal 4&times;6"</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">100&times;150mm Roll</span>
+                  </label>
+                  <label id="opt-a4-4in1" class="layout-opt">
+                    <input type="radio" name="layoutMode" value="a4-4in1" class="hidden" />
+                    <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">A4 4-in-1</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">4 Labels/Sheet</span>
+                  </label>
+                  <label id="opt-a4-2in1" class="layout-opt">
+                    <input type="radio" name="layoutMode" value="a4-2in1" class="hidden" />
+                    <span class="font-bold text-xs sm:text-sm text-slate-900 dark:text-white">A4 2-in-1</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">2 Labels/Sheet</span>
+                  </label>
                 </div>
-
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 dark:hover:border-brand-500 transition">
-                    <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/30 text-purple-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-boxes-packing"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">Smart SKU Grouping</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Extracts product SKU codes from order markers and sorts printed labels sequentially. Pick 50 orders of the same item in one warehouse trip without walking back and forth.
-                    </p>
-                </div>
-
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 dark:hover:border-brand-500 transition">
-                    <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-file-invoice-dollar"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">Automated Tax Invoice Splitter</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Extracts the bottom invoice half of Meesho pages into an independent PDF. Print customer invoices on plain A4 paper for GST records while thermal printing only the label.
-                    </p>
-                </div>
-
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 dark:hover:border-brand-500 transition">
-                    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/30 text-amber-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-truck-ramp-box"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">Valmo &amp; 3PL Courier Grouping</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Intelligently detects whether shipments are routed via Valmo, Delhivery, Shadowfax, or Xpressbees and groups them together for error-free courier pickup handovers.
-                    </p>
-                </div>
-
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 dark:hover:border-brand-500 transition">
-                    <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-900/30 text-red-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-triangle-exclamation"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">Multi-Quantity Warning Alerts</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Never ship 1 item when the customer ordered 2. When enabled, a bold red "QTY: X (MULTI)" alert badge is stamped on the label header to alert packaging staff.
-                    </p>
-                </div>
-
-                <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-brand-500 dark:hover:border-brand-500 transition">
-                    <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 text-indigo-600 flex items-center justify-center text-xl mb-4">
-                        <i class="fa-solid fa-user-shield"></i>
-                    </div>
-                    <h3 class="font-bold text-base text-slate-900 dark:text-white mb-2">100% In-Browser Security</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Unlike cloud conversion tools, your customer phone numbers, delivery addresses, and GST billing amounts are never uploaded over the internet. Everything processes in your local browser memory.
-                    </p>
-                </div>
-
-            </div>
-        </section>
-
-        <!-- Section: Layout Comparison Matrix -->
-        <section class="mb-20 bg-white dark:bg-dark-card rounded-3xl p-6 sm:p-8 border border-slate-200 dark:border-dark-border shadow-sm">
-            <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-4 font-display">
-                Meesho Shipping Label Printing Formats: Thermal vs. A4 Sheet
-            </h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
-                Choose the optimal printing mode based on your packaging station hardware and daily dispatch volume.
-            </p>
-
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-xs sm:text-sm border-collapse">
-                    <thead>
-                        <tr class="border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-200">
-                            <th class="p-3.5 font-bold">Layout Mode</th>
-                            <th class="p-3.5 font-bold">Target Printer</th>
-                            <th class="p-3.5 font-bold">Paper Cost / Order</th>
-                            <th class="p-3.5 font-bold">Packing Speed</th>
-                            <th class="p-3.5 font-bold">Barcode Scanning Quality</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
-                        <tr>
-                            <td class="p-3.5 font-semibold text-brand-600 dark:text-brand-400">Thermal 4×6" (100×150 mm)</td>
-                            <td class="p-3.5">TSC, Zebra, TVS, Xprinter, Rollo</td>
-                            <td class="p-3.5 text-green-600 font-semibold">₹0.35 - ₹0.50 (Zero Ink)</td>
-                            <td class="p-3.5 font-semibold">⚡ Very Fast (Peel &amp; Stick)</td>
-                            <td class="p-3.5">⭐⭐⭐⭐⭐ 100% Crisp Vector</td>
-                        </tr>
-                        <tr>
-                            <td class="p-3.5 font-semibold text-slate-800 dark:text-slate-200">A4 4-in-1 Grid (with Cut Guides)</td>
-                            <td class="p-3.5">LaserJet / Inkjet (HP, Canon, Epson)</td>
-                            <td class="p-3.5 text-blue-600 font-semibold">₹0.25 (75% Paper Saved)</td>
-                            <td class="p-3.5">Moderate (Scissors/Pouch)</td>
-                            <td class="p-3.5">⭐⭐⭐⭐ High Quality</td>
-                        </tr>
-                        <tr>
-                            <td class="p-3.5 font-semibold text-slate-800 dark:text-slate-200">A4 2-in-1 Half Sheet</td>
-                            <td class="p-3.5">LaserJet / Inkjet Printers</td>
-                            <td class="p-3.5 text-amber-600 font-semibold">₹0.50 (50% Paper Saved)</td>
-                            <td class="p-3.5">Moderate (Fold / Tape)</td>
-                            <td class="p-3.5">⭐⭐⭐⭐ High Quality</td>
-                        </tr>
-                        <tr class="bg-red-50/40 dark:bg-red-950/20">
-                            <td class="p-3.5 font-semibold text-red-600">Raw Uncropped A4 PDF</td>
-                            <td class="p-3.5">Any Printer</td>
-                            <td class="p-3.5 text-red-600 font-semibold">₹1.50+ (High Waste)</td>
-                            <td class="p-3.5">Slow (Manual Cutting)</td>
-                            <td class="p-3.5 text-red-600">❌ High Courier Rejection Risk</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
-
-        <!-- Section: Step-by-Step How To Guide -->
-        <section class="mb-20">
-            <h2 class="text-2xl sm:text-3xl font-bold text-center text-slate-900 dark:text-white mb-10 font-display">
-                How to Crop &amp; Print Meesho Shipping Labels in 4 Steps
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative">
-                    <div class="w-10 h-10 bg-brand-100 dark:bg-brand-900/40 text-brand-600 rounded-full flex items-center justify-center font-bold text-base mb-3">1</div>
-                    <h3 class="font-bold text-sm text-slate-800 dark:text-white mb-1.5">Download Batch PDF</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Log into Meesho Supplier Panel &gt; Orders &gt; Ready for Dispatch &gt; Download Label.</p>
-                </div>
-                <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative">
-                    <div class="w-10 h-10 bg-brand-100 dark:bg-brand-900/40 text-brand-600 rounded-full flex items-center justify-center font-bold text-base mb-3">2</div>
-                    <h3 class="font-bold text-sm text-slate-800 dark:text-white mb-1.5">Upload to Cropper</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Drop single or multiple PDFs. Multi-account batches are automatically merged.</p>
-                </div>
-                <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative">
-                    <div class="w-10 h-10 bg-brand-100 dark:bg-brand-900/40 text-brand-600 rounded-full flex items-center justify-center font-bold text-base mb-3">3</div>
-                    <h3 class="font-bold text-sm text-slate-800 dark:text-white mb-1.5">Select Layout &amp; Sort</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Select Thermal 4x6" or A4 Grid. Group orders by SKU or Courier (Valmo) for fast picking.</p>
-                </div>
-                <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative">
-                    <div class="w-10 h-10 bg-brand-100 dark:bg-brand-900/40 text-brand-600 rounded-full flex items-center justify-center font-bold text-base mb-3">4</div>
-                    <h3 class="font-bold text-sm text-slate-800 dark:text-white mb-1.5">Print at 100% Scale</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Print the cropped PDF on your thermal printer with Actual Size (100%) selected.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Section: Thermal Printer Configuration Guide -->
-        <section class="mb-20 bg-slate-900 text-white rounded-3xl p-8 shadow-xl">
-            <div class="max-w-3xl">
-                <span class="text-xs font-bold text-brand-400 uppercase tracking-wider">Hardware Calibration Guide</span>
-                <h2 class="text-2xl sm:text-3xl font-bold mt-2 mb-4 font-display">
-                    Recommended Thermal Printer Settings for Meesho Suppliers
-                </h2>
-                <p class="text-slate-300 text-sm leading-relaxed mb-6">
-                    To prevent barcode scanning issues during Valmo, Delhivery, or Shadowfax pickups and ensure dark, sharp prints on 203 DPI &amp; 300 DPI thermal heads:
-                </p>
-                
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
-                        <strong class="text-brand-400 block text-sm mb-1"><i class="fa-solid fa-ruler-combined mr-1.5"></i> Paper / Media Stock Size</strong>
-                        <span>Set Page Size to <strong>4.00 × 6.00 inches</strong> (or 100 × 150 mm). Never leave stock set to Letter or A4 in printer preferences.</span>
-                    </div>
-                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
-                        <strong class="text-brand-400 block text-sm mb-1"><i class="fa-solid fa-expand mr-1.5"></i> Print Scaling / Size</strong>
-                        <span>Select <strong>Actual Size (100%)</strong>. Disable "Fit to Printable Area" or "Shrink Oversized Pages" to preserve barcode aspect ratios.</span>
-                    </div>
-                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
-                        <strong class="text-brand-400 block text-sm mb-1"><i class="fa-solid fa-circle-half-stroke mr-1.5"></i> Darkness / Density</strong>
-                        <span>Set darkness to <strong>12 - 14</strong> (on TSC TE244 / TVS LP 46 / Zebra ZD230) to produce bold black tracking barcodes without bleeding.</span>
-                    </div>
-                    <div class="bg-slate-800/80 p-4 rounded-xl border border-slate-700">
-                        <strong class="text-brand-400 block text-sm mb-1"><i class="fa-solid fa-gauge-high mr-1.5"></i> Print Speed</strong>
-                        <span>Set print speed to <strong>3 or 4 inches per second (ips)</strong> for the cleanest bar definition on 1D barcodes and QR codes.</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQs Section -->
-        <section class="mb-20">
-            <div class="text-center mb-10">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display">
-                    Frequently Asked Questions (FAQs)
-                </h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
-                    Common questions answered about Meesho label cropping, invoice separation, SKU sorting, and thermal roll printing.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>How do I crop Meesho shipping labels for a 4x6 thermal printer?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        Upload your Meesho order PDF to The PDF Mechanic, select the 'Thermal 4x6' option, choose SKU sorting, and click 'Crop & Prepare Labels'. The tool extracts the label section at 100x150 mm resolution for instant printing.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>Why does my Meesho label print tiny or cut off?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        Meesho exports labels on full A4 sheets alongside the tax invoice. When printing directly to a 4x6 thermal printer, the driver shrinks the entire A4 sheet into a tiny box. Cropping the label to true 4x6 size solves this instantly.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>Does this tool support Valmo, Delhivery, Shadowfax, and Xpressbees?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        Yes. Our tool reads the PDF text stream to detect logistics partners (Valmo, Delhivery, Shadowfax, Xpressbees) and groups orders accordingly for smooth courier pickup handovers.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>How does SKU sorting speed up warehouse packing?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        It organizes matching products sequentially in the print batch. Packaging staff can pick 50 units of the same item from inventory shelves in one trip, pack all 50 identical parcels, and eliminate wrong-item dispatch errors.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>Is my customer data and GST billing information safe?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        Yes, 100%. The PDF Mechanic processes all PDF rendering, boundary detection, and cropping locally inside your browser memory using client-side JavaScript. No customer addresses or financial data are ever transmitted to any server.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>Can I print Meesho shipping labels on regular A4 printers?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        Yes. Select the "A4 4-in-1" option to fit four cropped shipping labels onto a single A4 sheet with dashed cut lines, saving 75% on paper and sticker sheet costs.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>What is the Multi-Qty Warning Badge?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        When a customer orders 2 or more quantities of an item, packing teams frequently make the mistake of shipping only 1 unit. Our tool automatically stamps a prominent red "QTY: X (MULTI)" alert badge on the label top right to prevent under-shipment claims.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>How does the SKU Dispatch Picklist help sellers?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        Along with cropped labels, the tool generates a one-page SKU Summary & Picklist PDF showing total units needed per SKU code and courier breakdown, allowing your warehouse team to pick inventory before packing.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                    <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                        <span>What's the difference between A4 4-in-1 and A4 2-in-1 layouts?</span>
-                        <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                    </summary>
-                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                        A4 4-in-1 fits four cropped labels on one sheet in a 2x2 grid for maximum paper savings. A4 2-in-1 stacks two labels per sheet, giving each label more room and making individual cutting slightly easier.
-                    </p>
-                </details>
-            </div>
-        </section>
-
-        <!-- Long-Form SEO Deep-Dive Article -->
-        <section class="border-t border-slate-200 dark:border-slate-800 pt-16 pb-8">
-            <article class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 text-sm leading-relaxed space-y-6">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display">
-                  Complete Guide to Meesho Shipping Label Processing, SKU Sorting &amp; Thermal Printing
-                </h2>
-                
-                <p>
-                  Meesho has become one of India’s largest social commerce and marketplace ecosystems, enabling hundreds of thousands of manufacturers, wholesalers, and direct-to-consumer suppliers to dispatch thousands of orders daily. However, managing high-volume order dispatch requires tight packaging workflows and reliable barcode scannability.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Why Raw Meesho A4 PDFs Cause Packing Delays and Pickup Rejections
-                </h3>
-                <p>
-                  When you download labels from the <strong>Meesho Supplier Panel</strong> (under Orders &gt; Ready for Dispatch), Meesho bundles the shipping label (containing the tracking number, barcode, logistics provider like Valmo, Delhivery, Shadowfax, or Xpressbees, and recipient address) on the upper half of an A4 page, and the customer Tax Invoice on the lower half.
-                </p>
-                <p>
-                  Attempting to print this uncropped A4 page directly onto 4×6 inch thermal roll printers causes the printer driver to scale down the full A4 canvas. This severely shrinks the barcode height and narrows the white quiet zones between bars. When delivery partners arrive for manifest pickup, their handheld barcode scanners fail to decode the tracking ID, causing delayed dispatch and penalties on seller scorecards.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  How The PDF Mechanic Meesho Cropper Optimizes Supplier Operations
-                </h3>
-                <p>
-                  <strong>The PDF Mechanic Meesho Label Tool</strong> solves every dispatch bottleneck with automated, browser-side precision:
-                </p>
-                <ol class="list-decimal pl-5 space-y-2">
-                  <li><strong>True 4×6" Direct Thermal Cropping:</strong> Automatically identifies the boundary between the courier shipping label and the invoice, outputting an ultra-sharp 100×150 mm vector PDF ready for thermal roll printers like TVS LP 46 Neo, TSC TE244, and Zebra ZD230.</li>
-                  <li><strong>Automated Customer Tax Invoice Extraction:</strong> Splits all customer invoices into a neat standalone PDF document so you can print them on standard laser paper for GST compliance.</li>
-                  <li><strong>Intelligent SKU Sorting &amp; Batch Picking:</strong> Reorganizes hundreds of mixed orders into sorted SKU clusters so your picking and packing staff can prepare identical items in batches.</li>
-                  <li><strong>Multi-Quantity Red Alert Stamping:</strong> Prevents missing-item customer returns by stamping a noticeable red badge on any order containing 2 or more units.</li>
-                  <li><strong>Carrier Grouping for Courier Manifests:</strong> Automatically groups orders by logistics partner (Valmo, Delhivery, Shadowfax, Xpressbees) to ensure separate handovers.</li>
-                </ol>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  100% In-Browser Privacy: Safe for Sensitive Customer Details
-                </h3>
-                <p>
-                  Security is paramount for Indian sellers. Third-party cloud converter services upload your entire order batch to remote servers, putting customer phone numbers, home addresses, order values, and GST details at risk. <strong>The PDF Mechanic</strong> processes everything 100% client-side inside your local browser memory using WebAssembly. Your business data remains completely private and secure.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  How Text-Marker Boundary Detection Actually Works
-                </h3>
-                <p>
-                  Every Meesho label PDF is, structurally, just positioned text and vector graphics on a page — there's no built-in concept of "this is the label" and "this is the invoice." This tool finds that boundary by scanning each page's text content for markers like "Tax Invoice," "Customer Invoice," and "Invoice No," then reading the vertical position of whichever marker it finds. That position becomes the cut line between the shipping label above it and the invoice below it. The detected line is shown live in the interactive preview as a shaded box with a dashed red edge, so it's checked visually before anything gets processed rather than trusted blindly.
-                </p>
-                <p>
-                  Because Meesho's exact label template can vary slightly between order types, printer versions, or seller categories, auto-detection sometimes lands a few percentage points off from the ideal cut point. That's exactly why the "Adjust Cut Boundary Height" slider exists as a manual override — drag it while watching the preview update in real time, and lock in the precise boundary for that batch before committing to cropping hundreds of pages at once.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  SKU Sorting and Courier Grouping: What They Actually Do to a Batch
-                </h3>
-                <p>
-                  A raw Meesho download lists orders in whatever sequence the Supplier Panel generated them — typically by order time, not by product or logistics partner. For a seller shipping a handful of orders a day, that's a non-issue. For a seller shipping dozens or hundreds, it means walking back and forth across a warehouse floor picking one item at a time in a scattered order.
-                </p>
-                <p>
-                  <strong>Sort by SKU</strong> re-orders every parsed page alphabetically by the SKU code detected in its text content, so every occurrence of the same product code ends up adjacent in the output PDF. That turns a scattered pick into a single-pass batch pick: pull every unit of one SKU off the shelf once, pack every order for it, move to the next SKU. <strong>Sort by Courier</strong> does the same thing but groups by logistics partner instead — every Delhivery order together, every Valmo order together, and so on — which matters when different couriers pick up at different times or need separate manifest paperwork signed off.
-                </p>
-                <p>
-                  Both sorting modes only reorder pages; nothing about the underlying label content changes. Original Meesho order sequence is always available by selecting "Preserve Order," which is useful when a seller's own warehouse system already expects orders in download sequence.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Choosing Between Thermal 4×6", A4 4-in-1, and A4 2-in-1
-                </h3>
-                <p>
-                  The right layout mode depends entirely on what hardware is sitting at the packing station. A dedicated thermal roll printer (TSC, Zebra, TVS, Xprinter, Rollo, and similar 4×6" direct-thermal machines) should always use <strong>Thermal 4×6"</strong> — this produces one label per output page at the printer's exact native paper size, with no ink cost and near-zero waste since each printed sticker peels straight onto a parcel.
-                </p>
-                <p>
-                  Sellers without a thermal printer, using a standard desktop laser or inkjet instead, get two A4 options. <strong>A4 4-in-1</strong> tiles four labels per sheet in a 2×2 grid with light dashed cut guides, maximizing how many labels come off a single page — the trade-off is a slightly smaller printed label that needs scissors or a paper cutter afterward. <strong>A4 2-in-1</strong> stacks two labels per sheet instead of four, giving each one noticeably more room and a single straight cut instead of four separate ones, at the cost of using twice as much paper per label compared to the 4-in-1 grid.
-                </p>
-                <p>
-                  There's no universally "correct" choice between the two A4 modes — a seller printing a handful of labels a day might prefer the simpler single-cut 2-in-1 layout, while a seller optimizing for sticker-sheet cost at higher volume will usually prefer 4-in-1. Both are available from the same Target Print Layout selector, so it costs nothing to try a small batch of each and see which fits the actual packing workflow better.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Common Reasons Meesho Labels Get Rejected at Courier Pickup
-                </h3>
-                <ul class="list-disc pl-5 space-y-2">
-                  <li><strong>Barcode printed too small.</strong> The single most common cause — a raw A4 page shrunk to fit a 4×6" printer compresses the barcode's bar widths below what handheld scanners can reliably resolve.</li>
-                  <li><strong>Wrong print scale.</strong> Even a correctly cropped label will scan poorly if the printer driver is set to "Fit to Page" or "Shrink Oversized Pages" instead of Actual Size / 100% — always double-check this setting before a large batch, since some printer drivers reset it after driver updates.</li>
-                  <li><strong>Low print darkness on thermal heads.</strong> Direct-thermal printing degrades gradually as the print head wears; a darkness setting that produced crisp barcodes a few months ago may need bumping up over time.</li>
-                  <li><strong>Smudged or partially peeled labels.</strong> Not a software issue, but worth mentioning — labels applied to curved or textured packaging surfaces can develop tiny creases across the barcode that a scanner reads as broken bars.</li>
-                </ul>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Handling Multi-Account and Multi-Day Batches
-                </h3>
-                <p>
-                  Many established Meesho sellers run more than one GSTIN-registered supplier account, either for category separation or simply as the business has scaled. Rather than cropping each account's PDF separately and juggling multiple output files, every uploaded PDF here gets pulled into a single shared processing queue — the "Add More PDFs" button appends additional files without discarding what's already loaded, and the whole batch is then sorted, cropped, and exported together as one unified set of output files, regardless of how many separate account exports it started from.
-                </p>
-                <p>
-                  This also works cleanly for sellers who batch a full day's orders into a single evening dispatch run: download each Ready-to-Ship export as it becomes available throughout the day, keep adding them to the same session, and process everything together once ready, rather than repeating the whole upload-crop-download cycle per batch.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  GST Invoices and Recordkeeping
-                </h3>
-                <p>
-                  The "Extract Customer Invoices" option matters beyond just keeping thermal rolls free of invoice ink — the extracted invoice PDF is a genuine, complete copy of every customer tax invoice from the batch, laid out for standard A4 printing or digital archival. For GST recordkeeping purposes, that means a seller can keep an organized, dated PDF trail of invoices separate from the shipping labels used for actual dispatch, without needing separate software or a manual invoice-splitting workflow.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Working From a Phone or Tablet
-                </h3>
-                <p>
-                  Because every part of this tool runs as ordinary JavaScript inside a browser tab rather than a native desktop application, it works the same way on a phone or tablet as it does on a laptop — a seller who downloads their Meesho PDF on a mobile device can open it directly in a mobile browser, crop and sort it there, and either print via a mobile-connected thermal printer or save the finished PDF to send along to whoever handles printing at the packing station. Nothing about the workflow requires desktop software specifically.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  What to Do If a Batch Doesn't Parse Cleanly
-                </h3>
-                <p>
-                  Occasionally a downloaded PDF won't be a standard Meesho label export — a scanned copy, a corrupted download, or a file exported from an unrelated source. When that happens, the tool now shows a clear on-page message explaining what went wrong rather than leaving the interface stuck on a loading spinner, and nothing already processed is lost; only the problem file needs re-checking or re-downloading from the Supplier Panel before trying again.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Courier-by-Courier Notes: Delhivery, Valmo, Shadowfax, and Xpressbees
-                </h3>
-                <p>
-                  Meesho routes shipments through several third-party and in-house logistics partners, and each tends to show up slightly differently inside the PDF's text stream. <strong>Delhivery</strong> and <strong>Xpressbees</strong> labels typically print the courier name plainly near the barcode block. <strong>Shadowfax</strong> labels often include their name alongside a hub code. <strong>Valmo</strong> — Meesho's own in-house logistics network — has become an increasingly common courier assignment for many sellers and is detected the same way as the third-party partners. Courier detection here works by scanning for these partner names directly in the page text, so as long as Meesho continues to print the courier name somewhere on the label (which it consistently does across current templates), grouping by courier keeps working without needing per-courier configuration from the seller.
-                </p>
-                <p>
-                  One practical note for sellers managing pickup logistics: different courier partners frequently have different pickup windows and separate manifest paperwork. Grouping the printed batch by courier before packing means each courier's parcels are already physically together and countable at handover time, which noticeably reduces the back-and-forth of searching through a mixed pile when a pickup executive arrives.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Reducing RTO Through Better Label Quality
-                </h3>
-                <p>
-                  Return-to-Origin — a shipment that gets sent back rather than delivered — has several root causes, and a meaningful share of them trace back to label quality rather than the courier or the buyer. An address block that's legible but tiny, printed on a shrunk-down A4-to-4x6 conversion, is genuinely harder for a delivery rider to read accurately at the doorstep than the same address printed at full, correctly-scaled size. A barcode that a warehouse scanner accepts but that degrades slightly in transit can become unreadable by the time a last-mile rider tries to confirm the parcel. Cropping to true native label size, printing at correct scale, and keeping print darkness in the recommended range are all small, mechanical fixes — but they remove an entire category of delivery friction that has nothing to do with the product or the buyer and everything to do with how the label itself was produced.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Setting Up a Repeatable Daily Dispatch Routine
-                </h3>
-                <p>
-                  Sellers who dispatch daily tend to settle into a routine that looks something like: download the day's Ready-to-Ship batch from the Supplier Panel once order cutoff has passed, upload it here, confirm the auto-detected boundary looks correct against the live preview, choose SKU or courier sorting depending on how the packing station is organized that day, and export all three output files — cropped labels, invoices, and picklist — in one pass. Because none of this depends on account setup, saved preferences, or server-side processing, the same routine works identically whether it's run from a shop laptop, a shared warehouse PC, or a personal phone, and there's nothing to configure differently between one day's batch and the next.
-                </p>
-                <p>
-                  For sellers running multiple dispatch waves in a single day — a morning cutoff and an evening cutoff, for instance — the same process simply repeats: each wave's PDF is its own batch, processed independently, with no leftover state or account limits carried over from the previous run.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Why This Approach Beats Manual Cutting or Generic PDF Editors
-                </h3>
-                <p>
-                  Before a dedicated cropping tool, sellers handling this problem generally fell into one of two groups: physically trimming printed A4 sheets with scissors after printing (slow, imprecise, and wasteful of both paper and ink), or using a generic PDF editor's crop tool to manually draw a crop box on every single page by hand. The manual PDF-editor approach technically works, but scales terribly — cropping fifty pages one at a time, each requiring a precise manual box placement to avoid clipping the barcode, easily turns into the slowest part of an entire day's dispatch routine. Automated text-marker detection removes exactly that repetitive manual step, turning a batch of any size into the same few-click process regardless of whether it's five orders or five hundred.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Understanding the Multi-Quantity Badge and Why It Matters
-                </h3>
-                <p>
-                  Under-shipment — a customer ordering two or three units of an item but receiving only one — is a specific, recurring category of packing error that has nothing to do with product quality and everything to do with a packer glancing at a label and missing a small quantity indicator buried in the order text. It typically happens on busy days, when dozens of visually similar labels move through a packing station quickly and a "Qty: 2" printed in small text among other order details is easy to miss.
-                </p>
-                <p>
-                  The Multi-Quantity Warning Badge exists specifically to interrupt that failure mode. When enabled, any order whose parsed quantity is two or higher gets a bold red "QTY: X (MULTI)" badge stamped directly onto the visible label — not buried in fine print, but placed prominently enough that a packer glances at the label and immediately sees it needs more than one unit before sealing the parcel. It's a small addition, but for sellers who have dealt with customer complaints or returns specifically tied to under-shipped multi-quantity orders, it directly targets that one recurring cause.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Timestamp Stamping and Custom Text Notes
-                </h3>
-                <p>
-                  Two smaller customization options round out the label output. Enabling "Stamp Dispatch Timestamp" prints the exact date and time of processing in small text at the bottom of every cropped label — useful for sellers who want a built-in dispatch-time record without relying on separate logging, particularly when reconciling courier pickup times against when a batch was actually packed. The custom text field accepts any short note — "Handle With Care," "Packed on CCTV," a batch reference code — and stamps it identically across every label in that run. Because the underlying PDF text renderer only reliably supports standard Latin/English characters, this field is intended for English text; non-Latin input is automatically filtered out during processing rather than risking a failed export partway through a large batch.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Paper and Cost Considerations Across Layout Modes
-                </h3>
-                <p>
-                  For sellers weighing thermal rolls against A4 sticker sheets purely on cost, the trade-offs are fairly intuitive once laid out. Thermal roll stock costs a small amount per label but requires owning a thermal printer upfront; there's no ink or toner cost since direct-thermal printing uses heat rather than ink. A4 sticker sheets need a conventional laser or inkjet printer most small businesses already own, but each sheet costs more per label than thermal roll stock, and toner or ink adds an ongoing consumable cost on top of the sheet itself. Between the two A4 modes, 4-in-1 stretches a sticker sheet further by fitting four labels instead of two, which matters more as order volume climbs — a seller doing five orders a day probably won't notice the difference, but a seller doing two hundred certainly will.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Frequently Overlooked Printer Driver Settings
-                </h3>
-                <p>
-                  Beyond paper size, scale, darkness, and speed already covered above, a few printer driver settings quietly cause scanning problems even on a correctly cropped label. <strong>Print orientation</strong> should always be Portrait for both thermal and A4 output — some drivers default to Landscape after a Windows update and silently rotate every label. <strong>Color mode</strong> should be forced to monochrome/grayscale on thermal printers specifically; some drivers apply unnecessary color-processing overhead that slows print speed without any visual benefit on a black-and-white thermal head. <strong>Margins</strong> should be set to zero or "None" wherever the driver allows it — a printer that insists on a small default margin can clip the very edge of a label that was cropped to exactly fill the page.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Who This Tool Is Built For
-                </h3>
-                <p>
-                  While built specifically around Meesho's label format, the underlying audience is broad: individual sellers just starting out and printing a handful of orders a day from a home setup, small teams running a dedicated packing station with a thermal printer, and larger suppliers managing multiple GSTIN accounts and dispatching hundreds of orders daily across several courier partners. The tool scales the same way in every case, because nothing about how it works depends on order volume — a five-order batch and a five-hundred-order batch go through the identical upload, detect, sort, and export sequence, just with more pages processed in the same run.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  A Note on Data Privacy for Growing Sellers
-                </h3>
-                <p>
-                  As a Meesho business grows, the order data flowing through daily dispatch — customer names, phone numbers, home addresses, order values — becomes a genuinely sensitive dataset worth protecting deliberately, not just as an afterthought. Server-based conversion tools, however convenient, mean that dataset leaves the seller's own device and passes through infrastructure outside their control, even if only briefly and even if the provider has good intentions. Processing everything locally in the browser sidesteps that question entirely: there's no server involved in cropping, sorting, or generating the picklist, so there's nothing to trust beyond the browser itself, which is already trusted to safely display the Meesho Supplier Panel in the first place.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Getting Started
-                </h3>
-                <p>
-                  Nothing about using this tool requires an account, a subscription, or any setup beyond a modern web browser. Download the day's batch from the Meesho Supplier Panel, drop it into the upload zone above, confirm the detected boundary looks right, choose a layout and sorting mode that matches the packing station, and export. The same page handles the next batch, and the one after that, with no state carried over and no limit on how many times it can be used.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Comparing Thermal, A4 4-in-1, and A4 2-in-1 Side by Side
-                </h3>
-                <p>
-                  The comparison table above the FAQ section on this page lays out packing speed, per-order paper cost, and barcode scanning quality across all three supported layouts alongside what happens with a raw, uncropped A4 PDF. The pattern worth internalizing from it is simple: any of the three cropped modes dramatically outperforms printing the raw file directly, both on cost and on scan reliability, and the choice between the three cropped modes comes down to hardware and volume rather than any one being objectively "better." A seller with a thermal printer already sitting on the packing bench should default to Thermal 4×6" every time; a seller without one should pick whichever A4 mode better matches their cutting tolerance and monthly sticker-sheet budget.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Order Volume and Processing Time
-                </h3>
-                <p>
-                  Because every parsing and cropping operation happens directly in the browser rather than being queued on a remote server, processing time scales with the device doing the work rather than with server load or an internet connection's speed. A batch of a few dozen orders typically completes in well under a minute on an ordinary laptop or mid-range phone. Larger batches — several hundred pages across multiple merged PDFs — take proportionally longer since more pages need their text content read and more label graphics need to be embedded into the output document, but there's no external queue to wait behind and no upload step eating into that time before processing can even begin.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Keeping Barcodes Scan-Ready Through the Whole Chain
-                </h3>
-                <p>
-                  A barcode that scans perfectly at the packing station but fails at courier pickup or last-mile delivery has usually degraded somewhere between those two points, not at the point of printing. Two practical habits help close that gap. First, store printed thermal rolls away from direct sunlight and heat — direct-thermal paper is heat-sensitive by nature, and prolonged heat exposure (a hot delivery van, a sunny warehouse shelf) can fade the print over hours or days even without anyone touching the label. Second, apply labels to a flat section of packaging wherever possible; a barcode stretched across a rounded edge or a crease in soft packaging distorts the bar widths just enough to occasionally defeat a scanner, even though the print itself was perfectly sharp coming out of the printer.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  How This Fits Into a Broader PDF Toolkit
-                </h3>
-                <p>
-                  Meesho label cropping is one specific, narrow task, but it's rarely the only PDF-related work a growing e-commerce business runs into. The same underlying browser-based, no-upload approach used here extends to a full toolkit covering merging multiple PDFs into one, compressing oversized files before sharing them, converting between PDF and Word or Excel for reporting, and more — all built around the same core principle of processing entirely on-device rather than through a server. For a seller who finds this cropper useful, the rest of that toolkit is built the same way and solves adjacent problems the same privacy-first way.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Frequently Missed Detail: Checking the Preview Before a Large Batch
-                </h3>
-                <p>
-                  It's worth calling out explicitly: the interactive preview and boundary slider exist specifically so a seller can verify the detected cut line against the very first page of a batch before committing to processing the whole thing. For a familiar, unchanged Meesho template, auto-detection is reliably accurate and this check takes a few seconds. But since Meesho does periodically adjust label layouts, a quick glance at the preview before processing a large batch — especially the first batch after Meesho pushes a template update — costs almost nothing and avoids reprocessing a few hundred pages because the boundary landed a few percent off on the first attempt.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Summary
-                </h3>
-                <p>
-                  Meesho's default label export bundles a shipping label and a tax invoice onto one A4 page, which works fine for reading on screen but causes real problems the moment it's sent to a thermal printer unmodified — shrunken barcodes, wasted thermal roll paper, and courier pickup rejections. This tool solves that specific problem end-to-end: automatic boundary detection with a manual override, three layout modes to match whatever printer is on hand, SKU and courier sorting to speed up physical packing, a separate invoice export for GST records, a multi-quantity warning badge to reduce under-shipment errors, and a one-page picklist summarizing the whole batch — all running locally in the browser with nothing uploaded anywhere.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Interpreting the Dispatch Picklist Summary
-                </h3>
-                <p>
-                  The generated picklist PDF condenses an entire batch into a single reference page: total order count, total item count across all quantities, and a per-SKU breakdown showing how many orders and how many total units of each product code are in the run, alongside which courier each SKU's orders are routed through. For a warehouse team, this page effectively becomes a shopping list — walk the shelves once, pull the listed quantity of each SKU, and match that pulled inventory against the sorted, cropped labels rather than discovering mid-pack that a product has run short. For a seller reconciling a day's dispatch afterward, the same page doubles as a quick record of exactly what shipped, without needing to reopen the Supplier Panel or count printed labels by hand.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Environmental and Cost Impact of Cropped vs. Uncropped Printing
-                </h3>
-                <p>
-                  Beyond the barcode-scanning argument, there's a straightforward material-waste case for cropping before printing. A full A4 sheet printed on a thermal roll and then trimmed down afterward wastes the paper and the ink or thermal-print cycle spent on the discarded invoice half — multiplied across hundreds of daily orders, that adds up to a meaningful amount of wasted consumable cost over a month. Cropping before printing means every printed square inch of thermal roll or sticker sheet corresponds to something that's actually used, which is both the cheaper outcome and the lower-waste one, without requiring any change to packaging materials or courier processes.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  When Manual Verification Still Makes Sense
-                </h3>
-                <p>
-                  Automation handles the repetitive, mechanical parts of this workflow well — boundary detection, SKU parsing, courier grouping — but a brief manual glance at the finished output before a very large print run is still worthwhile, the same way it's worth proofreading an important email before sending it. Spot-checking a handful of labels from different points in a large batch (not just the first page) catches the rare edge case where a specific order's PDF page has unusual formatting that the automated parser handles less gracefully than the majority of a batch. This costs a minute at most and is cheap insurance against a printing error discovered only after a hundred labels are already printed.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Browser Compatibility and Requirements
-                </h3>
-                <p>
-                  This tool runs on any reasonably current desktop or mobile browser — Chrome, Edge, Firefox, and Safari all support the underlying web technologies it depends on for reading and generating PDFs client-side. There's no browser extension to install and no plugin to enable; a standard PDF upload input and a JavaScript-capable page are all that's required. Older browsers that don't support modern JavaScript features may not run it correctly, but this covers a vanishingly small share of devices in active use today, including budget Android phones on recent OS versions.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Final Thoughts for Meesho Sellers
-                </h3>
-                <p>
-                  Dispatch is one of the few parts of running a Meesho business that happens every single day without exception, which makes even small inefficiencies in that workflow compound quickly over weeks and months. A label cropper built specifically around Meesho's export format, with sorting and grouping designed around how packing stations actually operate, turns a repetitive daily chore into a five-minute task regardless of order volume — and because it runs entirely in the browser, it costs nothing, requires no signup, and keeps every customer's order details exactly where they belong: on the seller's own device.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  Scaling Up as Order Volume Grows
-                </h3>
-                <p>
-                  A seller shipping five orders a day and a seller shipping five hundred orders a day are using the exact same tool in the exact same way — the only real difference is batch size. As volume grows, the parts of this workflow that matter most shift slightly: SKU sorting becomes more valuable as more products are moving through the warehouse simultaneously, courier grouping matters more as multiple pickup windows need separate manifests, and the picklist summary becomes genuinely essential rather than a nice-to-have once a single glance at a pile of labels can no longer substitute for an actual inventory count. None of that requires switching tools or workflows as a business scales — the same page simply keeps handling larger batches the same way it handled the first, small one, whether that's a solo seller's first week on the platform or an established supplier managing multiple accounts and thousands of monthly orders.
-                </p>
-                <h3 class="text-xl font-bold text-slate-800 dark:text-slate-100">
-                  A Quick Reference Before Your First Batch
-                </h3>
-                <p>
-                  For a first-time run, the fastest path to a clean result looks like this: download today's Ready-to-Ship batch from the Supplier Panel, drop the file into the upload zone, wait for the automatic preview and boundary detection to finish, glance at the shaded box against the actual label content to confirm it looks right, pick Thermal 4×6" if a thermal printer is available or one of the two A4 modes otherwise, choose SKU sorting if warehouse picking is the priority or courier sorting if manifest handover is, and click through to export. The first run through this sequence takes a couple of minutes including reading the interface; every run after that takes as long as it takes the browser to process the batch, typically well under a minute for a normal day's order volume, leaving more of the day for everything else that running a growing Meesho business actually requires.
-                </p>
-                <p>
-                  Meesho label cropping is a small, narrow task in the scope of running an e-commerce business, but it's one that touches every single order dispatched — which is exactly why getting it right, and getting it fast, matters more than its size would suggest.
-                </p>
-            </article>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-      <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-          <div class="col-span-1 sm:col-span-2 md:col-span-1">
-              <div class="flex items-center gap-2 mb-4 text-white">
-                  <i class="fa-solid fa-wrench text-brand-600 text-xl"></i>
-                  <span class="font-bold text-xl font-display">The PDF Mechanic</span>
               </div>
-              <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                  Built for speed, security, and seller productivity. The world's fastest client-side PDF workspace for e-commerce merchants.
-              </p>
+
+              <div>
+                <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">2. Batch Sorting Strategy</p>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-semibold">
+                    <input type="radio" name="sortMode" value="sku" checked /> Sort by SKU
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-semibold">
+                    <input type="radio" name="sortMode" value="courier" /> Sort by Courier
+                  </label>
+                  <label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer text-xs font-semibold">
+                    <input type="radio" name="sortMode" value="none" /> Preserve Order
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 cursor-pointer">
+                  <input type="checkbox" id="keepInvoiceCheck" checked class="mt-0.5" />
+                  <div>
+                    <span class="font-bold text-xs text-slate-900 dark:text-white block">Extract Customer Invoices</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Separate standalone PDF for GST records</span>
+                  </div>
+                </label>
+                <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 cursor-pointer">
+                  <input type="checkbox" id="multiQtyHighlight" checked class="mt-0.5" />
+                  <div>
+                    <span class="font-bold text-xs text-slate-900 dark:text-white block">Multi-Qty Warning Badge</span>
+                    <span class="text-[11px] text-slate-500 dark:text-slate-400">Red alert badge on 2+ unit orders (all layouts)</span>
+                  </div>
+                </label>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="customText" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">Custom Text Stamp (English)</label>
+                  <input type="text" id="customText" placeholder="e.g. Packed on CCTV / Handle With Care" class="w-full text-xs p-2.5 border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white" />
+                </div>
+                <div class="flex items-end">
+                  <label class="flex items-center gap-2 pb-2 text-xs font-semibold cursor-pointer">
+                    <input type="checkbox" id="addTimestamp" checked /> Stamp Dispatch Timestamp
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Interactive Cut Preview</span>
+                <span class="text-[10px] font-bold bg-brand-50 dark:bg-slate-700 text-brand-700 dark:text-brand-300 px-2 py-0.5 rounded">Auto-Detected</span>
+              </div>
+              <div class="preview-stage">
+                <canvas id="previewCanvas"></canvas>
+                <div id="cropOverlay" style="height: 52%;">
+                  <span class="cut-badge">Meesho Cut Line</span>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">
+                  <label for="splitSlider">Adjust Cut Boundary Height</label>
+                  <span id="splitPercentLabel" class="text-brand-600 dark:text-brand-400 font-bold">52%</span>
+                </div>
+                <input type="range" id="splitSlider" min="35" max="75" value="52" class="w-full cursor-pointer" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-700">
+            <span class="text-xs text-slate-500 dark:text-slate-400"><i class="fa-solid fa-lock text-emerald-600 mr-1" aria-hidden="true"></i> Customer addresses and GST details stay strictly on your device.</span>
+            <button type="button" id="processBtn" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white px-7 py-3.5 rounded-xl font-bold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+              Crop &amp; Prepare Labels <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="resultArea" class="hidden py-8 text-center space-y-5">
+          <div class="w-16 h-16 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center mx-auto text-3xl">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
           </div>
           <div>
-              <h4 class="text-white font-bold text-sm mb-4">E-Commerce Tools</h4>
-              <ul class="space-y-2 text-sm">
-                  <li><a href="meesho-shipping-label-crop-tool.html" class="text-brand-500 font-semibold">Meesho Label Cropper</a></li>
-                  <li><a href="amazon-shipping-label-crop-tool.html" class="hover:text-brand-500 transition">Amazon Label Cropper</a></li>
-                  <li><a href="flipkart-shipping-label-crop-tool.html" class="hover:text-brand-500 transition">Flipkart Label Cropper</a></li>
-                  <li><a href="ecommerce-shipping-label-crop-guide.html" class="hover:text-brand-500 transition">Seller Label Printing Guide</a></li>
-              </ul>
+            <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-1">Batch Ready for Dispatch</h2>
+            <p id="resultSummary" class="text-sm text-slate-500 dark:text-slate-400"></p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a id="dlLabelsBtn" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md transition" download>
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Cropped Labels PDF
+            </a>
+            <a id="dlInvoicesBtn" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-900 text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md transition" download>
+              <i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Invoices PDF
+            </a>
+            <a id="dlPicklistBtn" class="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white px-5 py-3 rounded-xl font-bold text-sm shadow-md transition" download>
+              <i class="fa-solid fa-list-check" aria-hidden="true"></i> SKU Picklist PDF
+            </a>
           </div>
           <div>
-              <h4 class="text-white font-bold text-sm mb-4">PDF Conversion</h4>
-              <ul class="space-y-2 text-sm">
-                  <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                  <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                  <li><a href="crop-pdf.html" class="hover:text-brand-500 transition">Crop PDF Margins</a></li>
-              </ul>
+            <button type="button" id="resetBtn" class="text-sm font-semibold text-slate-500 hover:text-brand-600 dark:text-slate-400 bg-transparent border-0 cursor-pointer">
+              <i class="fa-solid fa-rotate-right mr-1" aria-hidden="true"></i> Process Another Batch
+            </button>
           </div>
-          <div>
-              <h4 class="text-white font-bold text-sm mb-4">Legal &amp; Privacy</h4>
-              <ul class="space-y-2 text-sm">
-                  <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                  <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-              </ul>
-          </div>
+        </div>
       </div>
-      <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-          &copy; <span id="year"></span> The PDF Mechanic. All rights reserved. 100% In-Browser Privacy Guaranteed.
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i> 100% Client-Side</span>
+        <span><i class="fa-solid fa-cloud-slash text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Zero Server Uploads</span>
+        <span><i class="fa-solid fa-truck-fast text-amber-500" aria-hidden="true"></i> Valmo &amp; 3PL Sorting</span>
+        <span><i class="fa-solid fa-barcode text-rose-500" aria-hidden="true"></i> Crisp Vector Barcodes</span>
       </div>
-    </footer>
+    </section>
 
-    <!-- JavaScript Implementation -->
-    <script>
-      let fileQueue = [];
-      let parsedPages = [];
-      let splitRatio = 0.52;
-      let generatedUrls = { labels: null, invoices: null, picklist: null };
+    <nav class="toc-pills mb-10" aria-label="On this page">
+      <a href="#how-to-crop">How It Works</a>
+      <a href="#layout-matrix">Thermal vs A4</a>
+      <a href="#printer-settings">Printer Settings</a>
+      <a href="#comparison">Offline vs Cloud</a>
+      <a href="#related-tools">Related Tools</a>
+      <a href="#faq">FAQs</a>
+    </nav>
 
-      // Update Radio styles
-      function updateLayoutStyles() {
-        ['opt-thermal', 'opt-a4-4in1', 'opt-a4-2in1'].forEach(id => {
-          const el = document.getElementById(id);
-          el.classList.remove('border-brand-500', 'bg-brand-50/50', 'dark:bg-brand-900/20');
-          el.classList.add('border-slate-200', 'dark:border-slate-700');
-        });
-        const checked = document.querySelector('input[name="layoutMode"]:checked').value;
-        const targetId = checked === 'thermal' ? 'opt-thermal' : checked === 'a4-4in1' ? 'opt-a4-4in1' : 'opt-a4-2in1';
-        const active = document.getElementById(targetId);
-        active.classList.remove('border-slate-200', 'dark:border-slate-700');
-        active.classList.add('border-brand-500', 'bg-brand-50/50', 'dark:bg-brand-900/20');
-      }
+    <article class="space-y-12 max-w-4xl mx-auto">
 
-      function handleSliderChange(val) {
-        splitRatio = val / 100;
-        document.getElementById('splitPercentLabel').textContent = `${val}%`;
-        document.getElementById('cropOverlay').style.height = `${val}%`;
-      }
+      <section id="how-to-crop">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Do You Crop Meesho Shipping Labels for 4&times;6 Thermal Printers?</h2>
+        <div class="answer-box mb-6">
+          <p>Download your Ready for Dispatch PDF from the Meesho Supplier Panel, drop it into the workspace above, verify the auto-detected red Tax Invoice cut line, select <strong>Thermal 4&times;6"</strong> (or A4 4-in-1), choose SKU or Courier sorting, and click <strong>Crop &amp; Prepare Labels</strong> to export crisp vector labels, invoices, and a picklist locally.</p>
+        </div>
 
-      function showFileError(message) {
-        const box = document.getElementById('fileError');
-        document.getElementById('fileErrorText').textContent = message;
-        box.classList.remove('hidden');
-      }
-      function hideFileError() {
-        document.getElementById('fileError').classList.add('hidden');
-      }
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="info-card">
+            <div class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-3">1</div>
+            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">Download Batch PDF</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">In Meesho Supplier Panel go to Orders &rarr; Ready for Dispatch &rarr; Download Label.</p>
+          </div>
+          <div class="info-card">
+            <div class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-3">2</div>
+            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">Confirm Cut Line</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Drop one or multiple account PDFs and adjust the slider if needed against the live preview.</p>
+          </div>
+          <div class="info-card">
+            <div class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-3">3</div>
+            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">Pick Layout &amp; Sort</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Choose Thermal 4&times;6" or A4 Grid, sort by SKU or Valmo/Delhivery, and enable Multi-Qty badges.</p>
+          </div>
+          <div class="info-card">
+            <div class="w-8 h-8 rounded-lg bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-3">4</div>
+            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">Print at 100% Scale</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Download labels, GST invoices, and picklist, then print at Actual Size (100%).</p>
+          </div>
+        </div>
+      </section>
 
-      // Strip characters outside the standard WinAnsi range that pdf-lib's
-      // built-in fonts can't encode (e.g. Devanagari), so a non-Latin custom
-      // text stamp can't crash the export. English/Latin text passes through
-      // untouched.
-      function sanitizeForStandardFont(str) {
-        return String(str || '').replace(/[^\x20-\x7E]/g, '');
-      }
+      <section id="layout-matrix">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">Should You Print Meesho Labels on 4&times;6 Thermal Rolls or A4 Sheets?</h2>
+        <div class="answer-box mb-6">
+          <p>Use <strong>Thermal 4&times;6" (100&times;150 mm)</strong> if you own a direct-thermal printer (TSC, TVS, Zebra, Xprinter) for peel-and-stick speed and zero ink cost. If you print on a regular laser or inkjet printer, choose <strong>A4 4-in-1</strong> to save 75% on paper or <strong>A4 2-in-1</strong> for easier single cuts.</p>
+        </div>
 
-      function resetTool() {
-        fileQueue = [];
-        parsedPages = [];
-        generatedUrls = { labels: null, invoices: null, picklist: null };
-        document.getElementById('fileInput').value = '';
-        document.getElementById('resultArea').classList.add('hidden');
-        document.getElementById('editorArea').classList.add('hidden');
-        document.getElementById('uploadArea').classList.remove('hidden');
-        hideFileError();
-        const btn = document.getElementById('processBtn');
-        btn.disabled = false;
-        btn.innerHTML = 'Crop &amp; Prepare Labels <i class="fa-solid fa-arrow-right"></i>';
-      }
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Layout Mode</th>
+                <th scope="col">Target Printer</th>
+                <th scope="col">Paper / Sticker Savings</th>
+                <th scope="col">Packing Workflow</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="font-semibold text-brand-600 dark:text-brand-400">Thermal 4&times;6" (100&times;150 mm)</td>
+                <td>TSC TE244, TVS LP 46, Zebra, Xprinter</td>
+                <td>Zero ink &middot; Peel-and-stick roll</td>
+                <td>Fastest &middot; Crisp native vector barcodes</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">A4 4-in-1 Grid</td>
+                <td>HP, Canon, Epson, Brother A4</td>
+                <td>Fits 4 labels/sheet (75% paper saved)</td>
+                <td>Dashed cut guides &middot; Zero invoice bleed</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">A4 2-in-1 Half Sheet</td>
+                <td>Standard A4 Laser / Inkjet</td>
+                <td>Fits 2 labels/sheet (50% paper saved)</td>
+                <td>Single straight cut &middot; Larger text</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-rose-600 dark:text-rose-400">Raw Uncropped A4 PDF</td>
+                <td>Any Printer</td>
+                <td>High waste (label + invoice together)</td>
+                <td>Shrunken barcodes &middot; Pickup rejection risk</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      function handleDrop(event) {
-        event.preventDefault();
-        document.getElementById('uploadArea').classList.remove('drag-active');
-        const dropped = event.dataTransfer.files && Array.from(event.dataTransfer.files);
-        if (dropped && dropped.length) handleFileSelect({ target: { files: dropped } });
-      }
+      <section id="printer-settings">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">What Thermal Printer Settings Prevent Meesho Barcode Rejections?</h2>
+        <div class="answer-box mb-6">
+          <p>Set your thermal driver media size to <strong>4.00 &times; 6.00 inches (100 &times; 150 mm)</strong>, lock Print Scaling to <strong>Actual Size (100%)</strong> with Portrait orientation and zero margins, and set print darkness to <strong>12–14</strong> at <strong>3–4 ips</strong> so Valmo, Delhivery, Shadowfax, and Xpressbees scanners decode tracking IDs on the first pass.</p>
+        </div>
 
-      async function handleFileSelect(e) {
-        hideFileError();
-        const allFiles = Array.from(e.target.files);
-        const files = allFiles.filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
-        if (!files.length) {
-          showFileError('No PDF files found in your selection. Please choose one or more .pdf files exported from the Meesho Supplier Panel.');
-          return;
-        }
-        if (files.length < allFiles.length) {
-          showFileError(`${allFiles.length - files.length} file(s) were skipped because they weren't PDFs. ${files.length} PDF file(s) loaded.`);
-        }
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Stock Size &amp; 100% Scale</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Select 4&times;6 in (100&times;150 mm) in Printer Preferences and disable "Fit to Printable Area" so 1D barcodes keep sharp quiet zones.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Darkness &amp; Print Speed</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Use Darkness 12–14 and Speed 3–4 ips on 203/300 DPI heads, with Monochrome/Grayscale mode enabled. See our full <a href="ecommerce-shipping-label-crop-guide.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">E-Commerce Label Crop Guide</a> for multi-marketplace tips.</p>
+          </div>
+        </div>
+      </section>
 
-        document.getElementById('uploadArea').classList.add('hidden');
-        document.getElementById('loading').classList.remove('hidden');
+      <section id="comparison">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Does The PDF Mechanic Compare to Cloud-Based Label Croppers?</h2>
+        <div class="answer-box mb-6">
+          <p>Cloud-based label croppers upload your entire Meesho order batch—including buyer phone numbers, delivery addresses, and GST invoice values—to third-party servers and often charge per-order fees. The PDF Mechanic runs 100% client-side in your browser with zero uploads, unlimited batches, and zero subscriptions.</p>
+        </div>
 
-        fileQueue = fileQueue.concat(files);
-        try {
-          await parseAndPreviewFiles();
-        } catch (err) {
-          console.error('Parsing error:', err);
-          document.getElementById('loading').classList.add('hidden');
-          document.getElementById('uploadArea').classList.remove('hidden');
-          showFileError('Could not read this PDF: ' + err.message + ' Please confirm it is a genuine Meesho order PDF and try again.');
-          fileQueue = [];
-        }
-      }
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">The PDF Mechanic (Offline)</th>
+                <th scope="col">Cloud-Based Label Croppers</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Buyer &amp; GST Privacy</td>
+                <td>100% local in browser RAM (zero uploads)</td>
+                <td>Order PDFs uploaded to remote servers</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">A4 Grid Clipping</td>
+                <td>True vector bounding-box clipping (zero bleed)</td>
+                <td>Often rasterizes or leaks invoice lines</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">SKU &amp; Courier Sorting</td>
+                <td>Valmo, Delhivery, Shadowfax, Xpressbees + multi-page picklist</td>
+                <td>Often locked behind paid seller plans</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Multi-Qty &amp; Timestamps</td>
+                <td>Included across Thermal 4&times;6, A4 4-in-1, and A4 2-in-1</td>
+                <td>Limited or unavailable on free tiers</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Cost &amp; Account</td>
+                <td>Free unlimited batches &middot; No login required</td>
+                <td>Monthly subscriptions or daily page caps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
-      async function parseAndPreviewFiles() {
-        parsedPages = [];
-        let totalOrders = 0;
+      <section id="related-tools">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Related E-Commerce &amp; Offline PDF Tools</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="amazon-shipping-label-crop-tool.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Amazon Label Cropper</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Crop Amazon Seller Central labels to 4&times;6 thermal offline.</span>
+          </a>
+          <a href="flipkart-shipping-label-crop-tool.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Flipkart Label Cropper</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Crop Flipkart labels, split invoices, and sort by SKU/FSN.</span>
+          </a>
+          <a href="ecommerce-shipping-label-crop-guide.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">E-Commerce Label Guide</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Complete thermal printer setup for Indian marketplace sellers.</span>
+          </a>
+          <a href="merger.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Merge PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Combine multiple dispatch manifests or GST invoice PDFs.</span>
+          </a>
+          <a href="splitter.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Split PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Extract specific order pages from large seller batches.</span>
+          </a>
+          <a href="crop-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Crop PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Custom-crop any non-standard courier or custom slip PDF.</span>
+          </a>
+          <a href="unlock-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Unlock PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Remove known passwords from protected GST or courier PDFs.</span>
+          </a>
+          <a href="compress-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Compress PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Shrink archived monthly invoice bundles for accounting.</span>
+          </a>
+          <a href="pdf-security-explained.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">PDF Security Explained</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">See why client-side cropping protects seller customer data.</span>
+          </a>
+        </div>
+      </section>
 
-        for (let fIdx = 0; fIdx < fileQueue.length; fIdx++) {
-          const file = fileQueue[fIdx];
-          const arrayBuffer = await file.arrayBuffer();
-          const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
-          totalOrders += pdfDoc.numPages;
+      <section id="faq">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="faq-item">
+            <summary>How do I crop Meesho shipping labels for a 4x6 thermal printer?</summary>
+            <div class="faq-body">Upload your Meesho Supplier Panel PDF above, confirm the auto-detected red cut line in the preview, keep Thermal 4x6 selected, and click Crop &amp; Prepare Labels. The tool clips the vector shipping label at exact 100x150 mm dimensions with crisp scannable barcodes.</div>
+          </details>
 
-          // Preview first page
-          if (fIdx === 0) {
-            const page1 = await pdfDoc.getPage(1);
-            const viewport = page1.getViewport({ scale: 1.5 });
-            const canvas = document.getElementById('previewCanvas');
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            const ctx = canvas.getContext('2d');
-            await page1.render({ canvasContext: ctx, viewport }).promise;
+          <details class="faq-item">
+            <summary>Why does my uncropped Meesho label print tiny or fail barcode scans?</summary>
+            <div class="faq-body">Meesho exports the shipping label and customer tax invoice together on a full A4 page. Printing that A4 sheet directly onto a 4x6 thermal roll forces the printer driver to shrink everything down, compressing barcode bars so courier scanners reject the parcel.</div>
+          </details>
 
-            // Auto-detect boundary
-            const tc = await page1.getTextContent();
-            for (const it of tc.items) {
-              if (/tax invoice|customer invoice|invoice no/i.test(it.str)) {
-                const yBottom = it.transform[5];
-                const detected = (viewport.height / 1.5 - yBottom + 15) / (viewport.height / 1.5);
-                if (detected > 0.35 && detected < 0.75) {
-                  splitRatio = Math.round(detected * 100) / 100;
-                  document.getElementById('splitSlider').value = Math.round(splitRatio * 100);
-                  document.getElementById('splitPercentLabel').textContent = `${document.getElementById('splitSlider').value}%`;
-                  document.getElementById('cropOverlay').style.height = `${document.getElementById('splitSlider').value}%`;
-                  break;
-                }
-              }
-            }
-          }
+          <details class="faq-item">
+            <summary>Does this cropper support Valmo, Delhivery, Shadowfax, and Xpressbees?</summary>
+            <div class="faq-body">Yes. The engine scans the full text stream of every page to detect Valmo, Delhivery, Shadowfax, Xpressbees, Ecom Express, BlueDart, and DTDC, then groups labels by courier for smooth pickup handovers.</div>
+          </details>
 
-          // Parse text markers for all pages
-          for (let p = 1; p <= pdfDoc.numPages; p++) {
-            const pg = await pdfDoc.getPage(p);
-            const tc = await pg.getTextContent();
-            let courier = "General";
-            let sku = "SKU-General";
-            let qty = 1;
+          <details class="faq-item">
+            <summary>How does SKU sorting speed up Meesho warehouse packing?</summary>
+            <div class="faq-body">Sort by SKU places identical product orders back to back in your print output. Your team can pick all units of one SKU in a single shelf trip, pack matching orders together, and drastically cut wrong-item returns.</div>
+          </details>
 
-            tc.items.forEach(it => {
-              const str = it.str.trim();
-              if (/delhivery/i.test(str)) courier = "Delhivery";
-              else if (/shadowfax/i.test(str)) courier = "Shadowfax";
-              else if (/xpressbees/i.test(str)) courier = "Xpressbees";
-              else if (/valmo/i.test(str)) courier = "Valmo";
+          <details class="faq-item">
+            <summary>Is my Meesho customer address and GST invoice data uploaded anywhere?</summary>
+            <div class="faq-body">No. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. All PDF parsing, boundary clipping, SKU sorting, and picklist generation run locally in your browser memory with zero server uploads.</div>
+          </details>
 
-              if (/sku\s*:\s*([^,\n]+)/i.test(str)) {
-                const match = str.match(/sku\s*:\s*([^,\n]+)/i);
-                if (match) sku = match[1].trim();
-              }
-              if (/qty\s*:\s*(\d+)/i.test(str)) {
-                const qMatch = str.match(/qty\s*:\s*(\d+)/i);
-                if (qMatch) qty = parseInt(qMatch[1], 10);
-              }
-            });
+          <details class="faq-item">
+            <summary>Can I print Meesho labels on a regular A4 laser or inkjet printer?</summary>
+            <div class="faq-body">Yes. Choose A4 4-in-1 to place four cleanly clipped labels per sheet with dashed cut guides, or A4 2-in-1 for two larger labels per sheet. True vector clipping ensures zero invoice bleed across grid cells.</div>
+          </details>
 
-            parsedPages.push({ fileIndex: fIdx, pageIndex: p - 1, courier, sku, qty });
-          }
-        }
+          <details class="faq-item">
+            <summary>What does the Multi-Qty Warning Badge do?</summary>
+            <div class="faq-body">Whenever an order contains 2 or more units, the tool stamps a bold red QTY: X (MULTI) warning badge onto the cropped label across Thermal 4x6, A4 4-in-1, and A4 2-in-1 layouts so packers never accidentally ship just 1 item.</div>
+          </details>
 
-        if (!parsedPages.length) {
-          throw new Error('No pages could be read from the uploaded file(s).');
-        }
+          <details class="faq-item">
+            <summary>Can I combine Meesho PDFs from multiple supplier accounts in one batch?</summary>
+            <div class="faq-body">Yes. Select multiple PDF files at once or click Add More PDFs to append additional account exports. All orders are merged, sorted, cropped, and summarized in one unified picklist.</div>
+          </details>
+        </div>
+      </section>
 
-        document.getElementById('fileStatsSummary').textContent = `Loaded ${totalOrders} orders across ${fileQueue.length} file(s)`;
-        document.getElementById('loading').classList.add('hidden');
-        document.getElementById('editorArea').classList.remove('hidden');
-      }
+    </article>
+  </main>
 
-      async function processMeeshoPDFs() {
-        const btn = document.getElementById('processBtn');
-        btn.disabled = true;
-        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin mr-1"></i> Processing...';
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-        try {
-          const sortMode = document.querySelector('input[name="sortMode"]:checked').value;
-          if (sortMode === 'sku') parsedPages.sort((a, b) => a.sku.localeCompare(b.sku));
-          else if (sortMode === 'courier') parsedPages.sort((a, b) => a.courier.localeCompare(b.courier));
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-          const layoutMode = document.querySelector('input[name="layoutMode"]:checked').value;
-          const customTextVal = sanitizeForStandardFont(document.getElementById('customText').value.trim());
-          const stampTime = document.getElementById('addTimestamp').checked;
-          const highlightMulti = document.getElementById('multiQtyHighlight').checked;
-          const keepInvoices = document.getElementById('keepInvoiceCheck').checked;
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
-          // 1. Cropped Labels
-          const labelsBytes = await generateLabelsPDF(parsedPages, layoutMode, { splitRatio, customText: customTextVal, stampTime, highlightMulti });
-          generatedUrls.labels = URL.createObjectURL(new Blob([labelsBytes], { type: 'application/pdf' }));
-          document.getElementById('dlLabelsBtn').href = generatedUrls.labels;
-          document.getElementById('dlLabelsBtn').download = 'meesho-cropped-labels.pdf';
-
-          // 2. Invoices PDF
-          if (keepInvoices) {
-            const invBytes = await generateInvoicesPDF(parsedPages, splitRatio);
-            generatedUrls.invoices = URL.createObjectURL(new Blob([invBytes], { type: 'application/pdf' }));
-            document.getElementById('dlInvoicesBtn').href = generatedUrls.invoices;
-            document.getElementById('dlInvoicesBtn').download = 'meesho-invoices.pdf';
-            document.getElementById('dlInvoicesBtn').classList.remove('hidden');
-          } else {
-            document.getElementById('dlInvoicesBtn').classList.add('hidden');
-          }
-
-          // 3. Picklist PDF
-          const picklistBytes = await generatePicklistPDF(parsedPages);
-          generatedUrls.picklist = URL.createObjectURL(new Blob([picklistBytes], { type: 'application/pdf' }));
-          document.getElementById('dlPicklistBtn').href = generatedUrls.picklist;
-          document.getElementById('dlPicklistBtn').download = 'meesho-dispatch-picklist.pdf';
-
-          document.getElementById('editorArea').classList.add('hidden');
-          document.getElementById('resultArea').classList.remove('hidden');
-        } catch (err) {
-          console.error(err);
-          showFileError('Processing failed: ' + err.message + ' Please confirm your file is a genuine Meesho order PDF and try again.');
-          btn.disabled = false;
-          btn.innerHTML = 'Crop &amp; Prepare Labels <i class="fa-solid fa-arrow-right"></i>';
-        }
-      }
-
-      async function generateLabelsPDF(pages, layout, opts) {
-        const outDoc = await PDFLib.PDFDocument.create();
-        const loadedDocs = {};
-        for (let i = 0; i < fileQueue.length; i++) loadedDocs[i] = await PDFLib.PDFDocument.load(await fileQueue[i].arrayBuffer());
-
-        if (layout === 'thermal') {
-          const TW = 288, TH = 432;
-          for (const it of pages) {
-            const srcDoc = loadedDocs[it.fileIndex];
-            const [embedded] = await outDoc.embedPdf(srcDoc, [it.pageIndex]);
-            const srcPage = srcDoc.getPage(it.pageIndex);
-            const { width: sw, height: sh } = srcPage.getSize();
-            const labelH = sh * opts.splitRatio;
-            const labelY = sh - labelH;
-
-            const newPage = outDoc.addPage([TW, TH]);
-            const scale = Math.min((TW - 16) / sw, (TH - 24) / labelH);
-            const scaledW = sw * scale, scaledH = labelH * scale;
-
-            newPage.drawPage(embedded, {
-              x: (TW - scaledW) / 2,
-              y: (TH - scaledH) / 2 - (labelY * scale) + 5,
-              xScale: scale,
-              yScale: scale,
-            });
-
-            if (opts.highlightMulti && it.qty > 1) {
-              newPage.drawRectangle({ x: TW - 85, y: TH - 24, width: 75, height: 16, color: PDFLib.rgb(0.9, 0.1, 0.1) });
-              newPage.drawText(`QTY: ${it.qty} (MULTI)`, { x: TW - 80, y: TH - 17, size: 7, color: PDFLib.rgb(1, 1, 1) });
-            }
-
-            let foot = opts.customText || '';
-            if (opts.stampTime) foot += (foot ? ' | ' : '') + new Date().toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' });
-            if (foot) newPage.drawText(foot, { x: 10, y: 8, size: 6.5, color: PDFLib.rgb(0.3, 0.3, 0.3) });
-          }
-        } else if (layout === 'a4-4in1') {
-          const A4W = 595.28, A4H = 841.89, cW = A4W / 2, cH = A4H / 2;
-          let curPg = null;
-          for (let i = 0; i < pages.length; i++) {
-            const slot = i % 4;
-            if (slot === 0) {
-              curPg = outDoc.addPage([A4W, A4H]);
-              curPg.drawLine({ start: { x: cW, y: 0 }, end: { x: cW, y: A4H }, thickness: 0.5, color: PDFLib.rgb(0.8, 0.8, 0.8), dashArray: [4, 4] });
-              curPg.drawLine({ start: { x: 0, y: cH }, end: { x: A4W, y: cH }, thickness: 0.5, color: PDFLib.rgb(0.8, 0.8, 0.8), dashArray: [4, 4] });
-            }
-            const it = pages[i];
-            const srcDoc = loadedDocs[it.fileIndex];
-            const [embedded] = await outDoc.embedPdf(srcDoc, [it.pageIndex]);
-            const srcPage = srcDoc.getPage(it.pageIndex);
-            const { width: sw, height: sh } = srcPage.getSize();
-            const labelH = sh * opts.splitRatio, labelY = sh - labelH;
-
-            const col = slot % 2, row = Math.floor(slot / 2);
-            const scale = Math.min((cW - 16) / sw, (cH - 16) / labelH);
-            curPg.drawPage(embedded, {
-              x: (col * cW) + (cW - sw * scale) / 2,
-              y: ((1 - row) * cH) + (cH - labelH * scale) / 2 - (labelY * scale),
-              xScale: scale,
-              yScale: scale
-            });
-          }
-        } else if (layout === 'a4-2in1') {
-          const A4W = 595.28, A4H = 841.89, cH = A4H / 2;
-          let curPg = null;
-          for (let i = 0; i < pages.length; i++) {
-            const slot = i % 2;
-            if (slot === 0) {
-              curPg = outDoc.addPage([A4W, A4H]);
-              curPg.drawLine({ start: { x: 0, y: cH }, end: { x: A4W, y: cH }, thickness: 0.5, color: PDFLib.rgb(0.8, 0.8, 0.8), dashArray: [4, 4] });
-            }
-            const it = pages[i];
-            const srcDoc = loadedDocs[it.fileIndex];
-            const [embedded] = await outDoc.embedPdf(srcDoc, [it.pageIndex]);
-            const srcPage = srcDoc.getPage(it.pageIndex);
-            const { width: sw, height: sh } = srcPage.getSize();
-            const labelH = sh * opts.splitRatio, labelY = sh - labelH;
-
-            const scale = Math.min((A4W - 32) / sw, (cH - 20) / labelH);
-            curPg.drawPage(embedded, {
-              x: (A4W - sw * scale) / 2,
-              y: ((1 - slot) * cH) + (cH - labelH * scale) / 2 - (labelY * scale),
-              xScale: scale,
-              yScale: scale
-            });
-          }
-        }
-        return await outDoc.save();
-      }
-
-      async function generateInvoicesPDF(pages, ratio) {
-        const outDoc = await PDFLib.PDFDocument.create();
-        const loadedDocs = {};
-        for (let i = 0; i < fileQueue.length; i++) loadedDocs[i] = await PDFLib.PDFDocument.load(await fileQueue[i].arrayBuffer());
-
-        for (const it of pages) {
-          const srcDoc = loadedDocs[it.fileIndex];
-          const [embedded] = await outDoc.embedPdf(srcDoc, [it.pageIndex]);
-          const srcPage = srcDoc.getPage(it.pageIndex);
-          const { width: sw, height: sh } = srcPage.getSize();
-          const invH = sh * (1 - ratio);
-
-          const newPage = outDoc.addPage([sw, invH]);
-          newPage.drawPage(embedded, { x: 0, y: 0, xScale: 1, yScale: 1 });
-        }
-        return await outDoc.save();
-      }
-
-      async function generatePicklistPDF(pages) {
-        const doc = await PDFLib.PDFDocument.create();
-        const page = doc.addPage([595.28, 841.89]);
-        const summary = {};
-        let totalItems = 0;
-
-        pages.forEach(p => {
-          if (!summary[p.sku]) summary[p.sku] = { count: 0, qty: 0, courier: p.courier };
-          summary[p.sku].count += 1;
-          summary[p.sku].qty += p.qty;
-          totalItems += p.qty;
-        });
-
-        page.drawText("Meesho Dispatch Summary & Picklist", { x: 40, y: 800, size: 16 });
-        page.drawText(`Date: ${new Date().toLocaleDateString('en-IN')} | Total Orders: ${pages.length} | Total Items: ${totalItems}`, { x: 40, y: 780, size: 9, color: PDFLib.rgb(0.4, 0.4, 0.4) });
-
-        let y = 740;
-        page.drawText("SKU / Product Code", { x: 40, y, size: 9 });
-        page.drawText("Courier", { x: 300, y, size: 9 });
-        page.drawText("Orders", { x: 420, y, size: 9 });
-        page.drawText("Total Qty", { x: 490, y, size: 9 });
-        page.drawLine({ start: { x: 40, y: y - 5 }, end: { x: 555, y: y - 5 }, thickness: 1, color: PDFLib.rgb(0.8, 0.8, 0.8) });
-        y -= 25;
-
-        Object.entries(summary).forEach(([sku, info]) => {
-          if (y < 50) return;
-          page.drawText(sanitizeForStandardFont(sku).substring(0, 40), { x: 40, y, size: 8.5 });
-          page.drawText(info.courier, { x: 300, y, size: 8.5 });
-          page.drawText(String(info.count), { x: 420, y, size: 8.5 });
-          page.drawText(String(info.qty), { x: 490, y, size: 8.5 });
-          y -= 18;
-        });
-        return await doc.save();
-      }
-
-    </script>
-    <script src="common.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="meesho-label-cropper.js" defer></script>
 </body>
 </html>

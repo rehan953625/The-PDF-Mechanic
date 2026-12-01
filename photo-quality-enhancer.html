@@ -1,637 +1,1102 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <title>Photo Quality Enhancer Online Free | AI Upscale in Your Browser - The PDF Mechanic</title>
-    <meta name="description" content="Sharpen, denoise and upscale a photo (2x or 4x) using an on-device AI model that runs entirely in your browser. Nothing is ever uploaded. Free, private, unlimited." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/photo-quality-enhancer.html" />
+  <title>Photo Quality Enhancer Offline Free | The PDF Mechanic</title>
+  <meta name="description" content="Unblur, sharpen, denoise, and upscale photos 2x or 4x offline in your browser using on-device Swin2SR AI and deblurring. Zero uploads, no signup, no watermark." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/photo-quality-enhancer.html" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Photo Quality Enhancer Free — On-Device AI Upscale, No Upload">
-    <meta property="og:description" content="Sharpen, denoise and upscale a photo using an on-device AI model. Nothing is ever uploaded, unlike most photo enhancers.">
-    <meta property="og:url" content="https://www.thepdfmechanic.com/photo-quality-enhancer.html">
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Photo Quality Enhancer Offline Free | The PDF Mechanic" />
+  <meta property="og:description" content="Unblur, sharpen, denoise, and AI-upscale photos 2x or 4x locally in your browser with zero server uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/photo-quality-enhancer.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Photo Quality Enhancer Free — On-Device AI Upscale">
-    <meta name="twitter:description" content="On-device AI photo enhancement and upscaling. Nothing ever uploaded.">
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Photo Quality Enhancer Offline Free | The PDF Mechanic" />
+  <meta name="twitter:description" content="On-device AI photo upscaling (2x/4x), deblurring, and edge-preserving denoising. 100% private in your browser." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preconnect" href="https://huggingface.co" crossorigin>
-    <style>
-  @font-face {
-    font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://huggingface.co" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadArea.hidden,
+    #settingsArea.hidden,
+    #progressContainer.hidden,
+    #resultArea.hidden,
+    #resultInfoNote.hidden,
+    #fullPreviewDialog.hidden { display: none !important; }
+
+    .enh-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .enh-drop-zone { border-color: #475569; }
+    .enh-drop-zone:hover,
+    .enh-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .enh-drop-zone:hover,
+    .dark .enh-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .preset-pill {
+      padding: 0.55rem 0.5rem;
+      border-radius: 0.7rem;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .dark .preset-pill {
+      border-color: #334155;
+      background: #0f172a;
+      color: #cbd5e1;
+    }
+    .preset-pill.active,
+    .preset-pill:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .dark .preset-pill.active,
+    .dark .preset-pill:hover {
+      border-color: #3b82f6;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+    }
+
+    .upscale-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    .upscale-pill {
+      text-align: center;
+      padding: 0.65rem 0.4rem;
+      border-radius: 0.75rem;
+      border: 1.5px solid #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 150ms ease;
+      color: #475569;
+      background: #ffffff;
+    }
+    .dark .upscale-pill {
+      border-color: #334155;
+      color: #94a3b8;
+      background: #0f172a;
+    }
+    .upscale-pill.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .dark .upscale-pill.active {
+      border-color: #3b82f6;
+      background: rgba(37, 99, 235, 0.22);
+      color: #93c5fd;
+    }
+    .upscale-pill small {
+      display: block;
+      font-weight: 500;
+      opacity: 0.8;
+      font-size: 0.68rem;
+      margin-top: 2px;
+    }
+
+    .enh-slider-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .enh-slider-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .dark .enh-slider-label { color: #cbd5e1; }
+    .enh-slider-value {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #2563eb;
+      min-width: 2.25rem;
+      text-align: right;
+    }
+    .dark .enh-slider-value { color: #60a5fa; }
+    input[type="range"].enh-range {
+      grid-column: 1 / -1;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+    .dark input[type="range"].enh-range { background: #334155; }
+
+    .compare-wrap {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px;
+      touch-action: none;
+      user-select: none;
+    }
+    .dark .compare-wrap {
+      border-color: #334155;
+      background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px;
+    }
+    .compare-stage {
+      position: relative;
+      width: 100%;
+    }
+    .compare-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+    .compare-after-clip {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .compare-after-clip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-left: 2px solid #ffffff;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.35);
+      pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #2563eb;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: ew-resize;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      touch-action: none;
+    }
+    .compare-handle:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    .compare-tag {
+      position: absolute;
+      top: 0.6rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+    .compare-tag.before-tag { left: 0.6rem; }
+    .compare-tag.after-tag { right: 0.6rem; }
+
+    .zoom-toolbar { display: flex; align-items: center; gap: 0.35rem; }
+    .zoom-btn {
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 0.55rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .dark .zoom-btn { border-color: #334155; background: #0f172a; color: #cbd5e1; }
+    .zoom-btn:hover { background: #e2e8f0; }
+    .dark .zoom-btn:hover { background: #334155; }
+
+    .pill-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+    .pill-row-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+    .quality-pill {
+      padding: 0.5rem 0;
+      border-radius: 0.65rem;
+      border: 1.5px solid #e2e8f0;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      color: #475569;
+      background: #ffffff;
+    }
+    .dark .quality-pill { border-color: #334155; color: #94a3b8; background: #0f172a; }
+    .quality-pill.active { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+    .dark .quality-pill.active { border-color: #3b82f6; background: rgba(37, 99, 235, 0.22); color: #93c5fd; }
+
+    .full-preview-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .full-preview-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Photo Quality Enhancer — The PDF Mechanic",
+    "url": "https://www.thepdfmechanic.com/photo-quality-enhancer.html",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web, Windows, macOS, Android, iOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "On-device Swin2SR AI super-resolution upscaling (2x and 4x) with seamless feathered tiling",
+      "Damped Richardson-Lucy luminance deconvolution for unblurring soft photos",
+      "Edge-preserving bilateral noise reduction and multi-scale clarity sharpening",
+      "Interactive Before and After comparison slider with zoom and JPG, PNG, or WebP export",
+      "100% client-side browser processing with zero server uploads and no watermarks"
+    ],
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Unblur, sharpen, denoise, and AI-upscale photos 2x or 4x locally in your browser without uploading images to any server."
   }
-</style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  </script>
 
-    <!-- Shared site-wide styles (utility classes + common components), cached across every tool page -->
-    <link rel="stylesheet" href="common.css">
-    <style>
-/* photo-quality-enhancer.html-specific: amber brand accent + comparison slider + range controls */
-#uploadArea.drag-active { background-color: #fffbeb; border-color: #d97706; }
-.dark #uploadArea.drag-active { background-color: rgba(120,53,15,0.15); }
-.inline-alert { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.9rem 1.1rem; border-radius: 0.85rem; font-size: 0.85rem; line-height: 1.5; }
-.callout-box { background: #fffbeb; border: 1px solid #fde68a; border-left: 4px solid #d97706; border-radius: 0.75rem; padding: 1.25rem 1.5rem; }
-.dark .callout-box { background: rgba(120,53,15,0.2); border-color: #92400e; border-left-color: #f59e0b; }
-.callout-box-title { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #b45309; font-size: 0.95rem; }
-.dark .callout-box-title { color: #fcd34d; }
-.spec-table th { background: #fffbeb; color: #b45309; font-weight: 700; text-align: left; padding: 0.75rem 1rem; white-space: nowrap; }
-.dark .spec-table th { background: rgba(120,53,15,0.3); color: #fcd34d; }
-.bg-amber-50 { background-color: #fffbeb; } .dark .dark\:bg-amber-900\/30 { background-color: rgba(120,53,15,0.3); }
-.border-amber-100 { border-color: #fde68a; } .text-amber-700 { color: #b45309; } .dark .dark\:text-amber-300 { color: #fcd34d; }
-.bg-amber-100 { background-color: #fef3c7; } .text-amber-600 { color: #d97706; } .dark .dark\:bg-amber-900\/20 { background-color: rgba(120,53,15,0.2); }
-.hover\:bg-amber-50:hover { background-color: #fffbeb; }
-.hover\:bg-amber-100:hover { background-color: #fef3c7; }
-.dark .dark\:hover\:bg-amber-900\/50:hover { background-color: rgba(120,53,15,0.5); }
-.marker\:text-amber-500 li::marker, .marker\:text-amber-500::marker { color: #f59e0b; }
-.accent-amber-600 { accent-color: #d97706; }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Enhance Photo Quality and Upscale Resolution Offline",
+    "description": "Step-by-step guide to unblurring, denoising, sharpening, and AI-upscaling photos locally inside your browser.",
+    "totalTime": "PT1M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic Photo Quality Enhancer"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Select or drop your photo",
+        "text": "Choose a JPG, PNG, or WebP image up to 25 MB. It opens directly in your browser's local memory with zero server upload."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Pick a preset or upscale level",
+        "text": "Use Auto HD Restore, Fix Blurry Photo, 4x Super-Res, or Clean Low-Light, or fine-tune 2x/4x AI upscale, Deblur, Sharpness, Noise Reduction, and color sliders."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Compare Before and After",
+        "text": "Click Enhance Photo and drag the Before/After comparison slider at up to 4x zoom to inspect edge sharpness and resolution gains."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Download in JPG, PNG, or WebP",
+        "text": "Choose your preferred output format and quality percentage, then click Download Enhanced Photo."
+      }
+    ]
+  }
+  </script>
 
-/* Utilities not present in common.css (this is the first non-PDF tool page,
-   and several of these - the fullscreen preview overlay, format/quality
-   pill grids, image object-fit - aren't used by any other page yet).
-   Verified against common.css line-by-line: none of the below are defined
-   there, so they're defined here to keep the page correct on its own. */
-.bg-black\/90 { background-color: rgba(0,0,0,0.9); }
-.bg-white\/10 { background-color: rgba(255,255,255,0.1); }
-.hover\:bg-white\/20:hover { background-color: rgba(255,255,255,0.2); }
-.mb-0 { margin-bottom: 0; }
-.fixed { position: fixed; }
-.flex-1 { flex: 1 1 0%; }
-.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.max-w-full { max-width: 100%; }
-.max-h-full { max-height: 100%; }
-.object-contain { object-fit: contain; }
-.object-cover { object-fit: cover; }
-.px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
-.top-4 { top: 1rem; }
-.right-4 { right: 1rem; }
-.scroll-smooth { scroll-behavior: smooth; }
-.z-\[60\] { z-index: 60; }
-.dark .dark\:text-slate-500 { color: #64748b; }
-@media (min-width: 640px) {
-  .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .sm\:gap-6 { gap: 1.5rem; }
-}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Images & Sellers", "item": "https://www.thepdfmechanic.com/index.html#tools-section" },
+      { "@type": "ListItem", "position": 3, "name": "Photo Quality Enhancer", "item": "https://www.thepdfmechanic.com/photo-quality-enhancer.html" }
+    ]
+  }
+  </script>
 
-/* Enhancement sliders */
-.enh-slider-row { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem; }
-.enh-slider-label { font-size: 0.8rem; font-weight: 600; color: #475569; }
-.dark .enh-slider-label { color: #94a3b8; }
-.enh-slider-value { font-size: 0.75rem; font-weight: 700; color: #b45309; min-width: 2.5rem; text-align: right; }
-.dark .enh-slider-value { color: #fcd34d; }
-input[type="range"].enh-range { grid-column: 1 / -1; width: 100%; height: 6px; border-radius: 999px; background: #e2e8f0; appearance: none; accent-color: #d97706; }
-.dark input[type="range"].enh-range { background: #334155; }
-
-/* Upscale choice pills */
-.upscale-pill { flex: 1; text-align: center; padding: 0.65rem 0.5rem; border-radius: 0.75rem; border: 1.5px solid #e2e8f0; font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: all .15s; color: #475569; }
-.dark .upscale-pill { border-color: #334155; color: #94a3b8; }
-.upscale-pill.active { border-color: #d97706; background: #fffbeb; color: #b45309; }
-.dark .upscale-pill.active { background: rgba(120,53,15,0.25); color: #fcd34d; }
-.upscale-pill small { display: block; font-weight: 500; opacity: .75; font-size: .68rem; margin-top: 1px; }
-
-/* Before/after comparison viewer */
-.compare-wrap { position: relative; width: 100%; overflow: hidden; border-radius: 1rem; background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px; touch-action: none; user-select: none; }
-.dark .compare-wrap { background: repeating-conic-gradient(#1e293b 0% 25%, #0f172a 0% 50%) 50% / 20px 20px; }
-.compare-stage { position: relative; width: 100%; }
-.compare-stage img { display: block; width: 100%; height: auto; pointer-events: none; }
-.compare-after-clip { position: absolute; inset: 0; overflow: hidden; }
-.compare-divider { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,0.25); pointer-events: none; }
-.compare-handle { position: absolute; top: 50%; width: 42px; height: 42px; border-radius: 999px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; color: #b45309; cursor: ew-resize; transform: translate(-50%, -50%); touch-action: none; }
-.compare-handle:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; }
-.compare-tag { position: absolute; top: 0.6rem; padding: 0.2rem 0.6rem; border-radius: 999px; background: rgba(15,23,42,0.75); color: #fff; font-size: 0.68rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; pointer-events: none; }
-.compare-tag.before-tag { left: 0.6rem; }
-.compare-tag.after-tag { right: 0.6rem; }
-.zoom-toolbar { display: flex; align-items: center; gap: 0.4rem; }
-.zoom-btn { width: 2.25rem; height: 2.25rem; border-radius: 0.6rem; background: #f1f5f9; color: #475569; display: flex; align-items: center; justify-content: center; transition: background .15s; }
-.dark .zoom-btn { background: #1e293b; color: #94a3b8; }
-.zoom-btn:hover { background: #e2e8f0; }
-.dark .zoom-btn:hover { background: #334155; }
-.quality-pill { padding: 0.5rem 0; border-radius: 0.65rem; border: 1.5px solid #e2e8f0; font-size: 0.8rem; font-weight: 700; text-align: center; cursor: pointer; color: #475569; }
-.dark .quality-pill { border-color: #334155; color: #94a3b8; }
-.quality-pill.active { border-color: #d97706; background: #fffbeb; color: #b45309; }
-.dark .quality-pill.active { background: rgba(120,53,15,0.25); color: #fcd34d; }
-.progress-bar-track { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
-.dark .progress-bar-track { background: #334155; }
-.progress-bar-fill { height: 100%; background: #d97706; border-radius: 999px; transition: width 0.25s ease; }
-</style>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Photo Quality Enhancer - The PDF Mechanic",
-      "applicationCategory": "MultimediaApplication",
-      "operatingSystem": "Web Browser",
-      "url": "https://www.thepdfmechanic.com/photo-quality-enhancer.html",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Sharpen, denoise and upscale a photo (2x or 4x) using an on-device AI super-resolution model that runs entirely in the browser. No server, no API, nothing ever uploaded."
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Is this photo enhancer free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, completely free, with no signup, no watermark, and no limit on how many photos you enhance." } },
-        { "@type": "Question", "name": "Is my image uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Both the AI upscaling and every enhancement slider run entirely inside your browser using JavaScript and WebAssembly (or WebGPU, when available). Your photo is never sent anywhere." } },
-        { "@type": "Question", "name": "Can I enhance a blurry photo?", "acceptedAnswer": { "@type": "Answer", "text": "To a real but limited degree. Sharpening and the AI upscaler can recover a genuinely blurry or low-resolution photo to a noticeable degree, but no tool, AI or otherwise, can reconstruct detail that was never captured in the first place - a severely out-of-focus or motion-blurred shot will improve, not become sharp like a well-focused photo." } },
-        { "@type": "Question", "name": "Can I upscale an image 2x or 4x?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both options run a real AI super-resolution model (not simple pixel stretching) that synthesizes plausible extra detail as it enlarges the image." } },
-        { "@type": "Question", "name": "What image formats are supported?", "acceptedAnswer": { "@type": "Answer", "text": "JPG, PNG and WebP for both upload and download. HEIC upload works only if your specific browser can decode it natively; if not, the tool tells you rather than silently failing." } },
-        { "@type": "Question", "name": "Does the tool work on mobile?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, including the drag-to-compare slider, which supports touch as well as mouse. AI upscaling is slower on a phone's processor than on a laptop, especially at 4x." } },
-        { "@type": "Question", "name": "How does client-side image processing work?", "acceptedAnswer": { "@type": "Answer", "text": "Your browser already has everything needed to decode, process and re-encode images - the Canvas API for pixel-level adjustments, and WebAssembly (or WebGPU) to run the AI upscaling model. This tool uses those built-in capabilities directly, so nothing has to leave your device to be processed." } }
-      ]
-    }
-    </script>
-
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are my photos uploaded to a server during AI enhancement?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Both the Swin2SR AI upscaling model and every deblurring, denoising, and sharpening filter run locally inside your browser using WebGPU or WebAssembly. Your photo pixels never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can this tool actually clear up a blurry photo and increase pixels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes for soft focus, low-resolution, and compressed photos. The Fix Blurry Photo preset combines 2x or 4x AI super-resolution (which adds real reconstructed pixels) with Richardson-Lucy deconvolution and luminance sharpening to tighten soft edges. Severely out-of-focus or heavy motion-blurred shots improve noticeably, though no tool can invent detail that was never captured."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between 2x and 4x AI upscaling?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2x uses the lightweight Swin2SR model to quadruple total pixel count (2x width and 2x height) quickly. 4x uses a real-world BSRGAN-trained Swin2SR restoration model that increases total pixels 16x and works especially well on compressed phone photos and screenshots."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens if I use the enhancer completely offline without internet?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If the AI model was already cached on a previous visit, 2x and 4x AI upscaling runs completely offline. If you are offline before the model is cached, the tool automatically switches to local Lanczos-3 upscaling plus Richardson-Lucy deblurring so it still enhances your photo without failing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which image formats are supported for upload and download?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "JPG, PNG, and WebP are fully supported for both upload and download up to 25 MB. Transparent PNG backgrounds are preserved when exporting as PNG or WebP, and cleanly flattened to white when saving as JPG."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does noise reduction blur sharp edges?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Instead of a plain box blur, this tool uses an edge-preserving bilateral filter that smooths flat grainy areas like skies, walls, and shadows while keeping high-contrast edges sharp."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the photo enhancer work on Android and iPhone browsers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, including touch support on the Before and After comparison slider. Processing uses tiled execution to keep mobile memory safe, though 4x AI upscaling on large photos is faster on a laptop or desktop."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this photo quality enhancer free with no watermarks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is completely free to use with no signup, no daily photo cap, and zero watermarks on your downloaded images."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors" aria-label="Main navigation">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="index.html" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-base shadow-md group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight text-slate-900 dark:text-white">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 pb-6 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="index.html#tools-section">Images &amp; Sellers</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Photo Quality Enhancer</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-800">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>
+        On-Device AI Upscale &amp; Deblur &middot; Zero Uploads
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+        Photo Quality Enhancer <span class="text-brand-600">Offline</span>
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+        Unblur soft photos, increase pixel resolution 2&times; or 4&times; with on-device Swin2SR AI, and sharpen details locally in your browser without uploading a single photo.
+      </p>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+
+    <section class="max-w-3xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12" aria-label="Photo Quality Enhancer Tool">
+      <div class="p-6 sm:p-8">
+
+        <div id="fileError" class="hidden inline-alert inline-alert-error mb-5" role="alert" aria-live="polite">
+          <i class="fa-solid fa-circle-exclamation shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span id="fileErrorText"></span>
+        </div>
+
+        <div id="uploadArea" class="enh-drop-zone" role="button" tabindex="0" aria-label="Click or drag a photo here to enhance it">
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.jpg,.jpeg,.png,.webp" class="hidden" aria-label="Choose a photo to enhance" />
+          <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-sm">
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1.5">Drop Your Photo Here</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">JPG, PNG, or WebP up to 25 MB &mdash; processed 100% locally on your device</p>
+          <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold shadow-sm">
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose Photo
+          </span>
+        </div>
+        <!-- Cloud Import Actions (managed by cloud-import.js) -->
+        <div class="cloud-actions" data-cloud-actions-for="fileInput">
+          <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="fileInput" aria-label="Import from Google Drive">
+            <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+            <span>Google Drive</span>
+          </button>
+          <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="fileInput" aria-label="Import from Dropbox">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+            <span>Dropbox</span>
+          </button>
+        </div>
+
+        <div id="settingsArea" class="hidden">
+          <div class="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800 p-4 rounded-xl mb-6 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3 min-w-0">
+              <img id="sourceThumb" class="w-12 h-12 rounded-lg shrink-0 bg-slate-200 dark:bg-slate-700" style="object-fit: cover;" alt="" aria-hidden="true" />
+              <div class="min-w-0">
+                <p id="fileName" class="font-bold text-slate-900 dark:text-white truncate text-sm"></p>
+                <p id="fileMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+              </div>
             </div>
-            <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-          </a>
-          <div class="flex items-center gap-4">
-            <a href="index.html" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition hidden sm:block">
-                <i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Back to Tools
-            </a>
-            <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+            <button id="removePhotoBtn" type="button" class="btn-remove shrink-0" aria-label="Change photo">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i> Change
+            </button>
+          </div>
+
+          <div class="mb-6">
+            <span class="field-label">Quick Presets</span>
+            <div class="preset-grid" id="presetGroup">
+              <button type="button" class="preset-pill active" data-preset="auto-hd">Auto HD (2&times;)</button>
+              <button type="button" class="preset-pill" data-preset="fix-blur">Fix Blurry Photo</button>
+              <button type="button" class="preset-pill" data-preset="super-4x">4&times; Super-Res</button>
+              <button type="button" class="preset-pill" data-preset="low-light">Clean Low-Light</button>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <span class="field-label" id="upscaleLabel">AI Resolution Upscale (Swin2SR)</span>
+            <div class="upscale-grid" role="radiogroup" aria-labelledby="upscaleLabel" id="upscaleGroup">
+              <div class="upscale-pill" data-value="1" role="radio" aria-checked="false" tabindex="0">1&times; Original<small>Keep pixel size</small></div>
+              <div class="upscale-pill active" data-value="2" role="radio" aria-checked="true" tabindex="0">2&times; AI HD<small>4&times; total pixels</small></div>
+              <div class="upscale-pill" data-value="4" role="radio" aria-checked="false" tabindex="0">4&times; AI Ultra<small>16&times; total pixels</small></div>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="field-label mb-0">Clarity, Deblur &amp; Color</span>
+              <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+                <input type="checkbox" id="autoToneCheck" checked /> Smart Auto-Tone
+              </label>
+            </div>
+
+            <div class="enh-slider-row">
+              <label class="enh-slider-label" for="deblurRange">Blurry Photo Fix (Deblur)</label>
+              <span class="enh-slider-value" id="deblurValue">25</span>
+              <input type="range" id="deblurRange" class="enh-range" min="0" max="100" value="25" step="1" />
+            </div>
+            <div class="enh-slider-row">
+              <label class="enh-slider-label" for="sharpnessRange">Clarity &amp; Sharpness</label>
+              <span class="enh-slider-value" id="sharpnessValue">35</span>
+              <input type="range" id="sharpnessRange" class="enh-range" min="0" max="100" value="35" step="1" />
+            </div>
+            <div class="enh-slider-row">
+              <label class="enh-slider-label" for="denoiseRange">Noise Reduction (Edge-Preserving)</label>
+              <span class="enh-slider-value" id="denoiseValue">15</span>
+              <input type="range" id="denoiseRange" class="enh-range" min="0" max="100" value="15" step="1" />
+            </div>
+            <div class="enh-slider-row">
+              <label class="enh-slider-label" for="contrastRange">Contrast</label>
+              <span class="enh-slider-value" id="contrastValue">10</span>
+              <input type="range" id="contrastRange" class="enh-range" min="-50" max="50" value="10" step="1" />
+            </div>
+            <div class="enh-slider-row">
+              <label class="enh-slider-label" for="brightnessRange">Brightness</label>
+              <span class="enh-slider-value" id="brightnessValue">4</span>
+              <input type="range" id="brightnessRange" class="enh-range" min="-50" max="50" value="4" step="1" />
+            </div>
+            <div class="enh-slider-row" style="margin-bottom: 0;">
+              <label class="enh-slider-label" for="saturationRange">Saturation</label>
+              <span class="enh-slider-value" id="saturationValue">10</span>
+              <input type="range" id="saturationRange" class="enh-range" min="-50" max="50" value="10" step="1" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <button id="resetControlsBtn" type="button" class="btn-secondary">Reset Sliders</button>
+            <button id="enhanceBtn" type="button" class="btn-primary" style="flex: 1 1 200px;">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Enhance Photo
+            </button>
+          </div>
+
+          <div id="progressContainer" class="hidden mt-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4" role="status" aria-live="polite">
+            <div class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
+              <span id="progressText">Preparing...</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressBarFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <button id="cancelBtn" type="button" class="mt-3 text-xs font-semibold text-slate-500 hover:text-red-500 dark:text-slate-400 transition">
+              <i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i> Cancel
             </button>
           </div>
         </div>
+
+        <div id="resultArea" class="hidden">
+          <div id="resultInfoNote" class="hidden inline-alert inline-alert-info mb-4"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">Before &amp; After Comparison</h2>
+            <div class="zoom-toolbar">
+              <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i></button>
+              <button type="button" class="zoom-btn" id="zoomFitBtn" aria-label="Reset zoom"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+              <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+              <button type="button" class="zoom-btn" id="zoomFullBtn" aria-label="Full-size preview"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div id="compareWrap" class="compare-wrap">
+            <div id="compareStage" class="compare-stage">
+              <img id="beforeImg" alt="Original photo before enhancement" />
+              <div id="afterClip" class="compare-after-clip">
+                <img id="afterImg" alt="Enhanced photo after processing" />
+              </div>
+              <div class="compare-tag before-tag">Before</div>
+              <div class="compare-tag after-tag">After</div>
+              <div id="compareDivider" class="compare-divider">
+                <div id="compareHandle" class="compare-handle" role="slider" tabindex="0" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
+                  <i class="fa-solid fa-arrows-left-right text-sm" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stat-grid mt-4">
+            <div class="stat-box"><strong id="statOriginal">-</strong><span>Original</span></div>
+            <div class="stat-box"><strong id="statEnhanced">-</strong><span>Enhanced</span></div>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-700">
+            <span class="field-label">Download Format</span>
+            <div class="pill-row-3 mb-4" role="radiogroup" aria-label="Download format" id="formatGroup">
+              <div class="quality-pill active" data-format="jpeg" role="radio" aria-checked="true" tabindex="0">JPG</div>
+              <div class="quality-pill" data-format="png" role="radio" aria-checked="false" tabindex="0">PNG</div>
+              <div class="quality-pill" data-format="webp" role="radio" aria-checked="false" tabindex="0">WebP</div>
+            </div>
+
+            <div id="qualityRow" class="mb-3">
+              <span class="field-label">Export Quality</span>
+              <div class="pill-row-4" role="radiogroup" aria-label="Export quality" id="qualityGroup">
+                <div class="quality-pill" data-quality="0.7" role="radio" aria-checked="false" tabindex="0">70%</div>
+                <div class="quality-pill" data-quality="0.85" role="radio" aria-checked="false" tabindex="0">85%</div>
+                <div class="quality-pill active" data-quality="0.92" role="radio" aria-checked="true" tabindex="0">92%</div>
+                <div class="quality-pill" data-quality="1" role="radio" aria-checked="false" tabindex="0">100%</div>
+              </div>
+            </div>
+            <p id="estimatedSize" class="text-xs text-slate-500 dark:text-slate-400 mb-4"></p>
+
+            <div class="flex flex-wrap gap-3">
+              <a id="downloadLink" class="btn-download" style="flex: 1 1 220px; text-align: center;">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Download Enhanced Photo
+              </a>
+              <button id="adjustSettingsBtn" type="button" class="btn-secondary">Adjust Settings</button>
+              <button id="enhanceAnotherBtn" type="button" class="btn-secondary">New Photo</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-brand-600 dark:text-brand-400" aria-hidden="true"></i> 100% Local Processing</span>
+        <span><i class="fa-solid fa-microchip text-brand-600 dark:text-brand-400" aria-hidden="true"></i> On-Device Swin2SR AI + Deblur</span>
+        <span><i class="fa-solid fa-ban text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Zero Watermarks</span>
+      </div>
+    </section>
+
+    <div id="fullPreviewDialog" class="hidden full-preview-overlay" role="dialog" aria-modal="true" aria-label="Full-size enhanced photo preview">
+      <button id="closePreviewBtn" type="button" class="full-preview-close" aria-label="Close full-size preview">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+      <img id="fullPreviewImg" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 0.75rem;" alt="Full-size enhanced photo" />
+    </div>
+
+    <nav class="max-w-4xl mx-auto mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#how-it-works" class="toc-pill">How It Works</a>
+        <a href="#ai-and-deblur" class="toc-pill">AI Upscale &amp; Deblur</a>
+        <a href="#presets-guide" class="toc-pill">Presets Guide</a>
+        <a href="#comparison" class="toc-pill">Offline vs Cloud</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
       </div>
     </nav>
 
-    <header class="pt-12 sm:pt-16 pb-8 sm:pb-10 text-center px-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-semibold mb-5 sm:mb-6 border border-amber-100">
-            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> 100% Client-Side Processing
+    <section id="how-it-works" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How do you enhance photo quality and upscale resolution offline?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Drop your JPG, PNG, or WebP photo into the enhancer above, pick a preset such as <em>Auto HD (2&times;)</em> or <em>Fix Blurry Photo</em>, and click <em>Enhance Photo</em>. The Swin2SR AI super-resolution model, Richardson-Lucy deblurring, and bilateral denoising all run locally in your browser with zero file uploads.
+      </div>
+      <ol class="step-list">
+        <li><strong>Select your photo:</strong> Choose or drag any JPG, PNG, or WebP image up to 25 MB. Pixels are decoded directly into your browser memory.</li>
+        <li><strong>Pick a preset or custom settings:</strong> Choose 2&times; or 4&times; AI upscaling to multiply pixel resolution, and adjust Blurry Photo Fix (Deblur), Clarity, Noise Reduction, or Smart Auto-Tone.</li>
+        <li><strong>Inspect Before and After:</strong> Drag the comparison slider left and right (at up to 4&times; zoom) to verify sharper edges, cleaner shadows, and increased pixel dimensions.</li>
+        <li><strong>Export cleanly:</strong> Download your enhanced photo as JPG, lossless PNG, or WebP at your chosen quality level with zero watermarks.</li>
+      </ol>
+    </section>
+
+    <section id="ai-and-deblur" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How do Swin2SR AI upscaling and Richardson-Lucy deblurring clear blurry photos?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Plain resizing only stretches existing pixels. This tool runs a genuine Swin2SR super-resolution neural network in feathered tiles to reconstruct crisp 2&times; or 4&times; detail, then applies luminance Richardson-Lucy deconvolution to tighten soft focus blur and edge-preserving bilateral filtering to remove grain without softening edges.
+      </div>
+      <p>
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. For 2&times; and 4&times; upscaling, the page runs <strong>Swin2SR</strong> via ONNX inside a background Web Worker using WebGPU when available (with automatic WebAssembly fallback). Each tile is blended across its overlap border using smooth feathering so there are zero grid seams. If you are completely offline before the model is cached, the engine automatically switches to high-precision <strong>Lanczos-3 upscaling</strong> paired with Richardson-Lucy deblurring so enhancement still completes locally.
+      </p>
+      <p>
+        <strong>Honest limits:</strong> Soft-focus portraits, low-resolution WhatsApp forwards, compressed screenshots, and slightly shaken shots show clear improvement in edge crispness and pixel count. However, no AI or deconvolution algorithm can invent tiny text or facial features that were completely destroyed by extreme motion blur or heavy out-of-focus defocus.
+      </p>
+    </section>
+
+    <section id="presets-guide" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>Which photo enhancement preset should you use?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Preset</th>
+              <th>Upscale</th>
+              <th>What It Focuses On</th>
+              <th>Best For</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Auto HD (2&times;)</strong></td>
+              <td>2&times; AI</td>
+              <td>Balanced 4&times; pixel boost, mild deblur, auto-tone</td>
+              <td>Everyday photos, social media, portraits</td>
+            </tr>
+            <tr>
+              <td><strong>Fix Blurry Photo</strong></td>
+              <td>2&times; AI</td>
+              <td>Strong Richardson-Lucy deblur + clarity sharpening</td>
+              <td>Soft focus, slight camera shake, blurry scans</td>
+            </tr>
+            <tr>
+              <td><strong>4&times; Super-Res</strong></td>
+              <td>4&times; AI</td>
+              <td>Real-world BSRGAN 16&times; pixel reconstruction</td>
+              <td>Small thumbnails, old low-res photos, print prep</td>
+            </tr>
+            <tr>
+              <td><strong>Clean Low-Light</strong></td>
+              <td>1&times; Original</td>
+              <td>Strong bilateral denoise + brightness &amp; contrast lift</td>
+              <td>Grainy night shots and indoor phone photos</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Need to reduce the final file size for a portal or website after upscaling? Run your enhanced image through our offline <a href="image-compressor.html" class="content-link">Image Compressor</a> or <a href="web-image-optimizer.html" class="content-link">Web Image Optimizer</a>.
+      </p>
+    </section>
+
+    <section id="comparison" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How does The PDF Mechanic compare to cloud-based photo enhancers?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>The PDF Mechanic (Offline)</th>
+              <th>Cloud-Based Photo Enhancers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Photo Privacy</strong></td>
+              <td>100% local in browser; zero server uploads</td>
+              <td>Personal photos uploaded to third-party servers</td>
+            </tr>
+            <tr>
+              <td><strong>AI Upscaling &amp; Deblur</strong></td>
+              <td>Free 2&times; &amp; 4&times; Swin2SR AI + Richardson-Lucy deblur</td>
+              <td>4&times; HD upscale usually locked behind paid credits</td>
+            </tr>
+            <tr>
+              <td><strong>Watermarks &amp; Limits</strong></td>
+              <td>Zero watermarks; unlimited photos without signup</td>
+              <td>Free tiers add watermarks or cap daily exports</td>
+            </tr>
+            <tr>
+              <td><strong>Manual Control</strong></td>
+              <td>Presets plus 6 fine-tuning sliders and Before/After zoom</td>
+              <td>Opaque one-click filters with no granular sliders</td>
+            </tr>
+            <tr>
+              <td><strong>Privacy Proof</strong></td>
+              <td>Verifiable in browser DevTools Network tab</td>
+              <td>Requires trusting remote storage and deletion policies</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="related-tools" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Related Offline Image &amp; PDF Tools</h2>
+      <div class="related-grid">
+        <a href="image-compressor.html" class="related-card">
+          <strong>Image Compressor</strong>
+          <span>Compress enhanced photos to an exact KB target offline.</span>
+        </a>
+        <a href="web-image-optimizer.html" class="related-card">
+          <strong>Web Image Optimizer</strong>
+          <span>Resize and convert images to fast WebP format locally.</span>
+        </a>
+        <a href="images-to-pdf.html" class="related-card">
+          <strong>Images to PDF</strong>
+          <span>Combine enhanced photos into a clean PDF document.</span>
+        </a>
+        <a href="pdf-to-images.html" class="related-card">
+          <strong>PDF to Images</strong>
+          <span>Export PDF pages as high-resolution JPG, PNG, or WebP.</span>
+        </a>
+        <a href="extract-images-from-pdf.html" class="related-card">
+          <strong>Extract Images from PDF</strong>
+          <span>Pull original embedded photos out of any PDF file.</span>
+        </a>
+        <a href="ocr.html" class="related-card">
+          <strong>OCR &amp; Text Extractor</strong>
+          <span>Extract editable text from scanned documents offline.</span>
+        </a>
+        <a href="compress-pdf.html" class="related-card">
+          <strong>Compress PDF</strong>
+          <span>Shrink PDF file size in your browser with zero uploads.</span>
+        </a>
+        <a href="resize-for-govt-jobs.html" class="related-card">
+          <strong>Govt Job Resize Guide</strong>
+          <span>Prepare exam photos and PDFs to exact KB portal rules.</span>
+        </a>
+        <a href="guides.html" class="related-card">
+          <strong>All PDF &amp; Image Guides</strong>
+          <span>Browse step-by-step offline tutorials and workflows.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Are my photos uploaded to a server during AI enhancement?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Both the Swin2SR AI upscaling model and every deblurring, denoising, and sharpening filter run locally inside your browser using WebGPU or WebAssembly. Your photo pixels never leave your device.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Can this tool actually clear up a blurry photo and increase pixels?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes for soft focus, low-resolution, and compressed photos. The Fix Blurry Photo preset combines 2x or 4x AI super-resolution (which adds real reconstructed pixels) with Richardson-Lucy deconvolution and luminance sharpening to tighten soft edges. Severely out-of-focus or heavy motion-blurred shots improve noticeably, though no tool can invent detail that was never captured.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>What is the difference between 2x and 4x AI upscaling?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">2x uses the lightweight Swin2SR model to quadruple total pixel count (2x width and 2x height) quickly. 4x uses a real-world BSRGAN-trained Swin2SR restoration model that increases total pixels 16x and works especially well on compressed phone photos and screenshots.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>What happens if I use the enhancer completely offline without internet?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">If the AI model was already cached on a previous visit, 2x and 4x AI upscaling runs completely offline. If you are offline before the model is cached, the tool automatically switches to local Lanczos-3 upscaling plus Richardson-Lucy deblurring so it still enhances your photo without failing.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Which image formats are supported for upload and download?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">JPG, PNG, and WebP are fully supported for both upload and download up to 25 MB. Transparent PNG backgrounds are preserved when exporting as PNG or WebP, and cleanly flattened to white when saving as JPG.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Does noise reduction blur sharp edges?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Instead of a plain box blur, this tool uses an edge-preserving bilateral filter that smooths flat grainy areas like skies, walls, and shadows while keeping high-contrast edges sharp.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Does the photo enhancer work on Android and iPhone browsers?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes, including touch support on the Before and After comparison slider. Processing uses tiled execution to keep mobile memory safe, though 4x AI upscaling on large photos is faster on a laptop or desktop.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Is this photo quality enhancer free with no watermarks?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. It is completely free to use with no signup, no daily photo cap, and zero watermarks on your downloaded images.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
-            Photo Quality Enhancer
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto px-2">
-            Improve image clarity, sharpness and resolution directly in your browser.
-        </p>
-    </header>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-    <main class="flex-grow w-full px-4 pb-16 sm:pb-20">
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-        <div class="max-w-3xl mx-auto bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden p-5 sm:p-8 relative">
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
-            <div id="fileError" class="hidden inline-alert inline-alert-error mb-6" role="alert">
-                <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
-                <span id="fileErrorText"></span>
-            </div>
-
-            <!-- Upload -->
-            <div id="uploadArea"
-                 class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-8 sm:p-10 text-center hover:bg-amber-50 dark:hover:bg-slate-800 transition cursor-pointer group focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
-                 role="button" tabindex="0"
-                 aria-label="Click or drag a photo here to enhance it"
-                 onclick="document.getElementById('fileInput').click()"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}"
-                 ondragover="event.preventDefault();this.classList.add('drag-active');"
-                 ondragleave="this.classList.remove('drag-active');"
-                 ondrop="PhotoEnhancer.handleDrop(event)">
-                <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/heic,image/heif" class="hidden" aria-label="Choose a photo to enhance" onchange="PhotoEnhancer.handleFileSelect(event)">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-amber-100 dark:bg-amber-900/30 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-panorama text-3xl sm:text-4xl" aria-hidden="true"></i>
-                </div>
-                <h2 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-white mb-2">Drop your image here</h2>
-                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400 mb-1">or choose a file</p>
-                <p class="text-xs text-slate-400 dark:text-slate-500">JPG, PNG or WebP &middot; up to 25MB &middot; processed locally</p>
-            </div>
-
-            <!-- Controls -->
-            <div id="settingsArea" class="hidden">
-                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-4 rounded-xl mb-6 border border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <img id="sourceThumb" class="w-11 h-11 rounded-lg object-cover shrink-0 bg-slate-200 dark:bg-slate-700" alt="" aria-hidden="true">
-                        <div class="min-w-0">
-                            <p id="fileName" class="font-bold text-slate-800 dark:text-white truncate text-sm"></p>
-                            <p id="fileMeta" class="text-xs text-slate-500 dark:text-slate-400"></p>
-                        </div>
-                    </div>
-                    <button onclick="PhotoEnhancer.resetTool()" type="button" class="text-slate-400 hover:text-red-500 transition shrink-0 ml-2" aria-label="Remove photo"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
-                </div>
-
-                <div class="mb-6">
-                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2" id="upscaleLabel">Upscale</label>
-                    <div class="flex gap-2" role="radiogroup" aria-labelledby="upscaleLabel" id="upscaleGroup">
-                        <div class="upscale-pill active" data-value="1" role="radio" aria-checked="true" tabindex="0">Original<small>No AI upscale</small></div>
-                        <div class="upscale-pill" data-value="2" role="radio" aria-checked="false" tabindex="0">2&times;<small>AI upscale</small></div>
-                        <div class="upscale-pill" data-value="4" role="radio" aria-checked="false" tabindex="0">4&times;<small>AI upscale</small></div>
-                    </div>
-                </div>
-
-                <div class="mb-6">
-                    <div class="flex items-center justify-between mb-3">
-                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase">Enhancement</label>
-                        <button id="autoEnhanceBtn" type="button" class="text-xs font-bold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-900/30 px-3 py-1.5 rounded-lg hover:bg-amber-100 dark:hover:bg-amber-900/50 transition">
-                            <i class="fa-solid fa-wand-magic-sparkles mr-1" aria-hidden="true"></i>Auto Enhance
-                        </button>
-                    </div>
-
-                    <div class="enh-slider-row">
-                        <label class="enh-slider-label" for="sharpnessRange">Sharpness</label>
-                        <span class="enh-slider-value" id="sharpnessValue">0</span>
-                        <input type="range" id="sharpnessRange" class="enh-range" min="0" max="100" value="0" step="1" aria-describedby="sharpnessValue">
-                    </div>
-                    <div class="enh-slider-row">
-                        <label class="enh-slider-label" for="denoiseRange">Noise Reduction</label>
-                        <span class="enh-slider-value" id="denoiseValue">0</span>
-                        <input type="range" id="denoiseRange" class="enh-range" min="0" max="100" value="0" step="1" aria-describedby="denoiseValue">
-                    </div>
-                    <div class="enh-slider-row">
-                        <label class="enh-slider-label" for="contrastRange">Contrast</label>
-                        <span class="enh-slider-value" id="contrastValue">0</span>
-                        <input type="range" id="contrastRange" class="enh-range" min="-50" max="50" value="0" step="1" aria-describedby="contrastValue">
-                    </div>
-                    <div class="enh-slider-row">
-                        <label class="enh-slider-label" for="brightnessRange">Brightness</label>
-                        <span class="enh-slider-value" id="brightnessValue">0</span>
-                        <input type="range" id="brightnessRange" class="enh-range" min="-50" max="50" value="0" step="1" aria-describedby="brightnessValue">
-                    </div>
-                    <div class="enh-slider-row mb-0">
-                        <label class="enh-slider-label" for="saturationRange">Saturation</label>
-                        <span class="enh-slider-value" id="saturationValue">0</span>
-                        <input type="range" id="saturationRange" class="enh-range" min="-50" max="50" value="0" step="1" aria-describedby="saturationValue">
-                    </div>
-                </div>
-
-                <div class="flex gap-3">
-                    <button id="resetControlsBtn" type="button" class="px-5 py-4 rounded-xl font-bold text-sm bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
-                        Reset
-                    </button>
-                    <button id="enhanceBtn" type="button" class="flex-1 bg-brand-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Enhance Photo
-                    </button>
-                </div>
-
-                <div id="progressContainer" class="hidden mt-6" role="status" aria-live="polite">
-                    <div class="flex items-center justify-between mb-2">
-                        <p id="progressText" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Preparing...</p>
-                        <p id="progressPercent" class="text-sm font-bold text-amber-600">0%</p>
-                    </div>
-                    <div class="progress-bar-track">
-                        <div id="progressBarFill" class="progress-bar-fill" style="width:0%"></div>
-                    </div>
-                    <button id="cancelBtn" type="button" class="mt-3 text-xs font-semibold text-slate-500 hover:text-red-500 dark:text-slate-400 transition">
-                        <i class="fa-solid fa-xmark mr-1" aria-hidden="true"></i>Cancel
-                    </button>
-                </div>
-            </div>
-
-            <!-- Result -->
-            <div id="resultArea" class="hidden">
-                <div class="flex items-center justify-between mb-3">
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Before &amp; After</h3>
-                    <div class="zoom-toolbar">
-                        <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Zoom out"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i></button>
-                        <button type="button" class="zoom-btn" id="zoomFitBtn" aria-label="Fit to screen"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
-                        <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Zoom in"><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i></button>
-                        <button type="button" class="zoom-btn" id="zoomFullBtn" aria-label="Open full-size preview"><i class="fa-solid fa-up-right-and-down-left-from-center" aria-hidden="true"></i></button>
-                    </div>
-                </div>
-
-                <div id="compareWrap" class="compare-wrap">
-                    <div id="compareStage" class="compare-stage">
-                        <img id="beforeImg" alt="Original photo before enhancement">
-                        <div id="afterClip" class="compare-after-clip">
-                            <img id="afterImg" alt="Enhanced photo after processing">
-                        </div>
-                        <div class="compare-tag before-tag">Before</div>
-                        <div class="compare-tag after-tag">After</div>
-                        <div id="compareDivider" class="compare-divider">
-                            <div id="compareHandle" class="compare-handle" role="slider" tabindex="0" aria-label="Before and after comparison slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-orientation="horizontal">
-                                <i class="fa-solid fa-arrows-left-right text-sm" aria-hidden="true"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 mt-4 text-xs">
-                    <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-3">
-                        <p class="text-slate-400 dark:text-slate-500 font-semibold uppercase mb-1">Original</p>
-                        <p id="statOriginal" class="font-bold text-slate-700 dark:text-slate-200"></p>
-                    </div>
-                    <div class="bg-slate-50 dark:bg-slate-800 rounded-xl p-3">
-                        <p class="text-slate-400 dark:text-slate-500 font-semibold uppercase mb-1">Enhanced</p>
-                        <p id="statEnhanced" class="font-bold text-slate-700 dark:text-slate-200"></p>
-                    </div>
-                </div>
-
-                <div class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800">
-                    <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2">Download Format</label>
-                    <div class="grid grid-cols-3 gap-2 mb-4" role="radiogroup" aria-label="Download format" id="formatGroup">
-                        <div class="quality-pill active" data-format="jpeg" role="radio" aria-checked="true" tabindex="0">JPG</div>
-                        <div class="quality-pill" data-format="png" role="radio" aria-checked="false" tabindex="0">PNG</div>
-                        <div class="quality-pill" data-format="webp" role="radio" aria-checked="false" tabindex="0">WebP</div>
-                    </div>
-
-                    <div id="qualityRow">
-                        <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase mb-2">Quality</label>
-                        <div class="grid grid-cols-4 gap-2 mb-2" role="radiogroup" aria-label="Export quality" id="qualityGroup">
-                            <div class="quality-pill" data-quality="0.6" role="radio" aria-checked="false" tabindex="0">60%</div>
-                            <div class="quality-pill" data-quality="0.8" role="radio" aria-checked="false" tabindex="0">80%</div>
-                            <div class="quality-pill active" data-quality="0.9" role="radio" aria-checked="true" tabindex="0">90%</div>
-                            <div class="quality-pill" data-quality="1" role="radio" aria-checked="false" tabindex="0">100%</div>
-                        </div>
-                    </div>
-                    <p id="estimatedSize" class="text-xs text-slate-500 dark:text-slate-400 mb-4"></p>
-
-                    <a id="downloadLink" class="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-green-700 transition shadow-lg w-full">
-                        <i class="fa-solid fa-download" aria-hidden="true"></i> Download Enhanced Photo
-                    </a>
-                    <button onclick="PhotoEnhancer.resetTool()" type="button" class="block w-full mt-4 text-sm text-slate-500 hover:text-brand-600 dark:text-slate-400 mx-auto">Enhance Another Photo</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Full-size preview dialog -->
-        <div id="fullPreviewDialog" class="hidden fixed inset-0 z-[60] bg-black/90 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Full-size enhanced photo preview">
-            <button id="closePreviewBtn" type="button" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 transition" aria-label="Close full-size preview">
-                <i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i>
-            </button>
-            <img id="fullPreviewImg" class="max-w-full max-h-full object-contain rounded-lg" alt="Full-size enhanced photo">
-        </div>
-
-        <section class="max-w-5xl mx-auto mb-16 sm:mb-20 mt-16 sm:mt-20">
-            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-8 sm:mb-12 text-slate-900 dark:text-white font-display">
-                How to Enhance a Photo
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-4 gap-5 sm:gap-6">
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-upload" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">1. Upload</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Choose a JPG, PNG or WebP photo, or drag it in.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-sliders" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">2. Enhance</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Pick an upscale level and dial in sharpness, noise and color.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-left-right" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">3. Compare</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Drag the slider to see exactly what changed, at full zoom.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-download" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">4. Download</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Save as JPG, PNG or WebP at the quality you choose.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-3xl mx-auto mb-16 sm:mb-20">
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-5 sm:mb-6 font-display text-center">Why This Is Different From Most Photo Enhancers</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-lg"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Nothing Ever Uploaded</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Most online photo enhancers send your image to a server. This one doesn't, ever.</p>
-                </div>
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/20 text-amber-600 flex items-center justify-center text-lg"><i class="fa-solid fa-brain" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Real AI Upscaling</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">A genuine super-resolution model, not your photo simply stretched larger.</p>
-                </div>
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-lg"><i class="fa-solid fa-infinity" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Free, No Limits</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">No per-image cap, no subscription, no watermark.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-4xl mx-auto px-4 py-16 sm:py-20 border-t border-slate-200 dark:border-slate-800" id="enhancer-guide">
-            <div class="text-center mb-12 sm:mb-14">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 dark:bg-amber-900/30 text-amber-700 text-xs font-semibold mb-5 border border-amber-100">
-                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> The Complete Guide
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    How On-Device Photo Enhancement Actually Works
-                </h2>
-                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed px-2">
-                    What the AI upscaler is actually doing, how it differs from simply stretching a photo, what the enhancement sliders are and aren't, and what this tool honestly can't fix.
-                </p>
-            </div>
-
-            <div class="text-slate-600 dark:text-slate-400 leading-relaxed space-y-10">
-
-                <div>
-                    <p>"Enhance" gets used loosely online, often to describe an image simply being resized larger with no new detail added - the result looks soft and blocky under any real zoom. This tool draws a hard line between two genuinely different operations: <span class="font-semibold text-slate-800 dark:text-slate-200">upscaling</span>, which uses an AI model trained to plausibly reconstruct detail as it enlarges an image, and <span class="font-semibold text-slate-800 dark:text-slate-200">enhancement</span>, which uses standard, well-understood pixel adjustments (sharpening, noise reduction, contrast, brightness, saturation) that any photo editor performs. Neither is faked as the other here.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-brain text-amber-600" aria-hidden="true"></i> The AI Model: Swin2SR
-                    </h3>
-                    <p>The 2x and 4x upscale options run Swin2SR, an open-source super-resolution model built on the Swin Transformer architecture, converted to ONNX so it can run inside a browser tab via WebAssembly (or WebGPU, on browsers that support it) - no GPU server, no API call. The 4x option specifically uses a variant trained for real-world photo restoration (on realistically degraded images, not just clean textbook downscales), which tends to hold up better on an actual phone photo than a model trained only on pristine test images.</p>
-                    <p class="mt-4">Because the model has learned what sharp edges, textures and fine detail generally look like from a very large set of real photos, it can make an informed, plausible reconstruction as it enlarges your image - closer to what a higher-resolution capture of the same scene would likely show, rather than the same pixels stretched and blurred across more space. That said, it's a reconstruction, not a recovery of information that was never captured; see the limitations section below.</p>
-                    <div class="callout-box mt-5">
-                        <div class="callout-box-title"><i class="fa-solid fa-microchip" aria-hidden="true"></i> Processed in Tiles to Protect Your Device's Memory</div>
-                        <p class="mt-2 text-sm">Running the full model over an entire high-resolution photo at once could exhaust a phone's available memory. Instead, this tool splits the image into overlapping tiles, upscales each one, and blends them back together - the same technique production upscaling tools use to stay stable on ordinary hardware, and why enhancement shows tile-by-tile progress rather than jumping straight to a finished result.</p>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-microchip text-amber-600" aria-hidden="true"></i> WebGPU, WebAssembly, and Why There's a Fallback
-                    </h3>
-                    <p>When your browser supports WebGPU, a relatively recent web standard for direct GPU access, this tool uses it to run the model considerably faster. Roughly 85% of browsers in use today support WebGPU in some form, which leaves a meaningful share that doesn't - older browsers, some non-Chromium browsers, and some Safari versions among them.</p>
-                    <p class="mt-4">This tool checks for WebGPU support before using it and automatically falls back to WebAssembly, a slower but far more universally supported execution path, when it isn't available. Either way the model runs entirely on your device; WebGPU only changes how fast, never whether your photo stays private.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-sliders text-amber-600" aria-hidden="true"></i> What the Enhancement Sliders Actually Do
-                    </h3>
-                    <p>These five controls are ordinary, transparent pixel-level adjustments, not AI, and each does one specific thing:</p>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-amber-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Sharpness</span> increases local contrast at edges using an unsharp-style convolution, making detail look crisper. Pushed too far, it creates visible halos around edges - the slider is capped before that becomes severe, but very high values still trade some naturalness for perceived crispness.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Noise Reduction</span> blends in a smoothed version of the image to soften sensor grain and compression artifacts. Higher values reduce noise more but can also soften genuine fine detail alongside it - a real trade-off, not a free fix.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Contrast, Brightness and Saturation</span> are the same tonal and color adjustments found in any photo editor, applied directly to pixel values.</li>
-                    </ul>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">Auto Enhance</span> applies a modest, generally-flattering starting combination of these five sliders, which you can then adjust or reset individually - it's a starting point, not a one-click miracle setting.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-600" aria-hidden="true"></i> What This Tool Honestly Can't Fix
-                    </h3>
-                    <p>Being upfront about limits matters more than overselling results. A photo that's severely out of focus or has heavy motion blur will look somewhat better after sharpening and AI upscaling, but it will not become genuinely sharp the way a well-focused shot is - the detail needed simply wasn't captured by the camera in the first place, and no processing, AI-based or otherwise, can retroactively record it. Extremely low-resolution or heavily compressed source images (a tiny thumbnail, a screenshot of a screenshot) also have a real ceiling on how much a 4x upscale can recover, since the model is reconstructing plausible detail from very little actual signal to work with.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-lock text-amber-600" aria-hidden="true"></i> Why Privacy Matters More for Photos
-                    </h3>
-                    <p>Photos people want "enhanced" are very often personal ones - family pictures, ID or document photos, old scanned prints, images someone would rather not hand to an unfamiliar server just to sharpen them up. Because both the AI model and every enhancement slider run entirely on your device, your photo's pixel data is never transmitted anywhere. You can confirm this directly: open your browser's developer tools, watch the Network tab while enhancing, and see that beyond the one-time model download for 2x/4x upscaling, nothing carrying your image goes out.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-5 font-display">
-                        <i class="fa-solid fa-circle-question text-amber-600" aria-hidden="true"></i> Frequently Asked Questions
-                    </h3>
-                    <div class="space-y-3">
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Is this photo enhancer free?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes, completely free, with no signup, no watermark, and no limit on how many photos you enhance.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Is my image uploaded to a server?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">No. Both the AI upscaling and every enhancement slider run entirely inside your browser using JavaScript and WebAssembly (or WebGPU, when available). Your photo is never sent anywhere.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can I enhance a blurry photo?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">To a real but limited degree. Sharpening and the AI upscaler can recover a genuinely blurry or low-resolution photo to a noticeable degree, but no tool, AI or otherwise, can reconstruct detail that was never captured in the first place - a severely out-of-focus or motion-blurred shot will improve, not become sharp like a well-focused photo.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can I upscale an image 2x or 4x?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. Both options run a real AI super-resolution model (not simple pixel stretching) that synthesizes plausible extra detail as it enlarges the image.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>What image formats are supported?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">JPG, PNG and WebP for both upload and download. HEIC upload works only if your specific browser can decode it natively; if not, the tool tells you rather than silently failing.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Does the tool work on mobile?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes, including the drag-to-compare slider, which supports touch as well as mouse. AI upscaling is slower on a phone's processor than on a laptop, especially at 4x.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>How does client-side image processing work?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Your browser already has everything needed to decode, process and re-encode images - the Canvas API for pixel-level adjustments, and WebAssembly (or WebGPU) to run the AI upscaling model. This tool uses those built-in capabilities directly, so nothing has to leave your device to be processed.</p>
-                        </details>
-                    </div>
-                </div>
-
-                <div class="text-center pt-4">
-                    <p class="max-w-2xl mx-auto">Most "photo enhancer" sites online either upload your image to a server or quietly stretch it larger and call that AI. This one does neither: a genuine on-device super-resolution model for upscaling, honest pixel-level controls for everything else, and your photo never leaving your device at any point in between.</p>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl" aria-hidden="true"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-6">
-                    Built for speed and privacy. The only PDF and photo toolkit that works 100% offline in your browser.
-                </p>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="photo-quality-enhancer.html" class="hover:text-brand-500 transition">Photo Quality Enhancer</a></li>
-                    <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="pdf-to-excel.html" class="hover:text-brand-500 transition">PDF to Excel</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Organize</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="extract-images-from-pdf.html" class="hover:text-brand-500 transition">Extract Images</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Security &amp; Legal</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="protect-pdf.html" class="hover:text-brand-500 transition">Lock PDF</a></li>
-                    <li><a href="unlock-pdf.html" class="hover:text-brand-500 transition">Unlock PDF</a></li>
-                    <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
-
-    <!-- Shared boilerplate (theme toggle, footer year, service worker) - see common.js -->
-    <script src="common.js" defer></script>
-
-    <!-- Tool logic: upload, classical + AI enhancement orchestration, comparison slider, export -->
-    <script src="photo-quality-enhancer.js"></script>
-
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script src="photo-quality-enhancer.js?v=2" defer></script>
 </body>
 </html>

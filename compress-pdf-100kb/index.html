@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 
-    <!-- Anti-Flash Theme Script -->
+    <!-- Applies saved theme before first paint to avoid a light/dark flash -->
     <script>
       (function () {
         try {
@@ -17,178 +17,77 @@
       })();
     </script>
 
-    <title>Compress PDF to 100KB Free Online (No Uploads) for SSC, UPSC, IBPS & NSP | The PDF Mechanic</title>
-    <meta name="title" content="Compress PDF to 100KB Free Online (No Uploads) for SSC, UPSC, IBPS & NSP | The PDF Mechanic" />
-    <meta name="description" content="Compress PDF to 100KB free, entirely offline in your browser. Built for SSC, UPSC, IBPS, Railway RRB, NSP scholarship, EPFO, and college admission portals with strict document size limits. No uploads, no signup, no watermark." />
-    <meta name="keywords" content="compress pdf to 100kb, reduce pdf size online, compress scanned pdf, compress pdf without losing quality, ssc pdf size limit, upsc document size limit, ibps pdf upload limit, nsp scholarship pdf size, compress pdf for gmail attachment, pdf file size exceeds limit, reduce scanned pdf size, offline pdf compressor" />
+    <title>Compress PDF to 100KB Free (No Upload) | The PDF Mechanic</title>
+    <meta name="description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Compress PDF to 100KB free for SSC, UPSC, IBPS, Railway RRB, and NSP portals with zero uploads." />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="author" content="The PDF Mechanic" />
     <link rel="canonical" href="https://www.thepdfmechanic.com/compress-pdf-100kb/" />
 
+    <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.thepdfmechanic.com/compress-pdf-100kb/" />
-    <meta property="og:title" content="Compress PDF to 100KB Free Online – No Uploads, No Signup" />
-    <meta property="og:description" content="Reduce PDF size to 100KB instantly, entirely offline. Built for SSC, UPSC, IBPS, Railway, NSP scholarship, and government portal uploads." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-image.png" />
+    <meta property="og:title" content="Compress PDF to 100KB Free (No Upload) | The PDF Mechanic" />
+    <meta property="og:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Reduce PDF size to 100KB locally for SSC, UPSC, IBPS, Railway RRB, and NSP portals." />
+    <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
     <meta property="og:site_name" content="The PDF Mechanic" />
 
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://www.thepdfmechanic.com/compress-pdf-100kb/" />
-    <meta name="twitter:title" content="Compress PDF to 100KB – Offline & Secure" />
-    <meta name="twitter:description" content="Compress PDF to 100KB without uploads. Built for SSC, UPSC, IBPS and government portal size limits." />
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-image.png" />
+    <meta name="twitter:title" content="Compress PDF to 100KB Free Offline | The PDF Mechanic" />
+    <meta name="twitter:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Compress PDFs to 100KB on your device without uploading files." />
+    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+    <link rel="alternate" type="text/plain" href="../llms.txt" title="Site summary for AI assistants" />
 
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="../android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="manifest" href="../site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+    <!-- Favicon & PWA -->
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="../android-icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+    <link rel="manifest" href="../site.webmanifest" />
+    <meta name="theme-color" content="#2563eb" />
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+    <link rel="stylesheet" href="../common.css" />
+    <link rel="stylesheet" href="../tool.css" />
     <style>
-  @font-face {
-    font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-</style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+      /* Page-specific safe utility helpers compatible with common.css & dark mode */
+      .cta-btn-lg{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;background-color:#2563eb;color:#ffffff;padding:0.95rem 1.75rem;border-radius:0.875rem;font-weight:700;font-size:1rem;line-height:1.4;box-shadow:0 10px 15px -3px rgb(37 99 235 / 0.25);transition:all 180ms ease}
+      .cta-btn-lg:hover{background-color:#1d4ed8;transform:translateY(-2px)}
+      .info-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+      .info-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+      @media (max-width:767px){.info-grid-3,.info-grid-2{grid-template-columns:minmax(0,1fr)}}
+      .info-card{padding:1.25rem;border-radius:1rem;border:1px solid #e2e8f0;background-color:#ffffff}
+      .dark .info-card{background-color:#1e293b;border-color:#334155}
+      .info-card-muted{padding:1.25rem;border-radius:1rem;border:1px solid #e2e8f0;background-color:#f8fafc}
+      .dark .info-card-muted{background-color:#0f172a;border-color:#334155}
+      .step-badge{width:2rem;height:2rem;border-radius:9999px;background-color:#dbeafe;color:#2563eb;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+      .dark .step-badge{background-color:rgb(30 58 138 / 0.45);color:#60a5fa}
+      .check-row{display:flex;align-items:flex-start;gap:0.75rem}
+      .space-y-4 > :not([hidden]) ~ :not([hidden]){margin-top:1rem}
+      .text-green-ok{color:#16a34a;font-weight:600}
+      .dark .text-green-ok{color:#4ade80}
+    </style>
 
-    <link rel="stylesheet" href="../common.css">
-    <style>
-/* compress-pdf-100kb/index.html-specific residual CSS */
-.flex-shrink-0 { flex-shrink: 0; }
-.h-6 { height: 1.5rem; }
-.w-6 { width: 1.5rem; }
-.h-8 { height: 2rem; }
-.w-8 { width: 2rem; }
-.mt-12 { margin-top: 3rem; }
-.space-y-8 > :not([hidden]) ~ :not([hidden]) { margin-top: 2rem; }
-.duration-200 { transition-duration: 200ms; }
-.hover\:shadow-lg:hover { box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
-.hover\:shadow-md:hover { box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1); }
-.hover\:-translate-y-0\.5:hover { --tw-translate-y: -0.125rem; transform: translate(var(--tw-translate-x, 0), var(--tw-translate-y)) rotate(var(--tw-rotate, 0)) skewX(var(--tw-skew-x, 0)) skewY(var(--tw-skew-y, 0)) scaleX(var(--tw-scale-x, 1)) scaleY(var(--tw-scale-y, 1)); }
-.bg-gradient-to-b { background-image: linear-gradient(to bottom, var(--tw-gradient-stops)); }
-.from-white { --tw-gradient-from: #ffffff; --tw-gradient-to: rgb(255 255 255 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-.to-slate-50 { --tw-gradient-to: #f8fafc; }
-@media (min-width: 768px) {
-  .md\:text-6xl { font-size: 3.75rem; line-height: 1; }
-}
-
-/* Snippet-box / spec-table styling not in common.css */
-.snippet-box { background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%); }
-.dark .dark\:snippet-box { background: linear-gradient(135deg, rgb(30 58 138 / 0.15) 0%, rgb(12 74 110 / 0.15) 100%); }
-
-/* Additional utilities found in final assembly */
-.antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-.border-y { border-top-width: 1px; border-bottom-width: 1px; }
-.divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; }
-.divide-slate-100 > :not([hidden]) ~ :not([hidden]) { border-color: #f1f5f9; }
-.dark .dark\:divide-slate-800 > :not([hidden]) ~ :not([hidden]) { border-color: #1e293b; }
-.mx-1\.5 { margin-left: 0.375rem; margin-right: 0.375rem; }
-.pt-10 { padding-top: 2.5rem; }
-.overflow-x-auto { overflow-x: auto; }
-.text-left { text-align: left; }
-.text-\[11px\] { font-size: 11px; }
-.decoration-brand-200 { text-decoration-color: #dbeafe; }
-.underline-offset-2 { text-underline-offset: 2px; }
-.dark .dark\:from-dark-card { --tw-gradient-from: #1e293b; --tw-gradient-to: rgb(30 41 59 / 0); --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to); }
-.dark .dark\:to-dark-bg { --tw-gradient-to: #0f172a; }
-.dark .dark\:border-brand-900\/40 { border-color: rgb(30 58 138 / 0.4); }
-.dark .dark\:text-brand-400 { color: #60a5fa; }
-.dark .dark\:hover\:text-brand-400:hover { color: #60a5fa; }
-.dark .dark\:text-blue-400 { color: #60a5fa; }
-.dark .dark\:text-purple-400 { color: #c084fc; }
-.items-start { align-items: flex-start; }
-.group:hover .group-hover\:text-brand-600 { color: #2563eb; }
-.dark .group:hover .dark\:group-hover\:text-brand-400 { color: #60a5fa; }
-.pt-2 { padding-top: 0.5rem; }
-
-</style>
-
-    <!-- Schema 1: FAQPage -->
+    <!-- Schema 1: SoftwareApplication -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Why compress a PDF to 100KB?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Many government and banking portals — SSC, UPSC, IBPS, Railway RRB, and NSP scholarship among them — reject document uploads above a strict size cap, often exactly 100KB or 200KB. Compressing first prevents a silent rejection at the final submission step." }
-        },
-        {
-          "@type": "Question",
-          "name": "Is the compression quality good enough for verification?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The compressor lowers embedded image resolution and strips unnecessary metadata while keeping text, seals, and signatures legible — what verification staff actually check." }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I use this on mobile?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works in Chrome, Safari, and Firefox on both Android and iOS, with no app to install." }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I compress a PDF to 100KB without uploading it anywhere?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Use The PDF Mechanic's compressor. It runs entirely in your browser using WebAssembly, so the file is processed on your own device and never transmitted to a server." }
-        },
-        {
-          "@type": "Question",
-          "name": "Is this tool safe for Aadhaar cards and bank statements?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Since nothing is uploaded, sensitive documents like Aadhaar cards, PAN cards, and bank statements stay entirely on your device throughout compression." }
-        },
-        {
-          "@type": "Question",
-          "name": "Why is my scanned PDF so much larger than a typed document?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A scanned page is stored as a full-resolution image rather than text data. A single A4 page scanned at 300 DPI in color can be 2–4MB before compression, since every part of the page — including blank margins — is captured as pixels." }
-        },
-        {
-          "@type": "Question",
-          "name": "What PDF size do most Indian government portals accept?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Most commonly 100KB to 500KB for certificates and supporting documents, though exact limits vary by portal and recruitment cycle — always confirm against your specific notification before uploading." }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I compress a PDF for Gmail or WhatsApp attachment limits?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. This compressor works for any target size, not just government portals — useful for staying under Gmail's 25MB limit or WhatsApp's attachment cap when sending multiple documents." }
-        },
-        {
-          "@type": "Question",
-          "name": "What's the difference between compressing to 100KB and 200KB?",
-          "acceptedAnswer": { "@type": "Answer", "text": "A 200KB target keeps slightly more visual detail in scanned seals, stamps, and photographs than 100KB. For plain typed text, the difference is barely noticeable; for a heavily-illustrated or colour document, 200KB usually looks visibly cleaner." }
-        },
-        {
-          "@type": "Question",
-          "name": "Does compression remove the searchable text layer from a scanned PDF?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. If your scanned PDF already has an OCR text layer (added by tools like Adobe Scan or a government portal's own scanner), compression preserves it — only the underlying image gets re-encoded, not the invisible text behind it." }
-        },
-        {
-          "@type": "Question",
-          "name": "How long does it take to compress a large PDF?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Typically a few seconds for a single scanned page, and well under a minute for a multi-page document, since everything runs on your own device with no upload or download queue involved." }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I compress multiple PDF files in one session?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. There's no limit on how many files you can compress, one after another, in the same browser session — useful when preparing a full set of exam documents at once." }
-        },
-        {
-          "@type": "Question",
-          "name": "Is there a daily limit on how many PDFs I can compress for free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "No. The tool is free with no daily cap, no watermark, and no account required, since there's no server-side cost involved in processing your file locally." }
-        },
-        {
-          "@type": "Question",
-          "name": "My compressed PDF is still slightly over the limit — what now?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Try a lower target size, or re-scan the original at a lower DPI and in grayscale before compressing again — a lower-resolution source file compresses further than repeatedly re-compressing an already-compressed one." }
-        }
-      ]
+      "@type": "SoftwareApplication",
+      "name": "Compress PDF to 100KB - The PDF Mechanic",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": "https://www.thepdfmechanic.com/compress-pdf-100kb/",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Compress scanned certificates and PDF documents to 100KB or any custom KB target locally with zero server uploads."
     }
     </script>
 
@@ -200,8 +99,8 @@
       "name": "How to Compress a PDF to 100KB",
       "description": "Free, offline method to reduce a PDF file to 100KB or a custom target size for government portal and email uploads.",
       "step": [
-        { "@type": "HowToStep", "name": "Open the Compressor", "text": "Click 'Open PDF Compressor' to launch the tool in your browser." },
-        { "@type": "HowToStep", "name": "Select Your File", "text": "Choose the PDF you need to shrink. High-resolution scans are fully supported." },
+        { "@type": "HowToStep", "name": "Open the Compressor", "text": "Click 'Open PDF Compressor' to launch the client-side tool in your browser." },
+        { "@type": "HowToStep", "name": "Select Your File", "text": "Choose the PDF you need to shrink. High-resolution scanned certificates are supported." },
         { "@type": "HowToStep", "name": "Set Your Target Size", "text": "Pick 100KB, or enter a custom target matching your specific portal's limit." },
         { "@type": "HowToStep", "name": "Download", "text": "Save your compressed PDF instantly — nothing was ever uploaded to a server." }
       ]
@@ -220,795 +119,601 @@
       ]
     }
     </script>
-</head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300 antialiased">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors" aria-label="Main navigation">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-            <a href="../index.html" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-md group-hover:bg-brand-700 transition">
-                    <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+    <!-- Schema 4: FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why compress a PDF to 100KB?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Many government and banking portals — SSC, UPSC, IBPS, Railway RRB, and NSP scholarship among them — reject document uploads above a strict size cap, often 100KB or 200KB. Compressing first prevents a silent rejection at the final submission step." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the compression quality good enough for verification?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The compressor lowers embedded image resolution and strips unnecessary metadata while keeping text, seals, and signatures legible — what verification staff actually check." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this on mobile?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. It works in Chrome, Safari, and Firefox on both Android and iOS, with no app required." }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I compress a PDF to 100KB without uploading it anywhere?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use The PDF Mechanic's Compress PDF tool. It runs entirely in your browser using WebAssembly, so the file is processed on your own device and never transmitted to a server." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this tool safe for Aadhaar cards and bank statements?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Since nothing is uploaded, sensitive documents like Aadhaar cards, PAN cards, and bank statements stay entirely on your device throughout compression." }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my scanned PDF so much larger than a typed document?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A scanned page is stored as a full-resolution image rather than text data. A single A4 page scanned at 300 DPI in color can be 2–4MB before compression, since every part of the page — including blank margins — is captured as pixels." }
+        },
+        {
+          "@type": "Question",
+          "name": "What PDF size do most Indian government portals accept in 2026?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Most commonly 100KB to 500KB for certificates and supporting documents, though exact limits vary by portal and recruitment cycle — always confirm against your specific notification before uploading." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compress a PDF for Gmail or WhatsApp attachment limits?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The compressor works for any target size, not just government portals — useful for staying under Gmail's 25MB limit or WhatsApp's attachment cap when sending multiple documents." }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between compressing to 100KB and 200KB?",
+          "acceptedAnswer": { "@type": "Answer", "text": "A 200KB target keeps slightly more visual detail in scanned seals, stamps, and photographs than 100KB. For plain typed text, the difference is barely noticeable; for a heavily-illustrated or colour document, 200KB usually looks visibly cleaner." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does compression remove the searchable text layer from a scanned PDF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "If your PDF contains selectable text, text-preserving settings keep it readable, while heavy image-based re-encoding on scans lowers image resolution to reach very small KB targets. Always check the compressed copy before submitting." }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to compress a large PDF?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Typically a few seconds for a single scanned page, and well under a minute for a multi-page document, since everything runs on your own device with no upload or download queue involved." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a daily limit on how many PDFs I can compress for free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. The tool is free with no daily cap, no watermark, and no account required, since there is no server-side cost involved in processing your file locally." }
+        },
+        {
+          "@type": "Question",
+          "name": "My compressed PDF is still slightly over the limit — what now?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Try a lower target size, trim excess margins with Crop PDF, or re-scan the original at 150 DPI in grayscale before compressing again — a lower-resolution source compresses further than repeatedly re-compressing an already-compressed file." }
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="font-sans page-bg flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+
+    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-700 transition-colors" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex min-h-16 py-2 gap-2 items-center justify-between">
+                <a href="../index.html" class="flex items-center gap-2 group min-w-0" aria-label="The PDF Mechanic home">
+                    <div class="w-9 h-9 shrink-0 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
+                        <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl leading-tight tracking-tight">The PDF Mechanic</span>
+                </a>
+                <div class="flex items-center gap-5 shrink-0">
+                    <div class="hidden md:flex gap-6 text-sm font-medium">
+                        <a href="../index.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">All Tools</a>
+                        <a href="#portal-limits" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Portal Limits</a>
+                        <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-500 transition">FAQ</a>
+                        <a href="../guides.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Guides</a>
+                        <a href="../about.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">About</a>
+                    </div>
+                    <button id="themeToggle" type="button" class="w-10 h-10 shrink-0 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+                        <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+                        <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+                    </button>
                 </div>
-                <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-            </a>
-            <div class="flex items-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-400">
-                <a href="#how-to" class="hidden sm:block hover:text-brand-600 dark:hover:text-brand-400 transition">How to Use</a>
-                <a href="#portal-limits" class="hidden sm:block hover:text-brand-600 dark:hover:text-brand-400 transition">Portal Limits</a>
-                <a href="#faq" class="hidden sm:block hover:text-brand-600 dark:hover:text-brand-400 transition">FAQs</a>
-                <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                    <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                    <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
-                </button>
             </div>
         </div>
     </nav>
 
-    <header class="text-center py-20 px-4 bg-gradient-to-b from-white to-slate-50 dark:from-dark-card dark:to-dark-bg">
-        <div class="max-w-3xl mx-auto">
-            <nav aria-label="Breadcrumb" class="text-xs text-slate-500 dark:text-slate-400 mb-6">
-                <a href="../index.html" class="hover:text-brand-600 dark:hover:text-brand-400">Home</a>
-                <span class="mx-1.5">/</span>
-                <a href="../guides.html" class="hover:text-brand-600 dark:hover:text-brand-400">Guides</a>
-                <span class="mx-1.5">/</span>
-                <span class="text-slate-700 dark:text-slate-300">Compress PDF to 100KB</span>
+    <header class="pt-16 pb-12 text-center px-4">
+        <div class="max-w-4xl mx-auto">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <a href="../index.html">Home</a>
+                <span aria-hidden="true">&rsaquo;</span>
+                <a href="../guides.html">Guides</a>
+                <span aria-hidden="true">&rsaquo;</span>
+                <span aria-current="page">Compress PDF to 100KB</span>
             </nav>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold mb-6 tracking-tight text-slate-900 dark:text-white leading-tight">
-                Compress PDF to <span class="text-brand-600">100KB</span><br>
-                <span class="text-slate-800 dark:text-slate-200">Free, Offline &amp; Secure</span>
+
+            <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-500 text-xs font-semibold mb-5 border border-brand-100 dark:border-brand-700">
+                <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> Target Size in KB &bull; Zero Uploads &bull; Works Offline
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold mb-5 tracking-tight text-slate-900 dark:text-white leading-tight">
+                Compress PDF to <span class="text-brand-600">100KB</span><br />
+                Free, Offline &amp; Secure
             </h1>
-            <p class="max-w-2xl mx-auto text-lg text-slate-600 dark:text-slate-400 mb-10">
-                Built for SSC, UPSC, IBPS, Railway RRB, and NSP scholarship portals with strict document size limits, this free tool exists specifically to solve the file-size rejection problem before it ever reaches the submit button.
-                <span class="font-semibold text-slate-800 dark:text-slate-200">No uploads. No waiting. 100% offline.</span> Whether you're preparing a marksheet for SSC CGL, a category certificate for a state PSC form, or a scanned bank statement for a loan application, the same tool below handles it &mdash; entirely on your own device, from first upload to final download.
+
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+                The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Shrink marksheets, category certificates, and bank statements to 100KB or 200KB for SSC, UPSC, IBPS, Railway RRB, and NSP portals directly on your device—with zero server uploads, no signup, and no watermarks.
             </p>
 
-            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                <a href="../compressor.html"
-                   class="inline-flex items-center justify-center bg-brand-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-brand-700 hover:shadow-lg hover:-translate-y-0.5 transition duration-200">
-                    Open PDF Compressor
-                    <i class="fa-solid fa-arrow-right ml-2" aria-hidden="true"></i>
+            <div class="flex flex-wrap justify-center items-center gap-4">
+                <a href="../compress-pdf.html" class="cta-btn-lg">
+                    Open PDF Compressor <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </a>
             </div>
 
-            <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mt-8 text-sm font-medium text-slate-500 dark:text-slate-400">
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-green-500" aria-hidden="true"></i> No Server Uploads</span>
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-green-500" aria-hidden="true"></i> Works Offline</span>
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-green-500" aria-hidden="true"></i> No Watermark, No Signup, No Daily Limit</span>
+            <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mt-6 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check shrink-0 text-green-500" aria-hidden="true"></i> No Server Uploads</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check shrink-0 text-green-500" aria-hidden="true"></i> Works Offline</span>
+                <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check shrink-0 text-green-500" aria-hidden="true"></i> No Watermark or Daily Cap</span>
             </div>
         </div>
     </header>
 
-    <main class="flex-grow">
+    <main class="flex-grow w-full px-4 pb-16">
+        <!-- On-page navigation -->
+        <nav class="max-w-4xl mx-auto mb-12" aria-label="On this page">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 text-center">On this page</p>
+            <div class="toc-pills">
+                <a class="toc-pill" href="#how-to">How to compress</a>
+                <a class="toc-pill" href="#portal-limits">2026 Portal limits</a>
+                <a class="toc-pill" href="#why-large">Why scans are large</a>
+                <a class="toc-pill" href="#target-choice">100KB vs 200KB</a>
+                <a class="toc-pill" href="#scan-tips">Scan tips</a>
+                <a class="toc-pill" href="#fix-errors">Fix upload errors</a>
+                <a class="toc-pill" href="#comparison">vs Cloud tools</a>
+                <a class="toc-pill" href="#faq">FAQ</a>
+            </div>
+        </nav>
 
-    <!-- Snippet-optimized quick answer box -->
-    <section class="max-w-4xl mx-auto px-4 pt-12">
-        <div class="snippet-box dark:snippet-box rounded-2xl border border-brand-100 dark:border-brand-900/40 p-6 sm:p-8">
-            <h2 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                <i class="fa-solid fa-bolt text-brand-600" aria-hidden="true"></i> Quick Answer: How to Compress a PDF to 100KB
-            </h2>
-            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">
-                Open the <a href="../compressor.html" class="text-brand-600 dark:text-brand-400 underline decoration-brand-200 underline-offset-2 font-semibold">PDF Compressor</a>, upload your file, set your target size to 100KB, and download the result &mdash; the whole process runs in your browser, so nothing is ever sent to a server. For scanned documents, this typically reduces file size by 85&ndash;95% while keeping text and signatures legible for portal verification. The whole process, from upload to download, usually takes under 15 seconds for a single-page certificate scan.
-            </p>
-        </div>
-    </section>
+        <section id="how-to" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">How do I compress a PDF to 100KB without uploading it?</h2>
+            <div class="prose-block">
+                <div class="answer-box mb-6">
+                    <strong>Short answer:</strong> Open our <a class="content-link" href="../compress-pdf.html">Compress PDF</a> tool, choose your document, enter 100KB as your target size, and download the output. The WebAssembly Python engine runs inside your browser on your own device, typically reducing scanned certificates by 85–95% in seconds with zero server uploads.
+                </div>
+                <div class="surface-card border rounded-2xl p-6 shadow-sm">
+                    <ol class="space-y-4">
+                        <li class="check-row">
+                            <span class="step-badge">1</span>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Open the Compressor</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Launch our <a class="content-link" href="../compress-pdf.html">client-side PDF Compressor</a> in any modern mobile or desktop browser.</p>
+                            </div>
+                        </li>
+                        <li class="check-row">
+                            <span class="step-badge">2</span>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Select Your PDF</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Drop or pick your certificate, marksheet, or statement. High-resolution scans and multi-page PDFs are supported.</p>
+                            </div>
+                        </li>
+                        <li class="check-row">
+                            <span class="step-badge">3</span>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Set Target Size to 100KB</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Pick 100KB, or type a custom target (such as 200KB or 300KB) matching your recruitment notification.</p>
+                            </div>
+                        </li>
+                        <li class="check-row">
+                            <span class="step-badge">4</span>
+                            <div>
+                                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Check &amp; Download</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400">Review the before/after size, confirm seals and roll numbers are legible, and save directly to your device.</p>
+                            </div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </section>
 
-    <section id="how-to" class="max-w-4xl mx-auto px-4 py-12">
-        <div class="bg-white dark:bg-dark-card rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-dark-border">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">How to Compress a PDF to 100KB</h2>
-            <ol class="space-y-4">
-                <li class="flex gap-4">
-                    <span class="flex-shrink-0 w-8 h-8 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center font-bold">1</span>
-                    <div>
-                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white">Open the Compressor</h3>
-                        <p class="text-slate-600 dark:text-slate-400">Click the button above to launch our secure, client-side PDF tool.</p>
-                    </div>
-                </li>
-                <li class="flex gap-4">
-                    <span class="flex-shrink-0 w-8 h-8 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center font-bold">2</span>
-                    <div>
-                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white">Select Your File</h3>
-                        <p class="text-slate-600 dark:text-slate-400">Choose the document you need to shrink. High-resolution scans are fully supported.</p>
-                    </div>
-                </li>
-                <li class="flex gap-4">
-                    <span class="flex-shrink-0 w-8 h-8 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center font-bold">3</span>
-                    <div>
-                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white">Set Your Target Size</h3>
-                        <p class="text-slate-600 dark:text-slate-400">Pick 100KB, or enter a custom target matching your specific portal's limit.</p>
-                    </div>
-                </li>
-                <li class="flex gap-4">
-                    <span class="flex-shrink-0 w-8 h-8 bg-brand-100 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center font-bold">4</span>
-                    <div>
-                        <h3 class="font-semibold text-lg text-slate-900 dark:text-white">Download</h3>
-                        <p class="text-slate-600 dark:text-slate-400">Save your compressed PDF instantly &mdash; nothing was ever uploaded anywhere.</p>
-                    </div>
-                </li>
-            </ol>
-        </div>
-    </section>
-
-    <section id="portal-limits" class="max-w-5xl mx-auto px-4 py-12">
-        <div class="text-center mb-10">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-4 text-slate-900 dark:text-white">PDF &amp; Document Size Limits by Portal</h2>
-            <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                Limits vary by exam, portal, and recruitment cycle. This table reflects what's commonly enforced as of 2026 &mdash; always cross-check against your specific notification before uploading.
-            </p>
-        </div>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-dark-border shadow-sm bg-white dark:bg-dark-card">
-            <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wider text-[11px]">
-                    <tr>
-                        <th class="p-4">Portal / Exam</th>
-                        <th class="p-4">Certificates &amp; Documents</th>
-                        <th class="p-4">Typical Format</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium text-slate-700 dark:text-slate-300">
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">SSC (CGL, CHSL, MTS)</td>
-                        <td class="p-4">Typically 200&ndash;500 KB per document</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">UPSC (Civil Services)</td>
-                        <td class="p-4">Usually under 300 KB &ndash; 1 MB</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">IBPS / SBI (PO, Clerk)</td>
-                        <td class="p-4">Usually under 500 KB</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">Railway RRB (NTPC, Group D)</td>
-                        <td class="p-4">Typically 200&ndash;500 KB</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">NTA (NEET, JEE Main)</td>
-                        <td class="p-4">Usually 100&ndash;300 KB</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">NSP Scholarship Portal</td>
-                        <td class="p-4">200 KB (reduced from 500 KB in the 2025&ndash;26 cycle)</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">State PSC / MahaDBT</td>
-                        <td class="p-4">Typically 100&ndash;200 KB</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">EPFO / Passport &amp; OCI</td>
-                        <td class="p-4">Usually up to 1 MB</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">College &amp; University Admissions</td>
-                        <td class="p-4">Commonly 300&ndash;500 KB</td>
-                        <td class="p-4">PDF</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-4 text-center max-w-2xl mx-auto">
-            Photo and signature uploads (as distinct from certificate PDFs) usually follow tighter, separate limits &mdash; commonly 20&ndash;50 KB for photos and 10&ndash;20 KB for signatures across SSC, IBPS, and Railway, with UPSC allowing a more generous 20&ndash;300 KB range. Compressing a certificate PDF and resizing a photo are different tasks; this tool handles the PDF side.
-        </p>
-    </section>
-
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Why Is My Scanned PDF So Large?</h2>
-            <div class="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-                <p>
-                    This is genuinely the most common reason people search for a PDF compressor. A typed document stores its content as text data &mdash; a few kilobytes even across several pages. A <strong>scanned</strong> document is completely different: the scanner captures the entire page as a photograph, including every part of the blank margin, and embeds that image inside the PDF. There's no text data to fall back on, only pixels.
-                </p>
-                <p>
-                    A single A4 page scanned at 300 DPI in full colour produces roughly 2,480 &times; 3,508 pixels. Even with the PDF format's own internal image compression, that typically comes out to <strong>2&ndash;4 MB per page</strong>. A five-page certificate bundle can easily reach 15&ndash;20 MB before any compression at all &mdash; nowhere close to a 100KB or 200KB portal limit, and a common source of confusion for anyone comparing a phone's "file size" reading against what the application form actually asks for.
-                </p>
-                <p>
-                    Two things fix this at the source, before compression even starts. <strong>Scan resolution</strong>: most government and banking portals only need to verify that text and seals are legible on screen, not print quality, so scanning at 150&ndash;200 DPI instead of 300 DPI cuts the raw file size dramatically with no visible loss for on-screen review. <strong>Colour mode</strong>: a black-and-white or grayscale scan is a fraction of the size of a full-colour one for a document that's mostly text on white paper. Combine a lower-DPI, grayscale scan with this compressor's target-size mode, and even a heavily scanned multi-page certificate reaches 100KB comfortably.
+        <section id="portal-limits" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">What are the Photo, Signature &amp; PDF Size Limits for Indian Govt Exams (2026)?</h2>
+            <div class="prose-block">
+                <div class="answer-box mb-6">
+                    <strong>Short answer:</strong> In 2026, most Indian exam and scholarship portals (SSC, IBPS, Railway RRB, NTA, NSP, and State PSCs) cap certificate PDFs between 100KB and 500KB, JPEG photographs between 20–50KB, and signatures between 10–20KB (UPSC allows up to 300KB for photos/signatures and up to 1MB for PDFs).
+                </div>
+                <div class="spec-table-wrap mb-4">
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Portal / Exam (2026 Reference)</th>
+                                <th>Certificates &amp; Documents (PDF)</th>
+                                <th>Photo &amp; Signature (JPEG)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>SSC (CGL, CHSL, MTS)</strong></td>
+                                <td>Typically 200&ndash;500 KB</td>
+                                <td>Photo: 20&ndash;50 KB &bull; Sign: 10&ndash;30 KB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>UPSC (Civil Services)</strong></td>
+                                <td>Usually 300 KB &ndash; 1 MB</td>
+                                <td>Photo: 20&ndash;300 KB &bull; Sign: 20&ndash;300 KB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>IBPS / SBI (PO, Clerk)</strong></td>
+                                <td>Usually under 500 KB</td>
+                                <td>Photo: 20&ndash;50 KB &bull; Sign: 10&ndash;20 KB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Railway RRB (NTPC, Group D)</strong></td>
+                                <td>Typically 200&ndash;500 KB</td>
+                                <td>Photo: 20&ndash;50 KB &bull; Sign: 10&ndash;20 KB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NTA (NEET, JEE Main)</strong></td>
+                                <td>Usually 100&ndash;300 KB</td>
+                                <td>Photo: 10&ndash;200 KB &bull; Sign: 4&ndash;30 KB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>NSP Scholarship Portal</strong></td>
+                                <td>200 KB (updated cap)</td>
+                                <td>Varies by scheme</td>
+                            </tr>
+                            <tr>
+                                <td><strong>State PSC / MahaDBT</strong></td>
+                                <td>Typically 100&ndash;200 KB</td>
+                                <td>Photo: 20&ndash;50 KB &bull; Sign: 10&ndash;20 KB</td>
+                            </tr>
+                            <tr>
+                                <td><strong>EPFO / Passport &amp; OCI</strong></td>
+                                <td>Usually up to 1 MB</td>
+                                <td>Per portal specification</td>
+                            </tr>
+                            <tr>
+                                <td><strong>College &amp; University Admissions</strong></td>
+                                <td>Commonly 200&ndash;500 KB</td>
+                                <td>Photo: 20&ndash;100 KB</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-400">
+                    Limits can change between recruitment cycles—always verify against your official notification PDF. For JPEG photos and signatures, use <a class="content-link" href="../image-compressor.html">Compress Image</a> and read our full <a class="content-link" href="../resize-for-govt-jobs.html">Government Job Photo &amp; Signature Sizing Guide</a>.
                 </p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="max-w-6xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold text-center mb-10 text-slate-900 dark:text-white">Why Use Our Offline Compressor?</h2>
-
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="bg-white dark:bg-dark-card p-6 rounded-xl border border-slate-100 dark:border-dark-border shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 bg-blue-100 dark:bg-blue-900/20 rounded-lg flex items-center justify-center mb-4 text-blue-600 dark:text-blue-400">
-                    <i class="fa-solid fa-lock text-xl" aria-hidden="true"></i>
+        <section id="why-large" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">Why is my scanned PDF so much larger than 100KB?</h2>
+            <div class="prose-block">
+                <div class="answer-box mb-6">
+                    <strong>Short answer:</strong> A scanned PDF stores each page as a full-resolution photograph rather than lightweight text data. One A4 page scanned at 300 DPI in colour captures over 8 million pixels—often 2 to 4 MB per page—including blank margins, before compression re-encodes the image and strips extra metadata.
                 </div>
-                <h3 class="font-bold text-lg mb-2 text-slate-900 dark:text-white">100% Private &amp; Secure</h3>
-                <p class="text-slate-600 dark:text-slate-400 text-sm">Your files never leave your device. Perfect for bank statements, Aadhaar cards, and other sensitive data.</p>
+                <p>Typed PDFs store characters as compact vector instructions, so even a ten-page contract can sit under 200KB. A mobile scan or flatbed scan embeds raw raster pixels for every millimeter of the sheet.</p>
+                <p>During compression, the engine targets the two components that take up real space: <strong>embedded images</strong> (re-encoded to match your target KB) and <strong>unused metadata</strong> (embedded thumbnails, editing history, redundant font data). That is why scanned PDFs routinely shrink by 85–95% while typed PDFs shrink by 20–30%.</p>
             </div>
+        </section>
 
-            <div class="bg-white dark:bg-dark-card p-6 rounded-xl border border-slate-100 dark:border-dark-border shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center mb-4 text-green-600 dark:text-green-400">
-                    <i class="fa-solid fa-bolt text-xl" aria-hidden="true"></i>
+        <section id="target-choice" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">Should I compress my PDF to 100KB, 200KB, or 500KB?</h2>
+            <div class="prose-block">
+                <div class="answer-box mb-6">
+                    <strong>Short answer:</strong> Match the exact cap in your portal's notification. Choose 100KB for strict State PSC or legacy portals, 200KB for SSC, Railway RRB, and NSP certificates where official seals need extra clarity, and 500KB–1MB for UPSC, EPFO, or multi-page bundles so visual detail stays sharp.
                 </div>
-                <h3 class="font-bold text-lg mb-2 text-slate-900 dark:text-white">Lightning Fast</h3>
-                <p class="text-slate-600 dark:text-slate-400 text-sm">No uploading or download queues. Compression happens instantly, right in your browser.</p>
-            </div>
-
-            <div class="bg-white dark:bg-dark-card p-6 rounded-xl border border-slate-100 dark:border-dark-border shadow-sm hover:shadow-md transition">
-                <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/20 rounded-lg flex items-center justify-center mb-4 text-purple-600 dark:text-purple-400">
-                    <i class="fa-solid fa-bullseye text-xl" aria-hidden="true"></i>
+                <div class="info-grid-3 mb-6">
+                    <div class="info-card">
+                        <div class="text-brand-600 font-bold text-lg mb-2">100 KB</div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">The tightest common limit across State PSCs and strict portals. Ideal for single-page text certificates and ID proofs.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="text-brand-600 font-bold text-lg mb-2">200 KB</div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">The sweet spot for SSC, Railway RRB, and NSP uploads. Retains sharper ink on stamps, seals, and signatures.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="text-brand-600 font-bold text-lg mb-2">500 KB &ndash; 1 MB</div>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Best for UPSC, EPFO, Passport/OCI, or merged multi-page bundles where every page needs clear detail.</p>
+                    </div>
                 </div>
-                <h3 class="font-bold text-lg mb-2 text-slate-900 dark:text-white">Optimized for Portals</h3>
-                <p class="text-slate-600 dark:text-slate-400 text-sm">Tuned to hit 100KB, 200KB, or 500KB targets precisely for government application uploads.</p>
+                <p>Need to compress for email or messaging instead? Use any custom target in <a class="content-link" href="../compress-pdf.html">Compress PDF</a> to stay safely under Gmail's 25MB attachment limit, Outlook's 20MB limit, or slow mobile connections. See also <a class="content-link" href="../reduce-pdf-size.html">Reduce PDF Size for Email &amp; Portals</a>.</p>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="max-w-4xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">100KB vs. 200KB vs. 500KB &mdash; Which Target Should You Use?</h2>
-        <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-            Not every portal enforces the same cap, and guessing wastes time. Here's how to decide without trial and error:
-        </p>
-        <div class="grid sm:grid-cols-3 gap-4">
-            <div class="bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-200 dark:border-dark-border">
-                <div class="text-brand-600 dark:text-brand-400 font-bold text-lg mb-2">100 KB</div>
-                <p class="text-sm text-slate-600 dark:text-slate-400">The tightest common limit. Used by several SSC-affiliated and state PSC portals, and by NSP's scholarship portal after its 2025&ndash;26 revision. If your notification doesn't state a number, 100KB is the safest target to prepare for.</p>
-            </div>
-            <div class="bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-200 dark:border-dark-border">
-                <div class="text-brand-600 dark:text-brand-400 font-bold text-lg mb-2">200 KB</div>
-                <p class="text-sm text-slate-600 dark:text-slate-400">A common middle ground for certificates and marksheets across SSC, Railway RRB, and several college admission portals. Gives slightly more room for detail in scanned seals and stamps than 100KB.</p>
-            </div>
-            <div class="bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-200 dark:border-dark-border">
-                <div class="text-brand-600 dark:text-brand-400 font-bold text-lg mb-2">500 KB &ndash; 1 MB</div>
-                <p class="text-sm text-slate-600 dark:text-slate-400">More generous limits typical of UPSC, EPFO, and passport/OCI applications. Preserves more visual detail, useful for multi-page or heavily-illustrated documents.</p>
-            </div>
-        </div>
-        <p class="text-sm text-slate-600 dark:text-slate-400 mt-6 leading-relaxed">
-            The compressor on this site accepts any custom target, not just these three &mdash; type your exact portal limit and the tool works toward that number specifically, rather than offering only fixed presets.
-        </p>
-    </section>
-
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">How to Scan Documents That Compress Well</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                Compression can only do so much with a bad starting scan. A few habits at scan time make the difference between a 100KB file that's still crisp and one that's compressed into illegibility:
-            </p>
-            <ul class="space-y-3 text-slate-600 dark:text-slate-400">
-                <li class="flex gap-3"><i class="fa-solid fa-check text-brand-600 mt-1 shrink-0" aria-hidden="true"></i><span><strong class="text-slate-800 dark:text-slate-200">Scan at 150&ndash;200 DPI, not 300 DPI</strong> &mdash; for on-screen verification, higher resolution just means a larger file with no visible benefit to the reviewer.</span></li>
-                <li class="flex gap-3"><i class="fa-solid fa-check text-brand-600 mt-1 shrink-0" aria-hidden="true"></i><span><strong class="text-slate-800 dark:text-slate-200">Use grayscale or black &amp; white for text documents</strong> &mdash; a colour scan of a mostly-black-and-white certificate wastes file size on colour data nobody needs.</span></li>
-                <li class="flex gap-3"><i class="fa-solid fa-check text-brand-600 mt-1 shrink-0" aria-hidden="true"></i><span><strong class="text-slate-800 dark:text-slate-200">Crop tightly to the page edges</strong> &mdash; extra background or desk visible around the document adds size without adding information.</span></li>
-                <li class="flex gap-3"><i class="fa-solid fa-check text-brand-600 mt-1 shrink-0" aria-hidden="true"></i><span><strong class="text-slate-800 dark:text-slate-200">Use even, direct lighting</strong> &mdash; a well-lit scan compresses more cleanly than a shadowed one, since compression algorithms work harder (and lose more detail) on uneven contrast.</span></li>
-                <li class="flex gap-3"><i class="fa-solid fa-check text-brand-600 mt-1 shrink-0" aria-hidden="true"></i><span><strong class="text-slate-800 dark:text-slate-200">Flatten multi-page scans into one PDF first</strong> &mdash; compressing one combined file gets more consistent results than compressing separate pages individually.</span></li>
-            </ul>
-        </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Common Mistakes That Cause Upload Rejections</h2>
-        <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-            Beyond raw file size, a few recurring habits cause otherwise-correct uploads to fail:
-        </p>
-        <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-dark-border shadow-sm bg-white dark:bg-dark-card">
-            <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wider text-[11px]">
-                    <tr>
-                        <th class="p-4">Mistake</th>
-                        <th class="p-4">Why It Fails</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium text-slate-700 dark:text-slate-300">
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">Emailing a file to yourself to "compress" it</td>
-                        <td class="p-4">Email doesn't recompress attachments; the file arrives at the same size it left at.</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">Compressing after merging multiple documents</td>
-                        <td class="p-4">Works, but results are less predictable than compressing each document to target first, then merging the already-small files.</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">Assuming "PDF" and "scanned image saved as PDF" are the same</td>
-                        <td class="p-4">A photo saved with a .pdf extension is still a full-resolution image internally; renaming it doesn't compress anything.</td>
-                    </tr>
-                    <tr>
-                        <td class="p-4 font-semibold text-slate-900 dark:text-white">Ignoring the browser's own download-folder duplicate</td>
-                        <td class="p-4">Re-uploading an old, uncompressed copy from Downloads instead of the newly compressed file is a surprisingly common last-minute error.</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Compressing PDFs for Email, WhatsApp &amp; Cloud Storage</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                Government portals aren't the only place strict size limits bite. This same tool works for any target size, not just 100KB:
-            </p>
-            <div class="grid sm:grid-cols-3 gap-4">
-                <div class="bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white mb-1"><i class="fa-solid fa-envelope text-brand-600" aria-hidden="true"></i> Gmail &amp; Outlook</div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">Gmail caps attachments at 25MB, Outlook at 20MB. Compressing multiple certificates into one lean PDF avoids a bounced email.</p>
+        <section id="scan-tips" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">How do I scan certificates so they stay crisp at 100KB?</h2>
+            <div class="prose-block">
+                <div class="answer-box mb-6">
+                    <strong>Short answer:</strong> Scan at 150–200 DPI instead of 300 DPI, switch to grayscale for plain text certificates, shoot under even lighting, and crop out desk background edges before compressing. A clean lower-DPI scan compressed lightly always looks sharper at 100KB than a 300 DPI colour scan compressed aggressively.
                 </div>
-                <div class="bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white mb-1"><i class="fa-brands fa-whatsapp text-brand-600" aria-hidden="true"></i> WhatsApp</div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">WhatsApp caps documents at 100MB on most plans, but a smaller file also sends faster on a weak mobile connection.</p>
+                <ul>
+                    <li><strong>Use 150–200 DPI:</strong> Verification officers read documents on screen, not print posters—150 DPI keeps roll numbers and stamps sharp at a fraction of the file size.</li>
+                    <li><strong>Switch to grayscale for text pages:</strong> Unless your notification requires colour, grayscale removes unnecessary colour channels immediately.</li>
+                    <li><strong>Trim margins first:</strong> Remove dark scanner borders or desk edges with <a class="content-link" href="../crop-pdf.html">Crop PDF</a> and fix sideways pages with <a class="content-link" href="../rotate-pdf.html">Rotate PDF</a> before compressing.</li>
+                    <li><strong>Separate slots vs. combined bundles:</strong> If a portal asks for separate uploads per certificate, compress each PDF individually. If it asks for one combined PDF, combine your clean scans with <a class="content-link" href="../merger.html">Merge PDF</a> and compress the merged file to the combined cap.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="fix-errors" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">How can I fix "File Size Exceeds Limit" upload errors?</h2>
+            <div class="prose-block">
+                <div class="answer-box mb-6">
+                    <strong>Short answer:</strong> First verify the file's real KB size in Properties/Files, set your target 5–10KB below the portal cap (for example 92KB for a 100KB limit) to leave buffer room, confirm the required extension (.pdf vs .jpg), and make sure you pick the newly compressed file instead of the original download.
                 </div>
-                <div class="bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center gap-2 font-bold text-slate-900 dark:text-white mb-1"><i class="fa-solid fa-cloud text-brand-600" aria-hidden="true"></i> Drive &amp; Storage Quota</div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">Smaller PDFs mean more files fit in a limited free-tier Google Drive or iCloud quota, and each one opens faster too.</p>
+                <div class="spec-table-wrap">
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Common Upload Mistake</th>
+                                <th>Why It Fails &amp; Quick Fix</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Selecting the original file by accident</strong></td>
+                                <td>Rename compressed copies clearly (e.g., <code>10th-marksheet-95kb.pdf</code>) so you never re-upload the uncompressed file.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wrong file format (.png or .jpg instead of .pdf)</strong></td>
+                                <td>Convert phone photos into a proper PDF using <a class="content-link" href="../images-to-pdf.html">JPG to PDF</a> first, then compress to 100KB.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Hovering right at 100.0 KB</strong></td>
+                                <td>Some portals measure 100 KB as 100,000 bytes (not 102,400). Aim for 90–95 KB to pass reliably.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Emailing the PDF to yourself to shrink it</strong></td>
+                                <td>Email does not recompress PDF attachments. Always run the file through a dedicated compressor.</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="max-w-4xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Fixing "File Size Exceeds Limit" Upload Errors</h2>
-        <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-            This exact error message is what sends most people looking for a compressor in the first place, usually at the worst possible moment &mdash; minutes before an application deadline. Here's how to fix it without panicking:
-        </p>
-        <div class="space-y-4">
-            <div class="flex gap-4 bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-100 dark:border-dark-border">
-                <i class="fa-solid fa-magnifying-glass text-brand-600 mt-1" aria-hidden="true"></i>
-                <div>
-                    <h3 class="font-semibold text-slate-900 dark:text-white mb-1">Check the actual file size first</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">On Android, long-press the file in your file manager for a details panel. On iPhone, tap the "i" info button in the Files app. On a computer, right-click and choose Properties (Windows) or Get Info (Mac). Knowing the exact size tells you how aggressively to compress.</p>
+        <section id="comparison" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">How does The PDF Mechanic compare to cloud-based PDF compressors?</h2>
+            <div class="prose-block">
+                <div class="answer-box mb-6">
+                    <strong>Short answer:</strong> Unlike cloud-based PDF compressors that upload sensitive Aadhaar cards, marksheets, and bank statements to remote servers and enforce daily limits, The PDF Mechanic compresses files locally in your browser with zero server uploads, offline support once loaded, no watermarks, and unlimited free use.
                 </div>
-            </div>
-            <div class="flex gap-4 bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-100 dark:border-dark-border">
-                <i class="fa-solid fa-compress text-brand-600 mt-1" aria-hidden="true"></i>
-                <div>
-                    <h3 class="font-semibold text-slate-900 dark:text-white mb-1">Compress to a target, not a guess</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Rather than repeatedly re-compressing and re-checking, set your exact target (100KB, 200KB, whatever your notification states) once and let the tool iterate for you.</p>
+                <div class="spec-table-wrap mb-4">
+                    <table class="spec-table">
+                        <thead>
+                            <tr>
+                                <th>Feature</th>
+                                <th>The PDF Mechanic</th>
+                                <th>Cloud-Based PDF Tools</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Server File Upload</strong></td>
+                                <td class="text-green-ok">None — never leaves your device</td>
+                                <td>Uploaded to remote servers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Offline Support</strong></td>
+                                <td class="text-green-ok">Yes, works offline once loaded</td>
+                                <td>No — requires internet throughout</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Daily File Limit</strong></td>
+                                <td class="text-green-ok">Unlimited &amp; zero watermarks</td>
+                                <td>Often capped on free tiers</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Account Signup</strong></td>
+                                <td class="text-green-ok">Never required</td>
+                                <td>Often required for bulk or repeat tasks</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
+                <p>Want to verify zero uploads yourself? Open browser DevTools (F12) &rarr; Network tab while compressing—no outgoing request carries your document. Learn more on our <a class="content-link" href="../about.html">About Us</a>, <a class="content-link" href="../pdf-security-explained.html">PDF Security Explained</a>, and <a class="content-link" href="../private-offline-pdf-tools.html">Private Offline PDF Tools</a> pages.</p>
             </div>
-            <div class="flex gap-4 bg-white dark:bg-dark-card p-5 rounded-xl border border-slate-100 dark:border-dark-border">
-                <i class="fa-solid fa-file-circle-check text-brand-600 mt-1" aria-hidden="true"></i>
-                <div>
-                    <h3 class="font-semibold text-slate-900 dark:text-white mb-1">Confirm the format matches</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">A correctly-sized file in the wrong format (PNG where JPEG is required, or a DOCX where PDF is required) fails the same way a too-large file does. Double-check the portal's format requirement alongside the size.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">A Typical Government Exam Document Checklist</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                Most SSC, IBPS, and Railway RRB applications ask for a similar bundle of supporting documents. Preparing all of them at once, before the application window opens, avoids a last-minute scramble:
-            </p>
+        <section class="max-w-5xl mx-auto pb-12 border-t border-slate-200 dark:border-slate-700 pt-12" id="related-tools">
+            <h2 class="text-2xl font-bold text-center mb-3 text-slate-900 dark:text-white font-display">Related Tools for Exam &amp; Document Prep</h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 text-center max-w-2xl mx-auto mb-8">Prepare every photo, signature, and certificate locally without leaving your browser.</p>
+            <div class="related-grid">
+                <a class="related-card" href="../compress-pdf.html"><strong>Compress PDF</strong><span>Shrink PDFs to 100KB, 200KB, or any custom size.</span></a>
+                <a class="related-card" href="../image-compressor.html"><strong>Compress Image</strong><span>Resize exam photos (20–50KB) &amp; signatures (10–20KB).</span></a>
+                <a class="related-card" href="../merger.html"><strong>Merge PDF</strong><span>Combine multiple certificates into one PDF.</span></a>
+                <a class="related-card" href="../splitter.html"><strong>Split PDF</strong><span>Extract one certificate from a multi-page scan.</span></a>
+                <a class="related-card" href="../images-to-pdf.html"><strong>JPG to PDF</strong><span>Turn phone photos of documents into a clean PDF.</span></a>
+                <a class="related-card" href="../crop-pdf.html"><strong>Crop PDF</strong><span>Trim scanner borders before compressing.</span></a>
+                <a class="related-card" href="../rotate-pdf.html"><strong>Rotate PDF</strong><span>Fix sideways or upside-down scanned pages.</span></a>
+                <a class="related-card" href="../ocr.html"><strong>OCR PDF</strong><span>Extract searchable text from scanned documents.</span></a>
+                <a class="related-card" href="../resize-for-govt-jobs.html"><strong>Govt Job Size Guide</strong><span>Full SSC, UPSC, IBPS &amp; RRB pixel and KB chart.</span></a>
+            </div>
+        </section>
+
+        <section id="faq" class="max-w-4xl mx-auto pb-8 border-t border-slate-200 dark:border-slate-700 pt-12">
+            <h2 class="text-2xl font-bold text-center mb-8 text-slate-900 dark:text-white font-display">Frequently Asked Questions About Compressing PDFs to 100KB</h2>
             <div class="space-y-3">
-                <div class="flex gap-3 items-start">
-                    <i class="fa-solid fa-square-check text-brand-600 mt-1" aria-hidden="true"></i>
-                    <p class="text-sm text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Educational certificates</strong> &mdash; 10th, 12th, and degree marksheets, usually capped at 200&ndash;500KB each as PDF.</p>
-                </div>
-                <div class="flex gap-3 items-start">
-                    <i class="fa-solid fa-square-check text-brand-600 mt-1" aria-hidden="true"></i>
-                    <p class="text-sm text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Category certificate</strong> (SC/ST/OBC/EWS, where applicable) &mdash; often the largest scan due to official seals and colour stamps.</p>
-                </div>
-                <div class="flex gap-3 items-start">
-                    <i class="fa-solid fa-square-check text-brand-600 mt-1" aria-hidden="true"></i>
-                    <p class="text-sm text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Identity proof</strong> &mdash; Aadhaar, PAN, or voter ID, typically under 200KB.</p>
-                </div>
-                <div class="flex gap-3 items-start">
-                    <i class="fa-solid fa-square-check text-brand-600 mt-1" aria-hidden="true"></i>
-                    <p class="text-sm text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Photograph</strong> &mdash; usually 20&ndash;50KB, JPG format, separate from the PDF documents above.</p>
-                </div>
-                <div class="flex gap-3 items-start">
-                    <i class="fa-solid fa-square-check text-brand-600 mt-1" aria-hidden="true"></i>
-                    <p class="text-sm text-slate-600 dark:text-slate-400"><strong class="text-slate-800 dark:text-slate-200">Signature</strong> &mdash; usually 10&ndash;20KB, scanned on plain white paper in dark ink.</p>
-                </div>
+                <details class="faq-item">
+                    <summary>Why compress a PDF to 100KB?</summary>
+                    <div class="faq-answer">Many government and banking portals &mdash; SSC, UPSC, IBPS, Railway RRB, and NSP scholarship among them &mdash; reject document uploads above a strict size cap, often 100KB or 200KB. Compressing first prevents a silent rejection at the final submission step.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is the compression quality good enough for verification?</summary>
+                    <div class="faq-answer">Yes. The compressor lowers embedded image resolution and strips unnecessary metadata while keeping text, seals, and signatures legible &mdash; what verification staff actually check.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I use this on mobile?</summary>
+                    <div class="faq-answer">Yes. It works in Chrome, Safari, and Firefox on both Android and iOS, with no app required.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>How can I compress a PDF to 100KB without uploading it anywhere?</summary>
+                    <div class="faq-answer">Use The PDF Mechanic's Compress PDF tool. It runs entirely in your browser using WebAssembly, so the file is processed on your own device and never transmitted to a server.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is this tool safe for Aadhaar cards and bank statements?</summary>
+                    <div class="faq-answer">Yes. Since nothing is uploaded, sensitive documents like Aadhaar cards, PAN cards, and bank statements stay entirely on your device throughout compression.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Why is my scanned PDF so much larger than a typed document?</summary>
+                    <div class="faq-answer">A scanned page is stored as a full-resolution image rather than text data. A single A4 page scanned at 300 DPI in color can be 2&ndash;4MB before compression, since every part of the page &mdash; including blank margins &mdash; is captured as pixels.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>What PDF size do most Indian government portals accept in 2026?</summary>
+                    <div class="faq-answer">Most commonly 100KB to 500KB for certificates and supporting documents, though exact limits vary by portal and recruitment cycle &mdash; always confirm against your specific notification before uploading.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Can I compress a PDF for Gmail or WhatsApp attachment limits?</summary>
+                    <div class="faq-answer">Yes. The compressor works for any target size, not just government portals &mdash; useful for staying under Gmail's 25MB limit or WhatsApp's attachment cap when sending multiple documents.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>What is the difference between compressing to 100KB and 200KB?</summary>
+                    <div class="faq-answer">A 200KB target keeps slightly more visual detail in scanned seals, stamps, and photographs than 100KB. For plain typed text, the difference is barely noticeable; for a heavily-illustrated or colour document, 200KB usually looks visibly cleaner.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Does compression remove the searchable text layer from a scanned PDF?</summary>
+                    <div class="faq-answer">If your PDF contains selectable text, text-preserving settings keep it readable, while heavy image-based re-encoding on scans lowers image resolution to reach very small KB targets. Always check the compressed copy before submitting.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>How long does it take to compress a large PDF?</summary>
+                    <div class="faq-answer">Typically a few seconds for a single scanned page, and well under a minute for a multi-page document, since everything runs on your own device with no upload or download queue involved.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>Is there a daily limit on how many PDFs I can compress for free?</summary>
+                    <div class="faq-answer">No. The tool is free with no daily cap, no watermark, and no account required, since there is no server-side cost involved in processing your file locally.</div>
+                </details>
+                <details class="faq-item">
+                    <summary>My compressed PDF is still slightly over the limit &mdash; what now?</summary>
+                    <div class="faq-answer">Try a lower target size, trim excess margins with Crop PDF, or re-scan the original at 150 DPI in grayscale before compressing again &mdash; a lower-resolution source compresses further than repeatedly re-compressing an already-compressed file.</div>
+                </details>
             </div>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-6 leading-relaxed">
-                Compress each PDF document individually to its target size rather than bundling everything into one file first &mdash; most portals want each document as a separate upload slot, and individually-sized files are easier to swap out if one specific document needs re-scanning.
-            </p>
-        </div>
-    </section>
 
-    <section class="max-w-4xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Reducing PDF Size Without Losing Quality: What Actually Changes</h2>
-        <div class="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-            <p>
-                "Without losing quality" is doing real work in that phrase, and it's worth being precise about what it means. Compression doesn't magically remove bytes for free &mdash; it trades one specific kind of visual detail (fine gradients, subtle colour variation, extremely high resolution) for a much smaller file. What it does <em>not</em> touch is legibility of text, overall document structure, or the presence of official seals and stamps, provided the compression level is chosen sensibly.
-            </p>
-            <p>
-                The practical rule of thumb: text-heavy documents (typed letters, most certificates) tolerate aggressive compression extremely well, since text itself barely contributes to file size in the first place. Documents where fine visual detail actually matters &mdash; a photograph, a detailed technical diagram, a document where subtle color differences carry meaning &mdash; need a gentler compression setting to avoid visible quality loss. For the certificates, marksheets, and ID documents most people are compressing for portal uploads, the aggressive end of compression is almost always the right choice, since verification depends on reading text and recognizing a seal, not appreciating image nuance.
-            </p>
-        </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">What Actually Happens Inside a PDF During Compression</h2>
-
-        <div class="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-            <p>
-                A PDF is a container, not a single blob of data. Inside it lives text (stored as compact vector/font data), embedded images, metadata (author, creation software, timestamps), and sometimes form fields or annotations. When text dominates a document, the file is already small &mdash; a ten-page typed contract might be under 200KB before any compression at all, since text data is inherently lightweight.
-            </p>
-            <p>
-                Compression targets the two components that actually take up space: <strong>embedded images</strong> and <strong>metadata</strong>. Images get re-encoded at a lower quality setting &mdash; similar to how a JPEG's quality slider works, trading a small amount of visual fidelity for a large reduction in file size. Metadata like embedded thumbnails, unused fonts, and editing history gets stripped entirely, since none of it is visible or necessary once the document is finalized. Text itself is essentially untouched in this process, which is exactly why a compressed PDF keeps its words sharp and legible even when the file shrinks by 90% or more.
-            </p>
-            <p>
-                For a purely scanned document &mdash; where the entire page IS an image, with no separate text layer &mdash; nearly all of the file size reduction happens through image re-encoding, since there's no text/metadata split to work with. This is also why scanned PDFs compress dramatically (routinely 85&ndash;95%) while a text-heavy typed document might only shrink by 20&ndash;30%, simply because there was much less "image weight" to remove in the first place.
-            </p>
-        </div>
-    </section>
-
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Applying to Multiple Portals? Combine Certificates First</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
-                Many applications ask for "all supporting documents in a single PDF" rather than separate files per certificate. Compressing several already-merged pages together, in one pass, gives more consistent, predictable results than compressing five separate small PDFs and hoping each lands under the limit individually.
-            </p>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-                The recommended order: scan each document individually at 150&ndash;200 DPI in grayscale, combine them into one PDF using a <a href="../merger.html" class="text-brand-600 dark:text-brand-400 underline decoration-brand-200 underline-offset-2 font-semibold">PDF merger tool</a>, then compress the combined file to your target size once. This avoids the awkward situation of five individually-compressed files that, added together, still exceed a combined upload cap &mdash; a real constraint on several scholarship and admission portals that treat "supporting documents" as a single upload slot.
-            </p>
-        </div>
-    </section>
-
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-8 text-center text-slate-900 dark:text-white">This Tool vs. Typical Online PDF Compressors</h2>
-
-            <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-dark-border shadow-sm">
-                <table class="w-full text-left text-xs sm:text-sm">
-                    <thead class="bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold uppercase tracking-wider text-[11px]">
-                        <tr>
-                            <th class="p-4">What to Check</th>
-                            <th class="p-4">Typical Online Compressor</th>
-                            <th class="p-4">The PDF Mechanic</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-medium text-slate-700 dark:text-slate-300">
-                        <tr>
-                            <td class="p-4 font-semibold text-slate-900 dark:text-white">Where does your file go?</td>
-                            <td class="p-4">Uploaded to a remote server for processing</td>
-                            <td class="p-4 text-green-600 dark:text-green-400 font-semibold">Never leaves your device</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 font-semibold text-slate-900 dark:text-white">Works with no internet?</td>
-                            <td class="p-4">No &mdash; requires a stable connection throughout</td>
-                            <td class="p-4 text-green-600 dark:text-green-400 font-semibold">Yes, once the page has loaded</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 font-semibold text-slate-900 dark:text-white">Watermarks or daily caps?</td>
-                            <td class="p-4">Common on free tiers</td>
-                            <td class="p-4 text-green-600 dark:text-green-400 font-semibold">None, ever</td>
-                        </tr>
-                        <tr>
-                            <td class="p-4 font-semibold text-slate-900 dark:text-white">Account required?</td>
-                            <td class="p-4">Often, for unlimited or larger files</td>
-                            <td class="p-4 text-green-600 dark:text-green-400 font-semibold">Never</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">PDF, Image, KB, DPI &mdash; A Quick Glossary</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                Government portal instructions throw around several related-but-different terms in the same sentence. A quick, precise reference:
-            </p>
-            <div class="grid sm:grid-cols-2 gap-4">
-                <div class="bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div class="font-bold text-slate-900 dark:text-white mb-1">PDF vs. Image (JPG/PNG)</div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">A PDF is a document container that can hold text, images, and layout together across multiple pages. A JPG or PNG is a single image file. A "scanned PDF" is really an image wrapped inside a PDF container &mdash; which is why it behaves more like a photo, size-wise, than a typed document.</p>
-                </div>
-                <div class="bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div class="font-bold text-slate-900 dark:text-white mb-1">KB vs. MB</div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">1 MB (megabyte) equals 1,024 KB (kilobytes). A portal asking for "under 100KB" wants a file roughly a tenth the size of a typical 1MB phone photo &mdash; this is why raw phone camera photos almost always need compression before they qualify.</p>
-                </div>
-                <div class="bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div class="font-bold text-slate-900 dark:text-white mb-1">DPI (Dots Per Inch)</div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">DPI measures scan resolution &mdash; how many dots of detail are captured per inch of the original page. Higher DPI means a sharper but larger file. 150&ndash;200 DPI is enough for on-screen document verification; 300 DPI is meant for print quality most portals don't actually need.</p>
-                </div>
-                <div class="bg-slate-50 dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700">
-                    <div class="font-bold text-slate-900 dark:text-white mb-1">Compression vs. Resizing</div>
-                    <p class="text-xs text-slate-600 dark:text-slate-400">Compression reduces file size by re-encoding image quality without changing the page's visible dimensions. Resizing changes the pixel dimensions themselves. Most portal requirements are stated as a file size (KB), which compression addresses directly &mdash; resizing is a separate, less commonly required step.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Getting Ready Before Application Season</h2>
-        <div class="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-            <p>
-                Recruitment notifications for SSC, Railway RRB, IBPS, and similar exams tend to open in waves throughout the year, often with only a two-to-three week application window. Candidates who prepare their document set in advance &mdash; scanned, correctly sized, and saved somewhere easy to find &mdash; move through the actual application form far faster than those scrambling to scan and compress documents for the first time on deadline day.
-            </p>
-            <p>
-                A practical habit: keep one folder with your most commonly-needed documents (educational certificates, category certificate, ID proof) already scanned at 150&ndash;200 DPI in grayscale, and one compressed copy of each at a conservative 100KB target. Since most portals accept 100KB or higher, a file already prepared at 100KB works for the vast majority of applications without needing to be redone from scratch &mdash; you only need to re-compress to a larger target on the rare occasion a specific portal is unusually generous with its limit.
-            </p>
-            <p>
-                This preparation takes perhaps twenty minutes once, and then saves that same twenty minutes (or more, under deadline pressure) every single time a new application opens throughout the year. For candidates applying to multiple exams across a recruitment season, that adds up to meaningful saved time and, more importantly, one less way for an application to fail for reasons that have nothing to do with actual eligibility or preparation.
-            </p>
-        </div>
-    </section>
-
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Related Tools for Document Preparation</h2>
-            <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-                Compressing is often one step in a slightly longer document-prep workflow. These tools cover the rest, all running the same way &mdash; entirely offline, in your browser:
-            </p>
-            <div class="grid sm:grid-cols-2 gap-4">
-                <a href="../merger.html" class="flex gap-3 bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition group">
-                    <i class="fa-solid fa-object-group text-brand-600 mt-1" aria-hidden="true"></i>
-                    <div>
-                        <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">Merge PDF</div>
-                        <p class="text-xs text-slate-600 dark:text-slate-400">Combine multiple certificates into one file before compressing, when a portal wants one combined upload.</p>
-                    </div>
-                </a>
-                <a href="../splitter.html" class="flex gap-3 bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition group">
-                    <i class="fa-solid fa-scissors text-brand-600 mt-1" aria-hidden="true"></i>
-                    <div>
-                        <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">Split PDF</div>
-                        <p class="text-xs text-slate-600 dark:text-slate-400">Pull one specific page out of a larger scanned bundle, useful when only one certificate from a multi-page scan is needed.</p>
-                    </div>
-                </a>
-                <a href="../images-to-pdf.html" class="flex gap-3 bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition group">
-                    <i class="fa-solid fa-images text-brand-600 mt-1" aria-hidden="true"></i>
-                    <div>
-                        <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">JPG to PDF</div>
-                        <p class="text-xs text-slate-600 dark:text-slate-400">Convert a phone photo of a document into a proper PDF before compressing, if your portal specifically requires PDF format.</p>
-                    </div>
-                </a>
-                <a href="../ocr.html" class="flex gap-3 bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 hover:shadow-md transition group">
-                    <i class="fa-solid fa-eye text-brand-600 mt-1" aria-hidden="true"></i>
-                    <div>
-                        <div class="font-bold text-sm text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400">OCR PDF</div>
-                        <p class="text-xs text-slate-600 dark:text-slate-400">Add a searchable text layer to a scanned document before compressing, so the text layer survives image re-encoding.</p>
-                    </div>
+            <div class="text-center pt-10">
+                <a href="../compress-pdf.html" class="cta-btn-lg">
+                    <i class="fa-solid fa-compress" aria-hidden="true"></i> Open the PDF Compressor
                 </a>
             </div>
-            <p class="text-sm text-slate-600 dark:text-slate-400 mt-6 leading-relaxed">
-                For the broader picture on preparing photos and signatures alongside your certificate PDFs, see our <a href="../resize-for-govt-jobs.html" class="text-brand-600 dark:text-brand-400 underline decoration-brand-200 underline-offset-2 font-semibold">complete guide to resizing photos and signatures for government job applications</a>, which covers SSC, UPSC, IBPS, and Railway RRB pixel and file-size specifications in detail.
-            </p>
-        </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Choosing Between Target Size and Compression Level</h2>
-        <div class="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-            <p>
-                Most compressors offer two related but different controls: a specific <strong>target file size</strong> (like "100KB") and a <strong>compression level</strong> (often labelled Low, Medium, or High, or sometimes described as favouring quality versus size). Understanding the difference avoids a common source of confusion when a document doesn't come out quite the size expected.
-            </p>
-            <p>
-                A target size tells the tool the destination &mdash; it will iterate through compression settings automatically until the output lands at or under that number. This is the simpler, more predictable choice when a portal states an exact KB limit, which covers most government exam and scholarship use cases. A compression level, by contrast, applies a fixed setting regardless of the source file &mdash; useful when there's no hard size requirement, just a general goal of "make this smaller," but less precise when a specific number matters.
-            </p>
-            <p>
-                For portal uploads specifically, target-size mode is almost always the better choice: enter the number from your notification (100KB, 200KB, whatever it states), and let the tool handle the rest rather than guessing at a compression level and re-checking the result manually. This is also the safer default when preparing several documents in a row &mdash; each one gets tuned to hit the same target independently, regardless of how large or detailed the original scan was.
-            </p>
-        </div>
-    </section>
-
-    <section class="bg-white dark:bg-dark-card py-16 border-y border-slate-200 dark:border-dark-border">
-        <div class="max-w-4xl mx-auto px-4">
-            <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6 text-slate-900 dark:text-white">Privacy: Why Offline Processing Matters for Government Documents</h2>
-            <div class="space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-                <p>
-                    Every document discussed on this page &mdash; Aadhaar cards, category certificates, marksheets, bank passbooks &mdash; carries information most people would rather not hand to an unfamiliar server, especially when a tool only needs to resize the file, not read what's inside it. This isn't a hypothetical concern: a compressed file still contains the full original content, just re-encoded at a smaller size, meaning a server that receives it for "compression" has full access to everything on the page during that process.
-                </p>
-                <p>
-                    A tool that runs entirely in your browser using WebAssembly never transmits the file anywhere in the first place. Nothing is uploaded, so there's nothing sitting on a remote server to be retained, logged, or potentially exposed later. It also means the tool keeps working through an unreliable connection &mdash; once the page has loaded, you can switch to airplane mode and compression still completes, since your own device is doing the work rather than a server on the other end.
-                </p>
-                <p>
-                    This is a genuinely different approach from most free PDF compressors, which upload the file to a server, process it there, and send the result back &mdash; a round trip that's often unnecessary for a task as simple as resizing. For a one-off task involving no personal data, the difference may not matter much. For a document that includes an Aadhaar number, date of birth, category, or family income details, it's worth knowing which kind of tool is actually being used before uploading anything to it. If you ever need to double-check, open your browser's developer tools and watch the Network tab while compressing &mdash; you'll see no outgoing request carrying your file, which is the simplest way to confirm the claim rather than just taking it on faith.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto px-4 pt-2 pb-10">
-        <p class="text-center text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
-            This page is updated as portal requirements change. If you notice a size limit that no longer matches your official notification, the exact figure in your notification always takes precedence &mdash; treat the table above as a starting reference, not a substitute for checking the source. When in doubt, the official recruitment notification PDF is always the final word, not any third-party guide, including this one.
-        </p>
-    </section>
-
-    <section id="faq" class="max-w-3xl mx-auto px-4 py-16">
-        <h2 class="text-2xl sm:text-3xl font-display font-bold mb-10 text-center text-slate-900 dark:text-white">Frequently Asked Questions</h2>
-
-        <div class="space-y-4">
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Why compress a PDF to 100KB?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Many government and banking portals &mdash; SSC, UPSC, IBPS, Railway RRB, and NSP scholarship among them &mdash; reject document uploads above a strict size cap, often exactly 100KB or 200KB. Compressing first prevents a silent rejection at the final submission step.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Is the compression quality good enough for verification?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Yes. The compressor lowers embedded image resolution and strips unnecessary metadata while keeping text, seals, and signatures legible &mdash; what verification staff actually check.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Can I use this on mobile?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Yes. It works in Chrome, Safari, and Firefox on both Android and iOS, with no app to install.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>How can I compress a PDF to 100KB without uploading it anywhere?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Use The PDF Mechanic's compressor. It runs entirely in your browser using WebAssembly, so the file is processed on your own device and never transmitted to a server.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Is this tool safe for Aadhaar cards and bank statements?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Yes. Since nothing is uploaded, sensitive documents like Aadhaar cards, PAN cards, and bank statements stay entirely on your device throughout compression.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Why is my scanned PDF so much larger than a typed document?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    A scanned page is stored as a full-resolution image rather than text data. A single A4 page scanned at 300 DPI in color can be 2&ndash;4MB before compression, since every part of the page &mdash; including blank margins &mdash; is captured as pixels.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>What PDF size do most Indian government portals accept?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Most commonly 100KB to 500KB for certificates and supporting documents, though exact limits vary by portal and recruitment cycle &mdash; always confirm against your specific notification before uploading.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Can I compress a PDF for Gmail or WhatsApp attachment limits?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Yes. This compressor works for any target size, not just government portals &mdash; useful for staying under Gmail's 25MB limit or WhatsApp's attachment cap when sending multiple documents.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>What's the difference between compressing to 100KB and 200KB?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    A 200KB target keeps slightly more visual detail in scanned seals, stamps, and photographs than 100KB. For plain typed text, the difference is barely noticeable; for a heavily-illustrated or colour document, 200KB usually looks visibly cleaner.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Does compression remove the searchable text layer from a scanned PDF?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    No. If your scanned PDF already has an OCR text layer (added by tools like Adobe Scan or a government portal's own scanner), compression preserves it &mdash; only the underlying image gets re-encoded, not the invisible text behind it.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>How long does it take to compress a large PDF?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Typically a few seconds for a single scanned page, and well under a minute for a multi-page document, since everything runs on your own device with no upload or download queue involved.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Can I compress multiple PDF files in one session?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Yes. There's no limit on how many files you can compress, one after another, in the same browser session &mdash; useful when preparing a full set of exam documents at once.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>Is there a daily limit on how many PDFs I can compress for free?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    No. The tool is free with no daily cap, no watermark, and no account required, since there's no server-side cost involved in processing your file locally.
-                </p>
-            </details>
-
-            <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-5 cursor-pointer transition">
-                <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm sm:text-base">
-                    <span>My compressed PDF is still slightly over the limit &mdash; what now?</span>
-                    <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-500" aria-hidden="true"></i></span>
-                </summary>
-                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                    Try a lower target size, or re-scan the original at a lower DPI and in grayscale before compressing again &mdash; a lower-resolution source file compresses further than repeatedly re-compressing an already-compressed one.
-                </p>
-            </details>
-        </div>
-
-        <div class="text-center pt-10">
-            <a href="../compressor.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-brand-600 text-white font-semibold hover:bg-brand-700 transition-colors">
-                <i class="fa-solid fa-compress" aria-hidden="true"></i> Open the PDF Compressor
-            </a>
-        </div>
-    </section>
-
+        </section>
     </main>
 
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800">
-        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl" aria-hidden="true"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Organize &amp; Edit</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="../merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="../compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="../splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-                    <li><a href="../ocr.html" class="hover:text-brand-500 transition">OCR PDF</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="../pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="../images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                    <li><a href="../pdf-to-images.html" class="hover:text-brand-500 transition">PDF to Image</a></li>
-                    <li><a href="../pdf-to-excel.html" class="hover:text-brand-500 transition">PDF to Excel</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Guides &amp; Legal</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="../resize-for-govt-jobs.html" class="hover:text-brand-500 transition">Resize Photo for Govt Jobs</a></li>
-                    <li><a href="../guides.html" class="hover:text-brand-500 transition">All Guides</a></li>
-                    <li><a href="../privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="../terms.html" class="hover:text-brand-500 transition">Terms of Service</a></li>
-                </ul>
-            </div>
+    <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="../index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="../index.html">All Tools</a>
+          <a href="../guides.html">Guides</a>
+          <a href="../about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../terms.html">Terms</a>
+          <a href="../sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../compress-pdf.html">Compress PDF</a></li>
+            <li><a href="../merger.html">Merge PDF</a></li>
+            <li><a href="../splitter.html">Split PDF</a></li>
+            <li><a href="../delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="../rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="../crop-pdf.html">Crop PDF</a></li>
+            <li><a href="../reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="../pdf-editor.html">PDF Editor</a></li>
+            <li><a href="../redact-pdf.html">Redact PDF</a></li>
+            <li><a href="../flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="../watermark.html">Add Watermark</a></li>
+            <li><a href="../add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="../protect-pdf.html">Protect PDF</a></li>
+            <li><a href="../unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="../esign-pdf.html">eSign PDF</a></li>
+            <li><a href="../compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="../word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="../pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="../excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="../pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="../pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="../pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="../images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="../html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="../translate-pdf.html">Translate PDF</a></li>
+            <li><a href="../ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="../extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../image-compressor.html">Image Compressor</a></li>
+            <li><a href="../web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="../photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="../amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="../flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="../meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="../ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../guides.html">All PDF Guides</a></li>
+            <li><a href="../compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="../merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="../free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="../pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="../reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="../how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="../how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="../what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="../pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="../private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="../resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="../merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="../custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="../index.html">All Tools Home</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Service</a></li>
+            <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
     <script src="../common.js" defer></script>
 </body>

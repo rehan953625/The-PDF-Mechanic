@@ -1,1161 +1,918 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <!-- Applies saved theme before first paint to avoid a light/dark flash -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+  <title>Unlock PDF &amp; Remove Password Offline | The PDF Mechanic</title>
+  <meta name="description" content="Remove a known PDF password or printing and copying restrictions offline in your browser. Supports AES-256 and RC4 PDFs with zero server uploads or watermarks." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/unlock-pdf.html" />
 
-    <title>Unlock PDF Online Free | Remove Password in Your Browser - The PDF Mechanic</title>
-    <meta name="description" content="Remove a known password from a PDF entirely in your browser. No upload, no signup, works offline. You'll need the current password — free and unlimited." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/unlock-pdf.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Unlock PDF &amp; Remove Password Offline | The PDF Mechanic" />
+  <meta property="og:description" content="Unlock password-protected PDFs and remove print/copy restrictions directly in your browser. Supports AES-256 and RC4 with zero file uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/unlock-pdf.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Unlock PDF — Remove a Known Password, Free & Offline">
-    <meta property="og:description" content="Remove password protection from a PDF you already have the password for, entirely in your browser. Nothing is ever uploaded.">
-    <meta property="og:url" content="https://www.thepdfmechanic.com/unlock-pdf.html">
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Unlock PDF &amp; Remove Password Offline | The PDF Mechanic" />
+  <meta name="twitter:description" content="Remove a known PDF password or printing restrictions 100% locally in your browser." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Unlock PDF — Remove a Known Password, Free & Offline">
-    <meta name="twitter:description" content="Enter the current password to remove PDF protection, entirely client-side.">
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <style>
-  @font-face {
-    font-family: 'Outfit';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadArea.hidden,
+    #checkingArea.hidden,
+    #notEncryptedArea.hidden,
+    #settingsArea.hidden,
+    #resultArea.hidden,
+    #algoNote.hidden,
+    #unlockBtn.hidden,
+    #progressContainer.hidden { display: none !important; }
+
+    .ul-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .ul-drop-zone { border-color: #475569; }
+    .ul-drop-zone:hover,
+    .ul-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .ul-drop-zone:hover,
+    .dark .ul-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .ul-file-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem;
+      border-radius: 0.9rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+    }
+    .dark .ul-file-bar {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .ul-pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .ul-pw-input {
+      width: 100%;
+      padding: 0.85rem 3rem 0.85rem 1rem;
+      border-radius: 0.85rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 1rem;
+    }
+    .ul-pw-input:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+    .dark .ul-pw-input {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+    .ul-eye-btn {
+      position: absolute;
+      right: 0.25rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .ul-eye-btn:hover { color: #2563eb; }
+
+    .ul-btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 1.5rem;
+      border-radius: 0.85rem;
+      font-size: 1rem;
+      font-weight: 700;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 20px -8px rgba(37, 99, 235, 0.5);
+      transition: background-color 150ms ease, opacity 150ms ease;
+    }
+    .ul-btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .ul-btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .ul-btn-download {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: 0.85rem;
+      font-size: 1rem;
+      font-weight: 700;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 10px 20px -8px rgba(22, 163, 74, 0.45);
+      transition: background-color 150ms ease;
+    }
+    .ul-btn-download:hover { background: #15803d; }
+
+    .ul-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.85rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+    .dark .ul-btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Unlock PDF & Remove Password Offline - The PDF Mechanic",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+    "isAccessibleForFree": true,
+    "url": "https://www.thepdfmechanic.com/unlock-pdf.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Remove a known password or printing and copying restrictions from AES-256 and RC4 PDFs directly in your browser with zero file uploads.",
+    "featureList": [
+      "Decrypts AES-256 and RC4 password-protected PDFs locally in browser",
+      "Automatically detects and unlocks permission-only (print/copy restricted) PDFs",
+      "Preserves 100% original text, images, vectors, and page layout",
+      "Both your PDF file and password stay strictly on your device",
+      "Free with zero uploads, no signup, and no watermarks"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Mohd Rehan",
+      "url": "https://www.thepdfmechanic.com/about.html"
+    }
   }
-</style>
+  </script>
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Unlock a Password-Protected PDF Offline",
+    "description": "Remove a known password or owner restrictions from a PDF directly in your browser using The PDF Mechanic without uploading the file.",
+    "totalTime": "PT1M",
+    "tool": {
+      "@type": "HowToTool",
+      "name": "The PDF Mechanic Unlock PDF Tool"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Select your locked PDF",
+        "text": "Click the upload box or drag and drop your PDF file. The tool checks encryption locally and automatically unlocks permission-only PDFs that require no open password."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Enter the current password",
+        "text": "If the file requires an open password, type the password you already have and click Unlock PDF."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Download your unlocked PDF",
+        "text": "Save the clean, unrestricted copy directly to your device. Your original locked file remains untouched."
+      }
+    ]
+  }
+  </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Unlock PDF & Remove Password - The PDF Mechanic",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "url": "https://www.thepdfmechanic.com/unlock-pdf.html",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Remove a known password from a PDF entirely in your browser. No uploads, free and unlimited.",
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.8", "ratingCount": "540" }
-    }
-    </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/index.html" },
+      { "@type": "ListItem", "position": 2, "name": "Unlock PDF", "item": "https://www.thepdfmechanic.com/unlock-pdf.html" }
+    ]
+  }
+  </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Can this tool remove a password without me knowing it?", "acceptedAnswer": { "@type": "Answer", "text": "No, and that's intentional. The tool verifies a password you provide against the file's encryption — it has no capability to guess, brute-force, or otherwise bypass a password it doesn't already have from you." } },
-        { "@type": "Question", "name": "Is it legal to remove a password from a PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Removing protection from your own documents, or documents you have authorized access and the password to, is not restricted. As with any document, you're responsible for having the right to modify the specific file in question." } },
-        { "@type": "Question", "name": "Does removing the password also remove printing or copying restrictions?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Successfully decrypting the file removes the entire protection layer at once, including any permission flags restricting printing, copying, or editing, not just the requirement to enter a password on open." } },
-        { "@type": "Question", "name": "What PDF encryption types does this support?", "acceptedAnswer": { "@type": "Answer", "text": "Both modern AES-256 encryption and the older, legacy RC4 method some tools still produce. The tool detects which one a given file uses automatically before asking for the password." } },
-        { "@type": "Question", "name": "Will unlocking change how the PDF looks or reads?", "acceptedAnswer": { "@type": "Answer", "text": "No. Content, layout, text, and image quality are all identical before and after — only the access control around the file changes, never what's actually on the pages." } },
-        { "@type": "Question", "name": "Can I re-lock the file afterward with a new password?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Once unlocked, the file is a standard unprotected PDF that a password-locking tool can apply fresh protection to, with a new password of your choosing." } },
-        { "@type": "Question", "name": "Does this work the same way on mobile as on desktop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The verification and decryption run identically in a mobile browser, so unlocking a PDF from a phone works the same way, with no app installation required." } },
-        { "@type": "Question", "name": "Why does an office scanner keep adding passwords I don't need?", "acceptedAnswer": { "@type": "Answer", "text": "Many multifunction printers apply a default password to every scan as a baseline security measure. It's common practice to remove it afterward once the file reaches a system that's already appropriately access-controlled." } },
-        { "@type": "Question", "name": "I tried several passwords and none worked. What now?", "acceptedAnswer": { "@type": "Answer", "text": "Double-check for typos, stray spaces, or autocorrect changes first, since these cause more \"wrong password\" results than an actually wrong password. If none of your candidates work after that, treat it as genuinely forgotten and go back to the source." } },
-        { "@type": "Question", "name": "Can I unlock a PDF that also needs a certificate, not just a password?", "acceptedAnswer": { "@type": "Answer", "text": "Certificate-based protection is a different, less common mechanism from password-based encryption, and this tool is built specifically for the password-based standard security handler most PDFs actually use." } },
-        { "@type": "Question", "name": "Does the file size change after unlocking?", "acceptedAnswer": { "@type": "Answer", "text": "Usually only marginally smaller, since the small amount of encryption metadata is removed along with the protection itself. The actual content stays exactly the same size, so don't expect this to function as a compression step." } },
-        { "@type": "Question", "name": "Can I unlock several PDFs in a row without reloading the page?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. After downloading one result, choosing \"Unlock Another File\" resets the tool in place, ready for the next upload immediately, with no page reload and no cooldown between files." } }
-      ]
-    }
-    </script>
-
-    <style>
-
-/* ===== Preflight (minimal reset, mirrors Tailwind base) ===== */
-*,*::before,*::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}
-html{-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.5}
-body{margin:0;line-height:inherit}
-h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit;margin:0}
-p{margin:0}
-a{color:inherit;text-decoration:inherit}
-b,strong{font-weight:bolder}
-button,input{font-family:inherit;font-size:100%;font-weight:inherit;line-height:inherit;color:inherit;margin:0;padding:0}
-button{text-transform:none;-webkit-appearance:button;background-color:transparent;background-image:none;cursor:pointer}
-input::placeholder{opacity:1;color:#94a3b8}
-ul,ol{list-style:none;margin:0;padding:0}
-svg{display:block;vertical-align:middle}
-[hidden]{display:none}
-img,svg{max-width:100%;height:auto}
-:focus:not(:focus-visible){outline:none}
-
-/* ===== Keyframes ===== */
-@keyframes fadeIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:translateY(0)}}
-@keyframes bounce{0%,100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}
-@keyframes tw-pulse{50%{opacity:.5}}
-
-/* ===== Group marker (no own styles; enables group-hover children) ===== */
-.group{}
-
-/* ===== Base utilities (unprefixed) ===== */
-.absolute { position:absolute; }
-.animate-pulse { animation:tw-pulse 2s cubic-bezier(0.4,0,0.6,1) infinite; }
-.bg-blue-100 { background-color:#dbeafe; }
-.bg-blue-50 { background-color:#eff6ff; }
-.bg-brand-100 { background-color:#dbeafe; }
-.bg-brand-50 { background-color:#eff6ff; }
-.bg-brand-600 { background-color:#2563eb; }
-.bg-green-100 { background-color:#dcfce7; }
-.bg-green-500 { background-color:#22c55e; }
-.bg-green-600 { background-color:#16a34a; }
-.bg-purple-100 { background-color:#f3e8ff; }
-.bg-red-100 { background-color:#fee2e2; }
-.bg-slate-100 { background-color:#f1f5f9; }
-.bg-slate-50 { background-color:#f8fafc; }
-.bg-slate-950 { background-color:#020617; }
-.bg-white { background-color:#ffffff; }
-.block { display:block; }
-.border { border-width:1px; }
-.border-2 { border-width:2px; }
-.border-b { border-bottom-width:1px; }
-.border-brand-100 { border-color:#dbeafe; }
-.border-dashed { border-style:dashed; }
-.border-slate-200 { border-color:#e2e8f0; }
-.border-slate-300 { border-color:#cbd5e1; }
-.border-slate-800 { border-color:#1e293b; }
-.border-slate-900 { border-color:#0f172a; }
-.border-t { border-top-width:1px; }
-.col-span-2 { grid-column:span 2 / span 2; }
-.cursor-pointer { cursor:pointer; }
-.dark .dark\:bg-blue-900\/20 { background-color:rgb(30 58 138 / 0.2); }
-.dark .dark\:bg-blue-900\/30 { background-color:rgb(30 58 138 / 0.3); }
-.dark .dark\:bg-brand-900\/30 { background-color:rgb(30 58 138 / 0.3); }
-.dark .dark\:bg-dark-bg { background-color:#0f172a; }
-.dark .dark\:bg-dark-card { background-color:#1e293b; }
-.dark .dark\:bg-green-900\/20 { background-color:rgb(20 83 45 / 0.2); }
-.dark .dark\:bg-green-900\/30 { background-color:rgb(20 83 45 / 0.3); }
-.dark .dark\:bg-purple-900\/20 { background-color:rgb(88 28 135 / 0.2); }
-.dark .dark\:bg-slate-800 { background-color:#1e293b; }
-.dark .dark\:block { display:block; }
-.dark .dark\:border-brand-700 { border-color:#1d4ed8; }
-.dark .dark\:border-dark-border { border-color:#334155; }
-.dark .dark\:border-slate-600 { border-color:#475569; }
-.dark .dark\:border-slate-700 { border-color:#334155; }
-.dark .dark\:border-slate-800 { border-color:#1e293b; }
-.dark .dark\:hidden { display:none; }
-.dark .dark\:hover\:bg-slate-800:hover { background-color:#1e293b; }
-.dark .dark\:hover\:text-brand-500:hover { color:#3b82f6; }
-.dark .dark\:text-brand-500 { color:#3b82f6; }
-.dark .dark\:text-dark-text { color:#f8fafc; }
-.dark .dark\:text-slate-200 { color:#e2e8f0; }
-.dark .dark\:text-slate-300 { color:#cbd5e1; }
-.dark .dark\:text-slate-400 { color:#94a3b8; }
-.dark .dark\:text-white { color:#ffffff; }
-.dark .dark\:text-yellow-400 { color:#facc15; }
-.disabled\:cursor-not-allowed:disabled { cursor:not-allowed; }
-.disabled\:hover\:bg-brand-600:disabled:hover { background-color:#2563eb; }
-.disabled\:opacity-50:disabled { opacity:0.5; }
-.duration-300 { transition-duration:300ms; }
-.flex { display:flex; }
-.flex-col { flex-direction:column; }
-.flex-grow { flex-grow:1; }
-.focus\:outline-none:focus { outline:2px solid transparent;outline-offset:2px; }
-.focus\:ring-2:focus { box-shadow:0 0 0 2px var(--tw-ring-color, currentColor); }
-.focus\:ring-brand-500:focus { --tw-ring-color:#3b82f6; }
-.focus\:ring-offset-2:focus { box-shadow:0 0 0 2px var(--tw-ring-offset-color, #fff), 0 0 0 4px var(--tw-ring-color, currentColor); }
-.font-bold { font-weight:700; }
-.font-display { font-family:Outfit,ui-sans-serif,system-ui,sans-serif; }
-.font-extrabold { font-weight:800; }
-.font-medium { font-weight:500; }
-.font-mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
-.font-sans { font-family:Inter,ui-sans-serif,system-ui,sans-serif; }
-.font-semibold { font-weight:600; }
-.gap-10 { gap:2.5rem; }
-.gap-2 { gap:0.5rem; }
-.gap-3 { gap:0.75rem; }
-.gap-4 { gap:1rem; }
-.gap-5 { gap:1.25rem; }
-.gap-8 { gap:2rem; }
-.grid { display:grid; }
-.grid-cols-1 { grid-template-columns:repeat(1,minmax(0,1fr)); }
-.grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.group:hover .group-hover\:bg-brand-700 { background-color:#1d4ed8; }
-.group:hover .group-hover\:scale-110 { transform:scale(1.1); }
-.group[open] .group-open\:rotate-180 { transform:rotate(180deg); }
-.h-10 { height:2.5rem; }
-.h-11 { height:2.75rem; }
-.h-14 { height:3.5rem; }
-.h-16 { height:4rem; }
-.h-2 { height:0.5rem; }
-.h-9 { height:2.25rem; }
-.hidden { display:none; }
-.hover\:bg-brand-50:hover { background-color:#eff6ff; }
-.hover\:bg-brand-700:hover { background-color:#1d4ed8; }
-.hover\:bg-green-700:hover { background-color:#15803d; }
-.hover\:ring-2:hover { box-shadow:0 0 0 2px var(--tw-ring-color, currentColor); }
-.hover\:text-brand-500:hover { color:#3b82f6; }
-.hover\:text-brand-600:hover { color:#2563eb; }
-.hover\:text-brand-700:hover { color:#1d4ed8; }
-.hover\:text-red-500:hover { color:#ef4444; }
-.inline-flex { display:inline-flex; }
-.inset-y-0 { top:0;bottom:0; }
-.items-center { align-items:center; }
-.justify-between { justify-content:space-between; }
-.justify-center { justify-content:center; }
-.leading-relaxed { line-height:1.625; }
-.marker\:text-brand-500 { color:#3b82f6; }
-.max-w-2xl { max-width:42rem; }
-.max-w-4xl { max-width:56rem; }
-.max-w-5xl { max-width:64rem; }
-.max-w-7xl { max-width:80rem; }
-.max-w-sm { max-width:24rem; }
-.mb-10 { margin-bottom:2.5rem; }
-.mb-12 { margin-bottom:3rem; }
-.mb-16 { margin-bottom:4rem; }
-.mb-2 { margin-bottom:0.5rem; }
-.mb-3 { margin-bottom:0.75rem; }
-.mb-4 { margin-bottom:1rem; }
-.mb-5 { margin-bottom:1.25rem; }
-.mb-6 { margin-bottom:1.5rem; }
-.mb-8 { margin-bottom:2rem; }
-.min-h-\[1rem\] { min-height:1rem; }
-.min-h-screen { min-height:100vh; }
-.min-w-0 { min-width:0; }
-.ml-2 { margin-left:0.5rem; }
-.mr-1 { margin-right:0.25rem; }
-.mt-0\.5 { margin-top:0.125rem; }
-.mt-1 { margin-top:0.25rem; }
-.mt-2 { margin-top:0.5rem; }
-.mt-3 { margin-top:0.75rem; }
-.mt-4 { margin-top:1rem; }
-.mt-5 { margin-top:1.25rem; }
-.mt-6 { margin-top:1.5rem; }
-.mt-auto { margin-top:auto; }
-.mx-auto { margin-left:auto;margin-right:auto; }
-.overflow-hidden { overflow:hidden; }
-.p-4 { padding:1rem; }
-.p-5 { padding:1.25rem; }
-.p-8 { padding:2rem; }
-.pb-16 { padding-bottom:4rem; }
-.pb-8 { padding-bottom:2rem; }
-.pl-4 { padding-left:1rem; }
-.pl-5 { padding-left:1.25rem; }
-.pr-12 { padding-right:3rem; }
-.pt-12 { padding-top:3rem; }
-.pt-14 { padding-top:3.5rem; }
-.pt-4 { padding-top:1rem; }
-.pt-8 { padding-top:2rem; }
-.px-2 { padding-left:0.5rem;padding-right:0.5rem; }
-.px-4 { padding-left:1rem;padding-right:1rem; }
-.px-8 { padding-left:2rem;padding-right:2rem; }
-.py-1\.5 { padding-top:0.375rem;padding-bottom:0.375rem; }
-.py-10 { padding-top:2.5rem;padding-bottom:2.5rem; }
-.py-16 { padding-top:4rem;padding-bottom:4rem; }
-.py-3\.5 { padding-top:0.875rem;padding-bottom:0.875rem; }
-.py-4 { padding-top:1rem;padding-bottom:1rem; }
-.py-6 { padding-top:1.5rem;padding-bottom:1.5rem; }
-.py-8 { padding-top:2rem;padding-bottom:2rem; }
-.relative { position:relative; }
-.right-0 { right:0; }
-.ring-brand-500 { --tw-ring-color:#3b82f6; }
-.rounded-2xl { border-radius:1rem; }
-.rounded-3xl { border-radius:1.5rem; }
-.rounded-full { border-radius:9999px; }
-.rounded-lg { border-radius:0.5rem; }
-.rounded-xl { border-radius:0.75rem; }
-.scroll-smooth { scroll-behavior:smooth; }
-.selection\:bg-brand-500::selection { background-color:#3b82f6; }
-.selection\:text-white::selection { color:#ffffff; }
-.shadow-brand-500\/30 { --tw-shadow-color:rgb(59 130 246 / 0.3);box-shadow:0 10px 15px -3px rgb(59 130 246 / 0.3),0 4px 6px -4px rgb(59 130 246 / 0.3); }
-.shadow-lg { box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
-.shadow-sm { box-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05); }
-.shadow-xl { box-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1); }
-.shrink-0 { flex-shrink:0; }
-.space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
-.space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
-.space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
-.space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
-.sticky { position:sticky; }
-.text-2xl { font-size:1.5rem;line-height:2rem; }
-.text-3xl { font-size:1.875rem;line-height:2.25rem; }
-.text-base { font-size:1rem;line-height:1.5rem; }
-.text-blue-600 { color:#2563eb; }
-.text-brand-600 { color:#2563eb; }
-.text-brand-700 { color:#1d4ed8; }
-.text-center { text-align:center; }
-.text-green-600 { color:#16a34a; }
-.text-lg { font-size:1.125rem;line-height:1.75rem; }
-.text-purple-600 { color:#9333ea; }
-.text-red-600 { color:#dc2626; }
-.text-slate-400 { color:#94a3b8; }
-.text-slate-500 { color:#64748b; }
-.text-slate-600 { color:#475569; }
-.text-slate-700 { color:#334155; }
-.text-slate-800 { color:#1e293b; }
-.text-slate-900 { color:#0f172a; }
-.text-sm { font-size:0.875rem;line-height:1.25rem; }
-.text-white { color:#ffffff; }
-.text-xl { font-size:1.25rem;line-height:1.75rem; }
-.text-xs { font-size:0.75rem;line-height:1rem; }
-.top-0 { top:0; }
-.tracking-tight { letter-spacing:-0.025em; }
-.transition { transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms; }
-.transition-colors { transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms; }
-.transition-transform { transition-property:transform;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms; }
-.truncate { overflow:hidden;text-overflow:ellipsis;white-space:nowrap; }
-.w-10 { width:2.5rem; }
-.w-11 { width:2.75rem; }
-.w-14 { width:3.5rem; }
-.w-16 { width:4rem; }
-.w-2 { width:0.5rem; }
-.w-9 { width:2.25rem; }
-.w-full { width:100%; }
-.z-50 { z-index:50; }
-
-/* ===== sm: (640px+) ===== */
-@media (min-width: 640px) {
-.sm\:block { display:block; }
-.sm\:col-span-2 { grid-column:span 2 / span 2; }
-.sm\:gap-10 { gap:2.5rem; }
-.sm\:gap-12 { gap:3rem; }
-.sm\:gap-8 { gap:2rem; }
-.sm\:grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.sm\:grid-cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
-.sm\:h-12 { height:3rem; }
-.sm\:h-16 { height:4rem; }
-.sm\:h-20 { height:5rem; }
-.sm\:mb-12 { margin-bottom:3rem; }
-.sm\:mb-14 { margin-bottom:3.5rem; }
-.sm\:mb-20 { margin-bottom:5rem; }
-.sm\:mb-6 { margin-bottom:1.5rem; }
-.sm\:p-10 { padding:2.5rem; }
-.sm\:p-8 { padding:2rem; }
-.sm\:pb-10 { padding-bottom:2.5rem; }
-.sm\:pb-20 { padding-bottom:5rem; }
-.sm\:pt-16 { padding-top:4rem; }
-.sm\:px-6 { padding-left:1.5rem;padding-right:1.5rem; }
-.sm\:py-20 { padding-top:5rem;padding-bottom:5rem; }
-.sm\:text-2xl { font-size:1.5rem;line-height:2rem; }
-.sm\:text-3xl { font-size:1.875rem;line-height:2.25rem; }
-.sm\:text-4xl { font-size:2.25rem;line-height:2.5rem; }
-.sm\:text-base { font-size:1rem;line-height:1.5rem; }
-.sm\:text-lg { font-size:1.125rem;line-height:1.75rem; }
-.sm\:text-xl { font-size:1.25rem;line-height:1.75rem; }
-.sm\:w-12 { width:3rem; }
-.sm\:w-16 { width:4rem; }
-.sm\:w-20 { width:5rem; }
-.sm\:w-auto { width:auto; }
-}
-
-
-/* ===== md: (768px+) ===== */
-@media (min-width: 768px) {
-.md\:col-span-1 { grid-column:span 1 / span 1; }
-.md\:grid-cols-2 { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.md\:grid-cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
-.md\:p-10 { padding:2.5rem; }
-.md\:text-3xl { font-size:1.875rem;line-height:2.25rem; }
-.md\:text-5xl { font-size:3rem;line-height:1; }
-}
-
-
-/* ===== lg: (1024px+) ===== */
-@media (min-width: 1024px) {
-.lg\:px-8 { padding-left:2rem;padding-right:2rem; }
-}
-
-
-/* ===== xl: (1280px+) ===== */
-@media (min-width: 1280px) {
-
-}
-
-/* ===== Original custom styles ===== */
-.glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-.dark .glass-nav { background: rgba(15, 23, 42, 0.9); }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border-width: 0; }
-#uploadArea.drag-active { background-color: #eff6ff; border-color: #2563eb; }
-.dark #uploadArea.drag-active { background-color: rgba(37,99,235,0.12); border-color: #3b82f6; }
-.inline-alert { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.9rem 1.1rem; border-radius: 0.85rem; font-size: 0.85rem; line-height: 1.5; }
-.inline-alert-warn { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
-.dark .inline-alert-warn { background: rgba(120,53,15,0.2); border-color: #92400e; color: #fcd34d; }
-.inline-alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; }
-.dark .inline-alert-error { background: rgba(127,29,29,0.2); border-color: #991b1b; color: #fca5a5; }
-.spec-table-wrap { overflow-x: auto; border-radius: 1rem; border: 1px solid #e2e8f0; }
-.dark .spec-table-wrap { border-color: #334155; }
-.spec-table { width: 100%; border-collapse: collapse; font-size: 0.8125rem; }
-.spec-table th { background: #eff6ff; color: #1d4ed8; font-weight: 700; text-align: left; padding: 0.75rem 1rem; white-space: nowrap; }
-.dark .spec-table th { background: rgba(30,58,138,0.35); color: #93c5fd; }
-.spec-table td { padding: 0.75rem 1rem; border-top: 1px solid #e2e8f0; color: #475569; }
-.dark .spec-table td { border-top-color: #334155; color: #cbd5e1; }
-.callout-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 0.75rem; padding: 1.25rem 1.5rem; }
-.dark .callout-box { background: rgba(30,58,138,0.18); border-color: #1e3a8a; border-left-color: #3b82f6; }
-.callout-box-title { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #1d4ed8; font-size: 0.95rem; }
-.dark .callout-box-title { color: #93c5fd; }
-.list-disc { list-style-type: disc; }
-.marker\:text-brand-500::marker { color: #3b82f6; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-}
-
-    </style>
-
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can this tool remove a password without me knowing it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If a PDF requires an open password, you must enter the password you already have — this tool verifies your password against the file's encryption and never brute-forces unknown passwords. However, if a PDF opens freely and only restricts printing or copying (empty user password), this tool detects and removes those restrictions automatically."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool upload my locked PDF or password to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Both encryption detection and decryption run 100% locally in your browser using JavaScript. Neither your PDF nor the password you type ever leaves your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does unlocking also remove printing, copying, and editing restrictions?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Decrypting the file removes the entire security dictionary at once, clearing open passwords as well as owner restrictions on printing, text copying, and editing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which PDF encryption standards are supported?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both modern AES-256 encryption and legacy RC4/AES-128 encryption are automatically detected and decrypted locally."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will unlocking reduce PDF quality or alter page layout?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Unlocking removes only the encryption wrapper around the document. Text remains selectable, images stay at original resolution, and page layout is identical."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my PDF isn't actually encrypted?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload it anyway to check. The tool inspects the PDF header locally and tells you immediately if no password protection is present."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I lock the PDF again later with a different password?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Once unlocked, you can open the clean copy in our offline Protect PDF tool to apply fresh AES-256 encryption with a new password."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my password say incorrect even though I know it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Check for Caps Lock, stray leading or trailing spaces when copy-pasting, or mobile autocorrect changes. Use the eye icon in the password box to verify the exact characters typed."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this work on Android, iPhone, Windows, and Mac?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Decryption runs directly inside Chrome, Safari, Edge, and Firefox on both phones and computers with no app installation required."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I unlock multiple bank statements or payslips in a row?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click Unlock Another File after downloading to clear memory and immediately process your next PDF with no daily limits or cooldowns."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors" aria-label="Main navigation">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="index.html" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+          <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg shrink-0">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight truncate">The PDF Mechanic</span>
+        </a>
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="hover:text-brand-600 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 sm:pt-12 pb-6 sm:pb-8 text-center px-4">
+    <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="index.html#edit">Security &amp; Edit</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">Unlock PDF</span>
+    </nav>
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-blue-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-blue-800">
+      <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> 100% Client-Side &middot; AES-256 &amp; RC4 &middot; Zero Uploads
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 tracking-tight">
+      Unlock PDF <span class="text-brand-600">Offline</span>
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+      Remove a known password or print/copy restrictions from your PDF directly in your browser. Neither your file nor your password ever leaves your device.
+    </p>
+  </header>
+
+  <main class="flex-grow w-full px-4 pb-16">
+
+    <!-- Interactive Tool Card -->
+    <div class="max-w-3xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12">
+      <div class="p-6 sm:p-8">
+
+        <div id="fileError" class="hidden inline-alert inline-alert-error mb-5" role="alert">
+          <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
+          <span id="fileErrorText"></span>
+        </div>
+
+        <!-- Upload Area -->
+        <div id="uploadArea">
+          <div id="dropZone" class="ul-drop-zone" role="button" tabindex="0" aria-label="Click or drag a locked PDF file here">
+            <input type="file" id="fileInput" accept=".pdf,application/pdf" class="hidden" aria-label="Choose a locked PDF file" />
+            <div class="w-20 h-20 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mx-auto mb-5">
+              <i class="fa-solid fa-unlock-keyhole text-3xl text-brand-600" aria-hidden="true"></i>
             </div>
-            <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-          </a>
-          <div class="flex items-center gap-4">
-            <a href="index.html" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition hidden sm:block">
-                <i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Back to Tools
-            </a>
-            <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+            <h2 class="font-display text-xl sm:text-2xl font-bold mb-2">Select Locked PDF File</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Drag and drop your PDF here, or click to browse &middot; Processed 100% locally</p>
+            <span class="ul-btn-primary inline-flex w-auto pointer-events-none" style="width:auto;padding:0.65rem 1.4rem;font-size:0.9rem;">
+              <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose PDF File
+            </span>
+          </div>
+          <!-- Cloud Import Actions (managed by cloud-import.js) -->
+          <div class="cloud-actions" data-cloud-actions-for="fileInput">
+            <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="fileInput" aria-label="Import from Google Drive">
+              <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+              <span>Google Drive</span>
+            </button>
+            <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="fileInput" aria-label="Import from Dropbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+              <span>Dropbox</span>
             </button>
           </div>
         </div>
+
+        <!-- Checking State -->
+        <div id="checkingArea" class="hidden text-center py-10" aria-live="polite">
+          <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-3" aria-hidden="true"></i>
+          <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Inspecting PDF encryption locally...</p>
+        </div>
+
+        <!-- Not Encrypted State -->
+        <div id="notEncryptedArea" class="hidden text-center py-8">
+          <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-circle-info text-2xl" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-display text-xl font-bold mb-2">This PDF Isn&rsquo;t Password Protected</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-md mx-auto">No encryption dictionary was found &mdash; this document already opens and prints without a password.</p>
+          <button id="tryAnotherBtn" type="button" class="ul-btn-secondary">
+            <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Try Another File
+          </button>
+        </div>
+
+        <!-- Password Entry Area -->
+        <div id="settingsArea" class="hidden">
+          <div class="ul-file-bar">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <p id="fileName" class="font-bold text-sm sm:text-base truncate"></p>
+                <p id="fileSize" class="text-xs text-slate-500 dark:text-slate-400 font-mono"></p>
+              </div>
+            </div>
+            <button id="removeFileBtn" type="button" class="text-slate-400 hover:text-red-500 p-2 shrink-0" aria-label="Remove file">
+              <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <div id="algoNote" class="hidden inline-alert inline-alert-warn mb-5">
+            <i class="fa-solid fa-shield-halved mt-0.5 shrink-0" aria-hidden="true"></i>
+            <span>Encrypted with <strong id="algoName">AES-256</strong>. Enter the current password below to decrypt locally.</span>
+          </div>
+
+          <div class="mb-5">
+            <label for="passwordInput" class="block text-sm font-semibold mb-2">Current PDF Password</label>
+            <div class="ul-pw-wrap">
+              <input type="password" id="passwordInput" class="ul-pw-input" autocomplete="off" placeholder="Enter the PDF's password" />
+              <button id="togglePwBtn" type="button" class="ul-eye-btn" aria-label="Show password">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">Enter the user or owner password this PDF was protected with.</p>
+          </div>
+
+          <button id="unlockBtn" type="button" class="ul-btn-primary" disabled>
+            <i class="fa-solid fa-unlock" aria-hidden="true"></i> Unlock PDF
+          </button>
+
+          <div id="progressContainer" class="hidden mt-5 text-center" aria-live="polite">
+            <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-2" aria-hidden="true"></i>
+            <p class="text-sm font-semibold text-slate-600 dark:text-slate-300">Decrypting PDF locally...</p>
+          </div>
+        </div>
+
+        <!-- Result Area -->
+        <div id="resultArea" class="hidden text-center py-6">
+          <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-unlock text-3xl" aria-hidden="true"></i>
+          </div>
+          <h2 id="resultTitle" class="font-display text-2xl font-bold mb-2">Your PDF Is Unlocked</h2>
+          <p id="resultSummary" class="text-sm text-slate-600 dark:text-slate-400 mb-6 max-w-md mx-auto"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a id="downloadLink" class="ul-btn-download" href="#" download="unlocked.pdf">
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download Unlocked PDF
+            </a>
+            <button id="unlockAnotherBtn" type="button" class="ul-btn-secondary">
+              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Unlock Another File
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-brand-600" aria-hidden="true"></i> 100% Local Decryption</span>
+        <span><i class="fa-solid fa-key text-brand-600" aria-hidden="true"></i> AES-256 &amp; RC4 Support</span>
+        <span><i class="fa-solid fa-ban text-brand-600" aria-hidden="true"></i> Zero Uploads &middot; No Watermark</span>
+      </div>
+    </div>
+
+    <!-- On-Page TOC -->
+    <nav class="max-w-4xl mx-auto mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#how-to-unlock" class="toc-pill">How It Works</a>
+        <a href="#encryption-details" class="toc-pill">AES-256 &amp; Restrictions</a>
+        <a href="#offline-vs-cloud" class="toc-pill">Offline vs Cloud</a>
+        <a href="#next-steps" class="toc-pill">Next Steps</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
       </div>
     </nav>
 
-    <header class="pt-12 sm:pt-16 pb-8 sm:pb-10 text-center px-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-500 text-xs font-semibold mb-5 sm:mb-6 border border-brand-100 dark:border-brand-700">
-            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Client-Side &middot; Password Required
+    <!-- Section 1: How It Works -->
+    <section id="how-to-unlock" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">How Do You Remove a Password from a PDF Offline?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Open your locked PDF in The PDF Mechanic Unlock PDF tool, enter the password you already have (or let the tool auto-clear print/copy-only restrictions), and download the clean copy. Decryption runs 100% locally in your browser with zero uploads and zero quality loss.
+      </div>
+      <ol class="step-list">
+        <li><strong>Select your locked PDF:</strong> Click the upload box or drag your file in. The tool inspects the encryption locally and automatically unlocks permission-only PDFs that require no open password.</li>
+        <li><strong>Enter the current password:</strong> If an open password is required, type the user or owner password you already have and press <em>Unlock PDF</em>.</li>
+        <li><strong>Download your unlocked PDF:</strong> Save the clean, unrestricted PDF immediately. Your original password-protected file stays untouched on your device.</li>
+      </ol>
+      <p>The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Read our <a href="pdf-security-explained.html" class="content-link">PDF Security Explained Guide</a> to learn how local browser encryption and decryption protect bank statements, payslips, and legal filings.</p>
+    </section>
+
+    <!-- Section 2: AES-256 & Permission-Only PDFs -->
+    <section id="encryption-details" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">What Happens When You Unlock an AES-256 or Permission-Restricted PDF?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> PDFs use either a user password (required to open), an owner password (restricting printing, copying, or editing), or both. Providing the correct password reconstructs the encryption key locally and writes a standard unencrypted PDF with identical text, fonts, and image resolution.
+      </div>
+      <ul>
+        <li><strong>Automatic permission-only unlock:</strong> Many bank statements, university transcripts, and portal downloads open without a prompt but block printing or text copying. This tool detects empty user passwords automatically and produces a clean copy in one step.</li>
+        <li><strong>Supports AES-256 &amp; legacy RC4:</strong> Automatically identifies the file&rsquo;s security handler before decrypting.</li>
+        <li><strong>Zero quality trade-off:</strong> Unlike rasterizers, unlocking only strips the encryption layer &mdash; selectable text, vector graphics, and scanned image DPI stay untouched.</li>
+        <li><strong>Honest security boundary:</strong> For strong AES-256 PDFs with an open password, no legitimate browser tool can bypass a forgotten password. Always contact the sender or check your password manager if you do not have it.</li>
+      </ul>
+    </section>
+
+    <!-- Section 3: Offline vs Cloud -->
+    <section id="offline-vs-cloud" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">How Does The PDF Mechanic Compare to Cloud PDF Unlockers?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>The PDF Mechanic (Offline)</th>
+              <th>Typical Cloud PDF Unlockers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Where your PDF &amp; password go</strong></td>
+              <td>Stay 100% on your device (zero uploads)</td>
+              <td>Both file and password sent to remote servers</td>
+            </tr>
+            <tr>
+              <td><strong>Safe for bank statements &amp; Aadhaar/PAN</strong></td>
+              <td>Yes &mdash; verifiable in DevTools Network tab</td>
+              <td>High risk exposing password + private PDF online</td>
+            </tr>
+            <tr>
+              <td><strong>Permission-only PDFs (no open password)</strong></td>
+              <td>Auto-detected &amp; unlocked in 1 step</td>
+              <td>Requires uploading full file to remote server</td>
+            </tr>
+            <tr>
+              <td><strong>Output quality</strong></td>
+              <td>Lossless &mdash; original text &amp; images preserved</td>
+              <td>Identical or re-saved with server metadata</td>
+            </tr>
+            <tr>
+              <td><strong>Cost &amp; limits</strong></td>
+              <td>Free, unlimited, no signup or watermark</td>
+              <td>Task caps, file size limits, or paywalls</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Next Steps After Unlocking -->
+    <section id="next-steps" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">What Can You Do After Unlocking Your PDF?</h2>
+      <p>Many PDF workflows &mdash; such as combining bank statements or rotating scanned documents &mdash; require an unlocked file first. Continue locally with any tool below:</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Next Task</th>
+              <th>Offline Tool</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Combine multiple unlocked bank statements into one PDF</td>
+              <td><a href="merger.html" class="content-link">Merge PDF</a> (or <a href="merge-bank-statements.html" class="content-link">Bank Statements Guide</a>)</td>
+            </tr>
+            <tr>
+              <td>Extract specific pages or remove cover sheets</td>
+              <td><a href="splitter.html" class="content-link">Split PDF</a> / <a href="delete-pages.html" class="content-link">Delete Pages</a></td>
+            </tr>
+            <tr>
+              <td>Shrink file size for email or government portals</td>
+              <td><a href="compress-pdf.html" class="content-link">Compress PDF</a></td>
+            </tr>
+            <tr>
+              <td>Re-encrypt with a brand-new password before sharing</td>
+              <td><a href="protect-pdf.html" class="content-link">Protect PDF</a></td>
+            </tr>
+            <tr>
+              <td>Black out account numbers or personal details permanently</td>
+              <td><a href="redact-pdf.html" class="content-link">Redact PDF</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Related Tools (9 Cards) -->
+    <section id="related-tools" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Related Offline PDF Tools</h2>
+      <div class="related-grid">
+        <a href="protect-pdf.html" class="related-card">
+          <strong>Protect PDF</strong>
+          <span>Lock any PDF with AES-256 encryption and custom permissions.</span>
+        </a>
+        <a href="pdf-security-explained.html" class="related-card">
+          <strong>PDF Security Explained</strong>
+          <span>How client-side PDF encryption and decryption keep files private.</span>
+        </a>
+        <a href="redact-pdf.html" class="related-card">
+          <strong>Redact PDF</strong>
+          <span>Permanently black out sensitive numbers and metadata locally.</span>
+        </a>
+        <a href="flatten-pdf.html" class="related-card">
+          <strong>Flatten PDF</strong>
+          <span>Bake form fields and annotations into static non-editable pages.</span>
+        </a>
+        <a href="merger.html" class="related-card">
+          <strong>Merge PDF</strong>
+          <span>Combine unlocked statements or contracts into one clean PDF.</span>
+        </a>
+        <a href="splitter.html" class="related-card">
+          <strong>Split PDF</strong>
+          <span>Extract only the pages you need from an unlocked document.</span>
+        </a>
+        <a href="compress-pdf.html" class="related-card">
+          <strong>Compress PDF</strong>
+          <span>Shrink PDF file size offline for portal or email limits.</span>
+        </a>
+        <a href="rotate-pdf.html" class="related-card">
+          <strong>Rotate PDF</strong>
+          <span>Fix sideways or upside-down pages permanently in browser.</span>
+        </a>
+        <a href="pdf-editor.html" class="related-card">
+          <strong>PDF Editor</strong>
+          <span>Add text, highlights, or signatures to your unlocked PDF.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Section (10 Verbatim Matches) -->
+    <section id="faq" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Can this tool remove a password without me knowing it?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">If a PDF requires an open password, you must enter the password you already have — this tool verifies your password against the file's encryption and never brute-forces unknown passwords. However, if a PDF opens freely and only restricts printing or copying (empty user password), this tool detects and removes those restrictions automatically.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Does this tool upload my locked PDF or password to a server?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">No. Both encryption detection and decryption run 100% locally in your browser using JavaScript. Neither your PDF nor the password you type ever leaves your device.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Does unlocking also remove printing, copying, and editing restrictions?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Decrypting the file removes the entire security dictionary at once, clearing open passwords as well as owner restrictions on printing, text copying, and editing.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Which PDF encryption standards are supported?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Both modern AES-256 encryption and legacy RC4/AES-128 encryption are automatically detected and decrypted locally.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Will unlocking reduce PDF quality or alter page layout?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">No. Unlocking removes only the encryption wrapper around the document. Text remains selectable, images stay at original resolution, and page layout is identical.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>What if my PDF isn't actually encrypted?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Upload it anyway to check. The tool inspects the PDF header locally and tells you immediately if no password protection is present.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Can I lock the PDF again later with a different password?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Once unlocked, you can open the clean copy in our offline Protect PDF tool to apply fresh AES-256 encryption with a new password.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Why did my password say incorrect even though I know it?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Check for Caps Lock, stray leading or trailing spaces when copy-pasting, or mobile autocorrect changes. Use the eye icon in the password box to verify the exact characters typed.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Does this work on Android, iPhone, Windows, and Mac?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Decryption runs directly inside Chrome, Safari, Edge, and Firefox on both phones and computers with no app installation required.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Can I unlock multiple bank statements or payslips in a row?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Click Unlock Another File after downloading to clear memory and immediately process your next PDF with no daily limits or cooldowns.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
-            Unlock a PDF
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto px-2">
-            Remove password protection from a PDF you already have access to. Nothing is ever uploaded.
-        </p>
-    </header>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-    <main class="flex-grow w-full px-4 pb-16 sm:pb-20">
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-        <div class="max-w-2xl mx-auto bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden p-5 sm:p-8 md:p-10 mb-16 sm:mb-20 relative">
-
-            <div id="fileError" class="hidden inline-alert inline-alert-error mb-6" role="alert">
-                <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
-                <span id="fileErrorText"></span>
-            </div>
-
-            <div id="uploadArea"
-                 class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-8 sm:p-10 text-center hover:bg-brand-50 dark:hover:bg-slate-800 transition cursor-pointer group focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
-                 role="button" tabindex="0"
-                 aria-label="Click or drag a locked PDF file here"
-                 onclick="document.getElementById('fileInput').click()"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}"
-                 ondragover="event.preventDefault();this.classList.add('drag-active');"
-                 ondragleave="this.classList.remove('drag-active');"
-                 ondrop="handleDrop(event)">
-                <input type="file" id="fileInput" accept="application/pdf" class="hidden" aria-label="Choose a locked PDF file" onchange="handleFileSelect(event)">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-brand-100 dark:bg-brand-900/30 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-unlock text-3xl sm:text-4xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-white mb-2">Click or Drag Locked PDF here</h3>
-                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Works best under 50MB &middot; Processed Locally</p>
-            </div>
-
-            <div id="checkingArea" class="hidden text-center py-10">
-                <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-3" aria-hidden="true"></i>
-                <p class="text-sm text-slate-600 dark:text-slate-400 animate-pulse">Checking file...</p>
-            </div>
-
-            <div id="notEncryptedArea" class="hidden text-center py-8">
-                <div class="w-16 h-16 bg-blue-100 dark:bg-blue-900/30 text-blue-600 rounded-full flex items-center justify-center mx-auto mb-5">
-                    <i class="fa-solid fa-circle-info text-2xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">This PDF Isn't Password Protected</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mb-6 max-w-sm mx-auto">There's no encryption to remove — the file already opens without a password.</p>
-                <button onclick="resetTool()" type="button" class="text-sm font-semibold text-brand-600 hover:text-brand-700">
-                    <i class="fa-solid fa-rotate-right mr-1" aria-hidden="true"></i> Try Another File
-                </button>
-            </div>
-
-            <div id="settingsArea" class="hidden">
-                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-4 rounded-xl mb-6 border border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 sm:w-12 sm:h-12 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p id="fileName" class="font-bold text-slate-800 dark:text-white truncate"></p>
-                            <p id="fileSize" class="text-xs text-slate-500 dark:text-slate-400 font-mono"></p>
-                        </div>
-                    </div>
-                    <button onclick="resetTool()" type="button" class="text-slate-400 hover:text-red-500 transition shrink-0 ml-2" aria-label="Remove file"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
-                </div>
-
-                <div id="algoNote" class="hidden inline-alert inline-alert-warn mb-5">
-                    <i class="fa-solid fa-shield-halved mt-0.5" aria-hidden="true"></i>
-                    <span>This PDF is encrypted with <strong id="algoName">AES-256</strong>. Enter its current password below to remove protection.</span>
-                </div>
-
-                <div class="mb-6">
-                    <label for="passwordInput" class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Current Password</label>
-                    <div class="relative">
-                        <input type="password" id="passwordInput" autocomplete="current-password"
-                            class="w-full pl-4 pr-12 py-3.5 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 transition text-base"
-                            placeholder="Enter the PDF's password" oninput="validatePassword()" onkeydown="if(event.key==='Enter'&&!document.getElementById('unlockBtn').disabled){startUnlocking();}">
-                        <button type="button" onclick="togglePasswordVisibility('passwordInput', this)" class="absolute inset-y-0 right-0 px-4 flex items-center text-slate-400 hover:text-brand-600" aria-label="Show password">
-                            <i class="fa-solid fa-eye" aria-hidden="true"></i>
-                        </button>
-                    </div>
-                    <p id="passwordHint" class="text-xs text-slate-500 dark:text-slate-400 mt-2 min-h-[1rem]">You need the password this PDF was originally locked with.</p>
-                </div>
-
-                <button id="unlockBtn" onclick="startUnlocking()" type="button" disabled class="w-full bg-brand-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-brand-600 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-unlock" aria-hidden="true"></i> Unlock PDF
-                </button>
-
-                <div id="progressContainer" class="hidden mt-6 text-center">
-                    <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-3" aria-hidden="true"></i>
-                    <p class="text-sm text-slate-600 dark:text-slate-400 animate-pulse">Removing password...</p>
-                </div>
-            </div>
-
-            <div id="resultArea" class="hidden text-center py-6">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fa-solid fa-unlock text-2xl sm:text-3xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">Your PDF is Unlocked</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 max-w-sm mx-auto">The password requirement and any restrictions have been removed from this copy.</p>
-
-                <a id="downloadLink" class="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-green-700 transition shadow-lg w-full sm:w-auto">
-                    <i class="fa-solid fa-download" aria-hidden="true"></i> Download Unlocked PDF
-                </a>
-
-                <button onclick="resetTool()" type="button" class="block w-full mt-6 text-sm text-slate-500 hover:text-brand-600 dark:text-slate-400 mx-auto">Unlock Another File</button>
-            </div>
-        </div>
-
-        <section class="max-w-5xl mx-auto mb-16 sm:mb-20">
-            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-8 sm:mb-12 text-slate-900 dark:text-white font-display">
-                How to Remove a PDF Password
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-upload" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">1. Select File</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Choose the locked PDF. It stays on your device the entire time.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-key" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">2. Enter Password</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Type the file's current password to prove you have access.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-download" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">3. Download</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Get a clean copy with no password requirement, instantly.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 sm:gap-12 mb-16 sm:mb-20">
-            <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-5 sm:mb-6 font-display">Why Unlock PDFs Here?</h2>
-                <div class="space-y-5">
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Works With Real Encryption</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Handles genuine AES-256 and legacy RC4 protected files correctly.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Your File Never Leaves Your Device</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Both the file and the password stay on your device throughout.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-infinity" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Free, No Limits</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">No daily cap, no account, no watermark on the result.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-5 sm:mb-6 font-display">Quick FAQ</h2>
-                <div class="space-y-3">
-                    <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                        <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200 text-sm sm:text-base">
-                            <span>Do I need to know the password?</span>
-                            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes, always. This tool removes protection from files you can already open — it can't bypass or guess a password you don't have.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                        <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200 text-sm sm:text-base">
-                            <span>Does the file get uploaded anywhere?</span>
-                            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">No. Both the file and the password are processed locally using JavaScript, verifiable in your browser's developer tools Network tab.</p>
-                    </details>
-                    <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                        <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200 text-sm sm:text-base">
-                            <span>What if I don't know if my PDF is even locked?</span>
-                            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                        </summary>
-                        <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Just upload it. The tool checks automatically and tells you immediately if there's nothing to unlock, before asking for any password.</p>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-4xl mx-auto px-4 py-16 sm:py-20 border-t border-slate-200 dark:border-slate-800" id="unlock-guide">
-            <div class="text-center mb-12 sm:mb-14">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 text-xs font-semibold mb-5 border border-brand-100">
-                    <i class="fa-solid fa-unlock-keyhole" aria-hidden="true"></i> The Complete Guide
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    How PDF Password Removal Actually Works
-                </h2>
-                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed px-2">
-                    What happens when a PDF password is removed, why the tool needs the password to do it, and the legitimate situations where taking a lock off your own document actually makes sense.
-                </p>
-            </div>
-
-            <div class="text-slate-600 dark:text-slate-400 leading-relaxed space-y-10">
-
-                <div>
-                    <p>Removing a password from a PDF sounds like it might involve some clever trick to defeat the encryption. In practice, it's closer to the opposite: the only reliable way to do it is to provide the password itself, which is then used to unlock the file's contents and save a fresh copy without the protection layer. There's no legitimate shortcut around that requirement, and that's by design — it's the same property that makes the encryption worth using in the first place.</p>
-                    <p class="mt-4">This guide covers what actually happens during password removal, why the password is unavoidable rather than an inconvenience, the legitimate situations where removing a PDF's password is the right call, and what to do in the much harder situation where the password itself has genuinely been lost. None of it involves a workaround, because there genuinely isn't one for modern encryption done correctly — and that's exactly what makes it worth using in the first place.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-unlock text-brand-600" aria-hidden="true"></i> What Actually Happens When a PDF Is Unlocked
-                    </h3>
-                    <p>A PDF locked with a password isn't hiding its content behind a separate lock that can be picked independently — the content itself is mathematically scrambled using a key derived from that password. Removing the password means running that process in reverse: the password you provide is used to reconstruct the same encryption key, which then unscrambles the actual page content, fonts, and structure back into a normal, readable PDF, exactly as it existed before protection was ever applied.</p>
-                    <p class="mt-4">Once that's done, the tool saves a new file built from the now-readable content, without re-applying any encryption. The original locked file is untouched — you end up with two files, the original protected one and a new unprotected copy, and nothing about the actual page content changes in the process. This is verification, not guessing: the tool checks whether the password you entered correctly unlocks the specific encryption key stored in that file, the same check any PDF reader performs the moment you type a password into its own prompt.</p>
-                    <div class="callout-box mt-5">
-                        <div class="callout-box-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Why the Password Can't Be Skipped</div>
-                        <p class="mt-2 text-sm">There's no partial or approximate way to reverse AES-256 encryption without the key. Either the password is correct and the file unlocks completely, or it's wrong and nothing usable comes out. That's the whole point of using strong encryption in the first place.</p>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-clock-rotate-left text-brand-600" aria-hidden="true"></i> Old vs. New PDF Encryption, and Why the Difference Matters Here
-                    </h3>
-                    <p>Not every locked PDF uses the same encryption underneath, and the type in use affects how the unlocking process behaves. Older PDFs, particularly ones produced by software that hasn't been updated in years, often use RC4, a method from the format's earlier days. Modern PDFs increasingly use AES-256, the current standard.</p>
-                    <p class="mt-4">Both require the correct password to decrypt — RC4 being older and weaker doesn't mean it can be skipped without one, only that it's a less robust algorithm by modern standards. What it does mean practically is that this tool needs to correctly detect which method a given file uses before attempting decryption, since the two are handled differently under the hood. That detection happens automatically the moment a file is uploaded, which is also how the tool can immediately tell you whether a file is protected at all before asking for anything, and which specific algorithm it's dealing with once it is.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-scale-balanced text-brand-600" aria-hidden="true"></i> Removing Your Own Lock vs. Bypassing Someone Else's
-                    </h3>
-                    <p>It's worth being direct about the distinction this tool is built around. Entering a password you know to remove protection from a document you have legitimate access to is a completely different activity from trying to gain access to a file someone else deliberately locked, without their permission and without knowing their password.</p>
-                    <p class="mt-4">This tool only does the first. It requires the correct password to produce any result at all — there's no mode that attempts to guess, brute-force, or work around a password you don't have, and that's not a missing feature, it's the actual mechanism reflecting what removing encryption legitimately means. If you've received a PDF that someone else locked and don't have the password, the appropriate step is asking them for it, not looking for a tool that claims to remove protection without it — any tool making that claim for strong modern encryption is not doing what it says.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-check-double text-brand-600" aria-hidden="true"></i> Confirming the Unlocked File Is Genuinely Clean
-                    </h3>
-                    <p>Once a file downloads successfully, it's worth a quick check before relying on it, especially if the unlocked copy is headed somewhere important.</p>
-                    <p class="mt-4">Open the new file in a completely different application or device than the one you just used — a phone's PDF viewer if you unlocked it on a laptop, for instance. It should open immediately with no password prompt whatsoever. Try printing a page or selecting a line of text if the original had restrictions on those actions; both should now work freely. If any prompt or restriction still appears, the file that downloaded may not be the unlocked copy — check that you're opening the newly downloaded file rather than the original locked one, which is a surprisingly common mix-up when both files share a similar name in a downloads folder.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-user-lock text-brand-600" aria-hidden="true"></i> Which Password Actually Unlocks the File?
-                    </h3>
-                    <p>PDFs can carry two different passwords — a user password required just to open the file, and an owner password that additionally controls permissions like printing and copying. Either one, entered correctly, is enough to fully decrypt the document and remove all protection at once.</p>
-                    <p class="mt-4">This matters in practice because people sometimes only know one of the two. If a colleague set an owner password to restrict printing but never set a separate open password, the file might not even prompt you for anything when you open it normally — yet still carry restrictions a reader is quietly enforcing in the background. Either password you do have is worth trying here; you don't need to know which type it technically is, since the tool accepts whichever one actually matches what was set on the file.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-layer-group text-brand-600" aria-hidden="true"></i> Unlocking Several Files From the Same Source
-                    </h3>
-                    <p>A batch of protected files from the same source — a month of statements from one bank, a set of scanner outputs from one office device — usually share the same password, since whoever set the protection likely used one consistent password across the whole batch rather than a unique one per file.</p>
-                    <p class="mt-4">If the first file in a batch unlocks successfully, it's worth trying that identical password on the rest before assuming each one is different — this alone often turns what looks like a tedious one-by-one task into a quick, repetitive pass through a handful of files with the same credential each time. If a later file in the batch doesn't accept the same password, that's a useful signal it came from a different source or a different protection pass, worth tracking down separately rather than guessing.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-briefcase text-brand-600" aria-hidden="true"></i> Legitimate Reasons to Remove a PDF Password
-                    </h3>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">The protection has served its purpose.</span> A document locked only for the duration of an email transfer often doesn't need to stay locked once it's safely filed away in a system that's already access-controlled.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Internal handoffs and archives.</span> A file passed between departments or into a long-term archive frequently needs to drop an external-sharing password that no longer serves a purpose internally.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Scanner and printer defaults.</span> Many office scanners apply a default password to every PDF they produce, whether or not it's actually needed for that particular document, and it's routine to remove it afterward.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Simplifying a document for editing.</span> Some editing and annotation tools require a file to be unprotected first, even when you have full rights to modify it.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Combining or reorganizing files.</span> Merging a locked document with others, or extracting specific pages from it, generally requires removing the password first, then optionally reapplying protection to the final result.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Reducing friction for yourself.</span> A personal document you password-protected out of caution, then found yourself repeatedly unlocking on your own device, is a reasonable candidate to simplify.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Automated processing pipelines.</span> Software that extracts data from PDFs, converts them to other formats, or indexes them for search typically can't work with an encrypted file directly, making unlocking a necessary first step in the pipeline.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Compliance with a company's own retention system.</span> Some document management systems require files to be unencrypted on ingestion, applying their own access controls afterward rather than relying on the PDF's built-in protection.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Handing off to a new team member.</span> A file locked for one recipient often needs the protection removed and reapplied with a fresh password when it's passed along to someone new, rather than sharing the original password further than intended.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Preparing for long-term digital archival.</span> Password-protected files can become inaccessible if the password is lost over years of storage; some archival practices deliberately remove protection from documents being kept for the very long term, relying on storage-level access control instead.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-print text-brand-600" aria-hidden="true"></i> When a PDF Opens Fine but Won't Print or Copy
-                    </h3>
-                    <p>Not every protected PDF greets you with a password prompt. A file can open freely and still refuse to print, refuse to let you select text, or grey out certain menu options — a sign it was locked with permission restrictions but no separate open password, which is a common and often overlooked configuration.</p>
-                    <p class="mt-4">This tool handles that case the same way: upload the file, and if it detects encryption of any kind, including permission-only protection, it will ask for the password that controls it, which in this scenario is the owner password rather than a user password. Removing it clears the restrictions the same way removing an open password clears the prompt, since both are the same underlying encryption layer, just configured differently. If you're not sure which kind of protection a file has, uploading it is the fastest way to find out — the tool identifies it automatically rather than requiring you to guess in advance.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-file-circle-check text-brand-600" aria-hidden="true"></i> What Changes, and What Doesn't
-                    </h3>
-                    <p>Removing encryption is a narrowly scoped change. The password requirement and any permission restrictions — printing, copying, editing — are removed entirely. Everything else about the document stays exactly as it was.</p>
-                    <p class="mt-4">Text remains exactly where it was, at the same quality, still selectable and searchable if it was before. Images keep their original resolution. Page count, layout, and formatting are untouched. This is a fundamentally different kind of operation from compressing a PDF, which deliberately trades some quality for file size — removing a password doesn't touch the content at all, only the access control wrapped around it, so there's no quality trade-off to weigh here.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-triangle-exclamation text-brand-600" aria-hidden="true"></i> If You've Genuinely Forgotten the Password
-                    </h3>
-                    <p>This is a harder situation than a wrong guess, and it's worth being honest about the options rather than suggesting a workaround that doesn't meaningfully exist for modern encryption.</p>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Check where the password might be recorded.</span> A password manager, a note from when the file was created, or a message to whoever sent it are the most likely places to actually find it.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Ask the sender or creator directly.</span> If someone else locked the file for you, they're the fastest and most reliable path back in — there's rarely a good substitute for simply asking.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Check for an unlocked original.</span> If you created the PDF yourself from a source document, the unprotected original or the source file it was exported from may still exist somewhere.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Be skeptical of tools claiming to "recover" or "crack" the password.</span> For AES-256, this isn't something that happens quickly or reliably regardless of what a tool claims, and the honest answer is that a genuinely lost password to strong encryption is often not recoverable at all.</li>
-                    </ul>
-                    <p class="mt-4">This tool won't attempt any of that, deliberately — it does exactly one thing, which is confirm a password you provide and remove protection once it matches, the same as any legitimate PDF reader would.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-magnifying-glass text-brand-600" aria-hidden="true"></i> Troubleshooting Common Issues
-                    </h3>
-                    <p class="mt-1"><span class="font-semibold text-slate-800 dark:text-slate-200">"Incorrect password" on a password you're sure is right.</span> Check for accidental capitalization from autocorrect, a trailing space copied along with the password, or a keyboard layout mismatch if the password contains symbols that differ between layouts.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">The file uploads but nothing happens.</span> Confirm the file is actually a standard PDF and not corrupted — a file with a renamed extension or a partial download can fail to parse even before password verification begins.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">The tool says the file isn't encrypted, but a reader still asked for a password before.</span> Some readers cache a password after first entry and won't re-prompt on the same device, which can make an already-encrypted file feel unprotected when it isn't — trust what this tool reports, since it checks the file directly rather than relying on reader memory.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">You have a password but it only stops printing, not opening.</span> That's an owner password without a separate user password set — entering it here still works and removes the printing restriction along with everything else.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">The download seems to hang on a very large file.</span> Decryption processes the file's internal objects in batches to avoid freezing the browser tab, so a large document with hundreds of pages can genuinely take longer than a small one — this is expected behavior on file size, not a stall.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">The password worked once but fails on a re-download of the same file.</span> Confirm the file wasn't re-downloaded from an email or link where a fresh, still-protected copy replaced the one already unlocked — check the actual file being opened rather than assuming the newest download is the result.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-building-shield text-brand-600" aria-hidden="true"></i> Unlocking as Part of a Records Policy
-                    </h3>
-                    <p>Organisations that require documents to be protected in transit — over email, through a client portal — often have the opposite requirement once that document lands in an internal system: strip the protection before it's stored, so the company's own access controls, audit logs, and search indexing can work correctly against it, rather than relying on a password that individual employees would otherwise need to know and share.</p>
-                    <p class="mt-4">If that's the situation, the same principle from earlier applies: the password used to protect the file in transit is still required to remove it, so whoever receives the document needs it on hand at the point of filing, not as an afterthought. Building that password handoff into the process — noting it alongside the file when it arrives, rather than only in the original email — avoids a document sitting unfiled because nobody can locate the password a week later.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-earth-americas text-brand-600" aria-hidden="true"></i> Where This Comes Up Globally
-                    </h3>
-                    <p>Removing an unneeded PDF password is a routine step in document workflows everywhere, not a specialist task:</p>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">HR and finance teams</span> regularly unlock incoming payslips or statements before merging them into internal records systems that already have their own access controls.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Legal assistants</span> often need to remove protection from case documents before combining, redacting, or reformatting them for filing.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Students and researchers</span> encounter protected PDFs from institutional portals that lock printing by default, even when the student has every right to print their own transcript or paper.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Small business owners</span> frequently receive protected invoices or contracts from vendors and need to unlock them to feed into accounting software that can't read encrypted files directly.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Real estate professionals</span> handle protected disclosure packets and inspection reports that need to be unlocked before merging with other transaction documents for a closing file.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">IT and records teams</span> managing document migrations between systems routinely strip protection from thousands of legacy files as a bulk step before re-indexing them under new access controls.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Freelancers and consultants</span> often receive protected briefs, contracts, or reference material from clients and need to unlock them to incorporate into their own working files.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Government and public-sector staff</span> processing citizen-submitted documents frequently encounter password-protected uploads from portals that apply protection automatically regardless of whether the submitter intended it.</li>
-                    </ul>
-                    <p class="mt-4">In each case, the password isn't being defeated — it's being provided by someone who already has it, as part of moving a document through a workflow that no longer needs that specific layer of protection at that specific stage.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-5 font-display">
-                        <i class="fa-solid fa-circle-question text-brand-600" aria-hidden="true"></i> Frequently Asked Questions
-                    </h3>
-                    <div class="space-y-3">
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can this tool remove a password without me knowing it?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">No, and that's intentional. The tool verifies a password you provide against the file's encryption — it has no capability to guess, brute-force, or otherwise bypass a password it doesn't already have from you.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Is it legal to remove a password from a PDF?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Removing protection from your own documents, or documents you have authorized access and the password to, is not restricted. As with any document, you're responsible for having the right to modify the specific file in question.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Does removing the password also remove printing or copying restrictions?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. Successfully decrypting the file removes the entire protection layer at once, including any permission flags restricting printing, copying, or editing, not just the requirement to enter a password on open.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>What PDF encryption types does this support?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Both modern AES-256 encryption and the older, legacy RC4 method some tools still produce. The tool detects which one a given file uses automatically before asking for the password.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Will unlocking change how the PDF looks or reads?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">No. Content, layout, text, and image quality are all identical before and after — only the access control around the file changes, never what's actually on the pages.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can I re-lock the file afterward with a new password?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. Once unlocked, the file is a standard unprotected PDF that a password-locking tool can apply fresh protection to, with a new password of your choosing.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Does this work the same way on mobile as on desktop?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. The verification and decryption run identically in a mobile browser, so unlocking a PDF from a phone works the same way, with no app installation required.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Why does an office scanner keep adding passwords I don't need?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Many multifunction printers apply a default password (often a fixed value set by IT, or the device's serial number) to every scan as a baseline security measure. It's common practice to remove it afterward once the file reaches a system that's already appropriately access-controlled.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>I tried several passwords and none worked. What now?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Double-check for typos, stray spaces, or autocorrect changes first, since these cause more "wrong password" results than an actually wrong password. If none of your candidates work after that, treat it as genuinely forgotten and go back to the source — whoever created or sent the file — rather than continuing to guess.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can I unlock a PDF that also needs a certificate, not just a password?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Certificate-based protection is a different, less common mechanism from password-based encryption, and this tool is built specifically for the password-based standard security handler most PDFs actually use. A certificate-protected file will need the specific certificate and key it was encrypted against instead.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Does the file size change after unlocking?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Usually only marginally smaller, since the small amount of encryption metadata is removed along with the protection itself. The actual content — text, images, fonts — stays exactly the same size, so don't expect this to function as a compression step.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can I unlock several PDFs in a row without reloading the page?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. After downloading one result, choosing "Unlock Another File" resets the tool in place, ready for the next upload immediately, with no page reload and no cooldown between files.</p>
-                        </details>
-                    </div>
-                </div>
-
-                <div class="text-center pt-4">
-                    <p class="max-w-2xl mx-auto">Taking a password off a PDF is, and should be, exactly as hard as proving you already had the right to open it — no harder, and no easier. That single requirement is what makes the whole exercise trustworthy: a tool that removed protection without it wouldn't be removing a password so much as quietly defeating the point of using one. Enter the password you have, and the rest happens instantly and entirely on your own device — whether it's one statement or a whole folder of them, the same short verification is all that stands between a locked file and a clean, unrestricted copy. Nothing about the underlying document ever changes; only the lock does.</p>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-14 sm:pt-16 pb-8 border-t border-slate-800 mt-auto">
-    <div class="max-w-7xl mx-auto px-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-10 mb-10">
-        <div class="col-span-2 sm:col-span-2 md:col-span-1">
-            <div class="flex items-center gap-2 mb-4 text-white">
-                <i class="fa-solid fa-wrench text-brand-600 text-xl" aria-hidden="true"></i>
-                <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-            </div>
-            <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-            </p>
-        </div>
-
-        <div>
-            <h4 class="text-white font-bold text-sm mb-4">Security &amp; Organize</h4>
-            <ul class="space-y-2 text-sm">
-                <li><a href="unlock-pdf.html" class="hover:text-brand-500 transition">Unlock PDF</a></li>
-                <li><a href="protect-pdf.html" class="hover:text-brand-500 transition">Lock PDF</a></li>
-                <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                <li><a href="splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-            </ul>
-        </div>
-
-        <div>
-            <h4 class="text-white font-bold text-sm mb-4">Convert &amp; Compress</h4>
-            <ul class="space-y-2 text-sm">
-                <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                <li><a href="excel-to-pdf.html" class="hover:text-brand-500 transition">Excel to PDF</a></li>
-            </ul>
-        </div>
-
-        <div>
-            <h4 class="text-white font-bold text-sm mb-4">Learn &amp; Legal</h4>
-            <ul class="space-y-2 text-sm">
-                <li><a href="private-offline-pdf-tools.html" class="hover:text-brand-500 transition">Privacy Guide</a></li>
-                <li><a href="index.html#govt-guide" class="hover:text-brand-500 transition">Govt. Forms Guide</a></li>
-                <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-            </ul>
-        </div>
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
     </div>
+  </footer>
 
-    <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-        &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-    </div>
-</footer>
-
-    <script>
-        // Theme toggle (class already applied pre-paint by the inline head script)
-        const themeToggle = document.getElementById('themeToggle');
-        const htmlEl = document.documentElement;
-        themeToggle.addEventListener('click', () => {
-          htmlEl.classList.toggle('dark');
-          try { localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
-        });
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // ===== Shared state & helpers =====
-        let selectedFile = null;
-        let selectedBytes = null;
-
-        function showFileError(message) {
-            const box = document.getElementById('fileError');
-            document.getElementById('fileErrorText').textContent = message;
-            box.classList.remove('hidden');
-        }
-        function hideFileError() {
-            document.getElementById('fileError').classList.add('hidden');
-        }
-        function formatBytes(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024, sizes = ['Bytes', 'KB', 'MB', 'GB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-        }
-        function hideAllStates() {
-            ['uploadArea','checkingArea','notEncryptedArea','settingsArea','resultArea'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-        }
-
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (file) processFile(file);
-        }
-
-        function handleDrop(event) {
-            event.preventDefault();
-            document.getElementById('uploadArea').classList.remove('drag-active');
-            const file = event.dataTransfer.files && event.dataTransfer.files[0];
-            if (file) processFile(file);
-        }
-
-        async function processFile(file) {
-            hideFileError();
-            if (file.type !== 'application/pdf') {
-                showFileError(`"${file.name}" doesn't look like a PDF file. Please choose a .pdf file.`);
-                return;
-            }
-
-            selectedFile = file;
-            selectedBytes = new Uint8Array(await file.arrayBuffer());
-
-            hideAllStates();
-            document.getElementById('checkingArea').classList.remove('hidden');
-
-            try {
-                const ready = await window.pdfDecryptReady;
-                if (!ready || !window.isEncrypted) {
-                    throw new Error('decryption-module-unavailable');
-                }
-
-                const info = await window.isEncrypted(selectedBytes);
-                document.getElementById('checkingArea').classList.add('hidden');
-
-                if (!info || !info.encrypted) {
-                    document.getElementById('notEncryptedArea').classList.remove('hidden');
-                    return;
-                }
-
-                document.getElementById('settingsArea').classList.remove('hidden');
-                document.getElementById('fileName').textContent = file.name;
-                document.getElementById('fileSize').textContent = formatBytes(file.size);
-                if (info.algorithm) {
-                    document.getElementById('algoName').textContent = info.algorithm;
-                    document.getElementById('algoNote').classList.remove('hidden');
-                }
-                document.getElementById('passwordInput').value = '';
-                validatePassword();
-                document.getElementById('passwordInput').focus();
-
-            } catch (err) {
-                console.error(err);
-                hideAllStates();
-                document.getElementById('uploadArea').classList.remove('hidden');
-                if (err && err.message === 'decryption-module-unavailable') {
-                    showFileError("The decryption module couldn't load, possibly due to a network issue. Please check your connection and try again.");
-                } else {
-                    showFileError("This PDF couldn't be read. It may be corrupted or not a standard PDF file.");
-                }
-            }
-        }
-
-        function togglePasswordVisibility(inputId, btn) {
-            const input = document.getElementById(inputId);
-            const icon = btn.querySelector('i');
-            const showing = input.type === 'text';
-            input.type = showing ? 'password' : 'text';
-            icon.classList.toggle('fa-eye', showing);
-            icon.classList.toggle('fa-eye-slash', !showing);
-            btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
-        }
-
-        function validatePassword() {
-            const pw = document.getElementById('passwordInput').value;
-            document.getElementById('unlockBtn').disabled = pw.length === 0;
-            hideFileError();
-        }
-
-        async function startUnlocking() {
-            const pw = document.getElementById('passwordInput').value;
-            if (!selectedBytes || pw.length === 0) return;
-
-            hideFileError();
-            const unlockBtn = document.getElementById('unlockBtn');
-            const progressContainer = document.getElementById('progressContainer');
-            unlockBtn.classList.add('hidden');
-            progressContainer.classList.remove('hidden');
-
-            try {
-                const ready = await window.pdfDecryptReady;
-                if (!ready || !window.decryptPDF) {
-                    throw new Error('decryption-module-unavailable');
-                }
-
-                const decryptedBytes = await window.decryptPDF(selectedBytes, pw);
-                const blob = new Blob([decryptedBytes], { type: 'application/pdf' });
-                showResult(blob);
-
-            } catch (err) {
-                console.error(err);
-                progressContainer.classList.add('hidden');
-                unlockBtn.classList.remove('hidden');
-                if (err && err.message === 'decryption-module-unavailable') {
-                    showFileError("The decryption module couldn't load, possibly due to a network issue. Please check your connection and try again.");
-                } else {
-                    showFileError("That password didn't work for this file. Double-check for typos or extra spaces, then try again.");
-                }
-            }
-        }
-
-        function showResult(blob) {
-            hideAllStates();
-            document.getElementById('resultArea').classList.remove('hidden');
-
-            const url = URL.createObjectURL(blob);
-            const link = document.getElementById('downloadLink');
-            link.href = url;
-            let name = selectedFile.name.replace(/\.[^/.]+$/, '');
-            link.download = `${name}_unlocked_PDF_Mechanic.pdf`;
-        }
-
-        function resetTool() {
-            selectedFile = null;
-            selectedBytes = null;
-            hideFileError();
-            document.getElementById('fileInput').value = '';
-            document.getElementById('passwordInput').value = '';
-            document.getElementById('algoNote').classList.add('hidden');
-            hideAllStates();
-            document.getElementById('uploadArea').classList.remove('hidden');
-            document.getElementById('unlockBtn').classList.remove('hidden');
-            document.getElementById('unlockBtn').disabled = true;
-            document.getElementById('progressContainer').classList.add('hidden');
-        }
-    </script>
-
-    <!-- Decryption engine: companion to the encryption library used on the Lock PDF page,
-         from the same project. Exposed on window so the plain script above (and inline
-         onclick handlers) can reach it without a bundler. window.pdfDecryptReady is a
-         Promise<boolean> that both processFile() and startUnlocking() await, so neither
-         ever races against a module that's still fetching over the network. -->
-    <script type="module">
-        window.pdfDecryptReady = (async () => {
-            try {
-                const { decryptPDF, isEncrypted } = await import('https://cdn.jsdelivr.net/npm/@pdfsmaller/pdf-decrypt/+esm');
-                window.decryptPDF = decryptPDF;
-                window.isEncrypted = isEncrypted;
-                return true;
-            } catch (err) {
-                console.error('Failed to load decryption module:', err);
-                return false;
-            }
-        })();
-    </script>
-
-    <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then((registration) => {
-          console.log('ServiceWorker registration successful with scope: ', registration.scope);
-        }, (err) => {
-          console.log('ServiceWorker registration failed: ', err);
-        });
-    });
-  }
-</script>
-
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script type="module" src="unlock-pdf.js?v=1"></script>
 </body>
 </html>

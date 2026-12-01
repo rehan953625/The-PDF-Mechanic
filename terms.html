@@ -1,102 +1,299 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Terms of Use | The PDF Mechanic</title>
-    
-     <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
-
-
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class', 
-        theme: {
-          extend: {
-            colors: { 
-                brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
-                dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } 
-            },
-            fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] }
-          }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
         }
-      }
-    </script>
-    <style>
-        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); }
-        .dark .glass-nav { background: rgba(15, 23, 42, 0.9); }
-    </style>
-</head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen transition-colors duration-300">
+      } catch (e) {}
+    })();
+  </script>
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="index.html" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench"></i>
-            </div>
-            <span class="font-display font-bold text-xl tracking-tight">The PDF Mechanic</span>
-          </a>
-          <button id="themeToggle" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
+  <title>Terms of Use — Offline PDF Toolkit | The PDF Mechanic</title>
+  <meta name="description" content="Read the Terms of Use for The PDF Mechanic. Free, 100% client-side offline PDF and image tools with zero server uploads and full user file ownership." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/terms.html" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Terms of Use — Offline PDF Toolkit | The PDF Mechanic" />
+  <meta property="og:description" content="Plain-language Terms of Use for The PDF Mechanic: free client-side PDF and image tools processed locally in your browser with zero uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/terms.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Terms of Use — Offline PDF Toolkit | The PDF Mechanic" />
+  <meta name="twitter:description" content="Terms of Use for The PDF Mechanic's free, client-side offline PDF toolkit." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Use — The PDF Mechanic",
+    "url": "https://www.thepdfmechanic.com/terms.html",
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. These Terms of Use explain service usage, local file responsibility, intellectual property, and disclaimers.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "The PDF Mechanic",
+      "url": "https://www.thepdfmechanic.com/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Terms of Use", "item": "https://www.thepdfmechanic.com/terms.html" }
+    ]
+  }
+  </script>
+</head>
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
+
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+          <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-base shadow-md group-hover:bg-brand-700 transition shrink-0">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight truncate">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="hover:text-brand-600 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
           </button>
         </div>
       </div>
-    </nav>
+    </div>
+  </nav>
 
-    <main class="max-w-4xl mx-auto px-4 py-16 flex-grow">
-        <h1 class="font-display text-3xl md:text-4xl font-bold mb-8 text-brand-600">Terms of Use</h1>
-        
-        <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 space-y-6">
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white">1. Acceptance of Terms</h3>
-            <p>By accessing and using The PDF Mechanic, you accept and agree to be bound by the terms and provision of this agreement.</p>
+  <header class="pt-8 sm:pt-12 pb-6 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Terms of Use</span>
+      </nav>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-blue-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-blue-800">
+        <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i> Legal &amp; Service Terms
+      </div>
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 tracking-tight">
+        Terms of <span class="text-brand-600">Use</span>
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+        Plain-language terms governing your use of The PDF Mechanic&rsquo;s free, browser-based offline PDF and image utilities.
+      </p>
+    </div>
+  </header>
 
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white">2. Use of Service</h3>
-            <p>Our tools are free to use. You are responsible for the files you process. Since we do not host your files, we are not responsible for any data loss, although this is unlikely as files stay on your device.</p>
+  <main class="flex-grow w-full px-4 pb-16">
+    <article class="max-w-4xl mx-auto surface-card rounded-3xl shadow-xl border p-6 sm:p-10 prose-block">
 
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white">3. Intellectual Property</h3>
-            <p>The code, design, and mechanisms of this website are owned by The PDF Mechanic. You may not reverse engineer the core functionality scripts.</p>
+      <div class="answer-box mb-8">
+        <strong>Summary:</strong> The PDF Mechanic is a client-side, browser-based offline PDF toolkit. All tools are free to use locally on your device with zero file uploads. You keep 100% ownership and responsibility for your documents, and we provide these utilities &ldquo;as is&rdquo; without warranties.
+      </div>
+
+      <section class="mb-8">
+        <h2 class="font-display text-xl sm:text-2xl font-bold mb-3">1. Acceptance of Terms</h2>
+        <p>By accessing and using The PDF Mechanic (<code>https://www.thepdfmechanic.com/</code>) or its companion Windows Store application, you accept and agree to be bound by the terms and provisions of this agreement. If you do not agree to these terms, please discontinue use of the website.</p>
+      </section>
+
+      <section class="mb-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h2 class="font-display text-xl sm:text-2xl font-bold mb-3">2. Use of Service &amp; Local File Responsibility</h2>
+        <p>Our browser-based PDF, image, and seller utility tools are free to use for personal and commercial workflows. You are solely responsible for the files you process and for ensuring you have the legal right to modify, convert, redact, unlock, or share those documents.</p>
+        <p>Because The PDF Mechanic processes files locally inside your browser and does not host, transmit, or store your documents on our servers, we cannot recover deleted or overwritten files. Always keep a backup copy of important original documents before modifying or compressing them. For details on how privacy is handled, read our <a href="privacy.html" class="content-link">Privacy Policy</a>.</p>
+      </section>
+
+      <section class="mb-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h2 class="font-display text-xl sm:text-2xl font-bold mb-3">3. Intellectual Property &amp; Your File Ownership</h2>
+        <p>The source code, user interface design, brand identity, guides, and processing mechanisms of this website are owned by The PDF Mechanic (developed and maintained by Mohd Rehan). You may not copy, scrape, redistribute, or reverse engineer the core functionality scripts or clone the site as a competing service.</p>
+        <p><strong>Your documents stay yours:</strong> The PDF Mechanic claims zero ownership, license, or rights over any PDF, image, or file you open or generate using our tools.</p>
+      </section>
+
+      <section class="mb-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h2 class="font-display text-xl sm:text-2xl font-bold mb-3">4. Acceptable Use</h2>
+        <p>You agree not to use The PDF Mechanic to bypass copyright protections illegally, forge official or government-issued identity documents, distribute malicious files, or attempt to disrupt the availability of the website or its CDN dependencies.</p>
+      </section>
+
+      <section class="mb-8 pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h2 class="font-display text-xl sm:text-2xl font-bold mb-3">5. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+        <p>The PDF Mechanic is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind, whether express or implied, including fitness for a particular purpose or uninterrupted availability. While we test our client-side engines carefully, complex or non-standard PDFs may behave differently across viewers and devices. Always verify your downloaded output before submitting it to legal, financial, or official portals.</p>
+        <p>To the maximum extent permitted by applicable law, The PDF Mechanic and its developer shall not be liable for any indirect, incidental, or consequential damages, including data loss or missed deadlines, arising from your use of the service.</p>
+      </section>
+
+      <section class="pt-6 border-t border-slate-200 dark:border-slate-800">
+        <h2 class="font-display text-xl sm:text-2xl font-bold mb-3">6. Changes to These Terms &amp; Contact</h2>
+        <p>We may update these Terms of Use periodically as new tools or optional client-side integrations are added. Continued use of the site after updates are published constitutes acceptance of the revised terms.</p>
+        <p>Questions regarding these terms can be directed to <a href="mailto:rehan953625@gmail.com" class="content-link">rehan953625@gmail.com</a>. Learn more about the project on our <a href="about.html" class="content-link">About Us</a> page, or return to <a href="index.html" class="content-link">All Tools</a>.</p>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-    </main>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <div class="text-xs text-slate-600">
-                &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-                <div class="mt-2 space-x-4">
-                    <a href="index.html" class="hover:text-white">Home</a>
-                    <a href="privacy.html" class="hover:text-white">Privacy Policy</a>
-                    <a href="terms.html" class="text-white font-bold">Terms of Use</a>
-                </div>
-            </div>
-        </div>
-    </footer>
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-    <script>
-      // Theme Logic
-      const themeToggle = document.getElementById('themeToggle');
-      const html = document.documentElement;
-      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        html.classList.add('dark');
-      } else { html.classList.remove('dark'); }
-      themeToggle.addEventListener('click', () => {
-        html.classList.toggle('dark');
-        localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-      });
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js" defer></script>
 </body>
 </html>

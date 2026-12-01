@@ -1,898 +1,930 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <title>Extract Images from PDF Online – No Upload, No Signup | The PDF Mechanic</title>
-    <meta name="description" content="Pull every embedded photo out of a PDF and save them as JPG, individually or as a ZIP — entirely in your browser. Nothing is uploaded, and there's no signup or daily limit." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/extract-images-from-pdf.html" />
+  <title>Extract Images from PDF Offline Free | The PDF Mechanic</title>
+  <meta name="description" content="Extract embedded photos and scans from any PDF offline in your browser with no watermark or server upload. Save native-resolution JPGs or a ZIP archive free." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/extract-images-from-pdf.html" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Extract Images from PDF Online – No Upload, No Signup">
-    <meta property="og:description" content="Pull every embedded photo out of a PDF and download as JPG or a ZIP, entirely in your browser.">
-    <meta property="og:url" content="https://www.thepdfmechanic.com/extract-images-from-pdf.html">
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Extract Images from PDF Offline Free | The PDF Mechanic" />
+  <meta property="og:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Pull embedded photos from PDFs as native JPGs or a ZIP archive with zero uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/extract-images-from-pdf.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Extract Images from PDF Online – No Upload, No Signup">
-    <meta name="twitter:description" content="Client-side embedded image extraction. Nothing ever uploaded.">
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Extract Images from PDF Offline Free | The PDF Mechanic" />
+  <meta name="twitter:description" content="Extract embedded PDF images as JPG or ZIP locally in your browser with zero file uploads." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <style>
-  @font-face {
-    font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadBox.hidden,
+    #libraryLoading.hidden,
+    #controlsPanel.hidden,
+    #statusBox.hidden,
+    #resultBox.hidden,
+    #downloadAllBtn.hidden { display: none !important; }
+
+    .max-w-3xl { max-width: 48rem; }
+    .w-16 { width: 4rem; }
+    .h-16 { height: 4rem; }
+    .min-w-0 { min-width: 0; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rounded-3xl { border-radius: 1.5rem; }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+      padding: 0.9rem 1rem;
+      background-color: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.8125rem;
+      color: #475569;
+    }
+    .dark .trust-strip {
+      background-color: rgba(30, 41, 59, 0.6);
+      border-top-color: #334155;
+      color: #94a3b8;
+    }
+
+    .filter-check-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      border-radius: 0.85rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .filter-check-card:hover {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .filter-check-card {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .dark .filter-check-card:hover {
+      border-color: #3b82f6;
+      background: #1e293b;
+    }
+    .filter-check-card input {
+      width: 1.1rem;
+      height: 1.1rem;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
+      accent-color: #2563eb;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    @media (max-width: 768px) {
+      .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 300px) {
+      .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    .img-card {
+      display: flex;
+      flex-direction: column;
+      border-radius: 0.85rem;
+      overflow: hidden;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .dark .img-card {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .img-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      display: block;
+      background: #ffffff;
+    }
+    .img-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      padding: 0.45rem 0.6rem;
+      border-top: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .img-card-bar {
+      background: #1e293b;
+      border-top-color: #334155;
+    }
+    .img-card-meta {
+      font-size: 0.7rem;
+      color: #64748b;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dark .img-card-meta { color: #94a3b8; }
+    .img-card-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.28rem 0.55rem;
+      border-radius: 0.5rem;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+    .img-card-dl:hover { background: #1d4ed8; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Extract Images from PDF - The PDF Mechanic",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "url": "https://www.thepdfmechanic.com/extract-images-from-pdf.html",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Extract embedded photos and scans from any PDF as native-resolution JPGs or a ZIP archive locally with zero uploads.",
+    "featureList": [
+      "100% client-side embedded PDF image extraction with zero server upload",
+      "Saves native-resolution JPGs individually or as a single ZIP archive",
+      "Handles standard, shared (commonObjs), and inline PDF raster images",
+      "Automatic tiny-icon (<48px) and byte-identical duplicate logo filtering",
+      "Composites transparent PNGs onto a clean white background before JPG export",
+      "Works on Windows, Mac, Chromebook, Android, and iPhone with no daily limit"
+    ]
   }
-</style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  </script>
 
-    <!-- Shared site-wide styles (utility classes + common components), cached across every tool page -->
-    <link rel="stylesheet" href="common.css">
-    <style>
-/* extract-images-from-pdf.html-specific: purple brand accent + gallery grid */
-#uploadArea.drag-active { background-color: #faf5ff; border-color: #9333ea; }
-.dark #uploadArea.drag-active { background-color: rgba(147,51,234,0.12); }
-.inline-alert { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.9rem 1.1rem; border-radius: 0.85rem; font-size: 0.85rem; line-height: 1.5; }
-.callout-box { background: #faf5ff; border: 1px solid #e9d5ff; border-left: 4px solid #9333ea; border-radius: 0.75rem; padding: 1.25rem 1.5rem; }
-.dark .callout-box { background: rgba(88,28,135,0.18); border-color: #6b21a8; border-left-color: #a855f7; }
-.callout-box-title { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #7e22ce; font-size: 0.95rem; }
-.dark .callout-box-title { color: #d8b4fe; }
-.spec-table th { background: #faf5ff; color: #7e22ce; font-weight: 700; text-align: left; padding: 0.75rem 1rem; white-space: nowrap; }
-.dark .spec-table th { background: rgba(88,28,135,0.3); color: #d8b4fe; }
-.img-card { position: relative; border-radius: 0.75rem; overflow: hidden; background: #f1f5f9; aspect-ratio: 1; border: 1px solid #e2e8f0; }
-.dark .img-card { background: #1e293b; border-color: #334155; }
-.img-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.img-card-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 40%); opacity: 0; transition: opacity 0.2s; display: flex; align-items: flex-end; padding: 0.5rem; }
-.img-card:hover .img-card-overlay, .img-card:focus-within .img-card-overlay { opacity: 1; }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Extract Images from a PDF Offline Without Uploading",
+    "description": "Pull embedded photos and scanned pictures out of a PDF directly in your browser without uploading files to a server.",
+    "totalTime": "PT1M",
+    "tool": {
+      "@type": "HowToTool",
+      "name": "The PDF Mechanic Extract Images Tool"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Select your PDF file",
+        "text": "Click the upload box or drag and drop a PDF directly from your computer, phone, or Chromebook."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Choose smart filtering options",
+        "text": "Keep or toggle the tiny-icon (<48px) filter and duplicate-image deduplication filter before scanning."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Extract embedded images locally",
+        "text": "Click Extract Images to scan every page and decode embedded raster objects at native pixel dimensions in your browser."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Download individual JPGs or a ZIP archive",
+        "text": "Save individual photos from the gallery or click Download All as ZIP to bundle every extracted image locally."
+      }
+    ]
+  }
+  </script>
 
-/* Purple utility shades not used heavily enough elsewhere to warrant adding to common.css */
-.bg-purple-50 { background-color: #faf5ff; }
-.dark .dark\:bg-purple-900\/30 { background-color: rgba(88,28,135,0.3); }
-.border-purple-100 { border-color: #f3e8ff; }
-.text-purple-700 { color: #7e22ce; }
-.dark .dark\:text-purple-300 { color: #d8b4fe; }
-.hover\:bg-purple-50:hover { background-color: #faf5ff; }
-.accent-purple-600 { accent-color: #9333ea; }
-</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/index.html" },
+      { "@type": "ListItem", "position": 2, "name": "Extract Images from PDF", "item": "https://www.thepdfmechanic.com/extract-images-from-pdf.html" }
+    ]
+  }
+  </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Extract Images from PDF - The PDF Mechanic",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "url": "https://www.thepdfmechanic.com/extract-images-from-pdf.html",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Pull every embedded photo out of a PDF and save as JPG, individually or as a ZIP, entirely in your browser. No uploads, free and unlimited."
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Will this extract every image at full original quality?", "acceptedAnswer": { "@type": "Answer", "text": "Each image is pulled out at the exact pixel dimensions it was embedded with, not a re-rendered screenshot of the page. It's saved as a high-quality JPG: an already-JPEG source comes out visually identical, while a PNG or other lossless source is re-encoded to JPG, which preserves full detail at high quality but isn't perfectly lossless." } },
-        { "@type": "Question", "name": "Why did a chart or diagram on my PDF not get extracted?", "acceptedAnswer": { "@type": "Answer", "text": "This tool extracts raster images (photos, scans, embedded pictures), not vector graphics. A chart or diagram drawn using PDF's own line and shape commands isn't a raster image at all, so there's nothing to extract for it in that form." } },
-        { "@type": "Question", "name": "Why are some very small images being skipped?", "acceptedAnswer": { "@type": "Answer", "text": "The minimum-size filter skips tiny decorative icons, bullet graphics, and header logos by default, since these are rarely what someone actually wants when extracting photos. It can be turned off to capture every embedded image regardless of size." } },
-        { "@type": "Question", "name": "Why did I get fewer images than pages in my PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Duplicate detection automatically skips an image that's byte-for-byte identical to one already found, which is common for a repeated letterhead, logo, or watermark placed on every page. Turn off deduplication to save every occurrence individually." } },
-        { "@type": "Question", "name": "Is it safe to extract images from confidential PDFs here?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The entire extraction process, from reading the PDF to building the ZIP file, runs inside your browser using JavaScript. Your file is never uploaded to a server." } },
-        { "@type": "Question", "name": "Can I extract images from a scanned PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in a specific sense: a scanned page is typically stored as one large raster image covering the whole page, so extraction returns that full-page image rather than separate smaller photos, unless the scan itself contained multiple distinct pictures placed individually." } },
-        { "@type": "Question", "name": "Does this work the same way on mobile as on desktop?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Extraction and the ZIP download both run the same way in a mobile browser as on desktop, though very large PDFs with many high-resolution images will naturally take a little longer on a phone's processor." } }
-      ]
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Extract Images from PDF", "item": "https://www.thepdfmechanic.com/extract-images-from-pdf.html" }
-      ]
-    }
-    </script>
-
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Will this extract every image at full original quality?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Each image is decoded at the exact native pixel width and height embedded inside the PDF rather than a re-rendered page screenshot. It is saved as a high-quality JPG (92% quality), and transparent PNGs are composited onto a clean white background."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did a chart or diagram on my PDF not get extracted?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This tool extracts embedded raster images such as photos, scans, and pasted pictures. Charts, logos, or diagrams drawn with PDF vector lines and shapes have no raster pixel grid to extract; use PDF to Images if you need a full-page raster export."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why are some very small images being skipped?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "By default, the tiny-icon filter skips embedded images smaller than 48 pixels on either side, such as bullet icons, spacers, and small badges. Uncheck Skip tiny icons & decorations before extracting to include every embedded graphic regardless of size."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did I get fewer images than pages in my PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Duplicate detection automatically skips images that are byte-for-byte identical to one already extracted, such as a repeated company letterhead, footer badge, or watermark across 30 pages. Uncheck Skip repeated images to export every occurrence separately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to extract images from confidential PDFs here?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Reading the PDF, decoding embedded images, and building the ZIP archive all run locally inside your browser using JavaScript so confidential contracts, ID booklets, medical imaging reports, and insurance files never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I extract images from a scanned PDF or password-protected PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For scanned PDFs, each scanned page is usually stored as one full-page raster image, which this tool extracts cleanly. If your PDF is password-protected, unlock it first using our offline Unlock PDF tool before running image extraction."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this work on iPhone, Android, Chromebook, Mac, and Windows?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because extraction and ZIP creation run purely in modern browser JavaScript without installing software, it works on Windows, Mac, Chromebook, iPhone, and Android with no daily file limit and no watermarks."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is extracting images different from PDF to JPG?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PDF to JPG renders the entire page—including text, margins, and background—into a single picture. Extract Images pulls only the separate embedded photos inside the PDF at their original pixel dimensions without surrounding text."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="page-bg font-sans flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors" aria-label="Main navigation">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="index.html" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-700 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex min-h-16 py-2 gap-2 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 group min-w-0">
+          <div class="w-9 h-9 shrink-0 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight">The PDF Mechanic</span>
+        </a>
+        <div class="flex items-center gap-4 shrink-0">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 shrink-0 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-10 pb-8 text-center px-4">
+    <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="index.html#tools-section">Convert &amp; OCR</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">Extract Images from PDF</span>
+    </nav>
+    <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-blue-400 text-xs font-semibold mb-5 border border-brand-100 dark:border-brand-700">
+      <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span> Zero Uploads &middot; Native Resolution &middot; Works Offline
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
+      Extract Images from PDF <span class="text-brand-600">Offline</span>
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto px-2">
+      Pull every embedded photo and scan out of a PDF at native pixel resolution and save them as individual <strong>JPGs</strong> or a <strong>ZIP</strong> archive — no upload, no watermark, no daily limit.
+    </p>
+  </header>
+
+  <main class="flex-grow w-full px-4 pb-16">
+
+    <div class="max-w-3xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12">
+      <div class="p-6 sm:p-8">
+
+        <div id="toolAlert" class="hidden inline-alert inline-alert-error" role="alert">
+          <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
+          <span id="toolAlertText"></span>
+        </div>
+
+        <div id="uploadBox">
+          <div id="dropZone" class="upload-dropzone" role="button" tabindex="0" aria-label="Click or drag a PDF file here to extract images">
+            <input type="file" id="fileInput" accept="application/pdf,.pdf" class="hidden" aria-label="Choose a PDF file to extract images from" />
+            <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-blue-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+              <i class="fa-solid fa-images" aria-hidden="true"></i>
             </div>
-            <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-          </a>
-          <div class="flex items-center gap-4">
-            <a href="index.html" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition hidden sm:block">
-                <i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Back to Tools
-            </a>
-            <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+            <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">Select PDF File</h2>
+            <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">or drop PDF here &middot; Free &middot; Processed locally in your browser</p>
+          </div>
+          <!-- Cloud Import Actions (managed by cloud-import.js) -->
+          <div class="cloud-actions" data-cloud-actions-for="fileInput">
+            <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="fileInput" aria-label="Import from Google Drive">
+              <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+              <span>Google Drive</span>
+            </button>
+            <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="fileInput" aria-label="Import from Dropbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+              <span>Dropbox</span>
             </button>
           </div>
         </div>
+
+        <div id="libraryLoading" class="hidden text-center py-10">
+          <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-3" aria-hidden="true"></i>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Loading PDF extraction engine&hellip;</p>
+        </div>
+
+        <div id="controlsPanel" class="hidden">
+          <div class="flex items-center justify-between gap-3 bg-slate-50 dark:bg-slate-900 p-4 rounded-xl mb-6 border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 bg-red-100 dark:bg-red-900/20 text-red-600 rounded-lg flex items-center justify-center text-xl shrink-0">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <p id="fileName" class="font-bold text-slate-900 dark:text-white truncate text-sm"></p>
+                <p id="pageCount" class="text-xs text-slate-500 dark:text-slate-400"></p>
+              </div>
+            </div>
+            <button id="changeFileBtn" type="button" class="btn-remove shrink-0" aria-label="Change PDF file">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i> Change
+            </button>
+          </div>
+
+          <div class="opt-grid mb-6">
+            <label class="filter-check-card">
+              <input type="checkbox" id="skipTinyToggle" checked />
+              <div>
+                <span class="block text-sm font-semibold text-slate-900 dark:text-white">Skip tiny icons &amp; decorations</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ignores graphics smaller than 48px (bullets, spacers).</span>
+              </div>
+            </label>
+            <label class="filter-check-card">
+              <input type="checkbox" id="dedupToggle" checked />
+              <div>
+                <span class="block text-sm font-semibold text-slate-900 dark:text-white">Skip repeated images</span>
+                <span class="block text-xs text-slate-500 dark:text-slate-400 mt-0.5">Deduplicates identical logos, headers, and watermarks.</span>
+              </div>
+            </label>
+          </div>
+
+          <button id="runBtn" type="button" class="btn-primary">
+            <i class="fa-solid fa-images" aria-hidden="true"></i> Extract Images, Free
+          </button>
+
+          <div id="statusBox" class="hidden mt-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4" aria-live="polite">
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">
+              <span id="statusLabel">Scanning pages...</span>
+              <span id="statusPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill" style="width:0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="resultBox" class="hidden">
+          <div class="text-center mb-4">
+            <div class="w-16 h-16 bg-green-50 dark:bg-green-900/20 text-green-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-3">
+              <i class="fa-solid fa-check" aria-hidden="true"></i>
+            </div>
+            <h2 id="resultSummary" class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-1">Extracted images</h2>
+            <p id="resultNote" class="text-sm text-slate-500 dark:text-slate-400"></p>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-box">
+              <strong id="statExtracted">0</strong>
+              <span>Images Extracted</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statDuplicates">0</strong>
+              <span>Duplicates Skipped</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statTiny">0</strong>
+              <span>Tiny Icons Skipped</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mb-4">
+            <button id="downloadAllBtn" type="button" class="btn-download">
+              <i class="fa-solid fa-file-zipper" aria-hidden="true"></i> Download All as ZIP
+            </button>
+            <button id="anotherBtn" type="button" class="btn-secondary">
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Extract Another PDF
+            </button>
+          </div>
+
+          <div id="imageGallery" class="gallery-grid" role="list" aria-label="Extracted images"></div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span class="flex items-center gap-2"><i class="fa-solid fa-lock text-brand-500" aria-hidden="true"></i> 100% Local Processing</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-brand-500" aria-hidden="true"></i> Native Pixel Quality</span>
+        <span class="flex items-center gap-2"><i class="fa-solid fa-ban text-brand-500" aria-hidden="true"></i> Zero Watermark</span>
+      </div>
+    </div>
+
+    <nav class="max-w-4xl mx-auto mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#how-it-works" class="toc-pill">How It Works</a>
+        <a href="#raster-vs-vector" class="toc-pill">Raster vs Vector</a>
+        <a href="#filters" class="toc-pill">Smart Filters</a>
+        <a href="#privacy" class="toc-pill">Privacy &amp; Comparison</a>
+        <a href="#use-cases" class="toc-pill">Use Cases</a>
+        <a href="#troubleshooting" class="toc-pill">Troubleshooting</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
       </div>
     </nav>
 
-    <header class="pt-12 sm:pt-16 pb-8 sm:pb-10 text-center px-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-xs font-semibold mb-5 sm:mb-6 border border-purple-100">
-            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Client-Side &middot; No Uploads
+    <section id="how-it-works" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+        How Do You Extract Images from a PDF Offline Without Uploading?
+      </h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Select your PDF in the box above, choose whether to skip tiny icons or duplicate logos, and click <strong>Extract Images</strong>. The tool reads each page's embedded raster objects locally in your browser and exports them at native pixel dimensions as individual JPGs or a single ZIP archive—with zero server uploads.
+      </div>
+      <ol class="step-list mt-6">
+        <li><strong>Drop or choose your PDF:</strong> Works on Chromebook, iPhone, Android, Mac, and Windows with no signup, no daily limit, and no software installation.</li>
+        <li><strong>Adjust smart filters:</strong> Leave <em>Skip tiny icons</em> and <em>Skip repeated images</em> enabled to avoid cluttering your download folder with header logos and bullet graphics.</li>
+        <li><strong>Scan embedded image objects:</strong> The browser inspects each page's drawing instructions and decodes embedded raster objects (including shared and inline images) at their exact native width and height.</li>
+        <li><strong>Save JPGs or a ZIP:</strong> Download any photo straight from the gallery or bundle the entire batch into a ZIP file generated locally on your device.</li>
+      </ol>
+      <p class="mt-6">
+        Need full-page snapshots (including text, layout, and vector charts) instead of standalone embedded photos? Use <a href="pdf-to-images.html" class="content-link">PDF to Images</a> to render complete pages into JPG or PNG.
+      </p>
+    </section>
+
+    <section id="raster-vs-vector" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+        Why Are Some Charts or Logos Not Extracted from a PDF?
+      </h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> This tool extracts embedded <strong>raster images</strong> (pixel grids such as photos, pasted screenshots, and scanned pages). Charts, icons, and logos built from <strong>vector paths</strong> (mathematical lines and curves) do not contain raster pixel data inside the PDF, so they cannot be pulled out as standalone image objects.
+      </div>
+      <div class="spec-table-wrap mt-6">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>PDF Element</th>
+              <th>Storage Format</th>
+              <th>Extracted Here?</th>
+              <th>Best Tool to Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Camera photos &amp; product pictures</strong></td>
+              <td>Embedded raster (JPEG / PNG)</td>
+              <td>Yes (native pixels)</td>
+              <td>Extract Images from PDF</td>
+            </tr>
+            <tr>
+              <td><strong>Pasted screenshots</strong></td>
+              <td>Embedded raster</td>
+              <td>Yes (native pixels)</td>
+              <td>Extract Images from PDF</td>
+            </tr>
+            <tr>
+              <td><strong>Scanned document pages</strong></td>
+              <td>Full-page raster scan</td>
+              <td>Yes (one image per page)</td>
+              <td><a href="ocr.html" class="content-link">OCR &amp; Text Extractor</a> for text</td>
+            </tr>
+            <tr>
+              <td><strong>Vector charts, graphs &amp; CAD drawings</strong></td>
+              <td>Vector lines &amp; fills</td>
+              <td>No (no raster grid)</td>
+              <td><a href="pdf-to-images.html" class="content-link">PDF to Images</a></td>
+            </tr>
+            <tr>
+              <td><strong>Transparent PNG badges</strong></td>
+              <td>RGBA raster</td>
+              <td>Yes (white-backed JPG)</td>
+              <td>Extract Images from PDF</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="filters" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+        How Do the Tiny-Icon and Duplicate-Image Filters Work?
+      </h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> The tiny-icon filter skips graphics under 48&times;48 pixels (such as bullet dots and spacers), while duplicate detection computes a content hash for each decoded image and drops byte-for-byte identical repeats like a letterhead or watermark across multi-page reports.
+      </div>
+      <p class="mt-4">
+        If you are extracting from a 40-page invoice bundle or corporate report, a repeated header logo would otherwise appear 40 times in your ZIP file. Keeping deduplication enabled saves only the first copy. If you ever need every single occurrence or tiny UI icon, uncheck either box and run the extraction again.
+      </p>
+    </section>
+
+    <section id="privacy" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+        Is Extracting Photos in Your Browser Safer Than Cloud PDF Sites?
+      </h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Yes. <strong>The PDF Mechanic is a client-side, browser-based offline PDF toolkit.</strong> Unlike cloud-based PDF tools that upload your files to remote servers, decoding embedded images and building the ZIP archive run 100% locally inside your browser—protecting contracts, ID booklets, medical imaging reports, and visa packets (USCIS, UKVI, IRCC, Schengen).
+      </div>
+      <div class="spec-table-wrap mt-6">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>The PDF Mechanic (Offline Browser)</th>
+              <th>Cloud-Based PDF Tools</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Server File Upload</strong></td>
+              <td>Never (100% local in browser RAM)</td>
+              <td>Required before extraction</td>
+            </tr>
+            <tr>
+              <td><strong>Daily File Limit &amp; Watermark</strong></td>
+              <td>Unlimited &amp; zero watermark</td>
+              <td>Often capped at 2–3 files/day on free tier</td>
+            </tr>
+            <tr>
+              <td><strong>Smart Duplicate &amp; Icon Filtering</strong></td>
+              <td>Built-in toggle controls</td>
+              <td>Often dumps every tiny icon &amp; repeat logo</td>
+            </tr>
+            <tr>
+              <td><strong>ZIP Archive Creation</strong></td>
+              <td>Generated locally on your device</td>
+              <td>Built and hosted on a remote server</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4">
+        Confirm zero uploads anytime by watching your browser's DevTools Network tab while extracting. Learn more on our <a href="about.html" class="content-link">About Us</a> page and in our <a href="private-offline-pdf-tools.html" class="content-link">Private Offline PDF Tools guide</a>.
+      </p>
+    </section>
+
+    <section id="use-cases" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+        When Is Extracting Embedded PDF Images Most Useful?
+      </h2>
+      <ul class="mt-4 space-y-2 list-disc pl-5">
+        <li><strong>Supplier product catalogues &amp; e-commerce:</strong> Pull clean product photos out of wholesale PDF catalogues for your store, then shrink file sizes with <a href="image-compressor.html" class="content-link">Image Compressor</a> or upscale low-res shots with <a href="photo-quality-enhancer.html" class="content-link">Photo Enhancer</a>.</li>
+        <li><strong>Real estate brochures &amp; property listings:</strong> Recover original interior and exterior photographs from listing flyers without losing resolution to screenshots.</li>
+        <li><strong>Scanned family albums &amp; archives:</strong> Separate photos embedded inside old PDFs or scanned booklets, and run <a href="ocr.html" class="content-link">OCR</a> on pages that contain printed text.</li>
+        <li><strong>Insurance claims, legal &amp; exam portals:</strong> Retrieve photo evidence from case files or extract passport photos and signatures from PDFs before resizing them for government job portals (SSC, UPSC, IBPS, RRB) or visa forms.</li>
+      </ul>
+    </section>
+
+    <section id="troubleshooting" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
+        What Should You Check If Images Don't Extract?
+      </h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> If zero images appear, the PDF likely uses vector diagrams instead of raster photos or the graphics are smaller than 48px—uncheck <em>Skip tiny icons</em> or use <a href="pdf-to-images.html" class="content-link">PDF to Images</a>. If the PDF is password-protected, unlock it first with <a href="unlock-pdf.html" class="content-link">Unlock PDF</a>.
+      </div>
+      <ul class="mt-5 space-y-2 list-disc pl-5">
+        <li><strong>Encrypted PDFs:</strong> Password-protected files cannot be scanned until unlocked with <a href="unlock-pdf.html" class="content-link">Unlock PDF</a>.</li>
+        <li><strong>Fewer images than pages:</strong> Check whether deduplication removed repeated logos or letterheads across pages.</li>
+        <li><strong>Very large PDFs on mobile:</strong> Decoding dozens of high-resolution photos uses device RAM; for 100+ page files, split the PDF first with <a href="splitter.html" class="content-link">Split PDF</a> or run on desktop.</li>
+      </ul>
+    </section>
+
+    <section id="related-tools" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-6">
+        Related Offline PDF &amp; Image Tools
+      </h2>
+      <div class="related-grid">
+        <a href="pdf-to-images.html" class="related-card">
+          <strong>PDF to Images (JPG / PNG)</strong>
+          <span>Render entire PDF pages—including text and vector charts—into high-DPI images.</span>
+        </a>
+        <a href="photo-quality-enhancer.html" class="related-card">
+          <strong>Photo Quality Enhancer</strong>
+          <span>Sharpen and upscale extracted photos right in your browser.</span>
+        </a>
+        <a href="image-compressor.html" class="related-card">
+          <strong>Image Compressor</strong>
+          <span>Shrink extracted JPGs to exact KB targets for email and portals.</span>
+        </a>
+        <a href="images-to-pdf.html" class="related-card">
+          <strong>Images to PDF</strong>
+          <span>Combine selected photos back into a clean, shareable PDF document.</span>
+        </a>
+        <a href="ocr.html" class="related-card">
+          <strong>OCR &amp; Text Extractor</strong>
+          <span>Extract selectable text from scanned PDFs and photos in 25 languages.</span>
+        </a>
+        <a href="free-ocr-tool/" class="related-card">
+          <strong>Free Offline OCR Guide</strong>
+          <span>Learn how client-side OCR works without uploading sensitive scans.</span>
+        </a>
+        <a href="compress-pdf.html" class="related-card">
+          <strong>Compress PDF</strong>
+          <span>Shrink image-heavy PDFs locally while keeping text sharp and selectable.</span>
+        </a>
+        <a href="unlock-pdf.html" class="related-card">
+          <strong>Unlock PDF</strong>
+          <span>Remove password restrictions so locked PDFs can be scanned locally.</span>
+        </a>
+        <a href="protect-pdf.html" class="related-card">
+          <strong>Protect PDF</strong>
+          <span>Add password encryption if you rebuild a confidential PDF from extracted images.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6 font-display">
+        Frequently Asked Questions
+      </h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold text-slate-800 dark:text-slate-200 list-none">
+            <span>Will this extract every image at full original quality?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Each image is decoded at the exact native pixel width and height embedded inside the PDF rather than a re-rendered page screenshot. It is saved as a high-quality JPG (92% quality), and transparent PNGs are composited onto a clean white background.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold text-slate-800 dark:text-slate-200 list-none">
+            <span>Why did a chart or diagram on my PDF not get extracted?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">This tool extracts embedded raster images such as photos, scans, and pasted pictures. Charts, logos, or diagrams drawn with PDF vector lines and shapes have no raster pixel grid to extract; use <a href="pdf-to-images.html" class="content-link">PDF to Images</a> if you need a full-page raster export.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold text-slate-800 dark:text-slate-200 list-none">
+            <span>Why are some very small images being skipped?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">By default, the tiny-icon filter skips embedded images smaller than 48 pixels on either side, such as bullet icons, spacers, and small badges. Uncheck <em>Skip tiny icons &amp; decorations</em> before extracting to include every embedded graphic regardless of size.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold text-slate-800 dark:text-slate-200 list-none">
+            <span>Why did I get fewer images than pages in my PDF?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Duplicate detection automatically skips images that are byte-for-byte identical to one already extracted, such as a repeated company letterhead, footer badge, or watermark across 30 pages. Uncheck <em>Skip repeated images</em> to export every occurrence separately.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold text-slate-800 dark:text-slate-200 list-none">
+            <span>Is it safe to extract images from confidential PDFs here?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Reading the PDF, decoding embedded images, and building the ZIP archive all run locally inside your browser using JavaScript so confidential contracts, ID booklets, medical imaging reports, and insurance files never leave your device.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold text-slate-800 dark:text-slate-200 list-none">
+            <span>Can I extract images from a scanned PDF or password-protected PDF?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">For scanned PDFs, each scanned page is usually stored as one full-page raster image, which this tool extracts cleanly. If your PDF is password-protected, unlock it first using our offline <a href="unlock-pdf.html" class="content-link">Unlock PDF</a> tool before running image extraction.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold text-slate-800 dark:text-slate-200 list-none">
+            <span>Does this work on iPhone, Android, Chromebook, Mac, and Windows?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. Because extraction and ZIP creation run purely in modern browser JavaScript without installing software, it works on Windows, Mac, Chromebook, iPhone, and Android with no daily file limit and no watermarks.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold text-slate-800 dark:text-slate-200 list-none">
+            <span>How is extracting images different from PDF to JPG?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">PDF to JPG renders the entire page—including text, margins, and background—into a single picture. Extract Images pulls only the separate embedded photos inside the PDF at their original pixel dimensions without surrounding text.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
-            Extract Images from PDF
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto px-2">
-            Pull every embedded photo out of a PDF and save it as JPG, right in your browser.
-        </p>
-    </header>
-
-    <main class="flex-grow w-full px-4 pb-16 sm:pb-20">
-
-        <div class="max-w-4xl mx-auto bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden p-5 sm:p-8 relative">
-
-            <div id="fileError" class="hidden inline-alert inline-alert-error mb-6" role="alert">
-                <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
-                <span id="fileErrorText"></span>
-            </div>
-
-            <div id="uploadArea"
-                 class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-8 sm:p-10 text-center hover:bg-purple-50 dark:hover:bg-slate-800 transition cursor-pointer group focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
-                 role="button" tabindex="0"
-                 aria-label="Click or drag a PDF file here to extract its images"
-                 onclick="document.getElementById('fileInput').click()"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}"
-                 ondragover="event.preventDefault();this.classList.add('drag-active');"
-                 ondragleave="this.classList.remove('drag-active');"
-                 ondrop="handleDrop(event)">
-                <input type="file" id="fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF file to extract images from" onchange="handleFileSelect(event)">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-purple-100 dark:bg-purple-900/30 text-purple-600 rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-images text-3xl sm:text-4xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-white mb-2">Click or Drag PDF here</h3>
-                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Works best under 50MB &middot; Processed locally</p>
-            </div>
-
-            <div id="libraryLoading" class="hidden text-center py-10">
-                <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-3" aria-hidden="true"></i>
-                <p class="text-sm text-slate-600 dark:text-slate-400">Preparing the extraction engine&hellip;</p>
-            </div>
-
-            <div id="settingsArea" class="hidden">
-                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-4 rounded-xl mb-6 border border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p id="fileName" class="font-bold text-slate-800 dark:text-white truncate text-sm"></p>
-                            <p id="pageCount" class="text-xs text-slate-500 dark:text-slate-400"></p>
-                        </div>
-                    </div>
-                    <button onclick="resetTool()" type="button" class="text-slate-400 hover:text-red-500 transition shrink-0 ml-2" aria-label="Remove file"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
-                    <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-                        <input type="checkbox" id="skipTinyToggle" checked class="w-4 h-4 rounded accent-purple-600">
-                        <span class="text-sm text-slate-700 dark:text-slate-300">Skip tiny icons &amp; decorations</span>
-                    </label>
-                    <label class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-                        <input type="checkbox" id="dedupToggle" checked class="w-4 h-4 rounded accent-purple-600">
-                        <span class="text-sm text-slate-700 dark:text-slate-300">Skip repeated images (logos, watermarks)</span>
-                    </label>
-                </div>
-
-                <button id="extractBtn" onclick="startExtraction()" type="button" class="w-full bg-brand-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-images" aria-hidden="true"></i> Extract Images
-                </button>
-
-                <div id="progressContainer" class="hidden mt-6 text-center">
-                    <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-3" aria-hidden="true"></i>
-                    <p id="progressText" class="text-sm text-slate-600 dark:text-slate-400">Scanning pages...</p>
-                </div>
-            </div>
-
-            <div id="resultArea" class="hidden">
-                <div class="text-center mb-6">
-                    <div class="w-14 h-14 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center text-xl mx-auto mb-4">
-                        <i class="fa-solid fa-check" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1" id="resultSummary">Found images</h3>
-                    <p id="resultSubtext" class="text-sm text-slate-500 dark:text-slate-400"></p>
-                </div>
-
-                <button id="downloadAllBtn" type="button" class="w-full bg-green-600 text-white font-bold py-3.5 rounded-xl shadow-lg hover:bg-green-700 transition flex items-center justify-center gap-2 mb-6">
-                    <i class="fa-solid fa-file-zipper" aria-hidden="true"></i> Download All as ZIP
-                </button>
-
-                <div id="imageGallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-6" role="list" aria-label="Extracted images"></div>
-
-                <button onclick="resetTool()" type="button" class="block w-full text-sm text-slate-500 hover:text-brand-600 dark:text-slate-400 mx-auto">Extract From Another File</button>
-            </div>
-        </div>
-
-        <section class="max-w-5xl mx-auto mb-16 sm:mb-20 mt-16 sm:mt-20">
-            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-8 sm:mb-12 text-slate-900 dark:text-white font-display">
-                How to Extract Images from a PDF
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-upload" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">1. Upload PDF</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Choose the PDF containing the photos you want, or drag it in.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">2. Scan &amp; Extract</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Every page is scanned for embedded images, skipping tiny icons and duplicates.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-download" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">3. Download</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Save one image, or grab everything at once as a ZIP.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-3xl mx-auto mb-16 sm:mb-20">
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-5 sm:mb-6 font-display text-center">Why Extract Images Here?</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-lg"><i class="fa-solid fa-medal" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Original Quality</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Pulled at native resolution, not a re-rendered screenshot.</p>
-                </div>
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center text-lg"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Nothing Uploaded</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Extraction and the ZIP file are both built locally in your browser.</p>
-                </div>
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-lg"><i class="fa-solid fa-filter" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Smart Filtering</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Skips tiny decorative icons and repeated logos automatically.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-4xl mx-auto px-4 py-16 sm:py-20 border-t border-slate-200 dark:border-slate-800" id="extract-guide">
-            <div class="text-center mb-12 sm:mb-14">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-50 dark:bg-purple-900/30 text-purple-700 text-xs font-semibold mb-5 border border-purple-100">
-                    <i class="fa-solid fa-images" aria-hidden="true"></i> The Complete Guide
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    How Extracting Images from a PDF Actually Works
-                </h2>
-                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed px-2">
-                    What actually gets pulled out, why some things in a PDF can't be extracted this way, and how the filtering options help you get exactly the photos you're after.
-                </p>
-            </div>
-
-            <div class="text-slate-600 dark:text-slate-400 leading-relaxed space-y-10">
-
-                <div>
-                    <p>Every image sitting inside a PDF is stored as its own separate object, referenced from whichever page displays it — a scanned photo, a product picture, a logo in a header, a diagram pasted in from somewhere else. Unlike <a href="pdf-to-images.html" class="text-purple-700 dark:text-purple-300 underline font-medium">converting a PDF page into a picture</a>, which flattens everything on that page into one new image, extraction reaches into the file's actual structure and pulls out exactly those original embedded objects, at exactly the resolution they were embedded with.</p>
-                    <p class="mt-4">This guide covers how that extraction actually happens, the real difference between a raster image and the vector graphics a PDF can also contain, what the filtering options are doing behind the scenes, and where pulling images back out of a PDF is genuinely the fastest way to get a job done. None of it requires knowing anything about how PDFs are built internally — just enough to know what to expect from the results.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-layer-group text-purple-600" aria-hidden="true"></i> How the Extraction Actually Works
-                    </h3>
-                    <p>Every PDF page is described by a list of drawing instructions — draw this line, fill this shape, place this image at these coordinates. This tool reads that instruction list for every page and watches specifically for the commands that place an embedded image, rather than the commands that draw text or vector shapes.</p>
-                    <p class="mt-4">When one of those image-placing instructions is found, it points to the actual image object stored inside the file — its raw pixel data, at its original width and height. That data is decoded and painted onto a blank canvas at those exact native dimensions, then saved out as a JPG. Nothing about the page layout, the surrounding text, or the rest of the document is involved at any point; only the image data itself is touched, page by page, until every page has been checked.</p>
-                    <div class="callout-box mt-5">
-                        <div class="callout-box-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Why This Is Different From "Screenshotting" a Page</div>
-                        <p class="mt-2 text-sm">A tool that renders a PDF page and crops out the picture-looking part is working from a flattened, re-rasterized copy of the page — quality depends on the resolution it happened to render at. Reading the image object directly, the way this tool does, decodes the exact pixels that were embedded originally, rather than starting from a lower-fidelity page render.</p>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-shapes text-purple-600" aria-hidden="true"></i> Raster Images vs. Vector Graphics
-                    </h3>
-                    <p>Not everything that looks like a picture in a PDF is stored as one. A photo, a scan, or a picture pasted in from another program is almost always a raster image — a grid of individual pixel values, exactly the kind of object this tool extracts. A logo, chart, or diagram, on the other hand, is very often drawn using vector instructions instead: a set of lines, curves, and fill commands that get rendered fresh every time the page is displayed, with no pixel grid stored anywhere in the file.</p>
-                    <p class="mt-4">Vector graphics genuinely aren't images in the file-format sense, which is why a diagram or chart sometimes doesn't show up in extracted results even though it's clearly visible on the page. There's no raster data sitting there to pull out — the shape only exists as a set of drawing instructions, the same category as the text on the page rather than the photo beside it.</p>
-                    <div class="mt-5 spec-table-wrap">
-                        <table class="spec-table">
-                            <thead>
-                                <tr><th>Type</th><th>How it's stored</th><th>Extractable here?</th></tr>
-                            </thead>
-                            <tbody>
-                                <tr><td>Photo or scan</td><td>Pixel grid (raster)</td><td>Yes</td></tr>
-                                <tr><td>Pasted screenshot</td><td>Pixel grid (raster)</td><td>Yes</td></tr>
-                                <tr><td>Logo drawn in design software</td><td>Often vector paths</td><td>Usually not</td></tr>
-                                <tr><td>Chart or graph</td><td>Vector lines &amp; fills</td><td>Usually not</td></tr>
-                                <tr><td>Scanned document page</td><td>Pixel grid (raster)</td><td>Yes, as one full-page image</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-filter text-purple-600" aria-hidden="true"></i> What the Filtering Options Actually Do
-                    </h3>
-                    <p>Two settings sit above the extract button, both turned on by default, both aimed at the same goal: getting back the photos someone actually wants, not a folder cluttered with page furniture.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">Skip tiny icons and decorations</span> filters out anything below a small pixel-dimension threshold, since these are almost always bullet graphics, small logos, or decorative dividers rather than actual photos — the kind of thing that technically counts as an embedded raster image but was never what anyone meant by "extract the images."</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">Skip repeated images</span> compares each extracted image's exact data against everything already found, and silently drops anything that's a byte-for-byte match — the same company letterhead appearing on all thirty pages of a report becomes one saved file instead of thirty identical copies. Both filters can be turned off individually if a specific job genuinely needs every last embedded object, tiny or repeated.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-file-zipper text-purple-600" aria-hidden="true"></i> Downloading One Image vs. All of Them
-                    </h3>
-                    <p>For a PDF with just one or two photos worth keeping, downloading them individually from the gallery is the quicker path. For a document with a dozen or a hundred embedded images — a scanned photo album turned into a PDF, or a product catalogue — the "Download All as ZIP" option bundles every extracted image into a single archive in one click, avoiding a hundred separate browser downloads landing in the same folder.</p>
-                    <p class="mt-4">The ZIP is assembled the same way the images were extracted: entirely in your browser, with no intermediate upload to a server to build the archive.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-lock text-purple-600" aria-hidden="true"></i> Privacy for Documents Full of Photos
-                    </h3>
-                    <p>PDFs packed with embedded images are frequently the exact kind of document worth being careful with — scanned ID booklets, medical imaging reports, property listings with interior photos, an insurance claim's photo evidence. Reading the file, decoding its images, and building the ZIP archive all happen inside your browser using JavaScript, so none of that content needs to reach a server to come back out as individual files. If you rebuild a new PDF from any of the extracted images afterward, our <a href="protect-pdf.html" class="text-purple-700 dark:text-purple-300 underline font-medium">password-protect tool</a> can keep that new file locked down the same way the original was.</p>
-                    <p class="mt-4">You can confirm this directly rather than taking it on trust: open your browser's developer tools, watch the Network tab while extracting, and see that no request carrying your file or its images goes out at any point.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-earth-americas text-purple-600" aria-hidden="true"></i> Common Reasons to Extract
-                    </h3>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Real estate listings.</span> Pulling interior and exterior photos back out of a PDF brochure to reuse on a listing site or in a new flyer.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Recovering photos from an old scanned album.</span> A PDF someone made years ago from a stack of printed photos, with the original loose images long since lost. If any of those pages are scanned documents with text on them rather than plain photos, our <a href="ocr.html" class="text-purple-700 dark:text-purple-300 underline font-medium">OCR tool</a> can additionally make that recovered text searchable and selectable.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Product catalogues.</span> Getting individual product photos out of a supplier's PDF catalogue for use on a storefront.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Academic and research use.</span> Pulling figures, photographs, or diagrams out of a paper for citation or further analysis, where the original image files were never separately provided.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Insurance and legal documentation.</span> Extracting photo evidence attached to a claim or case file into individual images for a separate review process.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Design and marketing handoffs.</span> Recovering source images from a client-approved PDF proof when the original design files aren't available, then rebuilding a new PDF from just the images you actually need with our <a href="images-to-pdf.html" class="text-purple-700 dark:text-purple-300 underline font-medium">JPG to PDF tool</a>.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Genealogy and family archives.</span> Pulling individual photographs back out of a PDF someone assembled from a scanned family album years ago.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Journalism and publishing.</span> Recovering original photographs from a press kit or archived PDF layout for reuse in a new article.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-triangle-exclamation text-purple-600" aria-hidden="true"></i> Troubleshooting
-                    </h3>
-                    <p class="mt-1"><span class="font-semibold text-slate-800 dark:text-slate-200">No images were found at all.</span> The PDF's pictures may be vector graphics rather than raster images, or the file itself may be a single scanned page where the "image" is actually the entire page background — try extracting with the size filter turned off to confirm nothing was missed.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">An image extracted looks stretched or distorted.</span> This is rare and usually means the original PDF itself applied a non-uniform scale to that image when placing it on the page; the extracted file reflects the image's native pixel data, independent of how it happened to be stretched or compressed visually on the page.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">Fewer images came out than expected.</span> Check whether deduplication removed repeated copies of the same picture, or whether the size filter is skipping something that's technically small but still wanted — both are adjustable before running the extraction again.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">One specific image failed to extract while the rest worked fine.</span> A small number of unusually encoded images can occasionally fail to decode; the tool skips that one image and continues with the rest rather than stopping the whole extraction.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">Extraction seems slow on a large PDF.</span> A document with many high-resolution images takes proportionally longer to scan and decode, since every page's instruction list has to be read individually — this scales with your device's own processing speed rather than a queue or upload time.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-5 font-display">
-                        <i class="fa-solid fa-circle-question text-purple-600" aria-hidden="true"></i> Frequently Asked Questions
-                    </h3>
-                    <div class="space-y-3">
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Will this extract every image at full original quality?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Each image is pulled out at the exact pixel dimensions it was embedded with, not a re-rendered screenshot of the page. It's saved as a high-quality JPG: an already-JPEG source comes out visually identical, while a PNG or other lossless source is re-encoded to JPG, which preserves full detail at high quality but isn't perfectly lossless.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Why did a chart or diagram on my PDF not get extracted?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">This tool extracts raster images (photos, scans, embedded pictures), not vector graphics. A chart or diagram drawn using PDF's own line and shape commands isn't a raster image at all, so there's nothing to extract for it in that form.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Why are some very small images being skipped?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">The minimum-size filter skips tiny decorative icons, bullet graphics, and header logos by default, since these are rarely what someone actually wants when extracting photos. It can be turned off to capture every embedded image regardless of size.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Why did I get fewer images than pages in my PDF?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Duplicate detection automatically skips an image that's byte-for-byte identical to one already found, which is common for a repeated letterhead, logo, or watermark placed on every page. Turn off deduplication to save every occurrence individually.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Is it safe to extract images from confidential PDFs here?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. The entire extraction process, from reading the PDF to building the ZIP file, runs inside your browser using JavaScript. Your file is never uploaded to a server.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can I extract images from a scanned PDF?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes, in a specific sense: a scanned page is typically stored as one large raster image covering the whole page, so extraction returns that full-page image rather than separate smaller photos, unless the scan itself contained multiple distinct pictures placed individually.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Does this work the same way on mobile as on desktop?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. Extraction and the ZIP download both run the same way in a mobile browser as on desktop, though very large PDFs with many high-resolution images will naturally take a little longer on a phone's processor.</p>
-                        </details>
-                    </div>
-                </div>
-
-                <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                    <i class="fa-solid fa-hashtag text-purple-600" aria-hidden="true"></i> How Duplicate Detection Actually Compares Images
-                </h3>
-                <p>Checking whether two images are "the same" by comparing every pixel would be slow across a large document, so this tool instead computes a short cryptographic fingerprint of each extracted image's data — the same category of technique used to verify downloaded files haven't been corrupted or tampered with.</p>
-                <p class="mt-4">Two images produce the identical fingerprint only if their underlying data matches exactly, byte for byte. This means a logo that's been recompressed, resized, or even saved at a slightly different quality between two placements in the same document won't be caught as a duplicate — only genuinely identical embedded copies are. For a letterhead or watermark placed the same way on every page, which is the common real-world case, this catches every repeat cleanly.</p>
-            </div>
-
-            <div class="text-center pt-4">
-                    <p class="max-w-2xl mx-auto">The images inside a PDF were never actually merged into the page — they're still separate objects the whole time, just displayed together with everything else. Extraction is simply reading them back out individually, at the resolution they've had all along, without touching anything else on the page. Whether that's one photo or two hundred, the same read-and-decode process handles it, entirely on your own device.</p>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl" aria-hidden="true"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-6">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="pdf-to-excel.html" class="hover:text-brand-500 transition">PDF to Excel</a></li>
-                    <li><a href="pdf-to-pptx.html" class="hover:text-brand-500 transition">PDF to PowerPoint</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Organize</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="crop-pdf.html" class="hover:text-brand-500 transition">Crop PDF</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Security &amp; Legal</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="protect-pdf.html" class="hover:text-brand-500 transition">Lock PDF</a></li>
-                    <li><a href="unlock-pdf.html" class="hover:text-brand-500 transition">Unlock PDF</a></li>
-                    <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
-
-    <!-- pdf.js and JSZip are intentionally NOT loaded here. Both are large libraries the
-         user does not need until they actually select or drop a PDF, so they are loaded
-         on-demand — see ensurePdfJsLoaded() / ensureJsZipLoaded() below. -->
-
-    <!-- Shared boilerplate (theme toggle, footer year, service worker) - see common.js -->
-    <script src="common.js" defer></script>
-
-    <script>
-        const PDFJS_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-        const PDFJS_WORKER_URL = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        const JSZIP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-
-        function loadScriptOnce(src) {
-            return new Promise((resolve, reject) => {
-                const existing = document.querySelector(`script[src="${src}"]`);
-                if (existing) {
-                    if (existing.dataset.loaded === 'true') { resolve(); return; }
-                    existing.addEventListener('load', () => resolve());
-                    existing.addEventListener('error', () => reject(new Error('Failed to load ' + src)));
-                    return;
-                }
-                const s = document.createElement('script');
-                s.src = src;
-                s.onload = () => { s.dataset.loaded = 'true'; resolve(); };
-                s.onerror = () => reject(new Error('Failed to load ' + src));
-                document.head.appendChild(s);
-            });
-        }
-
-        // Cached load-promises so a second file / second ZIP click reuses the already-loaded
-        // library instead of re-fetching or re-running setup, and so two near-simultaneous
-        // calls (e.g. a fast double-drop) share one in-flight load rather than racing.
-        let pdfJsLoadPromise = null;
-        function ensurePdfJsLoaded() {
-            if (window.pdfjsLib) return Promise.resolve();
-            if (!pdfJsLoadPromise) {
-                pdfJsLoadPromise = loadScriptOnce(PDFJS_URL)
-                    .then(() => { pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL; })
-                    .catch((err) => { pdfJsLoadPromise = null; throw err; });
-            }
-            return pdfJsLoadPromise;
-        }
-
-        let jsZipLoadPromise = null;
-        function ensureJsZipLoaded() {
-            if (window.JSZip) return Promise.resolve();
-            if (!jsZipLoadPromise) {
-                jsZipLoadPromise = loadScriptOnce(JSZIP_URL)
-                    .catch((err) => { jsZipLoadPromise = null; throw err; });
-            }
-            return jsZipLoadPromise;
-        }
-
-        function showFileError(message) {
-            const box = document.getElementById('fileError');
-            document.getElementById('fileErrorText').textContent = message;
-            box.classList.remove('hidden');
-        }
-        function hideFileError() {
-            document.getElementById('fileError').classList.add('hidden');
-        }
-
-        let selectedFile = null;
-        let extractedImages = []; // { blob, url, width, height, pageNum }
-        let zipBlob = null;
-
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (file) processFile(file);
-        }
-        function handleDrop(event) {
-            event.preventDefault();
-            document.getElementById('uploadArea').classList.remove('drag-active');
-            const file = event.dataTransfer.files && event.dataTransfer.files[0];
-            if (file) processFile(file);
-        }
-
-        async function processFile(file) {
-            hideFileError();
-            if (file.type !== 'application/pdf') {
-                showFileError(`"${file.name}" doesn't look like a PDF file. Please choose a .pdf file.`);
-                return;
-            }
-
-            selectedFile = file;
-            const needsLibraryLoad = !window.pdfjsLib;
-            if (needsLibraryLoad) {
-                document.getElementById('uploadArea').classList.add('hidden');
-                document.getElementById('libraryLoading').classList.remove('hidden');
-            }
-
-            let pdf = null;
-            try {
-                await ensurePdfJsLoaded();
-                document.getElementById('libraryLoading').classList.add('hidden');
-
-                const arrayBuffer = await file.arrayBuffer();
-                pdf = await pdfjsLib.getDocument(arrayBuffer.slice()).promise;
-
-                document.getElementById('fileName').textContent = file.name;
-                document.getElementById('pageCount').textContent = `${pdf.numPages} page${pdf.numPages > 1 ? 's' : ''}`;
-
-                document.getElementById('uploadArea').classList.remove('drag-active');
-                document.getElementById('uploadArea').classList.add('hidden');
-                document.getElementById('settingsArea').classList.remove('hidden');
-            } catch (err) {
-                console.error(err);
-                selectedFile = null;
-                document.getElementById('libraryLoading').classList.add('hidden');
-                document.getElementById('uploadArea').classList.remove('hidden');
-                const msg = (err && /Failed to load/.test(err.message))
-                    ? "Couldn't load the PDF engine. Please check your internet connection and try again."
-                    : "This PDF couldn't be opened. It may be corrupted, password-protected, or not a standard PDF file.";
-                showFileError(msg);
-            } finally {
-                // This copy of the document was only opened to read the page count for the
-                // settings screen; the real extraction re-opens the file separately below,
-                // so this one is released immediately rather than held for no reason.
-                if (pdf) pdf.destroy();
-            }
-        }
-
-        // Converts whatever pixel-data shape pdf.js hands back for a decoded image
-        // object into a canvas we can export as JPEG. pdf.js image objects can come
-        // back as an already-decoded bitmap, or as a raw buffer in RGB/RGBA/Grayscale -
-        // handling all three defensively means one odd image can't break the batch.
-        function imageObjectToCanvas(imgObj) {
-            const width = imgObj.width;
-            const height = imgObj.height;
-            if (!width || !height) return null;
-
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-
-            if (imgObj.bitmap) {
-                ctx.drawImage(imgObj.bitmap, 0, 0, width, height);
-                return canvas;
-            }
-
-            const src = imgObj.data;
-            if (!src) return null;
-
-            const numPixels = width * height;
-            let rgba;
-            if (src.length === numPixels * 4) {
-                rgba = new Uint8ClampedArray(src);
-            } else if (src.length === numPixels * 3) {
-                rgba = new Uint8ClampedArray(numPixels * 4);
-                for (let p = 0; p < numPixels; p++) {
-                    rgba[p * 4] = src[p * 3];
-                    rgba[p * 4 + 1] = src[p * 3 + 1];
-                    rgba[p * 4 + 2] = src[p * 3 + 2];
-                    rgba[p * 4 + 3] = 255;
-                }
-            } else if (src.length === numPixels) {
-                rgba = new Uint8ClampedArray(numPixels * 4);
-                for (let p = 0; p < numPixels; p++) {
-                    const v = src[p];
-                    rgba[p * 4] = v; rgba[p * 4 + 1] = v; rgba[p * 4 + 2] = v; rgba[p * 4 + 3] = 255;
-                }
-            } else {
-                return null; // unrecognized pixel format, skip this image
-            }
-
-            ctx.putImageData(new ImageData(rgba, width, height), 0, 0);
-            return canvas;
-        }
-
-        function getImageObject(page, key) {
-            return new Promise((resolve) => {
-                try {
-                    page.objs.get(key, (obj) => resolve(obj));
-                } catch (e) {
-                    resolve(null);
-                }
-            });
-        }
-
-        async function hashBlob(blob) {
-            const buffer = await blob.arrayBuffer();
-            const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
-            return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        async function startExtraction() {
-            if (!selectedFile) return;
-            hideFileError();
-
-            document.getElementById('extractBtn').classList.add('hidden');
-            document.getElementById('progressContainer').classList.remove('hidden');
-            const progressText = document.getElementById('progressText');
-
-            const skipTiny = document.getElementById('skipTinyToggle').checked;
-            const dedup = document.getElementById('dedupToggle').checked;
-            const MIN_DIMENSION = skipTiny ? 48 : 0;
-
-            extractedImages = [];
-            const seenHashes = new Set();
-            let duplicateCount = 0;
-            let tinyCount = 0;
-            let failedCount = 0;
-            let pdf = null;
-
-            try {
-                const arrayBuffer = await selectedFile.arrayBuffer();
-                pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
-                const totalPages = pdf.numPages;
-                const paintOps = new Set([
-                    pdfjsLib.OPS.paintImageXObject,
-                    pdfjsLib.OPS.paintJpegXObject,
-                    pdfjsLib.OPS.paintImageXObjectRepeat
-                ]);
-
-                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-                    progressText.textContent = `Scanning page ${pageNum} of ${totalPages}...`;
-
-                    const page = await pdf.getPage(pageNum);
-                    const opList = await page.getOperatorList();
-                    const { fnArray, argsArray } = opList;
-                    const seenKeysOnPage = new Set();
-
-                    for (let i = 0; i < fnArray.length; i++) {
-                        if (!paintOps.has(fnArray[i])) continue;
-                        const imgKey = argsArray[i][0];
-                        if (!imgKey || seenKeysOnPage.has(imgKey)) continue;
-                        seenKeysOnPage.add(imgKey);
-
-                        try {
-                            const imgObj = await getImageObject(page, imgKey);
-                            if (!imgObj) { failedCount++; continue; }
-
-                            if (imgObj.width < MIN_DIMENSION || imgObj.height < MIN_DIMENSION) {
-                                tinyCount++;
-                                continue;
-                            }
-
-                            const canvas = imageObjectToCanvas(imgObj);
-                            if (!canvas) { failedCount++; continue; }
-
-                            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
-                            if (!blob) { failedCount++; continue; }
-
-                            if (dedup) {
-                                const hash = await hashBlob(blob);
-                                if (seenHashes.has(hash)) {
-                                    duplicateCount++;
-                                    continue;
-                                }
-                                seenHashes.add(hash);
-                            }
-
-                            extractedImages.push({
-                                blob,
-                                url: URL.createObjectURL(blob),
-                                width: imgObj.width,
-                                height: imgObj.height,
-                                pageNum
-                            });
-                        } catch (imgErr) {
-                            console.error(`Image extraction failed on page ${pageNum}:`, imgErr);
-                            failedCount++;
-                        }
-                    }
-                    page.cleanup();
-                }
-
-                if (extractedImages.length === 0) {
-                    document.getElementById('progressContainer').classList.add('hidden');
-                    document.getElementById('extractBtn').classList.remove('hidden');
-                    showFileError("No extractable photos were found in this PDF. It may use vector graphics instead of embedded images, or try again with the size filter turned off.");
-                    return;
-                }
-
-                progressText.textContent = 'Building results...';
-                showResults(duplicateCount, tinyCount);
-
-            } catch (err) {
-                console.error(err);
-                document.getElementById('progressContainer').classList.add('hidden');
-                document.getElementById('extractBtn').classList.remove('hidden');
-                showFileError("Something went wrong while reading this PDF. It may be corrupted or password-protected. Try a different file, or unlock it first.");
-            } finally {
-                if (pdf) pdf.destroy();
-            }
-        }
-
-        function showResults(duplicateCount, tinyCount) {
-            document.getElementById('settingsArea').classList.add('hidden');
-            document.getElementById('resultArea').classList.remove('hidden');
-
-            const n = extractedImages.length;
-            document.getElementById('resultSummary').textContent = `Found ${n} image${n > 1 ? 's' : ''}`;
-
-            const notes = [];
-            if (duplicateCount > 0) notes.push(`${duplicateCount} duplicate${duplicateCount > 1 ? 's' : ''} skipped`);
-            if (tinyCount > 0) notes.push(`${tinyCount} small icon${tinyCount > 1 ? 's' : ''} skipped`);
-            document.getElementById('resultSubtext').textContent = notes.length ? notes.join(' · ') : 'Ready to download.';
-
-            const gallery = document.getElementById('imageGallery');
-            gallery.innerHTML = '';
-            extractedImages.forEach((img, idx) => {
-                const card = document.createElement('div');
-                card.className = 'img-card';
-                card.setAttribute('role', 'listitem');
-
-                const imgEl = document.createElement('img');
-                imgEl.src = img.url;
-                imgEl.alt = `Extracted image ${idx + 1} from page ${img.pageNum}, ${img.width} by ${img.height} pixels`;
-                imgEl.loading = 'lazy';
-
-                const overlay = document.createElement('div');
-                overlay.className = 'img-card-overlay';
-                const dlBtn = document.createElement('a');
-                dlBtn.href = img.url;
-                dlBtn.download = `${selectedFile.name.replace(/\.[^/.]+$/, '')}-image-${idx + 1}.jpg`;
-                dlBtn.className = 'text-white text-xs font-semibold flex items-center gap-1.5 bg-black/40 px-2 py-1 rounded-lg hover:bg-black/60';
-                dlBtn.setAttribute('aria-label', `Download image ${idx + 1}`);
-                dlBtn.innerHTML = '<i class="fa-solid fa-download" aria-hidden="true"></i> ' + img.width + '&times;' + img.height;
-                overlay.appendChild(dlBtn);
-
-                card.appendChild(imgEl);
-                card.appendChild(overlay);
-                gallery.appendChild(card);
-            });
-        }
-
-        document.getElementById('downloadAllBtn').addEventListener('click', async () => {
-            const btn = document.getElementById('downloadAllBtn');
-            const original = btn.innerHTML;
-            try {
-                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin" aria-hidden="true"></i> Building ZIP...';
-                btn.disabled = true;
-
-                await ensureJsZipLoaded();
-
-                const zip = new JSZip();
-                extractedImages.forEach((img, idx) => {
-                    zip.file(`image-${String(idx + 1).padStart(3, '0')}.jpg`, img.blob);
-                });
-                zipBlob = await zip.generateAsync({ type: 'blob' });
-
-                const url = URL.createObjectURL(zipBlob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `${selectedFile.name.replace(/\.[^/.]+$/, '')}-images.zip`;
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-            } catch (err) {
-                console.error(err);
-                showFileError("Couldn't build the ZIP file. Try downloading images individually instead.");
-            } finally {
-                btn.innerHTML = original;
-                btn.disabled = false;
-            }
-        });
-
-        function resetTool() {
-            selectedFile = null;
-            extractedImages.forEach(img => URL.revokeObjectURL(img.url));
-            extractedImages = [];
-            zipBlob = null;
-            hideFileError();
-            document.getElementById('fileInput').value = '';
-            document.getElementById('imageGallery').innerHTML = '';
-            document.getElementById('uploadArea').classList.remove('hidden');
-            document.getElementById('libraryLoading').classList.add('hidden');
-            document.getElementById('settingsArea').classList.add('hidden');
-            document.getElementById('resultArea').classList.add('hidden');
-            document.getElementById('extractBtn').classList.remove('hidden');
-            document.getElementById('progressContainer').classList.add('hidden');
-        }
-    </script>
-
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script src="extract-images-from-pdf.js?v=1" defer></script>
 </body>
 </html>

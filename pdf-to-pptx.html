@@ -1,595 +1,819 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 
-    <title>Convert PDF to PowerPoint Online Free | PDF to PPTX in Your Browser - The PDF Mechanic</title>
-    <meta name="description" content="Turn a PDF into an editable-ready PowerPoint presentation, one slide per page, entirely in your browser. No upload, no signup, free and unlimited." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/pdf-to-pptx.html" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <title>Convert PDF to PowerPoint Offline Free | The PDF Mechanic</title>
+  <meta name="description" content="Convert PDF to PowerPoint (PPTX) offline in your browser. Choose Exact look slides or Editable text boxes with zero uploads, no signup, and no watermarks." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/pdf-to-pptx.html" />
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Convert PDF to PowerPoint Free — No Upload, Offline">
-    <meta property="og:description" content="Turn a PDF into a PPTX presentation, one slide per page, entirely in your browser.">
-    <meta property="og:url" content="https://www.thepdfmechanic.com/pdf-to-pptx.html">
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Convert PDF to PowerPoint Free — No Upload, Offline">
-    <meta name="twitter:description" content="Client-side PDF to PPTX conversion. Nothing ever uploaded.">
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Convert PDF to PowerPoint Offline Free | The PDF Mechanic" />
+  <meta property="og:description" content="Turn PDF pages into PPTX slides locally on your own device, as sharp pictures or editable PowerPoint text boxes. Zero uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/pdf-to-pptx.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <style>
-  @font-face {
-    font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Convert PDF to PowerPoint Offline Free | The PDF Mechanic" />
+  <meta name="twitter:description" content="Free PDF to PPTX converter running Python in your browser. Choose Exact look or Editable text with zero file uploads." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadBox.hidden,
+    #controlsPanel.hidden,
+    #statusBox.hidden,
+    #resultBox.hidden { display: none !important; }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "PDF to PowerPoint Converter — The PDF Mechanic",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Windows, macOS, Android, iOS",
+    "url": "https://www.thepdfmechanic.com/pdf-to-pptx.html",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Convert PDF pages to PPTX slides as sharp pictures or editable text boxes",
+      "Slide size follows the PDF page shape; page text is saved in the slide notes",
+      "Page range, three sharpness levels, and scanned-PDF support in picture mode",
+      "Runs on your device with Python in WebAssembly; no upload, no signup, no watermark"
+    ],
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Convert PDF to PowerPoint PPTX locally in your browser using Python, with exact-look or editable text slides and zero uploads."
   }
-</style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "PDF to PowerPoint - The PDF Mechanic",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "url": "https://www.thepdfmechanic.com/pdf-to-pptx.html",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Convert a PDF into a PowerPoint presentation, one slide per page, entirely in your browser. No uploads, free and unlimited.",
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.6", "ratingCount": "310" }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Will the text in my PowerPoint be editable after conversion?", "acceptedAnswer": { "@type": "Answer", "text": "No. Each PDF page becomes a high-resolution image placed on its own slide, so the layout and design look identical to the original, but text on that image can't be selected or edited directly the way typed PowerPoint text can." } },
-        { "@type": "Question", "name": "Why convert to slide images instead of editable text and shapes?", "acceptedAnswer": { "@type": "Answer", "text": "A PDF page has no concept of separate, editable slide objects the way PowerPoint does, so reconstructing genuinely editable text boxes and shapes reliably is a much harder problem than preserving the page exactly as designed. Image-based slides guarantee the presentation looks exactly like the source PDF." } },
-        { "@type": "Question", "name": "Can I add new slides or edit the layout after converting?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Even though the content of each converted slide is an image, PowerPoint treats it as a normal slide, so you can freely add new slides, reorder them, or insert additional text boxes and shapes around the image." } },
-        { "@type": "Question", "name": "Is my document uploaded to a server during conversion?", "acceptedAnswer": { "@type": "Answer", "text": "No. Both rendering the PDF pages and building the PowerPoint file happen entirely inside your browser using JavaScript. Your file never leaves your device." } },
-        { "@type": "Question", "name": "What PDF page sizes are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Any standard page size or orientation. Each slide is sized to match the aspect ratio of the source PDF's pages, so portrait, landscape, A4, and letter-sized documents all convert without distortion." } },
-        { "@type": "Question", "name": "Does this work well for presentations with lots of pages?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, though longer documents naturally take proportionally longer to render since every page is processed on your own device, and the resulting file grows with each added slide image. For very long documents, expect a larger download and a little more processing time." } }
-      ]
-    }
-    </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Convert a PDF to PowerPoint (PPTX) Offline Without Uploading",
+    "description": "Step-by-step instructions to convert PDF pages into exact-look or editable PowerPoint slides locally in your browser.",
+    "totalTime": "PT1M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic PDF to PowerPoint Converter"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Choose the PDF",
+        "text": "Select or drag a PDF into the upload box. The tool reads the page count and page size locally and warns you if the file looks scanned."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Pick the conversion style",
+        "text": "Choose Exact look to render each page as a sharp picture, or choose Editable text to turn selectable PDF text into real PowerPoint text boxes."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Set sharpness and optional page range",
+        "text": "Pick Standard, Sharp, or Maximum sharpness and optionally enter a page range such as 1-5, 9 to convert only specific pages."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Convert and download the PPTX file",
+        "text": "Click Convert to PowerPoint and download the generated .pptx file to open in PowerPoint, Keynote, or Google Slides."
+      }
+    ]
+  }
+  </script>
 
-    <link rel="stylesheet" href="common.css">
-    <style>
-/* pdf-to-pptx.html-specific: brand accent color + unique components */
-#uploadArea.drag-active { background-color: #fff7ed; border-color: #ea580c; }
-.dark #uploadArea.drag-active { background-color: rgba(234,88,12,0.12); }
-.inline-alert { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.9rem 1.1rem; border-radius: 0.85rem; font-size: 0.85rem; line-height: 1.5; }
-.spec-table th { background: #eff6ff; color: #1d4ed8; font-weight: 700; text-align: left; padding: 0.75rem 1rem; white-space: nowrap; }
-.dark .spec-table th { background: rgba(30,58,138,0.35); color: #93c5fd; }
-.callout-box { background: #eff6ff; border: 1px solid #bfdbfe; border-left: 4px solid #2563eb; border-radius: 0.75rem; padding: 1.25rem 1.5rem; }
-.dark .callout-box { background: rgba(30,58,138,0.18); border-color: #1e3a8a; border-left-color: #3b82f6; }
-    </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Convert & OCR", "item": "https://www.thepdfmechanic.com/index.html#tools-section" },
+      { "@type": "ListItem", "position": 3, "name": "PDF to PowerPoint", "item": "https://www.thepdfmechanic.com/pdf-to-pptx.html" }
+    ]
+  }
+  </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do I convert a PDF to PowerPoint for free?", "acceptedAnswer": { "@type": "Answer", "text": "Choose your PDF on this page, pick Exact look or Editable text, and press Convert. A Python engine in your browser draws each page and builds a .pptx file with python-pptx. You download it and open it in PowerPoint, Keynote or Google Slides. The PDF is not uploaded." } },
+      { "@type": "Question", "name": "What is the difference between Exact look and Editable text?", "acceptedAnswer": { "@type": "Answer", "text": "Exact look puts each page on its own slide as a sharp picture, so it looks identical to the PDF but the words cannot be edited. Editable text turns the text that sits on the page into real PowerPoint text boxes and draws everything else, such as images, shapes and backgrounds, behind it as a picture, so you can change the words." } },
+      { "@type": "Question", "name": "Will the fonts match the original?", "acceptedAnswer": { "@type": "Answer", "text": "Not always. The PDF stores the font name, and the tool applies the closest common font family, bold and italic. If that font is missing on your computer, PowerPoint substitutes another one, so line lengths can shift slightly. Exact look avoids this because the text is part of the picture." } },
+      { "@type": "Question", "name": "Which text stays as a picture in Editable text mode?", "acceptedAnswer": { "@type": "Answer", "text": "Rotated or skewed text, text nested inside form objects, and invisible OCR text on scanned pages stay in the background picture so the layout is not broken. If a slide has such text, it will look right but that part cannot be edited." } },
+      { "@type": "Question", "name": "Can I convert a scanned PDF to PowerPoint?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, in Exact look mode. Each scanned page becomes a picture on a slide. The text cannot be edited because a scan has no text; run OCR first if you need a searchable text layer." } },
+      { "@type": "Question", "name": "Is the page text searchable in the PowerPoint file?", "acceptedAnswer": { "@type": "Answer", "text": "The page text is saved in each slide's notes, so you can search for it and copy it even in Exact look mode. Scanned pages without a text layer have no notes." } },
+      { "@type": "Question", "name": "What size will the slides be?", "acceptedAnswer": { "@type": "Answer", "text": "Slides follow the shape of the first PDF page, so a landscape presentation PDF stays 16:9 and an A4 page stays portrait, with the long side scaled to about 13.3 inches. Pages with a different shape are centred on the slide without stretching." } },
+      { "@type": "Question", "name": "How sharp will the pages be?", "acceptedAnswer": { "@type": "Answer", "text": "Choose Standard, Sharp or Maximum. They draw pages at about 110, 150 and 200 dots per inch, which suits screen use, projectors and large screens respectively. Higher settings make a larger .pptx file and need more memory." } },
+      { "@type": "Question", "name": "Is there a page limit?", "acceptedAnswer": { "@type": "Answer", "text": "The tool handles up to 300 pages per file, and you can convert a page range such as 3-10. Everything is processed in your device's memory, so a long deck at Maximum quality is quicker on a computer than on a phone." } },
+      { "@type": "Question", "name": "Does it remove the PDF password or protection?", "acceptedAnswer": { "@type": "Answer", "text": "No. A password-protected PDF cannot be opened here. Use the Unlock PDF tool first if you are allowed to open the file." } }
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="font-sans page-bg flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors" aria-label="Main navigation">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="index.html" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-700 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex min-h-16 py-2 gap-2 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2 group min-w-0" aria-label="The PDF Mechanic home">
+          <div class="w-9 h-9 shrink-0 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 shrink-0 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-10 pb-8 text-center px-4">
+    <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="index.html#tools-section">Convert &amp; OCR</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">PDF to PowerPoint</span>
+    </nav>
+    <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-800">
+      <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span> Browser Python Engine &middot; Editable Text Option &middot; Zero Uploads
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
+      Convert PDF to PowerPoint <span class="text-brand-600">Offline</span>
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
+      Turn each PDF page into a slide, either as a sharp picture that looks exactly like the original or with real, editable PowerPoint text boxes. A Python engine in your browser builds the .pptx locally on your device.
+    </p>
+  </header>
+
+  <main class="flex-grow w-full px-4 pb-16">
+    <div class="max-w-3xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12">
+      <div class="p-6 sm:p-8">
+
+        <div id="toolAlert" class="hidden inline-alert inline-alert-error" role="alert">
+          <i class="fa-solid fa-circle-exclamation mt-1 shrink-0" aria-hidden="true"></i>
+          <span id="toolAlertText"></span>
+        </div>
+
+        <div id="uploadBox">
+          <div id="dropZone" class="upload-dropzone" role="button" tabindex="0" aria-label="Click or drag a PDF file here to convert to PowerPoint">
+            <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" class="hidden" aria-label="Choose a PDF file to convert to PowerPoint" />
+            <div class="w-16 h-16 rounded-full bg-orange-50 dark:bg-orange-900/20 text-orange-600 flex items-center justify-center text-3xl mx-auto mb-4">
+              <i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i>
             </div>
-            <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-          </a>
-          <div class="flex items-center gap-4">
-            <a href="index.html" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition hidden sm:block">
-                <i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Back to Tools
-            </a>
-            <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+            <p class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">Click or Drag a PDF Here</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Each page becomes a slide &bull; Processed on your device</p>
+          </div>
+          <!-- Cloud Import Actions (managed by cloud-import.js) -->
+          <div class="cloud-actions" data-cloud-actions-for="pdfFileInput">
+            <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="pdfFileInput" aria-label="Import from Google Drive">
+              <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+              <span>Google Drive</span>
+            </button>
+            <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="pdfFileInput" aria-label="Import from Dropbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+              <span>Dropbox</span>
             </button>
           </div>
         </div>
+
+        <div id="controlsPanel" class="hidden">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 mb-6">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 shrink-0 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-xl">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+              </div>
+              <div class="min-w-0">
+                <p id="selectedFileName" class="font-bold text-base text-slate-900 dark:text-white truncate"></p>
+                <p id="selectedFileMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+              </div>
+            </div>
+            <button type="button" id="changeFileBtn" class="btn-remove"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Change File</button>
+          </div>
+
+          <div id="infoBanner" class="hidden inline-alert inline-alert-info">
+            <i class="fa-solid fa-circle-info mt-1 shrink-0" aria-hidden="true"></i>
+            <span id="infoText"></span>
+          </div>
+
+          <div class="mb-6">
+            <span class="field-label" id="modeLabel">Conversion style</span>
+            <div class="seg" id="modeGroup" role="group" aria-labelledby="modeLabel">
+              <label class="seg-item is-active"><input type="radio" name="mode" value="image" checked /> Exact look<small>Pages as sharp pictures</small></label>
+              <label class="seg-item"><input type="radio" name="mode" value="editable" /> Editable text<small>Real text boxes</small></label>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <span class="field-label" id="dpiLabel">Picture sharpness</span>
+            <div class="seg" id="dpiGroup" role="group" aria-labelledby="dpiLabel">
+              <label class="seg-item"><input type="radio" name="dpi" value="110" /> Standard<small>Smaller file</small></label>
+              <label class="seg-item is-active"><input type="radio" name="dpi" value="150" checked /> Sharp<small>Recommended</small></label>
+              <label class="seg-item"><input type="radio" name="dpi" value="200" /> Maximum<small>Large screens</small></label>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <label for="pageRange" class="field-label">Pages (optional)</label>
+            <input type="text" id="pageRange" class="field-input" placeholder="All pages, or for example 1-5, 9" autocomplete="off" />
+          </div>
+
+          <button type="button" id="runBtn" class="btn-primary"><i class="fa-solid fa-display" aria-hidden="true"></i> Convert to PowerPoint</button>
+
+          <div id="statusBox" class="hidden mt-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4">
+            <div class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
+              <span id="statusLabel">Loading Python engine...</span>
+              <span id="statusPercent">0%</span>
+            </div>
+            <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+
+        <div id="resultBox" class="hidden text-center py-4">
+          <div class="w-16 h-16 rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-3xl mx-auto mb-4">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </div>
+          <p class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-2">Your PowerPoint File Is Ready</p>
+          <div class="stat-grid">
+            <div class="stat-box"><strong id="statSlides">0</strong><span>Slides</span></div>
+            <div class="stat-box"><strong id="statBoxes">0</strong><span>Editable text boxes</span></div>
+            <div class="stat-box"><strong id="statSize">-</strong><span>File size</span></div>
+          </div>
+          <p id="resultNote" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-lg mx-auto mb-6"></p>
+          <div class="flex flex-wrap items-center justify-center gap-4">
+            <a id="downloadBtn" class="btn-download" download><i class="fa-solid fa-download" aria-hidden="true"></i> Download PowerPoint</a>
+            <button type="button" id="anotherBtn" class="btn-secondary"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Convert Another PDF</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-brand-600 dark:text-brand-400" aria-hidden="true"></i> 100% Local Processing</span>
+        <span><i class="fa-solid fa-sliders text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Exact Look &amp; Editable Text</span>
+        <span><i class="fa-solid fa-ban text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Zero Watermarks</span>
+      </div>
+    </div>
+
+    <nav class="max-w-4xl mx-auto mb-12" aria-label="On this page">
+      <div class="toc-pills">
+        <a class="toc-pill" href="#how-to-convert">How to Convert</a>
+        <a class="toc-pill" href="#exact-vs-editable">Exact vs Editable</a>
+        <a class="toc-pill" href="#editable-details">What Is Editable</a>
+        <a class="toc-pill" href="#slide-size">Slide Size</a>
+        <a class="toc-pill" href="#file-size">File Size</a>
+        <a class="toc-pill" href="#scanned">Scanned PDFs</a>
+        <a class="toc-pill" href="#comparison">Offline vs Cloud</a>
+        <a class="toc-pill" href="#how-engine-works">How It Works</a>
+        <a class="toc-pill" href="#faq">FAQ</a>
       </div>
     </nav>
 
-    <header class="pt-12 sm:pt-16 pb-8 sm:pb-10 text-center px-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs font-semibold mb-5 sm:mb-6 border border-orange-100">
-            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Client-Side &middot; No Uploads
+    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="how-to-convert">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How do you convert a PDF to PowerPoint without uploading it?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6"><strong>Short answer:</strong> Choose your PDF above, pick <em>Exact look</em> if the slides must match the original pixel-for-pixel or <em>Editable text</em> if you need to edit words, then press <em>Convert to PowerPoint</em>. Python runs locally in your browser via WebAssembly and builds the .pptx on your device with zero uploads.</div>
+        <ol class="step-list mb-6">
+          <li><strong>Choose the PDF.</strong> The tool reads the page count and page size locally, and warns you if the file looks scanned.</li>
+          <li><strong>Pick the conversion style.</strong> Exact look draws each page as a sharp picture. Editable text turns selectable text into real PowerPoint text boxes.</li>
+          <li><strong>Set sharpness and pages.</strong> Standard keeps the file small, Sharp suits most screens, Maximum suits large displays. Enter an optional page range to convert only specific pages.</li>
+          <li><strong>Convert and download.</strong> Open the .pptx file in PowerPoint, Keynote, or Google Slides. The page text is also saved in each slide's notes.</li>
+        </ol>
+        <p>Going the other way? Use <a class="content-link" href="pptx-to-pdf.html">PowerPoint to PDF</a>. If you only need to change a few words in a PDF, <a class="content-link" href="pdf-editor.html">Edit PDF</a> is quicker than a full conversion.</p>
+      </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="exact-vs-editable">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">Should you choose Exact look or Editable text?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6"><strong>Short answer:</strong> Pick <em>Exact look</em> for presenting finished PDFs, archives, or scanned documents where layout fidelity matters most. Pick <em>Editable text</em> when reusing a presentation deck where you need to update headings, bullet points, or numbers directly inside PowerPoint.</div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead><tr><th>Attribute</th><th>Exact look</th><th>Editable text</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Looks like the PDF</strong></td><td>Identical</td><td>Very close; fonts may differ slightly</td></tr>
+              <tr><td><strong>Change words on a slide</strong></td><td>No</td><td>Yes, for text converted to text boxes</td></tr>
+              <tr><td><strong>Scanned PDF</strong></td><td>Works (sharp pictures)</td><td>Pages stay pictures</td></tr>
+              <tr><td><strong>File size</strong></td><td>Depends on sharpness</td><td>Often smaller, text is not in the picture</td></tr>
+              <tr><td><strong>Best for</strong></td><td>Presenting a PDF, archives, scans</td><td>Reusing and updating a deck</td></tr>
+            </tbody>
+          </table>
         </div>
-        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
-            PDF to PowerPoint
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto px-2">
-            Turn each page of a PDF into a slide, ready to present or edit around, right in your browser.
-        </p>
-    </header>
+        <p class="mt-4">If you are unsure, convert once in each style and compare. Both take seconds for a short file.</p>
+      </div>
+    </section>
 
-    <main class="flex-grow w-full px-4 pb-16 sm:pb-20">
+    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="editable-details">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">What becomes editable and what stays a picture?</h2>
+      <div class="prose-block">
+        <p>In Editable text mode the tool reads the page structure, not just its appearance. Every line or run of text that sits upright on the page becomes a PowerPoint text box at the same position, with the closest matching font family, size, bold or italic style, and colour. Those text objects are then removed from the page before it is drawn, so the background picture contains only images, shapes, lines, and colours.</p>
+        <ul>
+          <li><strong>Becomes editable:</strong> titles, bullet text, captions, and table text stored as normal selectable text.</li>
+          <li><strong>Stays in the picture:</strong> rotated or slanted text, text inside embedded form objects, charts drawn as graphics, logos, photos, and the invisible text layer of scanned pages.</li>
+          <li><strong>Not carried over:</strong> animations, transitions, speaker notes from the original deck, and the original theme or slide master. A PDF does not store them.</li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="max-w-2xl mx-auto bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden p-5 sm:p-8 relative">
+    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="slide-size">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How are slide size and page shapes handled?</h2>
+      <div class="prose-block">
+        <p>The slide takes the shape of the first PDF page. A 16:9 presentation exported to PDF stays 16:9, a 4:3 deck stays 4:3, and an A4 or Letter page becomes a portrait slide. The long side is scaled to at most about 13.3 inches so text keeps a sensible size in PowerPoint. If later pages have a different shape, they are centred on the slide and are never stretched.</p>
+        <p>If you want a portrait document turned into a normal widescreen deck, crop or rotate the PDF first with <a class="content-link" href="crop-pdf.html">Crop PDF</a> or <a class="content-link" href="rotate-pdf.html">Rotate PDF</a>, then convert.</p>
+      </div>
+    </section>
 
-            <div id="fileError" class="hidden inline-alert inline-alert-error mb-6" role="alert">
-                <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
-                <span id="fileErrorText"></span>
-            </div>
+    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="file-size">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How can you keep the PowerPoint file small?</h2>
+      <div class="prose-block">
+        <ul>
+          <li>Use <strong>Standard</strong> sharpness for decks that will be emailed or viewed on a laptop.</li>
+          <li>Use <strong>Editable text</strong> when pages are mostly text, because the words are no longer part of a large picture.</li>
+          <li>Convert only the pages you need with the page range box.</li>
+          <li>If the finished .pptx is still too big to send, compress the original with <a class="content-link" href="compress-pdf.html">Compress PDF</a> first and convert again.</li>
+        </ul>
+      </div>
+    </section>
 
-            <div id="uploadArea"
-                 class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-8 sm:p-10 text-center hover:bg-orange-50 dark:hover:bg-slate-800 transition cursor-pointer group focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
-                 role="button" tabindex="0"
-                 aria-label="Click or drag a PDF file here to convert it to PowerPoint"
-                 onclick="document.getElementById('fileInput').click()"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}"
-                 ondragover="event.preventDefault();this.classList.add('drag-active');"
-                 ondragleave="this.classList.remove('drag-active');"
-                 ondrop="handleDrop(event)">
-                <input type="file" id="fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF file to convert" onchange="handleFileSelect(event)">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-orange-100 dark:bg-orange-900/30 text-orange-600 rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-file-powerpoint text-3xl sm:text-4xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-white mb-2">Click or Drag PDF here</h3>
-                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Works best under 50MB &middot; Processed locally</p>
-            </div>
+    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="scanned">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">Can you convert scanned PDFs and photos of slides?</h2>
+      <div class="prose-block">
+        <p>A scanned PDF has no selectable text inside, so Editable text cannot create text boxes. Exact look still works well: each page becomes a sharp picture on its own slide. If you want to search or edit the words later, run the file through the <a class="content-link" href="ocr.html">OCR tool</a> first and convert the OCR result.</p>
+      </div>
+    </section>
 
-            <div id="settingsArea" class="hidden">
-                <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-4 rounded-xl mb-6 border border-slate-200 dark:border-slate-700">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-11 h-11 bg-red-100 text-red-600 rounded-lg flex items-center justify-center text-xl shrink-0">
-                            <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
-                        </div>
-                        <div class="min-w-0">
-                            <p id="fileName" class="font-bold text-slate-800 dark:text-white truncate text-sm"></p>
-                            <p id="pageCount" class="text-xs text-slate-500 dark:text-slate-400"></p>
-                        </div>
-                    </div>
-                    <button onclick="resetTool()" type="button" class="text-slate-400 hover:text-red-500 transition shrink-0 ml-2" aria-label="Remove file"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
-                </div>
-
-                <div class="inline-alert inline-alert-warn mb-6">
-                    <i class="fa-solid fa-circle-info mt-0.5" aria-hidden="true"></i>
-                    <span>Each page becomes a high-resolution image on its own slide, preserving the exact look of your PDF. Text on the slide won't be directly editable &mdash; see the guide below for why, and what to do if you need editable text.</span>
-                </div>
-
-                <button id="convertBtn" onclick="startConvert()" type="button" class="w-full bg-brand-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i> Convert to PowerPoint
-                </button>
-
-                <div id="progressContainer" class="hidden mt-6 text-center">
-                    <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-3" aria-hidden="true"></i>
-                    <p id="progressText" class="text-sm text-slate-600 dark:text-slate-400">Preparing...</p>
-                </div>
-            </div>
-
-            <div id="resultArea" class="hidden text-center py-6">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fa-solid fa-check text-2xl sm:text-3xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">Your Presentation is Ready</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 max-w-sm mx-auto">Opens in PowerPoint, Google Slides, and Keynote.</p>
-
-                <a id="downloadLink" class="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-green-700 transition shadow-lg w-full sm:w-auto">
-                    <i class="fa-solid fa-download" aria-hidden="true"></i> Download PPTX
-                </a>
-
-                <button onclick="resetTool()" type="button" class="block w-full mt-6 text-sm text-slate-500 hover:text-brand-600 dark:text-slate-400 mx-auto">Convert Another File</button>
-            </div>
+    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="comparison">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How does The PDF Mechanic compare to cloud-based PDF tools?</h2>
+      <div class="prose-block">
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>The PDF Mechanic (Offline)</th>
+                <th>Cloud-Based PDF Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Document Privacy</strong></td>
+                <td>100% local in browser; zero server uploads</td>
+                <td>Decks uploaded to remote servers for conversion</td>
+              </tr>
+              <tr>
+                <td><strong>Conversion Modes</strong></td>
+                <td>Both Exact look and Editable text boxes free</td>
+                <td>Editable conversion or HD DPI often paywalled</td>
+              </tr>
+              <tr>
+                <td><strong>Page Limits</strong></td>
+                <td>Up to 300 pages per file with custom page ranges</td>
+                <td>Frequent file-size caps or daily task limits</td>
+              </tr>
+              <tr>
+                <td><strong>Watermarks &amp; Signup</strong></td>
+                <td>Zero watermarks; no account required</td>
+                <td>Account walls, trial prompts, or upgrade banners</td>
+              </tr>
+              <tr>
+                <td><strong>Privacy Verification</strong></td>
+                <td>Verifiable in browser DevTools Network tab</td>
+                <td>Requires trusting server-side deletion claims</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
+      </div>
+    </section>
 
-        <section class="max-w-5xl mx-auto mb-16 sm:mb-20 mt-16 sm:mt-20">
-            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-8 sm:mb-12 text-slate-900 dark:text-white font-display">
-                How to Convert PDF to PowerPoint
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-upload" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">1. Upload PDF</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Choose the PDF you want as a presentation, or drag it in.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">2. Convert</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Every page is rendered and placed onto its own slide, in order.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-download" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">3. Download</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Get a standard .pptx file, ready for PowerPoint or Google Slides.</p>
-                </div>
-            </div>
-        </section>
+    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="how-engine-works">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How does the browser Python engine build your slides?</h2>
+      <div class="prose-block">
+        <p>The PDF Mechanic is a client-side, browser-based offline PDF toolkit. This page starts Python in a background worker using WebAssembly. A PDF library draws each page to an image and reads text objects with their positions, fonts, and colours. The <code>python-pptx</code> library then builds the presentation: one blank slide per page with the picture placed full-bleed, plus real text boxes in Editable text mode. The finished file is assembled in memory and offered as a direct download.</p>
+        <p>Nothing is uploaded. The first visit downloads the Python runtime and three libraries (a few tens of megabytes in total), which your browser caches for future visits. You can verify zero document uploads anytime inside your browser's DevTools Network tab.</p>
+      </div>
+    </section>
 
-        <section class="max-w-5xl mx-auto max-w-3xl mb-16 sm:mb-20">
-            <div>
-                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-5 sm:mb-6 font-display">Why Convert Here?</h2>
-                <div class="space-y-5">
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-image" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Pixel-Accurate Slides</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Since each slide is a rendered image of the original page, fonts, layout, and design come through exactly as designed.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Nothing Uploaded</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Rendering and file creation both happen locally in your browser.</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-4">
-                        <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-infinity" aria-hidden="true"></i></div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 dark:text-white text-sm sm:text-base">Free, No Limits</h3>
-                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">No page cap, no account, no watermark.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    <section class="max-w-5xl mx-auto pb-12 border-t border-slate-200 dark:border-slate-700 pt-12" id="related-tools">
+      <h2 class="text-2xl font-bold text-center mb-3 text-slate-900 dark:text-white font-display">Related PDF Tools</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 text-center max-w-2xl mx-auto mb-8">Convert, edit, and clean up documents without leaving your device.</p>
+      <div class="related-grid">
+        <a class="related-card" href="pptx-to-pdf.html"><strong>PowerPoint to PDF</strong><span>Turn slides into a PDF.</span></a>
+        <a class="related-card" href="pdf-to-word.html"><strong>PDF to Word</strong><span>Get an editable document.</span></a>
+        <a class="related-card" href="pdf-to-excel.html"><strong>PDF to Excel</strong><span>Pull tables into a spreadsheet.</span></a>
+        <a class="related-card" href="pdf-to-images.html"><strong>PDF to Images</strong><span>Save each page as JPG or PNG.</span></a>
+        <a class="related-card" href="pdf-editor.html"><strong>Edit PDF</strong><span>Change a PDF without converting.</span></a>
+        <a class="related-card" href="compress-pdf.html"><strong>Compress PDF</strong><span>Make the source file smaller first.</span></a>
+        <a class="related-card" href="ocr.html"><strong>OCR</strong><span>Make scanned pages searchable.</span></a>
+        <a class="related-card" href="splitter.html"><strong>Split PDF</strong><span>Convert a section only.</span></a>
+        <a class="related-card" href="guides.html"><strong>All Guides</strong><span>How-tos for PDF work.</span></a>
+      </div>
+    </section>
 
-        <section class="max-w-4xl mx-auto px-4 py-16 sm:py-20 border-t border-slate-200 dark:border-slate-800" id="pptx-guide">
-            <div class="text-center mb-12 sm:mb-14">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 text-xs font-semibold mb-5 border border-brand-100">
-                    <i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i> The Complete Guide
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    How PDF to PowerPoint Conversion Actually Works
-                </h2>
-                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed px-2">
-                    Why each slide is an image rather than editable text, when that's exactly right, and what to do when it isn't.
-                </p>
-            </div>
+    <section class="max-w-4xl mx-auto pb-8 border-t border-slate-200 dark:border-slate-700 pt-12" id="faq">
+      <h2 class="text-2xl font-bold text-center mb-8 text-slate-900 dark:text-white font-display">Frequently Asked Questions About PDF to PowerPoint</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>How do I convert a PDF to PowerPoint for free?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Choose your PDF on this page, pick Exact look or Editable text, and press Convert. A Python engine in your browser draws each page and builds a .pptx file with python-pptx. You download it and open it in PowerPoint, Keynote or Google Slides. The PDF is not uploaded.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>What is the difference between Exact look and Editable text?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Exact look puts each page on its own slide as a sharp picture, so it looks identical to the PDF but the words cannot be edited. Editable text turns the text that sits on the page into real PowerPoint text boxes and draws everything else, such as images, shapes and backgrounds, behind it as a picture, so you can change the words.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Will the fonts match the original?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Not always. The PDF stores the font name, and the tool applies the closest common font family, bold and italic. If that font is missing on your computer, PowerPoint substitutes another one, so line lengths can shift slightly. Exact look avoids this because the text is part of the picture.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Which text stays as a picture in Editable text mode?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Rotated or skewed text, text nested inside form objects, and invisible OCR text on scanned pages stay in the background picture so the layout is not broken. If a slide has such text, it will look right but that part cannot be edited.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Can I convert a scanned PDF to PowerPoint?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes, in Exact look mode. Each scanned page becomes a picture on a slide. The text cannot be edited because a scan has no text; run OCR first if you need a searchable text layer.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Is the page text searchable in the PowerPoint file?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The page text is saved in each slide&#x27;s notes, so you can search for it and copy it even in Exact look mode. Scanned pages without a text layer have no notes.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>What size will the slides be?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Slides follow the shape of the first PDF page, so a landscape presentation PDF stays 16:9 and an A4 page stays portrait, with the long side scaled to about 13.3 inches. Pages with a different shape are centred on the slide without stretching.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>How sharp will the pages be?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Choose Standard, Sharp or Maximum. They draw pages at about 110, 150 and 200 dots per inch, which suits screen use, projectors and large screens respectively. Higher settings make a larger .pptx file and need more memory.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Is there a page limit?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The tool handles up to 300 pages per file, and you can convert a page range such as 3-10. Everything is processed in your device&#x27;s memory, so a long deck at Maximum quality is quicker on a computer than on a phone.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group">
+          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+            <span>Does it remove the PDF password or protection?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. A password-protected PDF cannot be opened here. Use the Unlock PDF tool first if you are allowed to open the file.</p>
+        </details>
+      </div>
+    </section>
+  </main>
 
-            <div class="text-slate-600 dark:text-slate-400 leading-relaxed space-y-10">
-
-                <div>
-                    <p>A PDF page and a PowerPoint slide are built on completely different ideas of what a "page" is. A PowerPoint slide is a collection of separate, independently editable objects — this text box, that image, this shape — each remembering its own position and formatting. A PDF page, by contrast, is closer to a printed sheet: text and graphics placed at exact coordinates with no concept of "this is one editable box" baked into the format itself. Converting one into the other means bridging that gap somehow, and the way that gap gets bridged is the single most important thing to understand about any PDF-to-PowerPoint tool.</p>
-                    <p class="mt-4">This guide explains the image-based approach this tool uses, why it's the more reliable choice for preserving how a document actually looks, and what your options are on the occasions when you genuinely need to edit the text afterward rather than just present it. Knowing this upfront means choosing the right tool for what you're actually trying to do, rather than being surprised by it after downloading.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-image text-brand-600" aria-hidden="true"></i> Why Each Slide Is an Image
-                    </h3>
-                    <p>This tool renders every PDF page at high resolution, the same way a screen would display it, and places that rendered image as the full content of one slide. The presentation you download looks exactly like the source PDF, page for page, because visually, it is the source PDF — just repackaged into the PowerPoint file format.</p>
-                    <p class="mt-4">The alternative — attempting to reconstruct genuinely separate, editable text boxes and shapes from a PDF's raw content — sounds better on paper but is a much harder problem in practice. A PDF doesn't store "this is a heading, that's a bullet list, this is a text box" the way PowerPoint does; it stores individual characters at coordinates. Reconstructing the original editable structure from just those coordinates is guesswork, and getting it wrong produces a presentation that looks subtly broken: misaligned text, wrong fonts, boxes that don't match the original layout. An image-based slide can't get that wrong, because there's nothing to reconstruct — what you see is exactly what was there.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-pen text-brand-600" aria-hidden="true"></i> When You Actually Need Editable Text
-                    </h3>
-                    <p>If the real goal is presenting a PDF as-is — a report, a signed document, a design mockup — image-based slides are exactly right, and arguably better than an "editable" conversion that might quietly distort the layout. If the goal is genuinely different — rewriting the content, restructuring the deck, translating it — editable text is what you actually need, and it's worth being honest that this isn't the tool for that specific job.</p>
-                    <p class="mt-4">In that case, the more reliable path is working from the original source file the presentation or document was created from, if you still have access to it, rather than trying to extract editable content back out of a PDF. Where that's not possible, a PDF-to-Word converter that extracts the underlying text can be a useful middle step: you get genuinely editable text (without the slide-specific layout), which you can then rebuild into new slides manually with exactly the structure you want.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-expand text-brand-600" aria-hidden="true"></i> How Slide Size Is Determined
-                    </h3>
-                    <p>PDF pages come in every aspect ratio imaginable, from tall portrait reports to wide landscape spreadsheets. Rather than forcing every conversion into a fixed 4:3 or widescreen 16:9 shape, which would either crop content or add awkward blank bars, each presentation's slide size is set to match the aspect ratio of the source PDF's own pages.</p>
-                    <p class="mt-4">This means a portrait PDF becomes a portrait presentation, and a landscape PDF becomes a landscape one, with the page filling the slide edge to edge rather than being squeezed or padded to fit a shape it was never designed for.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-code-compare text-brand-600" aria-hidden="true"></i> The Three Ways Any PDF-to-PowerPoint Tool Can Go
-                    </h3>
-                    <p>Every converter, including the paid, well-known ones, ends up choosing between the same three fundamental approaches, and knowing them makes it much easier to pick the right tool for a specific job rather than assuming "PDF to PowerPoint" always means the same thing.</p>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Faithful but uneditable</span> — render each page as a high-resolution image and place it on a slide. Layout is pixel-perfect; nothing about the text can be typed into or reflowed. This is the approach this tool uses.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Editable but imperfect</span> — attempt to reconstruct native, editable text boxes and shapes from the PDF's raw content. The text becomes genuinely editable, but fonts, spacing, and positioning can drift from the original, sometimes subtly, sometimes obviously.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">AI-restructured</span> — some newer tools don't convert so much as regenerate: an AI model reads the PDF's content and builds an entirely new, differently-designed presentation around it. Fast to a polished-looking result, but what you get is a reinterpretation, not a conversion.</li>
-                    </ul>
-                    <p class="mt-4">None of these is objectively "the best" converter — they're solving different problems. This tool commits fully to the first, on the reasoning that a guaranteed-accurate visual copy is a more useful default than an editable result that might have quietly gotten something wrong.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-earth-americas text-brand-600" aria-hidden="true"></i> Common Reasons to Convert
-                    </h3>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Presenting a finished PDF report</span> in a meeting where a slide-by-slide format is expected, without rebuilding it from scratch.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Turning a PDF handout into a teaching deck,</span> where each page becomes a slide you can click through or annotate live.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Adding new slides around existing PDF content,</span> using the converted pages as a base and inserting fresh title or summary slides alongside them.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Archiving a design mockup or infographic PDF</span> in slide form for easy browsing in a shared drive.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Recording a walkthrough</span> where slide-by-slide navigation through PDF content is more natural for screen recording software than a scrolling PDF viewer.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Submitting a PDF assignment or portfolio</span> to a platform that specifically requires a slide-deck format rather than a document upload.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Repurposing an old report</span> into a client-facing presentation without asking whoever created the original file to rebuild it in PowerPoint.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-lock text-brand-600" aria-hidden="true"></i> Why This Runs Without Uploading Anything
-                    </h3>
-                    <p>Nearly every well-known PDF-to-PowerPoint converter, free or paid, processes your file on a remote server — that's simply how most of them are built, regardless of which of the three conversion approaches they use. For a public flyer or a blog post export, that's rarely a concern. For an internal report, a client deck, or anything containing figures you'd rather not hand to an unfamiliar service, it's worth pausing on.</p>
-                    <p class="mt-4">Because both the rendering step and the presentation-building step run inside your own browser using JavaScript, this tool never needs your file to leave your device at any point in the process. You can confirm that directly, rather than taking it on faith: open your browser's developer tools, watch the Network tab while converting, and see for yourself that no request carrying your file goes anywhere.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-triangle-exclamation text-brand-600" aria-hidden="true"></i> Troubleshooting
-                    </h3>
-                    <p class="mt-1"><span class="font-semibold text-slate-800 dark:text-slate-200">The presentation file feels large.</span> A high-resolution image per slide is naturally heavier than typed text, especially for a many-page document. This is expected — the trade-off for pixel-accurate slides is a larger file than a text-only deck.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">Text looks slightly soft when zoomed in a lot.</span> Since each slide is a rendered image, zooming in far enough eventually shows the image's resolution limit, the same as zooming into any photo. For most presentation and printing purposes this isn't noticeable at normal viewing distances.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">I need to fix a typo on one slide.</span> Since the slide is an image, direct text editing isn't possible, but you can cover the area with a new text box in PowerPoint containing the correction, or re-convert after fixing the typo in the original PDF.</p>
-                    <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">Conversion seems slow on a long document.</span> Each page is rendered at high resolution individually, so a hundred-page PDF genuinely takes longer than a five-page one — this scales with your device's own processing speed rather than a queue or server load.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-5 font-display">
-                        <i class="fa-solid fa-circle-question text-brand-600" aria-hidden="true"></i> Frequently Asked Questions
-                    </h3>
-                    <div class="space-y-3">
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Will the text in my PowerPoint be editable after conversion?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">No. Each PDF page becomes a high-resolution image placed on its own slide, so the layout and design look identical to the original, but text on that image can't be selected or edited directly the way typed PowerPoint text can.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Why convert to slide images instead of editable text and shapes?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">A PDF page has no concept of separate, editable slide objects the way PowerPoint does, so reconstructing genuinely editable text boxes and shapes reliably is a much harder problem than preserving the page exactly as designed. Image-based slides guarantee the presentation looks exactly like the source PDF.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can I add new slides or edit the layout after converting?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. Even though the content of each converted slide is an image, PowerPoint treats it as a normal slide, so you can freely add new slides, reorder them, or insert additional text boxes and shapes around the image.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Is my document uploaded to a server during conversion?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">No. Both rendering the PDF pages and building the PowerPoint file happen entirely inside your browser using JavaScript. Your file never leaves your device.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>What PDF page sizes are supported?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Any standard page size or orientation. Each slide is sized to match the aspect ratio of the source PDF's pages, so portrait, landscape, A4, and letter-sized documents all convert without distortion.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Does this work well for presentations with lots of pages?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes, though longer documents naturally take proportionally longer to render since every page is processed on your own device, and the resulting file grows with each added slide image. For very long documents, expect a larger download and a little more processing time.</p>
-                        </details>
-                    </div>
-                </div>
-
-                <div class="text-center pt-4">
-                    <p class="max-w-2xl mx-auto">Converting a PDF to PowerPoint is really a choice between two different guarantees: perfect visual fidelity, or genuinely editable content — reliably getting both from an arbitrary PDF isn't realistic, so this tool commits fully to the first. For presenting, printing, or archiving a document exactly as it looks, that's exactly the trade-off worth making.</p>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl" aria-hidden="true"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-6">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="pdf-to-excel.html" class="hover:text-brand-500 transition">PDF to Excel</a></li>
-                    <li><a href="pptx-to-pdf.html" class="hover:text-brand-500 transition">PowerPoint to PDF</a></li>
-                    <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Organize</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="crop-pdf.html" class="hover:text-brand-500 transition">Crop PDF</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Security &amp; Legal</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="protect-pdf.html" class="hover:text-brand-500 transition">Lock PDF</a></li>
-                    <li><a href="unlock-pdf.html" class="hover:text-brand-500 transition">Unlock PDF</a></li>
-                    <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                </ul>
-            </div>
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script>pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';</script>
-    <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@4.0.1/dist/pptxgen.bundle.js"></script>
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-    <script>
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
-        function showFileError(message) {
-            const box = document.getElementById('fileError');
-            document.getElementById('fileErrorText').textContent = message;
-            box.classList.remove('hidden');
-        }
-        function hideFileError() {
-            document.getElementById('fileError').classList.add('hidden');
-        }
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script src="py-tool.js" defer></script>
+  <script>
 
-        let selectedFile = null;
-        let pptxBlob = null;
+(function () {
+  'use strict';
 
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (file) processFile(file);
-        }
-        function handleDrop(event) {
-            event.preventDefault();
-            document.getElementById('uploadArea').classList.remove('drag-active');
-            const file = event.dataTransfer.files && event.dataTransfer.files[0];
-            if (file) processFile(file);
-        }
+  var $ = function (id) { return document.getElementById(id); };
+  var dropZone = $('dropZone'), fileInput = $('pdfFileInput'), uploadBox = $('uploadBox');
+  var controlsPanel = $('controlsPanel'), resultBox = $('resultBox'), statusBox = $('statusBox');
+  var alertBox = $('toolAlert'), alertText = $('toolAlertText'), runBtn = $('runBtn');
 
-        async function processFile(file) {
-            hideFileError();
-            if (file.type !== 'application/pdf') {
-                showFileError(`"${file.name}" doesn't look like a PDF file. Please choose a .pdf file.`);
-                return;
-            }
-            try {
-                selectedFile = file;
-                const arrayBuffer = await file.arrayBuffer();
-                const pdf = await pdfjsLib.getDocument(arrayBuffer.slice()).promise;
+  var tool = null, file = null, fileBytes = null, downloadUrl = null, session = 0;
 
-                document.getElementById('fileName').textContent = file.name;
-                document.getElementById('pageCount').textContent = `${pdf.numPages} page${pdf.numPages > 1 ? 's' : ''}`;
+  function showAlert(html) { alertText.innerHTML = html; alertBox.classList.remove('hidden'); }
+  function hideAlert() { alertBox.classList.add('hidden'); alertText.textContent = ''; }
+  function setStatus(pct, label) {
+    statusBox.classList.remove('hidden');
+    $('progressFill').style.width = pct + '%';
+    $('statusPercent').textContent = Math.round(pct) + '%';
+    if (label) $('statusLabel').textContent = label;
+  }
+  function fmt(n) { return window.PDFM.formatBytes(n); }
+  function radioValue(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
+  function syncSegments(groupId) {
+    var items = document.querySelectorAll('#' + groupId + ' .seg-item');
+    for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-active', items[i].querySelector('input').checked);
+  }
 
-                document.getElementById('uploadArea').classList.remove('drag-active');
-                document.getElementById('uploadArea').classList.add('hidden');
-                document.getElementById('settingsArea').classList.remove('hidden');
-            } catch (err) {
-                console.error(err);
-                selectedFile = null;
-                showFileError("This PDF couldn't be opened. It may be corrupted, password-protected, or not a standard PDF file.");
-            }
-        }
+  function friendly(err) {
+    var m = String((err && err.message) || '');
+    if (window.console && console.error) console.error(err);
+    if (m.indexOf('ENCRYPTED_PDF') !== -1) return 'This PDF is password-protected. Unlock it first with the <a class="content-link" href="unlock-pdf.html">Unlock PDF</a> tool, then convert it.';
+    if (m.indexOf('INVALID_PDF') !== -1) return 'This file could not be read as a PDF. It may be damaged. Try opening and re-saving it, or choose another file.';
+    if (m.indexOf('BAD_PAGE_RANGE') !== -1) return 'The page range is not valid. Use numbers such as 1-5 or 2, 4, 8-9, within the number of pages in the file.';
+    if (m.indexOf('TOO_MANY_PAGES') !== -1) return 'This PDF has more than 300 pages. Split it into smaller parts first with the <a class="content-link" href="splitter.html">Split PDF</a> tool.';
+    return window.PDFM.engineError(err, 'The conversion could not finish. Try Standard sharpness or a page range, or reload the page and try again.');
+  }
 
-        async function startConvert() {
-            if (!selectedFile) return;
-            hideFileError();
+  function ensureEngine() {
+    if (!tool) tool = new window.PyTool({ packages: ['pillow', 'lxml'], pip: ['pypdfium2', 'python-pptx'], source: 'pdf-to-pptx.py?v=1' });
+    return tool.start(function (pct, label) { setStatus(pct, label); });
+  }
 
-            document.getElementById('convertBtn').classList.add('hidden');
-            document.getElementById('progressContainer').classList.remove('hidden');
-            const progressText = document.getElementById('progressText');
+  async function acceptFile(f) {
+    hideAlert();
+    if (!f) return;
+    if (!(f.type === 'application/pdf' || /\.pdf$/i.test(f.name))) { showAlert('"' + f.name + '" does not look like a PDF file. Please choose a .pdf file.'); return; }
+    if (f.size === 0) { showAlert('The selected PDF file is empty.'); return; }
+    var my = ++session;
+    file = f;
+    try { fileBytes = new Uint8Array(await f.arrayBuffer()); }
+    catch (e) { file = null; showAlert('Could not read this file from your device. Please try again.'); return; }
+    $('selectedFileName').textContent = f.name;
+    $('selectedFileMeta').textContent = fmt(f.size) + ' • Checking the file...';
+    $('infoBanner').classList.add('hidden');
+    uploadBox.classList.add('hidden'); resultBox.classList.add('hidden');
+    controlsPanel.classList.remove('hidden');
+    runBtn.disabled = true;
+    setStatus(3, 'Starting the Python engine...');
+    try {
+      await ensureEngine();
+      var info = await tool.call('analyze_pdf', null, fileBytes, null);
+      if (my !== session) return;
+      statusBox.classList.add('hidden');
+      runBtn.disabled = false;
+      $('selectedFileMeta').textContent = fmt(f.size) + ' • ' + info.pages + (info.pages === 1 ? ' page' : ' pages') + ' • ' +
+        info.width_in + ' x ' + info.height_in + ' in';
+      if (info.text_pages === 0 && info.sampled > 0) {
+        $('infoText').textContent = 'No selectable text was found, so this looks like a scanned PDF. Use Exact look: each page becomes a picture. Editable text needs a PDF that contains real text.';
+        $('infoBanner').classList.remove('hidden');
+      }
+    } catch (err) {
+      if (my !== session) return;
+      statusBox.classList.add('hidden');
+      showAlert(friendly(err));
+      if (/ENCRYPTED_PDF|INVALID_PDF/.test(String(err && err.message))) { controlsPanel.classList.add('hidden'); uploadBox.classList.remove('hidden'); fileInput.value = ''; }
+    }
+  }
 
-            try {
-                const arrayBuffer = await selectedFile.arrayBuffer();
-                const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
-                const totalPages = pdf.numPages;
+  async function convert() {
+    if (!file || !fileBytes) return;
+    hideAlert();
+    runBtn.disabled = true;
+    var my = session;
+    setStatus(4, 'Reading the PDF...');
+    try {
+      await ensureEngine();
+      var mode = radioValue('mode') || 'image';
+      var res = await tool.call('convert_pdf', {
+        mode: mode,
+        dpi: parseInt(radioValue('dpi'), 10) || 150,
+        pages: $('pageRange').value.trim() || 'all',
+        title: file.name.replace(/\.pdf$/i, '')
+      }, fileBytes, function (p, l) { setStatus(p, l); });
+      if (my !== session) return;
+      statusBox.classList.add('hidden');
+      $('statSlides').textContent = res.slides;
+      $('statBoxes').textContent = res.text_boxes;
+      $('statSize').textContent = fmt(res.data.length);
+      var note;
+      if (mode === 'editable') {
+        note = res.text_boxes > 0
+          ? 'Text was turned into editable boxes. Fonts are matched to the closest common family, so check line breaks on slides with a lot of text.'
+          : 'No editable text was found, so the pages are pictures. This is normal for scanned PDFs.';
+      } else {
+        note = 'Each page is a sharp picture, so it looks exactly like the PDF. The page text is saved in the slide notes.';
+      }
+      $('resultNote').textContent = note;
+      var base = file.name.replace(/\.pdf$/i, '') || 'converted';
+      downloadUrl = window.PDFM.setDownload($('downloadBtn'), res.data,
+        'application/vnd.openxmlformats-officedocument.presentationml.presentation', base + '.pptx', downloadUrl);
+      controlsPanel.classList.add('hidden');
+      resultBox.classList.remove('hidden');
+    } catch (err) {
+      if (my !== session) return;
+      statusBox.classList.add('hidden');
+      showAlert(friendly(err));
+    } finally {
+      runBtn.disabled = false;
+    }
+  }
 
-                const pres = new PptxGenJS();
-                const RENDER_SCALE = 2.0;
+  function resetAll() {
+    session++;
+    if (downloadUrl) { URL.revokeObjectURL(downloadUrl); downloadUrl = null; }
+    file = null; fileBytes = null;
+    fileInput.value = '';
+    controlsPanel.classList.add('hidden'); resultBox.classList.add('hidden'); statusBox.classList.add('hidden');
+    hideAlert();
+    uploadBox.classList.remove('hidden');
+  }
 
-                for (let i = 1; i <= totalPages; i++) {
-                    progressText.textContent = `Rendering page ${i} of ${totalPages}...`;
+  dropZone.addEventListener('click', function () { fileInput.click(); });
+  dropZone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('drag-active'); });
+  dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('drag-active'); });
+  dropZone.addEventListener('drop', function (e) {
+    e.preventDefault(); dropZone.classList.remove('drag-active');
+    if (e.dataTransfer.files && e.dataTransfer.files[0]) acceptFile(e.dataTransfer.files[0]);
+  });
+  fileInput.addEventListener('change', function () { if (fileInput.files && fileInput.files[0]) acceptFile(fileInput.files[0]); });
+  $('changeFileBtn').addEventListener('click', resetAll);
+  $('anotherBtn').addEventListener('click', resetAll);
+  runBtn.addEventListener('click', convert);
+  $('modeGroup').addEventListener('change', function () { syncSegments('modeGroup'); });
+  $('dpiGroup').addEventListener('change', function () { syncSegments('dpiGroup'); });
+})();
 
-                    const page = await pdf.getPage(i);
-                    const viewport = page.getViewport({ scale: RENDER_SCALE });
-                    const canvas = document.createElement('canvas');
-                    const ctx = canvas.getContext('2d');
-                    canvas.width = viewport.width;
-                    canvas.height = viewport.height;
-                    await page.render({ canvasContext: ctx, viewport }).promise;
-
-                    const imgData = canvas.toDataURL('image/jpeg', 0.92);
-
-                    // Size each slide to match this page's own aspect ratio (in inches;
-                    // PDF points -> inches at 72pt/inch) so portrait and landscape
-                    // documents both fill the slide edge-to-edge without distortion.
-                    const widthIn = (canvas.width / RENDER_SCALE) / 72;
-                    const heightIn = (canvas.height / RENDER_SCALE) / 72;
-
-                    if (i === 1) {
-                        pres.defineLayout({ name: 'PDF_LAYOUT', width: widthIn, height: heightIn });
-                        pres.layout = 'PDF_LAYOUT';
-                    }
-
-                    const slide = pres.addSlide();
-                    slide.addImage({ data: imgData, x: 0, y: 0, w: widthIn, h: heightIn });
-
-                    page.cleanup();
-                    canvas.remove();
-                }
-
-                progressText.textContent = 'Packaging presentation...';
-                pptxBlob = await pres.write({ outputType: 'blob' });
-
-                showResult();
-
-            } catch (err) {
-                console.error(err);
-                document.getElementById('progressContainer').classList.add('hidden');
-                document.getElementById('convertBtn').classList.remove('hidden');
-                showFileError("Something went wrong while converting this file. It may be too large for your device's available memory, or not a standard PDF. Try a different file.");
-            }
-        }
-
-        function showResult() {
-            document.getElementById('settingsArea').classList.add('hidden');
-            document.getElementById('resultArea').classList.remove('hidden');
-
-            const url = URL.createObjectURL(pptxBlob);
-            const link = document.getElementById('downloadLink');
-            link.href = url;
-            const name = selectedFile.name.replace(/\.[^/.]+$/, '');
-            link.download = `${name}_PDF_Mechanic.pptx`;
-        }
-
-        function resetTool() {
-            selectedFile = null;
-            pptxBlob = null;
-            hideFileError();
-            document.getElementById('fileInput').value = '';
-            document.getElementById('uploadArea').classList.remove('hidden');
-            document.getElementById('settingsArea').classList.add('hidden');
-            document.getElementById('resultArea').classList.add('hidden');
-            document.getElementById('convertBtn').classList.remove('hidden');
-            document.getElementById('progressContainer').classList.add('hidden');
-        }
-    </script>
-
-    <script src="common.js" defer></script>
-
+  </script>
 </body>
 </html>

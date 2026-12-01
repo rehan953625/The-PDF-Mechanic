@@ -1,322 +1,526 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>Free OCR PDF & Image to Text | Offline & Secure Converter</title>
-    <meta name="description" content="Convert Scanned PDF and Images to editable text securely. Best Free OCR PDF tool that works 100% Offline in your browser. No upload needed. Supports Hindi & English.">
-    <meta name="keywords" content="image to text offline, free ocr pdf online, scan pdf to text, ocr online free, jpg to text converter, secure pdf tools, ocr">
-    <meta name="author" content="The PDF Mechanic" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/free-ocr-tool/" />
-    
-    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="https://www.thepdfmechanic.com/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://www.thepdfmechanic.com/apple-touch-icon.png">
-    <link rel="manifest" href="../site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class', 
-        theme: {
-          extend: {
-            colors: { 
-                brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
-                dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } 
-            },
-            fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] },
-          }
+  <!-- Applies saved theme before first paint to avoid a light/dark flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
         }
+      } catch (e) {}
+    })();
+  </script>
+
+  <title>Free Offline OCR PDF &amp; Image to Text | The PDF Mechanic</title>
+  <meta name="description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Extract editable text from scanned PDFs and photos in 25 languages to PDF, Word, Excel, or TXT with zero uploads." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/free-ocr-tool/" />
+
+  <!-- Favicon & PWA -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Free Offline OCR PDF &amp; Image to Text | The PDF Mechanic" />
+  <meta property="og:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Convert scanned PDFs and photos into searchable PDF, Word, Excel, or plain text in 25 languages with no uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/free-ocr-tool/" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free Offline OCR PDF &amp; Image to Text | The PDF Mechanic" />
+  <meta name="twitter:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Private 25-language OCR directly in your browser—no uploads, no daily limits." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+  <link rel="alternate" type="text/plain" href="../llms.txt" title="Site summary for AI assistants" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="../common.css" />
+  <link rel="stylesheet" href="../tool.css" />
+  <style>
+    .cta-btn-lg{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;background-color:#2563eb;color:#ffffff;padding:0.95rem 1.75rem;border-radius:0.875rem;font-weight:700;font-size:1rem;line-height:1.4;box-shadow:0 10px 15px -3px rgb(37 99 235 / 0.25);transition:all 180ms ease}
+    .cta-btn-lg:hover{background-color:#1d4ed8;transform:translateY(-2px)}
+    .info-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+    @media (max-width:767px){.info-grid-3{grid-template-columns:minmax(0,1fr)}}
+    .info-card{padding:1.25rem;border-radius:1rem;border:1px solid #e2e8f0;background-color:#ffffff}
+    .dark .info-card{background-color:#1e293b;border-color:#334155}
+    .step-badge{width:2rem;height:2rem;border-radius:9999px;background-color:#dbeafe;color:#2563eb;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .dark .step-badge{background-color:rgb(30 58 138 / 0.45);color:#60a5fa}
+    .check-row{display:flex;align-items:flex-start;gap:0.75rem}
+    .space-y-4 > :not([hidden]) ~ :not([hidden]){margin-top:1rem}
+    .text-green-ok{color:#16a34a;font-weight:600}
+    .dark .text-green-ok{color:#4ade80}
+  </style>
+
+  <!-- Schema 1: SoftwareApplication -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Free Offline OCR Tool - The PDF Mechanic",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "url": "https://www.thepdfmechanic.com/free-ocr-tool/",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Convert scanned PDFs and photos into searchable PDF, Word, Excel, or plain text in 25 languages with zero server uploads."
+  }
+  </script>
+
+  <!-- Schema 2: HowTo -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Extract Text from a Scanned PDF or Image Offline",
+    "description": "Use on-device browser OCR to convert scanned PDFs and photos into searchable PDF, Word, Excel, or TXT without uploading files.",
+    "step": [
+      { "@type": "HowToStep", "name": "Open the Offline OCR Tool", "text": "Launch The PDF Mechanic OCR tool directly in Chrome, Edge, Safari, or Firefox." },
+      { "@type": "HowToStep", "name": "Choose Your Scan or Photo", "text": "Select a scanned PDF, JPG, PNG, WebP, or BMP image from your computer or phone." },
+      { "@type": "HowToStep", "name": "Pick Language & Scan Clean-Up", "text": "Select from 25 supported languages and keep scan clean-up enabled for faded or low-contrast pages." },
+      { "@type": "HowToStep", "name": "Export Your Format", "text": "Download a Searchable PDF, editable Word (.docx), Excel (.xlsx) for tables, or plain text (.txt)—or translate on-device." }
+    ]
+  }
+  </script>
+
+  <!-- Schema 3: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.thepdfmechanic.com/guides.html" },
+      { "@type": "ListItem", "position": 3, "name": "Free Offline OCR Tool", "item": "https://www.thepdfmechanic.com/free-ocr-tool/" }
+    ]
+  }
+  </script>
+
+  <!-- Schema 4: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I extract text from a scanned PDF without uploading it?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Open The PDF Mechanic's Offline OCR tool, choose your scanned PDF or image, select the language, and press Start OCR. Python and Tesseract run locally inside your browser using WebAssembly, so your document never leaves your device." }
+      },
+      {
+        "@type": "Question",
+        "name": "Which languages does this free offline OCR tool support?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It supports 25 languages including English, Spanish, French, German, Arabic, Chinese (Simplified and Traditional), Hindi, Bengali, Tamil, Telugu, Marathi, Urdu, Portuguese, Russian, Japanese, Korean, Turkish, Vietnamese, Italian, Indonesian, Thai, Polish, Dutch, and Persian." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this OCR tool really free with no daily page cap?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Because your own computer or phone runs the OCR engine instead of a remote cloud server, there are no daily page caps, watermarks, or paid upgrades. Each file supports up to 200 pages." }
+      },
+      {
+        "@type": "Question",
+        "name": "What file formats can I download after OCR?",
+        "acceptedAnswer": { "@type": "Answer", "text": "You can download a Searchable PDF (keeping your original scan with an invisible text layer), editable Word (.docx), Excel (.xlsx) with tables split into columns, or plain Text (.txt)—plus optional on-device translation into 25 languages." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can offline OCR read handwriting accurately?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The engine is built for printed text such as invoices, books, receipts, and forms. Neat block-letter handwriting can be partially recognized, while cursive or hurried notes often contain errors and should always be proofread manually." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does offline OCR work on Android, iPhone, and Chromebooks?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It runs directly inside modern mobile and desktop browsers without installing heavy desktop software or mobile apps." }
       }
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How to extract text from a scanned PDF without uploading?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use The PDF Mechanic's Offline OCR tool. It processes files directly in your browser using WebAssembly technology, ensuring your documents never leave your device."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is this OCR tool free for unlimited pages?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, our OCR tool is completely free. Since the processing happens on your own computer (client-side), there are no server costs for us, so we pass the savings to you."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I convert handwriting to text?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Our engine is optimized for printed text (invoices, books, documents). While it can detect clear handwriting, the best accuracy is achieved with typed scanned documents."
-          }
-        }
-      ]
-    }
-    </script>
-
-    <style>
-        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .dark .glass-nav { background: rgba(15, 23, 42, 0.9); }
-        .prose h2 { font-family: 'Outfit', sans-serif; margin-top: 2rem; margin-bottom: 1rem; font-weight: 700; color: #1e293b; }
-        .dark .prose h2 { color: #f8fafc; }
-        .prose p { margin-bottom: 1.5rem; line-height: 1.8; color: #475569; }
-        .dark .prose p { color: #94a3b8; }
-        .prose ul { margin-bottom: 1.5rem; list-style-type: disc; padding-left: 1.5rem; color: #475569; }
-        .dark .prose ul { color: #94a3b8; }
-        .prose strong { color: #2563eb; }
-    </style>
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="font-sans page-bg flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="/" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench"></i>
-            </div>
-            <span class="font-display font-bold text-xl tracking-tight">The PDF Mechanic</span>
-          </a>
-          
-          <div class="flex items-center gap-5">
-             <div class="hidden md:flex gap-6 text-sm font-medium">
-                <a href="/#tools-section" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
-                <a href="#article" class="hover:text-brand-600 dark:hover:text-brand-400 transition">How it Works</a>
-            </div>
-            <button id="themeToggle" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
-            </button>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-700 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex min-h-16 py-2 gap-2 items-center justify-between">
+        <a href="../index.html" class="flex items-center gap-2 group min-w-0" aria-label="The PDF Mechanic home">
+          <div class="w-9 h-9 shrink-0 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
           </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex gap-6 text-sm font-medium">
+            <a href="../index.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">All Tools</a>
+            <a href="#how-to" class="hover:text-brand-600 dark:hover:text-brand-500 transition">How It Works</a>
+            <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-500 transition">FAQ</a>
+            <a href="../guides.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Guides</a>
+            <a href="../about.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 shrink-0 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
         </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-16 pb-12 text-center px-4">
+    <div class="max-w-4xl mx-auto">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="../guides.html">Guides</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Free Offline OCR Tool</span>
+      </nav>
+
+      <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-500 text-xs font-semibold mb-5 border border-brand-100 dark:border-brand-700">
+        <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> 25 Languages &bull; Searchable PDF, Word, Excel &bull; Zero Uploads
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-5 text-slate-900 dark:text-white">
+        Free Offline OCR PDF &amp; Image to Text<br />
+        <span class="text-brand-600">No Uploads, No Daily Caps</span>
+      </h1>
+
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Convert scanned PDFs, invoices, receipts, book pages, and phone photos into searchable PDF, editable Word, Excel tables, or plain text directly on your device.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="../ocr.html" class="cta-btn-lg">
+          <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> Launch OCR Tool
+        </a>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mt-6 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved shrink-0 text-green-500" aria-hidden="true"></i> 100% Local Processing</span>
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-language shrink-0 text-blue-500" aria-hidden="true"></i> 25 Languages + Translation</span>
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle shrink-0 text-purple-500" aria-hidden="true"></i> No Signup or Watermarks</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow w-full px-4 pb-16">
+    <!-- On-page navigation -->
+    <nav class="max-w-4xl mx-auto mb-12" aria-label="On this page">
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 text-center">On this page</p>
+      <div class="toc-pills">
+        <a class="toc-pill" href="#what-is-local-ocr">What is local OCR</a>
+        <a class="toc-pill" href="#how-to">How to use</a>
+        <a class="toc-pill" href="#who-uses">Who uses it</a>
+        <a class="toc-pill" href="#comparison">vs Cloud OCR</a>
+        <a class="toc-pill" href="#faq">FAQ</a>
       </div>
     </nav>
 
-    <header class="relative pt-20 pb-16 text-center px-4 bg-gradient-to-b from-brand-50 to-slate-50 dark:from-dark-bg dark:to-dark-card border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-4xl mx-auto relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 dark:bg-sky-900/30 text-sky-700 dark:text-sky-300 text-xs font-semibold mb-6 border border-sky-200 dark:border-sky-800">
-                <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span> New: Multilingual Support
-            </div>
-            
-          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6 text-slate-900 dark:text-white">
-      Free OCR PDF & Image to Text <br> <span class="text-brand-600">100% Offline & Secure</span>
-        </h1>
-            
-            <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Extract editable text from scanned PDFs, JPGs, and screenshots instantly. 
-                Your documents <strong>never leave your device</strong>. No signup required.
-            </p>
-
-            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
-                <a href="../ocr.html" class="inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-white bg-brand-600 rounded-2xl hover:bg-brand-700 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 shadow-brand-500/30 shadow-lg">
-                    <i class="fa-solid fa-expand"></i> Launch OCR Tool
-                </a>
-                <a href="#article" class="inline-flex items-center justify-center gap-3 px-8 py-4 text-lg font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-700 transition-all duration-300">
-                    Learn More
-                </a>
-            </div>
-
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto border-t border-slate-200 dark:border-slate-800 pt-8 opacity-80">
-                <div class="flex flex-col items-center gap-2">
-                    <i class="fa-solid fa-user-shield text-2xl text-green-500"></i>
-                    <span class="text-xs font-bold uppercase tracking-wide text-slate-500">100% Private</span>
-                </div>
-                <div class="flex flex-col items-center gap-2">
-                    <i class="fa-solid fa-bolt text-2xl text-yellow-500"></i>
-                    <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Instant Result</span>
-                </div>
-                <div class="flex flex-col items-center gap-2">
-                    <i class="fa-solid fa-wifi text-2xl text-blue-500"></i>
-                    <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Works Offline</span>
-                </div>
-                <div class="flex flex-col items-center gap-2">
-                    <i class="fa-solid fa-infinity text-2xl text-purple-500"></i>
-                    <span class="text-xs font-bold uppercase tracking-wide text-slate-500">Unlimited Files</span>
-                </div>
-            </div>
+    <section id="what-is-local-ocr" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">What is client-side offline OCR and why does it matter?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6">
+          <strong>Short answer:</strong> Client-side offline OCR runs text recognition directly inside your web browser using WebAssembly instead of sending your scans to a remote cloud server. Your invoices, tax forms, contracts, medical reports, and ID proofs stay strictly on your own device with zero upload risk and no daily page limits.
         </div>
-    </header>
+        <p>Traditional online OCR converters require uploading private scans to external servers just to read text—an unnecessary exposure when you are digitizing bank statements, legal filings, visa documents, or personal IDs. Our <a class="content-link" href="../ocr.html">OCR PDF tool</a> downloads its WebAssembly Python and Tesseract language data once, caches them locally, and processes up to 200 pages per file right on your hardware.</p>
+        <p>Unlike basic text-only extractors, a single OCR run lets you download four formats—<strong>Searchable PDF</strong>, <strong>Word (.docx)</strong>, <strong>Excel (.xlsx)</strong> with automatic table column detection, and <strong>plain Text (.txt)</strong>—plus optional on-device AI translation across 25 languages.</p>
+      </div>
+    </section>
 
-    <main id="article" class="max-w-4xl mx-auto px-4 sm:px-6 py-20">
-        <article class="prose prose-lg dark:prose-invert max-w-none">
-            
-            <h2 class="text-3xl sm:text-4xl mb-6">Why Use an Offline OCR Tool? The Ultimate Guide to Secure Text Extraction</h2>
-            
-            <p>
-                In today's digital age, we constantly deal with "dead text"—information locked inside images, scanned PDFs, or printed documents. Whether you are a student trying to copy notes from a whiteboard photo, or an accountant needing to extract data from a bank statement, manually retyping is a waste of time. This is where <strong>Optical Character Recognition (OCR)</strong> comes in.
-            </p>
-            <p>
-                However, most online OCR tools have a hidden cost: <strong>Privacy</strong>. When you upload your sensitive documents (like Aadhaar cards, invoices, or contracts) to a typical "free online converter," you are uploading that data to a stranger's server. 
-            </p>
-            <p>
-                <strong>The PDF Mechanic solves this problem.</strong> Our tool runs entirely in your browser. Below, we explain why client-side OCR is the future and how you can use it to boost productivity.
-            </p>
-
-            <div class="my-8 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-2xl border border-blue-100 dark:border-blue-800">
-                <h3 class="text-xl font-bold text-blue-800 dark:text-blue-300 mt-0 mb-3"><i class="fa-solid fa-circle-info mr-2"></i>What is "Client-Side" OCR?</h3>
-                <p class="mb-0 text-sm">
-                    Client-side technology (WebAssembly) allows your web browser (Chrome, Edge, Safari) to do the heavy lifting. Instead of sending your file to a cloud server, the OCR engine downloads once and runs locally on your laptop or phone. This means <strong>zero data leaves your device.</strong>
-                </p>
-            </div>
-
-            <h2>Key Features of Our Image to Text Converter</h2>
-            <p>We built this tool to be the best alternative to paid software like Adobe Acrobat Pro. Here is what makes it unique:</p>
-            <ul>
-                <li><strong>Bank-Grade Security:</strong> Perfect for financial documents. Since no upload happens, you can safely process bank statements, tax forms, and ID proofs.</li>
-                <li><strong>No Internet Needed:</strong> Once the page loads, you can turn off your WiFi. The tool will still work perfectly. This is great for users with limited data plans or unstable connections.</li>
-                <li><strong>Supports Multiple Formats:</strong> Convert JPG to Text, PNG to Text, and Scanned PDF to Word/Text.</li>
-                <li><strong>Unlimited Usage:</strong> Most sites limit you to 3 pages per day. We offer unlimited conversions for free.</li>
-            </ul>
-
-          <h2>How to Use Image to Text Converter Offline (Step-by-Step)</h2>
-          
-          <p>Follow these simple steps to convert your non-editable files into text that you can copy-paste into Microsoft Word or Excel.</p>
-            
-            <ol class="list-decimal pl-6 space-y-2 text-slate-600 dark:text-slate-400">
-                <li><strong>Open the Tool:</strong> Click the <a href="/ocr.html" class="text-brand-600 underline font-semibold">Launch OCR Tool</a> button at the top of this page.</li>
-                <li><strong>Select Your File:</strong> You can drag and drop an image (JPG/PNG) or a PDF file.</li>
-                <li><strong>Pre-processing (Optional):</strong> If your image is rotated or dark, use our built-in editor to crop or rotate it for better accuracy.</li>
-                <li><strong>Click Convert:</strong> The browser will process the image. This usually takes 2-5 seconds depending on your device speed.</li>
-                <li><strong>Copy or Download:</strong> The extracted text will appear in a box. You can copy it to your clipboard or download it as a .txt file.</li>
-            </ol>
-
-            <h2>Use Cases: Who needs this tool?</h2>
-            
-            <h3 class="text-xl font-bold mt-6 mb-2">1. Students & Researchers</h3>
-            <p>Don't waste hours typing out quotes from library books or notes from a classmate's handwriting. Take a photo, upload it here, and get the text instantly to use in your assignment.</p>
-
-            <h3 class="text-xl font-bold mt-6 mb-2">2. Data Entry Professionals</h3>
-            <p>If you have piles of old invoices or receipts, use this tool to digitize them. It is much faster than manual typing and reduces errors.</p>
-
-            <h3 class="text-xl font-bold mt-6 mb-2">3. Legal & Finance</h3>
-            <p>Lawyers and accountants deal with sensitive client data. Uploading these to a public server is a breach of confidentiality. Our offline tool ensures you stay compliant while working efficiently.</p>
-
-            <h2>Comparison: Server-side vs. Local OCR</h2>
-            <div class="overflow-x-auto my-8">
-                <table class="w-full text-left text-sm text-slate-600 dark:text-slate-400">
-                    <thead class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white uppercase font-bold">
-                        <tr>
-                            <th class="px-6 py-3 rounded-l-lg">Feature</th>
-                            <th class="px-6 py-3">Other Online Tools</th>
-                            <th class="px-6 py-3 rounded-r-lg text-brand-600">The PDF Mechanic</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr class="border-b border-slate-200 dark:border-slate-700">
-                            <td class="px-6 py-4 font-medium">Privacy</td>
-                            <td class="px-6 py-4 text-red-500">Files uploaded to server</td>
-                            <td class="px-6 py-4 text-green-500 font-bold">100% Local (On Device)</td>
-                        </tr>
-                        <tr class="border-b border-slate-200 dark:border-slate-700">
-                            <td class="px-6 py-4 font-medium">Speed</td>
-                            <td class="px-6 py-4">Depends on upload speed</td>
-                            <td class="px-6 py-4">Instant (No upload time)</td>
-                        </tr>
-                        <tr class="border-b border-slate-200 dark:border-slate-700">
-                            <td class="px-6 py-4 font-medium">Cost</td>
-                            <td class="px-6 py-4">Freemium (Paid upgrades)</td>
-                            <td class="px-6 py-4 text-brand-600">Always Free</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h2>Frequently Asked Questions (FAQ)</h2>
-            <div class="space-y-6 mt-8">
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Does this work on Mobile?</h3>
-                    <p>Yes! Since it runs in the browser, you can use it on Android (Chrome) and iPhone (Safari) without installing any heavy apps.</p>
-                </div>
-                <div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">What languages are supported?</h3>
-                    <p>Currently, the tool works best with English. We are working on adding support for Hindi, Spanish, and French in the next update.</p>
-                </div>
-                 <div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Why is the text sometimes not 100% accurate?</h3>
-                    <p>OCR depends heavily on image quality. If the image is blurry, low-resolution, or has bad lighting, the engine might struggle. For best results, scan documents at 300 DPI or ensure good lighting for photos.</p>
-                </div>
-            </div>
-
-            <div class="mt-12 p-8 bg-slate-900 rounded-3xl text-center text-white relative overflow-hidden group">
-                <div class="absolute inset-0 bg-brand-600 opacity-20 group-hover:opacity-30 transition"></div>
-                <h3 class="text-2xl font-bold mb-4 relative z-10">Ready to convert your files?</h3>
-                <p class="text-slate-300 mb-8 relative z-10">No registration. No credit card. Just secure, fast OCR.</p>
-                <a href="../ocr.html" class="inline-block relative z-10 bg-white text-brand-600 font-bold py-3 px-8 rounded-full hover:bg-slate-100 transition shadow-lg">Start OCR Now</a>
-            </div>
-
-        </article>
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-6">Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.</p>
-            </div>
-            
-            <div>
-                 <h4 class="text-white font-bold text-sm mb-4">Tools</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="../ocr.html" class="hover:text-brand-500 transition">OCR PDF</a></li>
-                    <li><a href="../compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="../merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                </ul>
-            </div>
-             <div>
-                <h4 class="text-white font-bold text-sm mb-4">Legal</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="../privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="../terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                </ul>
-            </div>
+    <section id="how-to" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">How do I convert a scanned PDF or image to text offline?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6">
+          <strong>Short answer:</strong> Open our OCR tool, drop a scanned PDF or photo (JPG, PNG, WebP, or BMP), choose the document's language from 25 options, and click Start OCR. Within seconds, copy the recognized text or download it as a Searchable PDF, Word, Excel, or TXT file.
         </div>
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
+        <div class="surface-card border rounded-2xl p-6 shadow-sm">
+          <ol class="space-y-4">
+            <li class="check-row">
+              <span class="step-badge">1</span>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Open the Offline OCR Tool</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Launch <a class="content-link" href="../ocr.html">OCR PDF</a> in Chrome, Safari, Edge, or Firefox on desktop, Chromebook, or mobile.</p>
+              </div>
+            </li>
+            <li class="check-row">
+              <span class="step-badge">2</span>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Select a Scanned PDF or Photo</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Upload a scanned PDF or image. If pages are sideways or have dark scanner edges, tidy them first with <a class="content-link" href="../rotate-pdf.html">Rotate PDF</a> or <a class="content-link" href="../crop-pdf.html">Crop PDF</a>.</p>
+              </div>
+            </li>
+            <li class="check-row">
+              <span class="step-badge">3</span>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Choose Language &amp; Clean-Up</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Pick from 25 languages (English, Spanish, Arabic, Chinese, Hindi, French, German, Tamil, Urdu, and more) and keep scan clean-up enabled for faded scans.</p>
+              </div>
+            </li>
+            <li class="check-row">
+              <span class="step-badge">4</span>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Download or Translate Locally</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Save as Searchable PDF, Word (.docx), Excel (.xlsx), or Text (.txt)—or run optional on-device translation without sending text online.</p>
+              </div>
+            </li>
+          </ol>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script>
-      // Theme Logic
-      const themeToggle = document.getElementById('themeToggle');
-      const html = document.documentElement;
-      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        html.classList.add('dark');
-      } else { html.classList.remove('dark'); }
-      themeToggle.addEventListener('click', () => {
-        html.classList.toggle('dark');
-        localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-      });
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "The PDF Mechanic",
-  "url": "https://www.thepdfmechanic.com/",
-  "logo": "https://www.thepdfmechanic.com/android-icon-192.png",
-  "sameAs": [
-    "https://www.instagram.com/dreamerboyrehu",
-    "https://www.linkedin.com/in/rehan-saifi-97769020a"
-  ]
-}
-</script>
+    <section id="who-uses" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">Who benefits most from zero-upload browser OCR?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6">
+          <strong>Short answer:</strong> Finance teams digitizing scanned invoices and tax statements, legal and healthcare staff handling confidential client files, students extracting quotes from textbooks, and international applicants converting multilingual certificates—anyone who wants paid-desktop-level OCR without subscriptions or cloud uploads.
+        </div>
+        <div class="info-grid-3">
+          <div class="info-card">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Finance &amp; Accounting</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Extract tables from scanned bills, receipts, and statements into Excel without uploading financial data. For text PDFs, use <a class="content-link" href="../pdf-to-excel.html">PDF to Excel</a>.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Legal, HR &amp; Compliance</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Make scanned contracts, visa files, and ID records Ctrl+F searchable locally while preserving strict client confidentiality.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Students &amp; Researchers</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Copy printed textbook excerpts, lecture handouts, and multilingual research papers in 25 languages directly on laptop or phone.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="comparison" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">How does The PDF Mechanic compare to cloud-based OCR tools?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6">
+          <strong>Short answer:</strong> Cloud-based OCR sites upload your private documents to remote servers and typically gate multi-page scans, Word/Excel exports, or non-English languages behind paid subscriptions. The PDF Mechanic runs locally in your browser for free with zero uploads, 25 languages, and four export formats.
+        </div>
+        <div class="spec-table-wrap mb-4">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>The PDF Mechanic</th>
+                <th>Cloud-Based OCR Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Document Privacy</strong></td>
+                <td class="text-green-ok">100% local in browser (zero uploads)</td>
+                <td>Uploaded to third-party servers</td>
+              </tr>
+              <tr>
+                <td><strong>Output Formats</strong></td>
+                <td class="text-green-ok">Searchable PDF, Word, Excel &amp; TXT</td>
+                <td>Often paywalled beyond plain TXT</td>
+              </tr>
+              <tr>
+                <td><strong>Daily Page Limit</strong></td>
+                <td class="text-green-ok">No daily caps (up to 200 pages/file)</td>
+                <td>Usually 3–15 free pages per day</td>
+              </tr>
+              <tr>
+                <td><strong>Languages &amp; Translation</strong></td>
+                <td class="text-green-ok">25 OCR languages + on-device AI translate</td>
+                <td>Extra fees for multilingual OCR</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Read more about our privacy guarantees on <a class="content-link" href="../about.html">About Us</a>, <a class="content-link" href="../pdf-security-explained.html">PDF Security Explained</a>, and <a class="content-link" href="../private-offline-pdf-tools.html">Private Offline PDF Tools</a>.</p>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto pb-12 border-t border-slate-200 dark:border-slate-700 pt-12" id="related-tools">
+      <h2 class="text-2xl font-bold text-center mb-3 text-slate-900 dark:text-white font-display">Related Document &amp; Conversion Tools</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 text-center max-w-2xl mx-auto mb-8">Clean up scans, convert text PDFs, or translate documents without uploading files.</p>
+      <div class="related-grid">
+        <a class="related-card" href="../ocr.html"><strong>OCR PDF</strong><span>Launch the 25-language browser OCR tool.</span></a>
+        <a class="related-card" href="../pdf-to-word.html"><strong>PDF to Word</strong><span>Convert text PDFs into editable DOCX.</span></a>
+        <a class="related-card" href="../pdf-to-excel.html"><strong>PDF to Excel</strong><span>Extract tables into real Excel numbers.</span></a>
+        <a class="related-card" href="../translate-pdf.html"><strong>Translate PDF</strong><span>On-device AI translation in 25 languages.</span></a>
+        <a class="related-card" href="../rotate-pdf.html"><strong>Rotate PDF</strong><span>Straighten sideways scans before OCR.</span></a>
+        <a class="related-card" href="../crop-pdf.html"><strong>Crop PDF</strong><span>Trim dark scanner edges for accuracy.</span></a>
+        <a class="related-card" href="../compress-pdf.html"><strong>Compress PDF</strong><span>Shrink large searchable PDFs to target KB.</span></a>
+        <a class="related-card" href="../unlock-pdf.html"><strong>Unlock PDF</strong><span>Unlock password-protected PDFs you own.</span></a>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto pb-8 border-t border-slate-200 dark:border-slate-700 pt-12">
+      <h2 class="text-2xl font-bold text-center mb-8 text-slate-900 dark:text-white font-display">Frequently Asked Questions About Free Offline OCR</h2>
+      <div class="space-y-3">
+        <details class="faq-item">
+          <summary>How do I extract text from a scanned PDF without uploading it?</summary>
+          <div class="faq-answer">Open The PDF Mechanic's Offline OCR tool, choose your scanned PDF or image, select the language, and press Start OCR. Python and Tesseract run locally inside your browser using WebAssembly, so your document never leaves your device.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Which languages does this free offline OCR tool support?</summary>
+          <div class="faq-answer">It supports 25 languages including English, Spanish, French, German, Arabic, Chinese (Simplified and Traditional), Hindi, Bengali, Tamil, Telugu, Marathi, Urdu, Portuguese, Russian, Japanese, Korean, Turkish, Vietnamese, Italian, Indonesian, Thai, Polish, Dutch, and Persian.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is this OCR tool really free with no daily page cap?</summary>
+          <div class="faq-answer">Yes. Because your own computer or phone runs the OCR engine instead of a remote cloud server, there are no daily page caps, watermarks, or paid upgrades. Each file supports up to 200 pages.</div>
+        </details>
+        <details class="faq-item">
+          <summary>What file formats can I download after OCR?</summary>
+          <div class="faq-answer">You can download a Searchable PDF (keeping your original scan with an invisible text layer), editable Word (.docx), Excel (.xlsx) with tables split into columns, or plain Text (.txt)—plus optional on-device translation into 25 languages.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can offline OCR read handwriting accurately?</summary>
+          <div class="faq-answer">The engine is built for printed text such as invoices, books, receipts, and forms. Neat block-letter handwriting can be partially recognized, while cursive or hurried notes often contain errors and should always be proofread manually.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Does offline OCR work on Android, iPhone, and Chromebooks?</summary>
+          <div class="faq-answer">Yes. It runs directly inside modern mobile and desktop browsers without installing heavy desktop software or mobile apps.</div>
+        </details>
+      </div>
+
+      <div class="text-center pt-10">
+        <a href="../ocr.html" class="cta-btn-lg">
+          <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> Start Offline OCR Now
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="../index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="../index.html">All Tools</a>
+          <a href="../guides.html">Guides</a>
+          <a href="../about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../terms.html">Terms</a>
+          <a href="../sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../compress-pdf.html">Compress PDF</a></li>
+            <li><a href="../merger.html">Merge PDF</a></li>
+            <li><a href="../splitter.html">Split PDF</a></li>
+            <li><a href="../delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="../rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="../crop-pdf.html">Crop PDF</a></li>
+            <li><a href="../reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="../pdf-editor.html">PDF Editor</a></li>
+            <li><a href="../redact-pdf.html">Redact PDF</a></li>
+            <li><a href="../flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="../watermark.html">Add Watermark</a></li>
+            <li><a href="../add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="../protect-pdf.html">Protect PDF</a></li>
+            <li><a href="../unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="../esign-pdf.html">eSign PDF</a></li>
+            <li><a href="../compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="../word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="../pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="../excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="../pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="../pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="../pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="../images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="../html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="../translate-pdf.html">Translate PDF</a></li>
+            <li><a href="../ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="../extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../image-compressor.html">Image Compressor</a></li>
+            <li><a href="../web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="../photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="../amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="../flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="../meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="../ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../guides.html">All PDF Guides</a></li>
+            <li><a href="../compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="../merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="../free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="../pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="../reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="../how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="../how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="../what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="../pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="../private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="../resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="../merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="../custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="../index.html">All Tools Home</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Service</a></li>
+            <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../common.js" defer></script>
 </body>
 </html>

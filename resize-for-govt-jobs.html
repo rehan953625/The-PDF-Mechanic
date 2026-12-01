@@ -1,263 +1,643 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>Resize Photo for SSC & UPSC (20kb-50kb) | Online Image Resizer</title>
-    <meta name="description" content="Resize photo and signature for SSC CGL, CHSL, UPSC & IBPS forms to 20kb-50kb online. Adjust dimensions (3.5cm x 4.5cm) securely without quality loss.">
-    <meta name="keywords" content="resize photo for ssc, image resizer 20kb to 50kb, upsc signature resize, ssc cgl photo size converter, 3.5x4.5 photo resizer online, compress jpeg to 20kb">
-    <link rel="canonical" href="https://www.thepdfmechanic.com/resize-for-govt-jobs.html" />
-    
-    <meta property="og:title" content="Resize Photo & Signature for Govt Jobs (20kb - 50kb)">
-    <meta property="og:description" content="Fix 'File too large' errors instantly. Resize images for SSC/UPSC forms securely in your browser.">
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-ssc-resize.png">
-    <meta property="og:type" content="article" />
-    
-     <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-    <script>
-      tailwind.config = { darkMode: 'class', theme: { extend: { colors: { brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' }, dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } }, fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] } } } }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "TechArticle",
-      "headline": "How to Resize Photo and Signature for SSC/UPSC Forms (20kb-50kb)",
-      "image": "https://www.thepdfmechanic.com/og-ssc-resize.png",
-      "author": { "@type": "Organization", "name": "The PDF Mechanic" },
-      "publisher": {
-        "@type": "Organization",
-        "name": "The PDF Mechanic",
-        "logo": { "@type": "ImageObject", "url": "https://www.thepdfmechanic.com/favicon-32x32.png" }
-      },
-      "datePublished": "2026-01-15",
-      "dateModified": "2026-01-15",
-      "description": "Comprehensive guide to resizing images for Indian government job applications using client-side tools."
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "Resize Image for SSC/UPSC Form",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Upload Photo",
-          "text": "Open the Image Compressor tool and select your JPEG file.",
-          "url": "https://www.thepdfmechanic.com/resize-for-govt-jobs.html#step1"
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Adjust Quality",
-          "text": "Use the slider to reduce quality until the size is between 20kb and 50kb.",
-          "url": "https://www.thepdfmechanic.com/resize-for-govt-jobs.html#step2"
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Download",
-          "text": "Click the download button to save the optimized image.",
-          "url": "https://www.thepdfmechanic.com/resize-for-govt-jobs.html#step3"
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
         }
-      ]
-    }
-    </script>
-</head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text transition-colors duration-300">
+      } catch (e) {}
+    })();
+  </script>
 
-    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
-                <i class="fa-solid fa-wrench text-brand-600"></i> The PDF Mechanic
-            </a>
-            <div class="flex items-center gap-4">
-                 <a href="image-compressor.html" class="hidden sm:inline-block bg-brand-50 text-brand-700 px-3 py-1 rounded-lg text-sm font-semibold hover:bg-brand-100 transition">Try Tool</a>
-                 <button id="themeToggle" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500">
-                    <i class="fa-solid fa-moon dark:hidden"></i>
-                    <i class="fa-solid fa-sun hidden dark:block"></i>
-                </button>
-            </div>
+  <title>Resize Photo &amp; PDF for Govt Jobs 2026 | The PDF Mechanic</title>
+  <meta name="description" content="Resize photo, signature, and PDF documents for SSC, UPSC, IBPS, RRB, NSP, and EPFO portals (20KB–300KB) offline in your browser. Zero uploads, no watermarks." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/resize-for-govt-jobs.html" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Resize Photo &amp; PDF for Govt Jobs 2026 | The PDF Mechanic" />
+  <meta property="og:description" content="Complete 2026 size chart and offline steps to compress photos (20KB–50KB), signatures (10KB–20KB), and PDFs (100KB–300KB) for Indian govt job portals." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/resize-for-govt-jobs.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Resize Photo &amp; PDF for Govt Jobs 2026 | The PDF Mechanic" />
+  <meta name="twitter:description" content="2026 SSC, UPSC, IBPS, RRB, NSP &amp; EPFO photo, signature, and PDF size limits with free offline resizing tools." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "What are the Photo, Signature & PDF Size Limits for Indian Govt Exams (2026)?",
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. 2026 guide and size chart for resizing photos, signatures, and PDF documents for SSC, UPSC, IBPS, RRB, NSP, and EPFO portals without uploading personal IDs.",
+    "author": { "@type": "Organization", "name": "The PDF Mechanic", "url": "https://www.thepdfmechanic.com/" },
+    "publisher": { "@type": "Organization", "name": "The PDF Mechanic", "url": "https://www.thepdfmechanic.com/" },
+    "datePublished": "2026-01-15",
+    "dateModified": "2026-11-30",
+    "mainEntityOfPage": "https://www.thepdfmechanic.com/resize-for-govt-jobs.html",
+    "image": "https://www.thepdfmechanic.com/og-home.png"
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Resize Photo, Signature & PDF for Indian Govt Exams Offline",
+    "description": "Step-by-step instructions to resize passport photos (20KB–50KB), signatures (10KB–20KB), and PDF certificates (100KB–300KB) locally in your browser.",
+    "totalTime": "PT2M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic Image Compressor & Compress PDF"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Open Image Compressor or Compress PDF",
+        "text": "Launch our offline Image Compressor for JPG photos and signatures, or Compress PDF for mark sheets, caste certificates, and ID proofs."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Enter your exact portal KB target",
+        "text": "Type the target size from your exam notification—such as 40 KB for an SSC photo, 15 KB for a signature, or 100 KB for a PDF certificate."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Download and verify before uploading",
+        "text": "Save the resized file, open it to confirm your face, signature, and text are clear, and upload it directly to the exam portal."
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.thepdfmechanic.com/guides.html" },
+      { "@type": "ListItem", "position": 3, "name": "Govt Job Photo & PDF Resize Guide", "item": "https://www.thepdfmechanic.com/resize-for-govt-jobs.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is the standard SSC photo and signature size in KB for 2026?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For SSC CGL, CHSL, MTS, and GD forms, passport photographs must typically be 20 KB to 50 KB in JPEG format (3.5 cm x 4.5 cm), and signatures must be 10 KB to 20 KB (4.0 cm x 2.0 cm). Always double-check the latest official notification for any exam-specific live-photo rules."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I compress a photo to 20KB–50KB without making my face blurry?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Crop your photo to a clean 3.5:4.5 passport ratio first, then use our offline Image Compressor with a custom KB target (for example, 40 KB instead of 20 KB). Keeping close to the upper KB bound preserves maximum facial clarity."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I compress a PDF certificate under 100KB or 200KB for UPSC, NSP, or MahaDBT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open our offline Compress PDF tool, select your scanned certificate, and enter 100 KB or 200 KB as your target size. Everything runs inside your browser with zero uploads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do exam portals reject my photo even when the KB size is correct?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Common reasons include wrong file format (PNG or HEIC instead of JPG), mismatched pixel dimensions or aspect ratio, spaces or special characters in the filename, or a signature written on lined paper instead of plain white paper."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is it safe to resize my Aadhaar, mark sheets, and passport photo here?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Both our Image Compressor and Compress PDF tools process files 100% locally in your browser using WebAssembly. Your personal IDs and photos are never uploaded to any server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I resize photos and PDFs for government forms on an Android phone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. All tools on The PDF Mechanic work directly in mobile Chrome and Safari without installing any app, and continue working offline after the page loads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What should I do if my signature looks faint after compressing to 15KB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Sign with a dark black ink pen on plain unruled white paper in bright lighting, crop tightly around the signature, and optionally boost contrast slightly using our Photo Quality Enhancer before compressing to 15 KB."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I merge multiple mark sheets into one PDF under 300KB?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Convert your mark sheet photos to PDF with Images to PDF (or combine PDFs with Merge PDF), then run the merged file through Compress PDF with a 280 KB target so it stays safely under the 300 KB portal cap."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
+
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-base shadow-md group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight text-slate-900 dark:text-white">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
         </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 pb-6 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="guides.html">Guides</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Govt Job Photo &amp; PDF Resize Guide</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-800">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>
+        Updated 2026 Chart &middot; Zero ID Uploads
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+        Resize Photo &amp; PDF for Govt Jobs <span class="text-brand-600">Offline</span>
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+        Complete 2026 Indian government exam size chart for SSC, UPSC, IBPS, RRB, NSP, MahaDBT, and EPFO portals — plus free offline tools to hit exact KB limits without uploading personal IDs.
+      </p>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+
+    <div class="surface-card rounded-2xl border p-5 sm:p-6 shadow-md mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="min-w-0">
+        <p class="font-display font-bold text-lg text-slate-900 dark:text-white">Need to resize right now?</p>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-0.5">Hit exact 20KB, 50KB, or 100KB targets locally on phone or desktop.</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5">
+        <a href="image-compressor.html" class="btn-primary" style="width: auto; padding: 0.65rem 1.15rem; font-size: 0.85rem;">
+          <i class="fa-solid fa-image" aria-hidden="true"></i> Resize Photo / Sign
+        </a>
+        <a href="compress-pdf.html" class="btn-secondary" style="padding: 0.65rem 1.15rem; font-size: 0.85rem;">
+          <i class="fa-solid fa-compress" aria-hidden="true"></i> Compress PDF
+        </a>
+      </div>
+    </div>
+
+    <nav class="mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#size-chart" class="toc-pill">2026 Size Chart</a>
+        <a href="#step-by-step" class="toc-pill">Step-by-Step</a>
+        <a href="#troubleshooting" class="toc-pill">Fix Rejection Errors</a>
+        <a href="#comparison" class="toc-pill">Offline vs Cloud</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
+      </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-4 py-12">
-        
-        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs text-slate-500 mb-8 overflow-x-auto whitespace-nowrap">
-            <a href="index.html" class="hover:text-brand-600 transition">Home</a>
-            <i class="fa-solid fa-chevron-right text-[10px]"></i>
-            <a href="guides.html" class="hover:text-brand-600 transition">Guides</a>
-            <i class="fa-solid fa-chevron-right text-[10px]"></i>
-            <span class="text-slate-800 dark:text-slate-200 font-bold">SSC Photo Resizer</span>
-        </nav>
+    <article class="space-y-12">
 
-        <article>
-            <header class="mb-10">
-                <span class="inline-flex items-center gap-1.5 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
-                    <i class="fa-solid fa-bolt"></i> Quick Guide
-                </span>
-                <h1 class="font-display text-3xl md:text-5xl font-extrabold mb-6 text-slate-900 dark:text-white leading-tight">
-                    Resize Photo for <span class="text-brand-600">SSC & UPSC</span> (20kb - 50kb) Online
-                </h1>
-                <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl leading-relaxed">
-                    A complete guide to fixing "Image Size Too Large" errors on government portals. Compress photo and signature to exact KB limits securely.
-                </p>
-            </header>
-
-            <div class="my-8 p-1 bg-gradient-to-r from-brand-500 to-cyan-500 rounded-2xl shadow-xl">
-                <div class="bg-white dark:bg-slate-900 rounded-xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div>
-                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-1">In a hurry?</h3>
-                        <p class="text-slate-600 dark:text-slate-400 text-sm">Jump straight to our offline tool and fix your image now.</p>
-                    </div>
-                    <a href="image-compressor.html" class="whitespace-nowrap bg-brand-600 text-white px-8 py-3 rounded-full font-bold hover:bg-brand-700 transition transform hover:-translate-y-1 shadow-lg shadow-brand-500/30">
-                        Resize Image Now <i class="fa-solid fa-arrow-right ml-2"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 leading-loose">
-                
-                <p>
-                    Every year, thousands of application forms for exams like <strong>SSC CGL, CHSL, UPSC Civil Services, and IBPS</strong> are rejected simply because of incorrect photograph or signature formatting. The official notifications specify strict dimensions and file sizes (usually under 50kb).
-                </p>
-                <p>
-                    If you are struggling to reduce your image size without making it blurry, this guide is for you.
-                </p>
-
-                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6" id="requirements">
-                    SSC & UPSC Photo Size Requirements (2026)
-                </h2>
-                <p>Before resizing, make sure you know the exact limits. We have compiled the data from the latest official notifications:</p>
-
-                <div class="overflow-x-auto my-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                    <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-bold uppercase">
-                            <tr>
-                                <th class="px-6 py-4">Document Type</th>
-                                <th class="px-6 py-4">File Size (KB)</th>
-                                <th class="px-6 py-4">Dimensions (cm)</th>
-                                <th class="px-6 py-4">Format</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
-                            <tr class="bg-white dark:bg-dark-card">
-                                <td class="px-6 py-4 font-semibold text-brand-600">SSC Photograph</td>
-                                <td class="px-6 py-4">20 KB - 50 KB</td>
-                                <td class="px-6 py-4">3.5cm x 4.5cm</td>
-                                <td class="px-6 py-4">JPEG/JPG</td>
-                            </tr>
-                            <tr class="bg-slate-50/50 dark:bg-slate-800/50">
-                                <td class="px-6 py-4 font-semibold text-brand-600">SSC Signature</td>
-                                <td class="px-6 py-4">10 KB - 20 KB</td>
-                                <td class="px-6 py-4">4.0cm x 2.0cm</td>
-                                <td class="px-6 py-4">JPEG/JPG</td>
-                            </tr>
-                            <tr class="bg-white dark:bg-dark-card">
-                                <td class="px-6 py-4 font-semibold text-brand-600">UPSC Photo</td>
-                                <td class="px-6 py-4">20 KB - 300 KB</td>
-                                <td class="px-6 py-4">350px x 350px (min)</td>
-                                <td class="px-6 py-4">JPG</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6" id="steps">
-                    How to Resize Image to 20kb-50kb (Step-by-Step)
-                </h2>
-                <p>
-                    You don't need Photoshop. We will use <em>The PDF Mechanic's</em> Client-Side tool. This is safer than other websites because <strong>your photos are NOT uploaded to any server</strong>. They stay on your device.
-                </p>
-
-                <div class="space-y-8 mt-8">
-                    <div class="flex gap-6" id="step1">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center font-bold text-xl">1</div>
-                        <div>
-                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Upload your Photo</h3>
-                            <p>Go to the <a href="image-compressor.html" class="text-brand-600 font-medium hover:underline">Image Compressor Tool</a>. Click "Select Image" and choose your photo from your gallery. You will see the current file size (e.g., 2MB).</p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-6" id="step2">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center font-bold text-xl">2</div>
-                        <div>
-                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Adjust Quality Slider</h3>
-                            <p>This is the magic part. Drag the <strong>Quality Slider</strong> down. 
-                            <br>• For 50KB target: Try 60-70% quality.
-                            <br>• For 20KB target: Try 40-50% quality.
-                            <br>You will see the "Compressed Size" update instantly.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-6" id="step3">
-                        <div class="flex-shrink-0 w-12 h-12 rounded-full bg-brand-100 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center font-bold text-xl">3</div>
-                        <div>
-                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Download & Verify</h3>
-                            <p>Once the size turns Green (under your limit), click <strong>Download</strong>. Your new image is ready to be uploaded to the SSC or UPSC portal.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-500 p-6 rounded-r-xl my-10">
-                    <h4 class="font-bold text-amber-800 dark:text-amber-200 mb-2"><i class="fa-solid fa-triangle-exclamation mr-2"></i> Common Mistake</h4>
-                    <p class="text-sm text-amber-900/80 dark:text-amber-200/80">
-                        Don't make the image <em>too</em> small (e.g., under 10KB). If the photo is blurry, your application might be rejected during document verification. Always keep it above the minimum limit.
-                    </p>
-                </div>
-
-                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mt-12 mb-6">
-                    Troubleshooting: Why is my photo rejected?
-                </h2>
-                <ul class="space-y-3">
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-xmark text-red-500 mt-1.5"></i>
-                        <span><strong>Wrong Dimensions:</strong> Even if size is 20kb, if the aspect ratio isn't 3.5:4.5, it might fail. Crop your photo before compressing.</span>
-                    </li>
-                    <li class="flex items-start gap-3">
-                        <i class="fa-solid fa-xmark text-red-500 mt-1.5"></i>
-                        <span><strong>Format Issue:</strong> Some phones save as HEIC or PNG. The portals usually only accept JPG/JPEG. Our tool automatically converts everything to JPG.</span>
-                    </li>
-                </ul>
-
-            </div>
-        </article>
-
-    </main>
-
-    <footer class="bg-slate-50 dark:bg-slate-900 py-12 border-t border-slate-200 dark:border-slate-800 mt-12">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <h4 class="text-slate-900 dark:text-white font-bold mb-6">More PDF Tools for Students</h4>
-            <div class="flex flex-wrap justify-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-400">
-                <a href="merger.html" class="bg-white dark:bg-slate-800 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:text-brand-600 transition">Merge Marksheets</a>
-                <a href="pdf-to-word.html" class="bg-white dark:bg-slate-800 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:text-brand-600 transition">Convert Syllabus PDF</a>
-                <a href="compressor.html" class="bg-white dark:bg-slate-800 px-4 py-2 rounded-full border border-slate-200 dark:border-slate-700 hover:border-brand-500 hover:text-brand-600 transition">Compress ID Proof</a>
-            </div>
-            <p class="text-slate-500 text-xs mt-10">&copy; <span id="year"></span> The PDF Mechanic. Privacy Focused.</p>
+      <section id="size-chart" class="prose-block border-t border-slate-200 dark:border-slate-800 pt-10">
+        <h2>What are the Photo, Signature &amp; PDF Size Limits for Indian Govt Exams?</h2>
+        <div class="answer-box">
+          <strong>Short answer:</strong> Most Indian government exam portals in 2026 require passport photos between <strong>20 KB and 50 KB</strong> (JPG, 3.5×4.5 cm), signatures between <strong>10 KB and 20 KB</strong> (JPG), and supporting PDF certificates between <strong>100 KB and 300 KB</strong>. Use the 2026 reference chart below and verify against your latest official exam notification.
         </div>
-    </footer>
 
-    <script>
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) html.classList.add('dark');
-        themeToggle.addEventListener('click', () => { html.classList.toggle('dark'); localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light'; });
-        document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+        <div class="spec-table-wrap mt-5">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Exam / Portal (2026)</th>
+                <th>Document Type</th>
+                <th>Size Limit</th>
+                <th>Dimensions &amp; Format</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>SSC (CGL, CHSL, MTS, GD)</strong></td>
+                <td>Passport Photo</td>
+                <td>20 KB – 50 KB</td>
+                <td>3.5 × 4.5 cm &middot; JPG/JPEG</td>
+              </tr>
+              <tr>
+                <td><strong>SSC (CGL, CHSL, MTS, GD)</strong></td>
+                <td>Signature</td>
+                <td>10 KB – 20 KB</td>
+                <td>4.0 × 2.0 cm &middot; JPG/JPEG</td>
+              </tr>
+              <tr>
+                <td><strong>UPSC (CSE, CDS, NDA)</strong></td>
+                <td>Photo &amp; Signature</td>
+                <td>20 KB – 300 KB</td>
+                <td>350×350 to 1000×1000 px &middot; JPG</td>
+              </tr>
+              <tr>
+                <td><strong>UPSC (CSE, CDS, NDA)</strong></td>
+                <td>Photo ID Document</td>
+                <td>20 KB – 300 KB</td>
+                <td>A4 Scan &middot; PDF</td>
+              </tr>
+              <tr>
+                <td><strong>IBPS / SBI (PO, Clerk, SO)</strong></td>
+                <td>Photo / Signature / Declaration</td>
+                <td>20–50 KB / 10–20 KB / 50–100 KB</td>
+                <td>200×230 px / 140×60 px &middot; JPG</td>
+              </tr>
+              <tr>
+                <td><strong>RRB (NTPC, Group D, ALP)</strong></td>
+                <td>Photo / Signature / Category PDF</td>
+                <td>30–70 KB / 30–70 KB / &le; 500 KB</td>
+                <td>35×45 mm &middot; JPG &amp; PDF</td>
+              </tr>
+              <tr>
+                <td><strong>NSP / MahaDBT Scholarships</strong></td>
+                <td>Income, Caste &amp; Mark Sheets</td>
+                <td>Up to 200 KB</td>
+                <td>Readable Scan &middot; PDF / JPG</td>
+              </tr>
+              <tr>
+                <td><strong>EPFO / PAN / Passport Portals</strong></td>
+                <td>ID &amp; Supporting Proofs</td>
+                <td>100 KB – 300 KB</td>
+                <td>A4 Scan &middot; PDF</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="step-by-step" class="prose-block border-t border-slate-200 dark:border-slate-800 pt-10">
+        <h2>How do you resize photos to 20KB–50KB and PDFs to 100KB offline?</h2>
+        <div class="answer-box">
+          <strong>Short answer:</strong> Open our offline <a href="image-compressor.html" class="content-link">Image Compressor</a> for JPG photos and signatures or <a href="compress-pdf.html" class="content-link">Compress PDF</a> for certificates, enter your exact KB target (e.g., 40 KB or 100 KB), and download. Your Aadhaar, mark sheets, and photos never leave your device.
+        </div>
+        <ol class="step-list mt-4">
+          <li id="step1"><strong>Choose the right tool:</strong> Open <a href="image-compressor.html" class="content-link">Image Compressor</a> for JPG/PNG photos and signatures, or <a href="compress-pdf.html" class="content-link">Compress PDF</a> (or our dedicated <a href="compress-pdf-100kb/" class="content-link">Compress PDF to 100KB</a> workflow) for certificates.</li>
+          <li id="step2"><strong>Set an exact KB target:</strong> Pick a safe target slightly below the portal maximum—for example, aim for <strong>40 KB</strong> on a 20–50 KB photo limit, <strong>16 KB</strong> on a 10–20 KB signature limit, or <strong>95 KB</strong> on a 100 KB PDF limit.</li>
+          <li id="step3"><strong>Download and verify clarity:</strong> Save the resized file and zoom in once to confirm your face, signature strokes, and roll numbers are sharp and legible before uploading to the portal.</li>
+        </ol>
+      </section>
+
+      <section id="troubleshooting" class="prose-block border-t border-slate-200 dark:border-slate-800 pt-10">
+        <h2>Why do government portals reject photos or PDFs even at the right KB size?</h2>
+        <ul>
+          <li><strong>Below minimum KB limit:</strong> Compressing a 20–50 KB photo down to 9 KB triggers an automatic rejection and blurs your face. Stay comfortably between 30 KB and 45 KB.</li>
+          <li><strong>Wrong file format (PNG/HEIC instead of JPG):</strong> Phone screenshots save as PNG and iPhones often save as HEIC. Export as standard <code>.jpg</code> via our <a href="image-compressor.html" class="content-link">Image Compressor</a>.</li>
+          <li><strong>Special characters in filename:</strong> Rename files cleanly (for example, <code>photo.jpg</code>, <code>signature.jpg</code>, <code>marksheet.pdf</code>) without spaces, brackets, or extra dots.</li>
+          <li><strong>Blurry scan or faint signature:</strong> Always sign with dark black ink on plain white unruled paper; if a photo scan looks soft, sharpen it first with <a href="photo-quality-enhancer.html" class="content-link">Photo Quality Enhancer</a>.</li>
+        </ul>
+      </section>
+
+      <section id="comparison" class="prose-block border-t border-slate-200 dark:border-slate-800 pt-10">
+        <h2>How does The PDF Mechanic compare to cloud-based exam resizer websites?</h2>
+        <div class="spec-table-wrap mt-4">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>The PDF Mechanic (Offline)</th>
+                <th>Cloud-Based Resizer Sites</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>ID &amp; Photo Privacy</strong></td>
+                <td>100% local in browser; Aadhaar &amp; photos never uploaded</td>
+                <td>Personal IDs and photos uploaded to unknown servers</td>
+              </tr>
+              <tr>
+                <td><strong>Exact KB Targeting</strong></td>
+                <td>Direct custom KB target for both JPG and PDF</td>
+                <td>Trial-and-error sliders or server queue delays</td>
+              </tr>
+              <tr>
+                <td><strong>Cost &amp; Watermarks</strong></td>
+                <td>100% free, unlimited files, zero watermarks</td>
+                <td>Ads, popups, daily limits, or login walls</td>
+              </tr>
+              <tr>
+                <td><strong>Works on Mobile Data</strong></td>
+                <td>Runs offline after page loads; zero upload bandwidth</td>
+                <td>Slow uploads during last-day exam portal rush</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="mt-4">
+          The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Verify zero file uploads yourself anytime in your browser's DevTools Network tab.
+        </p>
+      </section>
+
+      <section id="related-tools" class="border-t border-slate-200 dark:border-slate-800 pt-10">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Essential Offline Tools for Exam Forms</h2>
+        <div class="related-grid">
+          <a href="image-compressor.html" class="related-card">
+            <strong>Image Compressor</strong>
+            <span>Compress passport photos &amp; signatures to exact 15KB–50KB targets.</span>
+          </a>
+          <a href="compress-pdf.html" class="related-card">
+            <strong>Compress PDF</strong>
+            <span>Shrink mark sheets and ID PDFs to exact 100KB–300KB limits.</span>
+          </a>
+          <a href="compress-pdf-100kb/" class="related-card">
+            <strong>Compress PDF to 100KB</strong>
+            <span>Dedicated quick workflow for strict 100KB government portals.</span>
+          </a>
+          <a href="images-to-pdf.html" class="related-card">
+            <strong>Images to PDF</strong>
+            <span>Convert phone photos of certificates into one clean PDF offline.</span>
+          </a>
+          <a href="merger.html" class="related-card">
+            <strong>Merge PDF</strong>
+            <span>Combine 10th, 12th, and degree mark sheets into one PDF.</span>
+          </a>
+          <a href="photo-quality-enhancer.html" class="related-card">
+            <strong>Photo Quality Enhancer</strong>
+            <span>Clear up slightly blurry document scans or passport photos locally.</span>
+          </a>
+          <a href="reduce-pdf-size.html" class="related-card">
+            <strong>Reduce PDF Size Guide</strong>
+            <span>Complete walkthrough for shrinking PDFs for email and portals.</span>
+          </a>
+          <a href="private-offline-pdf-tools.html" class="related-card">
+            <strong>Private Offline PDF Tools</strong>
+            <span>Verify zero server uploads in 60 seconds using DevTools.</span>
+          </a>
+          <a href="guides.html" class="related-card">
+            <strong>All PDF Guides</strong>
+            <span>Explore all offline document, bank statement, and seller guides.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="faq" class="border-t border-slate-200 dark:border-slate-800 pt-10">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+              <span>What is the standard SSC photo and signature size in KB for 2026?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">For SSC CGL, CHSL, MTS, and GD forms, passport photographs must typically be 20 KB to 50 KB in JPEG format (3.5 cm x 4.5 cm), and signatures must be 10 KB to 20 KB (4.0 cm x 2.0 cm). Always double-check the latest official notification for any exam-specific live-photo rules.</p>
+          </details>
+
+          <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+              <span>How do I compress a photo to 20KB–50KB without making my face blurry?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Crop your photo to a clean 3.5:4.5 passport ratio first, then use our offline Image Compressor with a custom KB target (for example, 40 KB instead of 20 KB). Keeping close to the upper KB bound preserves maximum facial clarity.</p>
+          </details>
+
+          <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+              <span>How do I compress a PDF certificate under 100KB or 200KB for UPSC, NSP, or MahaDBT?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Open our offline Compress PDF tool, select your scanned certificate, and enter 100 KB or 200 KB as your target size. Everything runs inside your browser with zero uploads.</p>
+          </details>
+
+          <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+              <span>Why do exam portals reject my photo even when the KB size is correct?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Common reasons include wrong file format (PNG or HEIC instead of JPG), mismatched pixel dimensions or aspect ratio, spaces or special characters in the filename, or a signature written on lined paper instead of plain white paper.</p>
+          </details>
+
+          <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+              <span>Is it safe to resize my Aadhaar, mark sheets, and passport photo here?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Both our Image Compressor and Compress PDF tools process files 100% locally in your browser using WebAssembly. Your personal IDs and photos are never uploaded to any server.</p>
+          </details>
+
+          <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+              <span>Can I resize photos and PDFs for government forms on an Android phone?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. All tools on The PDF Mechanic work directly in mobile Chrome and Safari without installing any app, and continue working offline after the page loads.</p>
+          </details>
+
+          <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+              <span>What should I do if my signature looks faint after compressing to 15KB?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Sign with a dark black ink pen on plain unruled white paper in bright lighting, crop tightly around the signature, and optionally boost contrast slightly using our Photo Quality Enhancer before compressing to 15 KB.</p>
+          </details>
+
+          <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+            <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+              <span>How do I merge multiple mark sheets into one PDF under 300KB?</span>
+              <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+            </summary>
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Convert your mark sheet photos to PDF with Images to PDF (or combine PDFs with Merge PDF), then run the merged file through Compress PDF with a 280 KB target so it stays safely under the 300 KB portal cap.</p>
+          </details>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js" defer></script>
 </body>
-
 </html>

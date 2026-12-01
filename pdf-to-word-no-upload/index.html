@@ -1,282 +1,483 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 
-  <title>Convert PDF to Word Offline (No Uploads) – The PDF Mechanic</title>
-  <meta name="description" content="Convert PDF to Word (DOCX) offline without uploading files. Secure tool to turn PDF into editable Word documents instantly. Best for resumes and contracts.">
-  <meta name="keywords" content="convert pdf to word offline, pdf to docx no upload, secure pdf to word converter, edit pdf in word, pdf to word converter for pc offline">
-  <meta name="author" content="The PDF Mechanic">
-  <link rel="canonical" href="https://www.thepdfmechanic.com/pdf-to-word-no-upload/">
-   <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="../android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Convert PDF to Word Offline – Secure & Private">
-  <meta property="og:description" content="Turn PDF into editable Word files instantly without uploading. Works 100% offline in your browser.">
-  <meta property="og:url" content="https://www.thepdfmechanic.com/pdf-to-word-no-upload/">
-  <meta property="og:image" content="https://www.thepdfmechanic.com/The%20PDF%20Mechanic%202.4/og-home.png">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="PDF to Word – Offline & Secure">
-  <meta name="twitter:description" content="Convert PDF to DOCX without uploads. Keep your resumes and legal docs safe.">
-  <meta name="twitter:image" content="https://www.thepdfmechanic.com/The%20PDF%20Mechanic%202.4/og-home.png">
-
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Applies saved theme before first paint to avoid a light/dark flash -->
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: { 50: '#eff6ff', 100: '#dbeafe', 600: '#2563eb', 700: '#1d4ed8' }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Outfit', 'sans-serif']
-          }
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
         }
-      }
-    }
+      } catch (e) {}
+    })();
   </script>
 
+  <title>Convert PDF to Word Offline (No Upload) | The PDF Mechanic</title>
+  <meta name="description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Convert PDF to editable Word (DOCX) preserving layout, font sizes, and positions with zero uploads." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/pdf-to-word-no-upload/" />
+
+  <!-- Favicon & PWA -->
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="../android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Convert PDF to Word Offline (No Upload) | The PDF Mechanic" />
+  <meta property="og:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Turn PDFs into layout-faithful editable Word (.docx) files on your device with no uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/pdf-to-word-no-upload/" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Convert PDF to Word Offline (No Upload) | The PDF Mechanic" />
+  <meta name="twitter:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Keep resumes, contracts, and reports private with local browser Python conversion." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+  <link rel="alternate" type="text/plain" href="../llms.txt" title="Site summary for AI assistants" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="../common.css" />
+  <link rel="stylesheet" href="../tool.css" />
+  <style>
+    .cta-btn-lg{display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;background-color:#2563eb;color:#ffffff;padding:0.95rem 1.75rem;border-radius:0.875rem;font-weight:700;font-size:1rem;line-height:1.4;box-shadow:0 10px 15px -3px rgb(37 99 235 / 0.25);transition:all 180ms ease}
+    .cta-btn-lg:hover{background-color:#1d4ed8;transform:translateY(-2px)}
+    .info-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+    @media (max-width:767px){.info-grid-3{grid-template-columns:minmax(0,1fr)}}
+    .info-card{padding:1.25rem;border-radius:1rem;border:1px solid #e2e8f0;background-color:#ffffff}
+    .dark .info-card{background-color:#1e293b;border-color:#334155}
+    .step-badge{width:2rem;height:2rem;border-radius:9999px;background-color:#dbeafe;color:#2563eb;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+    .dark .step-badge{background-color:rgb(30 58 138 / 0.45);color:#60a5fa}
+    .check-row{display:flex;align-items:flex-start;gap:0.75rem}
+    .space-y-4 > :not([hidden]) ~ :not([hidden]){margin-top:1rem}
+    .text-green-ok{color:#16a34a;font-weight:600}
+    .dark .text-green-ok{color:#4ade80}
+  </style>
+
+  <!-- Schema 1: SoftwareApplication -->
   <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How to convert PDF to Word without uploading?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Use The PDF Mechanic's offline converter. It processes the file locally in your browser using JavaScript, creating a DOCX file without sending data to any server."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Will the formatting remain the same in Word?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes, our tool attempts to preserve the original layout, fonts, and tables so you can edit the document easily in Microsoft Word or Google Docs."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is it safe for confidential documents like Resumes?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Absolutely. Since there are 'No Uploads', your CV, legal contracts, or bank statements never leave your computer or phone."
-          }
-        }
-      ]
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "How to Convert PDF to Editable Word Document",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "text": "Click on 'Open PDF to Word Converter' button."
-        },
-        {
-          "@type": "HowToStep",
-          "text": "Select the PDF file you want to convert from your device."
-        },
-        {
-          "@type": "HowToStep",
-          "text": "The tool will extract text and layout offline."
-        },
-        {
-          "@type": "HowToStep",
-          "text": "Download the converted DOCX file instantly."
-        }
-      ]
-    }
-  ]
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Offline PDF to Word Converter - The PDF Mechanic",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Android, iOS",
+    "url": "https://www.thepdfmechanic.com/pdf-to-word-no-upload/",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Convert PDFs into layout-faithful editable Word (.docx) files locally using Python in WebAssembly with zero uploads."
+  }
+  </script>
+
+  <!-- Schema 2: HowTo -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Convert PDF to Editable Word Without Uploading",
+    "description": "Convert resumes, contracts, invoices, and reports from PDF to DOCX locally in your browser preserving exact font sizes, positions, and layout.",
+    "step": [
+      { "@type": "HowToStep", "name": "Open the PDF to Word Tool", "text": "Click Open PDF to Word Converter to launch the local Python engine in your browser." },
+      { "@type": "HowToStep", "name": "Select Your PDF", "text": "Choose the PDF from your computer, Chromebook, or phone." },
+      { "@type": "HowToStep", "name": "Pick Exact Layout or Flowing Mode", "text": "Use Exact Layout (Editable) to preserve PDF positions, font sizes, and visual backgrounds, or Flowing Document for reflowable paragraphs and Word tables." },
+      { "@type": "HowToStep", "name": "Download Your Editable DOCX", "text": "Save the converted .docx file directly to your device—nothing was ever uploaded to a server." }
+    ]
+  }
+  </script>
+
+  <!-- Schema 3: BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.thepdfmechanic.com/guides.html" },
+      { "@type": "ListItem", "position": 3, "name": "Convert PDF to Word Offline", "item": "https://www.thepdfmechanic.com/pdf-to-word-no-upload/" }
+    ]
+  }
+  </script>
+
+  <!-- Schema 4: FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I convert a PDF to Word without uploading it to a server?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Open The PDF Mechanic's PDF to Word converter, select your file, choose Exact Layout or Flowing Document, and click Convert. Python runs locally in your browser via WebAssembly to build the .docx file on your device with zero uploads." }
+      },
+      {
+        "@type": "Question",
+        "name": "Will my converted Word document keep the PDF's font sizes, colors, and positions?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Exact Layout (Editable) mode places every text line at its exact PDF coordinates inside transparent, borderless Word textboxes with calibrated font size, bold/italic, and RGB color layered over the document's non-text borders, banners, and graphics." }
+      },
+      {
+        "@type": "Question",
+        "name": "Is offline PDF to Word safe for resumes, NDAs, contracts, and tax filings?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Because processing runs locally inside browser memory, confidential CVs, legal agreements, invoices, and financial reports never touch a third-party server." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I convert a scanned PDF into editable Word text?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A scanned PDF has no selectable text layer. Run it through our free offline OCR PDF tool first to recognize text in 25 languages and export directly to editable Word (.docx)." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the converted DOCX work in Microsoft Word, Google Docs, and LibreOffice?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. It produces a standard OOXML .docx archive with dual DrawingML and VML layout support so it opens and edits cleanly across Microsoft Word, Google Docs, and LibreOffice Writer." }
+      }
+    ]
+  }
   </script>
 </head>
 
-<body class="bg-slate-50 text-slate-900 font-sans leading-relaxed">
+<body class="font-sans page-bg flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
-  <nav class="bg-white border-b sticky top-0 z-50">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
-      <a href="/" class="text-xl font-display font-bold text-slate-900 hover:text-brand-600 transition">
-        The PDF Mechanic
-      </a>
-      <div class="hidden sm:flex gap-6 text-sm font-medium text-slate-600">
-        <a href="#how-to" class="hover:text-brand-600">How to Use</a>
-        <a href="#faq" class="hover:text-brand-600">FAQs</a>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-700 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex min-h-16 py-2 gap-2 items-center justify-between">
+        <a href="../index.html" class="flex items-center gap-2 group min-w-0" aria-label="The PDF Mechanic home">
+          <div class="w-9 h-9 shrink-0 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight">The PDF Mechanic</span>
+        </a>
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex gap-6 text-sm font-medium">
+            <a href="../index.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">All Tools</a>
+            <a href="#how-to" class="hover:text-brand-600 dark:hover:text-brand-500 transition">How to Use</a>
+            <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-500 transition">FAQ</a>
+            <a href="../guides.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Guides</a>
+            <a href="../about.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 shrink-0 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
       </div>
     </div>
   </nav>
 
-  <header class="text-center py-20 px-4 bg-gradient-to-b from-white to-slate-50">
-    <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold mb-6 tracking-tight">
-      Convert PDF to <span class="text-brand-600">Word</span><br>
-      <span class="text-slate-800">Online & Secure</span>
-    </h1>
+  <header class="pt-16 pb-12 text-center px-4">
+    <div class="max-w-4xl mx-auto">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="../guides.html">Guides</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Convert PDF to Word Offline</span>
+      </nav>
 
-    <p class="max-w-2xl mx-auto text-lg text-slate-600 mb-10">
-      Turn your PDF documents into editable Word (DOCX) files. 
-      <span class="font-semibold text-slate-800">No Uploads. Retains Formatting. 100% Offline.</span>
-    </p>
+      <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-500 text-xs font-semibold mb-5 border border-brand-100 dark:border-brand-700">
+        <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> Browser Python Engine &bull; Exact Layout &amp; Positions &bull; Zero Uploads
+      </div>
 
-    <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-      <a href="../pdf-to-word.html"
-         class="inline-flex items-center justify-center bg-brand-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-brand-700 hover:shadow-lg hover:-translate-y-0.5 transition duration-200">
-        Open PDF to Word Converter
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      </a>
-    </div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-extrabold mb-5 tracking-tight text-slate-900 dark:text-white leading-tight">
+        Convert PDF to <span class="text-brand-600">Word</span> Offline<br />
+        Keep Layout, Zero Uploads
+      </h1>
 
-    <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mt-8 text-sm font-medium text-slate-500">
-      <span class="flex items-center gap-1"><span class="text-green-500">✔</span> No Server Uploads</span>
-      <span class="flex items-center gap-1"><span class="text-green-500">✔</span> Editable DOCX</span>
-      <span class="flex items-center gap-1"><span class="text-green-500">✔</span> Privacy Focused</span>
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Turn resumes, legal contracts, invoices, and academic reports into editable Word (.docx) files preserving font sizes, colors, and positions directly on your device.
+      </p>
+
+      <div class="flex flex-wrap justify-center items-center gap-4">
+        <a href="../pdf-to-word.html" class="cta-btn-lg">
+          <i class="fa-solid fa-file-word" aria-hidden="true"></i> Open PDF to Word Converter
+        </a>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-4 sm:gap-8 mt-6 text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check shrink-0 text-green-500" aria-hidden="true"></i> No Server Uploads</span>
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check shrink-0 text-green-500" aria-hidden="true"></i> Exact Layout &amp; Flowing Modes</span>
+        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check shrink-0 text-green-500" aria-hidden="true"></i> No Watermark or Daily Cap</span>
+      </div>
     </div>
   </header>
 
-  <section id="how-to" class="max-w-4xl mx-auto px-4 py-12">
-    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-100">
-      <h2 class="text-2xl sm:text-3xl font-display font-bold mb-6">How to Convert PDF to Editable Word?</h2>
-      <ol class="space-y-4">
-        <li class="flex gap-4">
-          <span class="flex-shrink-0 w-8 h-8 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold">1</span>
-          <div>
-            <h3 class="font-semibold text-lg">Launch the Converter</h3>
-            <p class="text-slate-600">Click the button above to start our secure conversion tool.</p>
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="flex-shrink-0 w-8 h-8 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold">2</span>
-          <div>
-            <h3 class="font-semibold text-lg">Select Your PDF</h3>
-            <p class="text-slate-600">Choose the PDF file you wish to edit from your device.</p>
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="flex-shrink-0 w-8 h-8 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold">3</span>
-          <div>
-            <h3 class="font-semibold text-lg">Instant Processing</h3>
-            <p class="text-slate-600">The tool extracts text and formatting locally on your browser.</p>
-          </div>
-        </li>
-        <li class="flex gap-4">
-          <span class="flex-shrink-0 w-8 h-8 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center font-bold">4</span>
-          <div>
-            <h3 class="font-semibold text-lg">Download DOCX</h3>
-            <p class="text-slate-600">Save your editable Word file and open it in Microsoft Word.</p>
-          </div>
-        </li>
-      </ol>
-    </div>
-  </section>
+  <main class="flex-grow w-full px-4 pb-16">
+    <nav class="max-w-4xl mx-auto mb-12" aria-label="On this page">
+      <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 text-center">On this page</p>
+      <div class="toc-pills">
+        <a class="toc-pill" href="#how-to">How to convert</a>
+        <a class="toc-pill" href="#why-offline">Why offline</a>
+        <a class="toc-pill" href="#comparison">vs Cloud tools</a>
+        <a class="toc-pill" href="#faq">FAQ</a>
+      </div>
+    </nav>
 
-  <section class="max-w-6xl mx-auto px-4 py-12">
-    <h2 class="text-2xl sm:text-3xl font-display font-bold text-center mb-10">Why Convert Offline?</h2>
-    
-    <div class="grid md:grid-cols-3 gap-6">
-      <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 text-blue-600">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
+    <section id="how-to" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">How do I convert PDF to editable Word without uploading?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6">
+          <strong>Short answer:</strong> Open our <a class="content-link" href="../pdf-to-word.html">PDF to Word</a> converter, select your PDF, pick <em>Exact Layout (Editable)</em> to keep font sizes, colors, and positions—or <em>Flowing Document</em> for easy rewriting—and click Convert. Python runs locally inside your browser so your file never leaves your device.
         </div>
-        <h3 class="font-bold text-lg mb-2">Secure & Private</h3>
-        <p class="text-slate-600 text-sm">Best for converting Resumes, CVs, and Contracts. Your sensitive data is never uploaded to any cloud.</p>
-      </div>
-
-      <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4 text-green-600">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+        <div class="surface-card border rounded-2xl p-6 shadow-sm">
+          <ol class="space-y-4">
+            <li class="check-row">
+              <span class="step-badge">1</span>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Open the Converter</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Launch <a class="content-link" href="../pdf-to-word.html">PDF to Word</a> in Chrome, Edge, Safari, or Firefox on Windows, Mac, Chromebook, Android, or iOS.</p>
+              </div>
+            </li>
+            <li class="check-row">
+              <span class="step-badge">2</span>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Select Your PDF</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Choose your resume, contract, invoice, or report. If the file is a scan, use <a class="content-link" href="../ocr.html">OCR PDF</a> first.</p>
+              </div>
+            </li>
+            <li class="check-row">
+              <span class="step-badge">3</span>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Pick Exact Layout or Flowing Mode</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Exact Layout matches PDF typography and coordinates; Flowing Mode builds clean reflowable paragraphs and bordered Word tables.</p>
+              </div>
+            </li>
+            <li class="check-row">
+              <span class="step-badge">4</span>
+              <div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white mb-1">Download DOCX &amp; Edit</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">Save your .docx immediately and open it in Microsoft Word, Google Docs, or LibreOffice Writer.</p>
+              </div>
+            </li>
+          </ol>
         </div>
-        <h3 class="font-bold text-lg mb-2">Easy Editing</h3>
-        <p class="text-slate-600 text-sm">We convert PDF to standard DOCX format, making it easy to edit text, change fonts, and update info.</p>
       </div>
+    </section>
 
-      <div class="bg-white p-6 rounded-xl border border-slate-100 shadow-sm hover:shadow-md transition">
-        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-purple-600">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+    <section id="why-offline" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">Why convert confidential PDFs to Word offline?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6">
+          <strong>Short answer:</strong> Resumes, NDAs, employment agreements, tax returns, visa letters, and financial statements contain sensitive personal and corporate data. Running conversion inside your own browser via WebAssembly Python ensures zero server uploads, instant local downloads, and full compatibility without installing desktop software.
         </div>
-        <h3 class="font-bold text-lg mb-2">Super Fast</h3>
-        <p class="text-slate-600 text-sm">No waiting for uploads or server processing queues. Get your Word file as fast as your browser can render it.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" class="max-w-3xl mx-auto px-4 py-16">
-    <h2 class="text-2xl font-bold mb-8 text-center">Frequently Asked Questions</h2>
-
-    <div class="space-y-8">
-      <div>
-        <h3 class="text-lg font-semibold mb-2">Why convert PDF to DOCX offline?</h3>
-        <p class="text-slate-600">
-          Privacy is the main reason. When you use online converters, you upload your file to their server. With <strong>The PDF Mechanic</strong>, everything happens on your own computer. It is safer for bank statements and legal papers.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-lg font-semibold mb-2">Can I edit the file after conversion?</h3>
-        <p class="text-slate-600">
-          Yes! The output is a standard Microsoft Word (.docx) file. You can open it in MS Word, Google Docs, or LibreOffice and edit the text completely.
-        </p>
-      </div>
-
-      <div>
-        <h3 class="text-lg font-semibold mb-2">Does it support scanned PDFs?</h3>
-        <p class="text-slate-600">
-          Our offline tool works best with standard PDFs (created from digital files). For scanned images inside PDFs, you might need OCR software, but our tool ensures text extraction from regular PDFs is accurate.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <footer class="bg-white border-t mt-12">
-    <div class="max-w-6xl mx-auto px-4 py-12">
-      <div class="grid md:grid-cols-4 gap-8 mb-8">
-        <div class="col-span-2">
-          <span class="text-xl font-display font-bold">The PDF Mechanic</span>
-          <p class="text-sm text-slate-500 mt-2 max-w-xs">
-            The secure, offline-first PDF tool suite. Convert, Merge, and Compress without internet.
-          </p>
+        <div class="info-grid-3">
+          <div class="info-card">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Private by Design</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Your CVs, legal contracts, and financial filings stay strictly inside browser RAM—never sent to cloud servers.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Faithful Layout</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Calibrated font sizes, bold/italic styles, RGB colors, exact coordinates, and visual backgrounds stay intact.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Zero Caps or Signups</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Convert up to 300 pages per file for free with no watermarks, no daily limits, and no account required.</p>
+          </div>
         </div>
-        <div>
-          <h4 class="font-semibold mb-4">Other Tools</h4>
-          <ul class="space-y-2 text-sm text-slate-600">
-            <li><a href="../compress-pdf-100kb/" class="hover:text-brand-600">Compress PDF to 100kb</a></li>
-            <li><a href="../merger.html" class="hover:text-brand-600">Merge PDF Offline</a></li>
-            <li><a href="../pdf-to-word-no-upload/" class="hover:text-brand-600">PDF to Word</a></li>
+      </div>
+    </section>
+
+    <section id="comparison" class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700">
+      <h2 class="text-2xl sm:text-3xl font-display font-bold mb-5 text-slate-900 dark:text-white">How does The PDF Mechanic compare to cloud-based PDF to Word tools?</h2>
+      <div class="prose-block">
+        <div class="answer-box mb-6">
+          <strong>Short answer:</strong> Traditional cloud PDF converters upload your documents to remote servers and often lock layout preservation or unlimited conversions behind subscriptions. The PDF Mechanic converts locally in your browser using WebAssembly Python with zero uploads, two layout modes, and no daily cap.
+        </div>
+        <div class="spec-table-wrap mb-4">
+          <table class="spec-table">
+            <thead><tr><th>Feature</th><th>The PDF Mechanic</th><th>Cloud-Based PDF Tools</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Server Upload</strong></td><td class="text-green-ok">None — 100% local on device</td><td>Uploaded to remote servers</td></tr>
+              <tr><td><strong>Layout &amp; Font Fidelity</strong></td><td class="text-green-ok">Exact Layout + Flowing modes</td><td>Often restricted on free tiers</td></tr>
+              <tr><td><strong>Daily Limit / Watermarks</strong></td><td class="text-green-ok">Unlimited, zero watermarks</td><td>Typically 2–3 free files/day</td></tr>
+              <tr><td><strong>Works on All Devices</strong></td><td class="text-green-ok">Windows, Mac, Chromebook, Android, iOS</td><td>Requires constant upload bandwidth</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Read more on <a class="content-link" href="../about.html">About Us</a>, <a class="content-link" href="../private-offline-pdf-tools.html">Private Offline PDF Tools</a>, and <a class="content-link" href="../pdf-security-explained.html">PDF Security Explained</a>.</p>
+      </div>
+    </section>
+
+    <section class="max-w-5xl mx-auto pb-12 border-t border-slate-200 dark:border-slate-700 pt-12" id="related-tools">
+      <h2 class="text-2xl font-bold text-center mb-3 text-slate-900 dark:text-white font-display">Related PDF &amp; Office Tools</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 text-center max-w-2xl mx-auto mb-8">Complete your document workflow privately without uploading files.</p>
+      <div class="related-grid">
+        <a class="related-card" href="../pdf-to-word.html"><strong>PDF to Word</strong><span>Launch the Python layout-preserving converter.</span></a>
+        <a class="related-card" href="../word-to-pdf.html"><strong>Word to PDF</strong><span>Export edited DOCX back to PDF.</span></a>
+        <a class="related-card" href="../pdf-editor.html"><strong>Edit PDF</strong><span>Edit text and sign directly inside PDF.</span></a>
+        <a class="related-card" href="../ocr.html"><strong>OCR PDF</strong><span>Turn scanned PDFs into editable Word.</span></a>
+        <a class="related-card" href="../pdf-to-excel.html"><strong>PDF to Excel</strong><span>Extract tables into real Excel numbers.</span></a>
+        <a class="related-card" href="../pdf-to-pptx.html"><strong>PDF to PowerPoint</strong><span>Convert PDF pages into PPTX slides.</span></a>
+        <a class="related-card" href="../compress-pdf.html"><strong>Compress PDF</strong><span>Shrink PDFs to exact KB or MB caps.</span></a>
+        <a class="related-card" href="../unlock-pdf.html"><strong>Unlock PDF</strong><span>Unlock password-protected PDFs first.</span></a>
+        <a class="related-card" href="../translate-pdf.html"><strong>Translate PDF</strong><span>On-device AI translation in 25 languages.</span></a>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto pb-8 border-t border-slate-200 dark:border-slate-700 pt-12">
+      <h2 class="text-2xl font-bold text-center mb-8 text-slate-900 dark:text-white font-display">Frequently Asked Questions About Offline PDF to Word</h2>
+      <div class="space-y-3">
+        <details class="faq-item">
+          <summary>How do I convert a PDF to Word without uploading it to a server?</summary>
+          <div class="faq-answer">Open The PDF Mechanic's PDF to Word converter, select your file, choose Exact Layout or Flowing Document, and click Convert. Python runs locally in your browser via WebAssembly to build the .docx file on your device with zero uploads.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Will my converted Word document keep the PDF's font sizes, colors, and positions?</summary>
+          <div class="faq-answer">Yes. Exact Layout (Editable) mode places every text line at its exact PDF coordinates inside transparent, borderless Word textboxes with calibrated font size, bold/italic, and RGB color layered over the document's non-text borders, banners, and graphics.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is offline PDF to Word safe for resumes, NDAs, contracts, and tax filings?</summary>
+          <div class="faq-answer">Yes. Because processing runs locally inside browser memory, confidential CVs, legal agreements, invoices, and financial reports never touch a third-party server.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I convert a scanned PDF into editable Word text?</summary>
+          <div class="faq-answer">A scanned PDF has no selectable text layer. Run it through our free offline OCR PDF tool first to recognize text in 25 languages and export directly to editable Word (.docx).</div>
+        </details>
+        <details class="faq-item">
+          <summary>Does the converted DOCX work in Microsoft Word, Google Docs, and LibreOffice?</summary>
+          <div class="faq-answer">Yes. It produces a standard OOXML .docx archive with dual DrawingML and VML layout support so it opens and edits cleanly across Microsoft Word, Google Docs, and LibreOffice Writer.</div>
+        </details>
+      </div>
+
+      <div class="text-center pt-10">
+        <a href="../pdf-to-word.html" class="cta-btn-lg">
+          <i class="fa-solid fa-file-word" aria-hidden="true"></i> Open PDF to Word Converter
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="../index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="../index.html">All Tools</a>
+          <a href="../guides.html">Guides</a>
+          <a href="../about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="../privacy.html">Privacy</a>
+          <a href="../terms.html">Terms</a>
+          <a href="../sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../compress-pdf.html">Compress PDF</a></li>
+            <li><a href="../merger.html">Merge PDF</a></li>
+            <li><a href="../splitter.html">Split PDF</a></li>
+            <li><a href="../delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="../rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="../crop-pdf.html">Crop PDF</a></li>
+            <li><a href="../reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="../pdf-editor.html">PDF Editor</a></li>
+            <li><a href="../redact-pdf.html">Redact PDF</a></li>
+            <li><a href="../flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="../watermark.html">Add Watermark</a></li>
+            <li><a href="../add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="../protect-pdf.html">Protect PDF</a></li>
+            <li><a href="../unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="../esign-pdf.html">eSign PDF</a></li>
+            <li><a href="../compare-pdf.html">Compare PDF</a></li>
           </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold mb-4">Legal</h4>
-          <ul class="space-y-2 text-sm text-slate-600">
-            <li><a href="../privacy.html" class="hover:text-brand-600">Privacy Policy</a></li>
-            <li><a href="../terms.html" class="hover:text-brand-600">Terms of Service</a></li>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="../word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="../pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="../excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="../pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="../pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="../pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="../images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="../html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="../translate-pdf.html">Translate PDF</a></li>
+            <li><a href="../ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="../extract-images-from-pdf.html">Extract Images</a></li>
           </ul>
-        </div>
-      </div>
-      
-      <div class="border-t pt-6 text-center text-sm text-slate-500">
-        © <span id="year"></span> The PDF Mechanic. All rights reserved.
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../image-compressor.html">Image Compressor</a></li>
+            <li><a href="../web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="../photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="../amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="../flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="../meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="../ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../guides.html">All PDF Guides</a></li>
+            <li><a href="../compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="../merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="../free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="../pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="../reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="../how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="../how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="../what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="../pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="../private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="../resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="../merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="../custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="../index.html">All Tools Home</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Service</a></li>
+            <li><a href="../sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
       </div>
     </div>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-  </script>
-
+  <script src="../common.js" defer></script>
 </body>
 </html>

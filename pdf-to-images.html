@@ -1,485 +1,942 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>PDF to JPG Converter | Extract Images from PDF Offline - The PDF Mechanic</title>
-    <meta name="description" content="Convert PDF pages to high-quality JPG images instantly. Secure, client-side extraction. Download all pages as a ZIP file without uploading." />
-    <meta name="keywords" content="pdf to jpg, convert pdf to image, extract images from pdf, pdf to jpg high quality, save pdf pages as images, offline pdf converter" />
-    <meta name="author" content="The PDF Mechanic" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/pdf-to-images.html" />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="PDF to JPG Converter - Free & Secure" />
-    <meta property="og:description" content="Turn PDF pages into images instantly. Download as ZIP. 100% Offline." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-pdf-to-img.png" />
-
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
-
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        // PDF Worker Setup
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-
-        // Theme Config (Matches Index)
-        tailwind.config = {
-            darkMode: 'class', 
-            theme: {
-                extend: {
-                    colors: { 
-                        brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
-                        dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } 
-                    },
-                    fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] },
-                    animation: { 'fade-in': 'fadeIn 0.5s ease-out', 'bounce': 'bounce 1s infinite' },
-                    keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
-                }
-            }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
         }
-    </script>
+      } catch (e) {}
+    })();
+  </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "PDF to JPG Converter",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web Browser",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "A free online tool to convert PDF pages into high-resolution images (JPG) securely in the browser."
+  <title>Convert PDF to Images Offline Free | The PDF Mechanic</title>
+  <meta name="description" content="Convert PDF pages to high-resolution JPG, PNG, or WebP images offline in your browser. Select specific pages, download as ZIP, with zero server uploads." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/pdf-to-images.html" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Convert PDF to Images Offline Free | The PDF Mechanic" />
+  <meta property="og:description" content="Turn PDF pages into crisp JPG, PNG, or WebP images locally on Windows, Mac, Android, or iPhone. Download single pages or a ZIP archive with zero uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/pdf-to-images.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Convert PDF to Images Offline Free | The PDF Mechanic" />
+  <meta name="twitter:description" content="Convert PDF pages to JPG, PNG, or WebP images privately in your browser with custom DPI and instant ZIP download." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
     }
-    </script>
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
-    <style>
-        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
-        .dark .glass-nav { background: rgba(15, 23, 42, 0.9); }
-    </style>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "PDF to JPG Converter (High Quality)",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "description": "Convert PDF pages to high-quality JPG images instantly. Secure, client-side extraction. Download all pages as a ZIP file.",
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.7",
-        "ratingCount": "980"
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadArea.hidden,
+    #loadingArea.hidden,
+    #editorArea.hidden,
+    #resultArea.hidden { display: none !important; }
+
+    .p2i-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.75rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .p2i-drop-zone {
+      border-color: #475569;
+    }
+    .p2i-drop-zone:hover,
+    .p2i-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .p2i-drop-zone:hover,
+    .dark .p2i-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .p2i-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 1.25rem;
+    }
+    .dark .p2i-toolbar {
+      border-bottom-color: #334155;
+    }
+    .p2i-toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .p2i-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .p2i-controls-grid {
+        grid-template-columns: 1fr 1fr auto;
+        align-items: end;
       }
     }
-    </script>
+    .p2i-select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.65rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .dark .p2i-select {
+      border-color: #475569;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .p2i-btn-sm {
+      padding: 0.48rem 0.85rem;
+      border-radius: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+      transition: background 150ms ease, border-color 150ms ease;
+    }
+    .dark .p2i-btn-sm {
+      border-color: #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .p2i-btn-sm:hover {
+      background: #e2e8f0;
+    }
+    .dark .p2i-btn-sm:hover {
+      background: #334155;
+    }
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
+    .p2i-pages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      max-height: 560px;
+      overflow-y: auto;
+      padding: 0.25rem;
+    }
+    @media (min-width: 640px) {
+      .p2i-pages-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 900px) {
+      .p2i-pages-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 340px) {
+      .p2i-pages-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .p2i-page-card {
+      position: relative;
+      border-radius: 0.85rem;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+    }
+    .dark .p2i-page-card {
+      border-color: #334155;
+      background: #0f172a;
+    }
+    .p2i-page-card:hover {
+      border-color: #93c5fd;
+    }
+    .p2i-page-card.is-selected {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+    }
+    .dark .p2i-page-card.is-selected {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+    }
+    .p2i-canvas-wrap {
+      background: #ffffff;
+      padding: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+    }
+    .p2i-thumb-canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .p2i-check-badge {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      width: 1.75rem;
+      height: 1.75rem;
+      border-radius: 9999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.78rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+    }
+    .p2i-page-card.is-selected .p2i-check-badge {
+      display: flex;
+    }
+    .p2i-page-label {
+      display: block;
+      text-align: center;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+    }
+    .dark .p2i-page-label {
+      color: #cbd5e1;
+      background: #1e293b;
+    }
+
+    .p2i-spinner {
+      width: 3rem;
+      height: 3rem;
+      border: 4px solid #e2e8f0;
+      border-top-color: #2563eb;
+      border-radius: 9999px;
+      margin: 0 auto 1rem;
+      animation: p2i-spin 0.8s linear infinite;
+    }
+    .dark .p2i-spinner {
+      border-color: #334155;
+      border-top-color: #3b82f6;
+    }
+    @keyframes p2i-spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "PDF to Images Converter — The PDF Mechanic",
+    "url": "https://www.thepdfmechanic.com/pdf-to-images.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Windows, macOS, Android, iOS",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Convert PDF pages to JPG, PNG, or WebP offline in the browser",
+      "Choose Standard (108 DPI), High (144 DPI), or Ultra HD (216 DPI) output",
+      "Select individual pages or convert the entire document at once",
+      "Direct single-image download or bundled ZIP archive for multiple pages",
+      "100% client-side processing with zero file uploads and no watermarks"
+    ],
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Convert PDF pages into high-resolution JPG, PNG, or WebP images locally without uploading documents to any server."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Convert PDF Pages to JPG, PNG, or WebP Images Offline",
+    "description": "Step-by-step guide to rendering PDF pages into high-resolution images locally in your browser without uploading files.",
+    "totalTime": "PT1M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic PDF to Images Converter"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Select or drop your PDF file",
+        "text": "Click the upload box or drag and drop any unlocked PDF file from your computer or phone. Page thumbnails render locally in your browser."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Choose pages, format, and resolution",
+        "text": "Keep all pages selected or click specific thumbnails to toggle them. Pick JPG, PNG, or WebP and choose Standard, High, or Ultra HD resolution."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Download your image or ZIP archive",
+        "text": "Click Download to save a single selected page directly as an image, or download multiple selected pages bundled cleanly into one ZIP file."
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.thepdfmechanic.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Convert & OCR",
+        "item": "https://www.thepdfmechanic.com/index.html#tools-section"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "PDF to Images",
+        "item": "https://www.thepdfmechanic.com/pdf-to-images.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
         "@type": "Question",
-        "name": "How do I save all pages as images?",
+        "name": "Are my PDF files uploaded to a server when converting to images?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Simply upload your PDF, select the pages you want (or all), and click 'Convert to JPG'. We will provide a ZIP file with all images."
+          "text": "No. Every page is rendered directly inside your browser using client-side JavaScript and HTML5 Canvas. Your PDF never leaves your device, and you can verify zero file uploads in your browser's DevTools Network tab."
         }
-      }]
-    }
-    </script>
+      },
+      {
+        "@type": "Question",
+        "name": "Which image formats are supported for PDF conversion?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You can export PDF pages as JPG (smallest file size for sharing), PNG (lossless quality for sharp text and diagrams), or WebP (modern compressed format for websites)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I save all PDF pages as images at once?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Upload your PDF and all pages are selected automatically by default. Pick your preferred format and resolution, then click Download ZIP to save every page in a single organized archive."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I convert just one specific page without downloading a ZIP file?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click Clear, select the single page thumbnail you need, and click Download. When only one page is selected, the tool downloads that image file directly instead of wrapping it in a ZIP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why did my JPG export look blurry on other tools, and how do I get sharp text?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Screenshots and low-scale converters downsample text to screen resolution. Choose High (144 DPI) for sharp everyday documents or Ultra HD (216 DPI) with PNG format for small fonts, charts, or printing."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between PDF to Images and Extract Images from PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "PDF to Images renders each full page—including text, tables, and layout—into a picture. Extract Images pulls out only the original embedded photos stored inside the PDF without surrounding text."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can this tool convert password-protected PDF files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Locked PDFs cannot be rendered while encrypted. If your document requires a password, remove the password first using our offline Unlock PDF tool and then load the unlocked file here."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is there a page limit or watermark on exported images?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There are no artificial page limits, account signups, or watermarks. Practical size depends on your device's available memory; for very large 100+ page PDFs on mobile, export in batches or use Standard resolution."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="index.html" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench"></i>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-base shadow-md group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight text-slate-900 dark:text-white">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle Dark Mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 pb-6 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="index.html#tools-section">Convert &amp; OCR</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">PDF to Images</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-800">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>
+        100% Client-Side &middot; Zero Uploads
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+        Convert PDF to Images <span class="text-brand-600">Offline</span>
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+        Turn PDF pages into sharp JPG, PNG, or WebP images directly in your browser. Pick individual pages or save the full document as a ZIP archive without uploading a single byte.
+      </p>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+
+    <section class="max-w-4xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12" aria-label="PDF to Images Converter Tool">
+      <div class="p-6 sm:p-8">
+
+        <div id="toolAlert" class="inline-alert hidden mb-5" role="alert" aria-live="polite">
+          <i class="fa-solid fa-circle-exclamation shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span id="toolAlertMsg"></span>
+        </div>
+
+        <div id="uploadArea">
+          <div id="dropZone" class="p2i-drop-zone" role="button" tabindex="0" aria-label="Select or drag and drop a PDF file">
+            <input type="file" id="fileInput" accept="application/pdf,.pdf" class="hidden" />
+            <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-sm">
+              <i class="fa-solid fa-images" aria-hidden="true"></i>
             </div>
-            <span class="font-display font-bold text-xl tracking-tight">The PDF Mechanic</span>
-          </a>
-          
-          <div class="flex items-center gap-5">
-             <div class="hidden md:flex gap-6 text-sm font-medium">
-                <a href="index.html#tools-section" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Tools</a>
-                <a href="index.html#guides" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
-            </div>
-            <button id="themeToggle" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle Theme">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1.5">Select or Drop Your PDF</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag a PDF file here &mdash; processed locally on your device</p>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold shadow-sm">
+              <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose PDF File
+            </span>
+          </div>
+          <!-- Cloud Import Actions (managed by cloud-import.js) -->
+          <div class="cloud-actions" data-cloud-actions-for="fileInput">
+            <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="fileInput" aria-label="Import from Google Drive">
+              <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+              <span>Google Drive</span>
+            </button>
+            <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="fileInput" aria-label="Import from Dropbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+              <span>Dropbox</span>
             </button>
           </div>
         </div>
+
+        <div id="loadingArea" class="hidden py-14 text-center">
+          <div class="p2i-spinner" aria-hidden="true"></div>
+          <p id="loadingText" class="text-base font-semibold text-slate-800 dark:text-slate-200">Reading PDF document...</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">All page rendering runs locally in your browser.</p>
+        </div>
+
+        <div id="editorArea" class="hidden">
+          <div class="p2i-toolbar">
+            <div class="p2i-toolbar-row">
+              <div class="min-w-0">
+                <p id="fileMetaInfo" class="text-sm font-semibold text-slate-800 dark:text-slate-200 truncate"></p>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  Selected: <strong id="selectedCount" class="text-brand-600 dark:text-brand-400">0</strong> page(s) &middot; Click any thumbnail to toggle
+                </p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" id="selectAllBtn" class="p2i-btn-sm">Select All</button>
+                <button type="button" id="clearBtn" class="p2i-btn-sm">Clear</button>
+                <button type="button" id="changeFileBtn" class="p2i-btn-sm">Change PDF</button>
+              </div>
+            </div>
+
+            <div class="p2i-controls-grid">
+              <div>
+                <label for="formatSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">Image Format</label>
+                <select id="formatSelect" class="p2i-select">
+                  <option value="jpeg" selected>JPG (Smaller size &mdash; Best for sharing)</option>
+                  <option value="png">PNG (Lossless &mdash; Sharpest text)</option>
+                  <option value="webp">WebP (Modern &mdash; Best for web)</option>
+                </select>
+              </div>
+              <div>
+                <label for="scaleSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">Resolution / Quality</label>
+                <select id="scaleSelect" class="p2i-select">
+                  <option value="1.5">Standard (108 DPI &mdash; Fast)</option>
+                  <option value="2.0" selected>High (144 DPI &mdash; Recommended)</option>
+                  <option value="3.0">Ultra HD (216 DPI &mdash; Print Quality)</option>
+                </select>
+              </div>
+              <button type="button" id="downloadBtn" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2" disabled>
+                <i class="fa-solid fa-file-zipper" aria-hidden="true"></i> Download ZIP
+              </button>
+            </div>
+          </div>
+
+          <div id="pagesGrid" class="p2i-pages-grid" aria-label="PDF page thumbnails"></div>
+        </div>
+
+        <div id="resultArea" class="hidden py-10 text-center">
+          <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </div>
+          <h2 id="resultTitle" class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Images Downloaded!</h2>
+          <p id="resultSub" class="text-sm text-slate-600 dark:text-slate-400 mb-6 max-w-md mx-auto"></p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" id="downloadAgainBtn" class="bg-brand-600 hover:bg-brand-700 text-white px-5 py-2.5 rounded-xl font-bold text-sm shadow-md transition inline-flex items-center gap-2">
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download Again
+            </button>
+            <button type="button" id="backToEditorBtn" class="p2i-btn-sm py-2.5 px-4 text-sm">Back to Pages</button>
+            <button type="button" id="resetBtn" class="p2i-btn-sm py-2.5 px-4 text-sm">Convert Another PDF</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-brand-600 dark:text-brand-400" aria-hidden="true"></i> 100% Local Processing</span>
+        <span><i class="fa-solid fa-bolt text-brand-600 dark:text-brand-400" aria-hidden="true"></i> JPG, PNG &amp; WebP Output</span>
+        <span><i class="fa-solid fa-ban text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Zero Watermarks</span>
+      </div>
+    </section>
+
+    <nav class="max-w-4xl mx-auto mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#how-it-works" class="toc-pill">How It Works</a>
+        <a href="#why-offline" class="toc-pill">Privacy &amp; Limits</a>
+        <a href="#format-guide" class="toc-pill">Format &amp; DPI Guide</a>
+        <a href="#comparison" class="toc-pill">Offline vs Cloud</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
       </div>
     </nav>
 
-    <header class="pt-12 pb-8 text-center px-4">
-        <div class="max-w-3xl mx-auto">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-800">
-                <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span> Client-Side Extraction
-            </div>
-            <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">
-                Convert <span class="text-brand-600">PDF to Images</span>
-            </h1>
-            <p class="text-slate-600 dark:text-slate-400 text-lg max-w-xl mx-auto">
-                Turn every page of your PDF into high-quality JPG images. Securely processed on your device.
-            </p>
-        </div>
-    </header>
-
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
-        
-        <div class="bg-white dark:bg-dark-card rounded-2xl shadow-xl border border-slate-200 dark:border-dark-border min-h-[400px] overflow-hidden">
-            
-            <div id="uploadArea" class="p-10 md:p-16 text-center cursor-pointer group" onclick="document.getElementById('fileInput').click()">
-                <div class="border-3 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-10 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:border-brand-500 transition relative">
-                    <input type="file" id="fileInput" accept="application/pdf" class="hidden" onchange="handleFile(event)">
-                    
-                    <div class="w-20 h-20 bg-brand-100 dark:bg-brand-900/30 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition duration-300 shadow-sm">
-                        <i class="fa-solid fa-images text-3xl"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">Select PDF File</h3>
-                    <p class="text-slate-500 dark:text-slate-400">Click to upload or drag and drop</p>
-                    <span class="inline-block mt-4 text-xs font-semibold text-slate-400 uppercase tracking-wide bg-slate-100 dark:bg-slate-700 px-3 py-1 rounded-full">Max 50MB</span>
-                </div>
-            </div>
-
-            <div id="loading" class="hidden flex-col items-center justify-center py-20">
-                <div class="relative w-16 h-16">
-                    <div class="absolute inset-0 border-4 border-slate-200 dark:border-slate-700 rounded-full"></div>
-                    <div class="absolute inset-0 border-4 border-brand-600 rounded-full border-t-transparent animate-spin"></div>
-                </div>
-                <p class="text-slate-600 dark:text-slate-300 mt-6 font-medium text-lg animate-pulse">Rendering Pages...</p>
-                <p class="text-slate-400 text-sm mt-1">Larger files may take a moment</p>
-            </div>
-
-            <div id="editorArea" class="hidden flex flex-col h-full">
-                <div class="sticky top-0 z-30 bg-white/95 dark:bg-dark-card/95 backdrop-blur border-b border-slate-200 dark:border-slate-700 px-6 py-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
-                    <div class="flex items-center gap-2">
-                        <button onclick="selectAll()" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg text-slate-700 dark:text-slate-200 transition">Select All</button>
-                        <button onclick="deselectAll()" class="px-4 py-2 text-xs font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg text-slate-700 dark:text-slate-200 transition">Clear</button>
-                    </div>
-                    
-                    <div class="text-sm font-semibold text-slate-600 dark:text-slate-300">
-                        Selected: <span id="selectedCount" class="text-brand-600 dark:text-brand-400 font-bold text-xl ml-1">0</span>
-                    </div>
-
-                    <button onclick="downloadImages()" id="downloadBtn" class="bg-brand-600 hover:bg-brand-700 text-white px-6 py-2.5 rounded-xl font-bold shadow-lg shadow-brand-500/20 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2" disabled>
-                        <i class="fa-solid fa-download"></i> Download ZIP
-                    </button>
-                </div>
-
-                <div id="pagesGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 p-6 bg-slate-50 dark:bg-slate-800/50 min-h-[50vh]">
-                    </div>
-            </div>
-
-            <div id="resultArea" class="hidden py-20 text-center animate-fade-in">
-                <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fa-solid fa-check text-green-600 dark:text-green-400 text-4xl"></i>
-                </div>
-                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Images Downloaded!</h3>
-                <p class="text-slate-500 dark:text-slate-400 mb-8">Your ZIP file has been created successfully.</p>
-                
-                <button onclick="location.reload()" class="inline-flex items-center gap-2 text-brand-600 dark:text-brand-400 font-bold hover:underline decoration-2 underline-offset-4 transition">
-                    <i class="fa-solid fa-rotate-left"></i> Convert Another PDF
-                </button>
-            </div>
-
-            <div class="bg-slate-50 dark:bg-slate-900/50 p-3 border-t border-slate-200 dark:border-slate-700 text-center">
-                <p class="text-xs text-slate-500 dark:text-slate-400">
-                    <i class="fa-solid fa-shield-halved text-brand-600 dark:text-brand-500 mr-1"></i> 
-                    Files are processed locally. No server uploads.
-                </p>
-            </div>
-        </div>
-
-    </main>
-
-    <section class="py-16 bg-white dark:bg-dark-card border-t border-slate-200 dark:border-dark-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-12 text-slate-900 dark:text-white font-display">How to Turn PDF into Images?</h2>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="relative p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 text-center group hover:-translate-y-1 transition duration-300">
-                    <div class="w-12 h-12 bg-brand-100 dark:bg-brand-900 text-brand-600 rounded-xl flex items-center justify-center mx-auto mb-4 text-xl font-bold shadow-sm">1</div>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Upload PDF</h3>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm">Select any PDF file from your device. We render the pages instantly.</p>
-                </div>
-
-                <div class="relative p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 text-center group hover:-translate-y-1 transition duration-300">
-                    <div class="w-12 h-12 bg-brand-100 dark:bg-brand-900 text-brand-600 rounded-xl flex items-center justify-center mx-auto mb-4 text-xl font-bold shadow-sm">2</div>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Select Pages</h3>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm">Click on specific pages you need, or use "Select All" to grab the whole document.</p>
-                </div>
-
-                <div class="relative p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-700 text-center group hover:-translate-y-1 transition duration-300">
-                    <div class="w-12 h-12 bg-brand-100 dark:bg-brand-900 text-brand-600 rounded-xl flex items-center justify-center mx-auto mb-4 text-xl font-bold shadow-sm">3</div>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-2">Download ZIP</h3>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm">Click Download. We bundle high-quality JPGs into a single ZIP file for you.</p>
-                </div>
-            </div>
-        </div>
+    <section id="how-it-works" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How do you convert PDF pages to JPG or PNG images offline?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Drop your PDF into the converter above, keep all pages selected or click specific thumbnails, choose JPG, PNG, or WebP with your preferred DPI, and click Download. Single pages save directly as an image file, while multiple pages bundle into one clean ZIP archive without uploading your document anywhere.
+      </div>
+      <ol class="step-list">
+        <li><strong>Load your PDF locally:</strong> Click <em>Choose PDF File</em> or drag a document onto the drop zone. Your browser reads the file in memory and generates clickable thumbnails for every page.</li>
+        <li><strong>Pick pages, format, and resolution:</strong> All pages start selected so bulk conversion takes one click, or hit <em>Clear</em> to pick specific pages. Select JPG for compact sharing, PNG for sharp text, or WebP for websites, and choose Standard (108 DPI), High (144 DPI), or Ultra HD (216 DPI).</li>
+        <li><strong>Save directly or as a ZIP:</strong> Click the download button. One selected page downloads directly as an image, and two or more pages download together inside a single named ZIP folder.</li>
+      </ol>
     </section>
 
-    <section class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <article class="prose prose-slate dark:prose-invert lg:prose-lg mx-auto">
-            <h2 class="text-3xl font-display font-bold text-slate-900 dark:text-white mb-6">Why Convert PDF to JPG Images?</h2>
-            
-            <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                Portable Document Format (PDF) is the gold standard for sharing documents, but it isn't always the most convenient format for every situation. Sometimes, you need to extract a specific chart for a presentation, share a page on Instagram, or embed a document into a webpage that doesn't support PDF viewers. This is where <em>The PDF Mechanic's</em> <strong>PDF to JPG converter</strong> becomes an essential tool in your digital workflow.
-            </p>
-
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">High-Quality Image Extraction</h3>
-            <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                A common issue with taking screenshots of PDFs is the loss of quality. Text becomes blurry, and details are lost. Our tool solves this by programmatically rendering each page at a high resolution before converting it to an image format. Whether you are converting a text-heavy legal contract or a design portfolio, the resulting JPGs maintain crisp clarity. The tool automatically handles the conversion process, ensuring that the aspect ratio and colors remain true to the original document.
-            </p>
-
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Client-Side Privacy & Security</h3>
-            <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                Privacy is a major concern when using online tools. Most converters require you to upload your file to a cloud server, where it is processed and then deleted (hopefully). <strong>The PDF Mechanic</strong> operates differently. We use advanced browser technologies (WebAssembly and HTML5 Canvas) to process your files <em>locally</em> on your device. This means your sensitive documents—bank statements, medical records, or personal ID proofs—never leave your computer. You get the convenience of an online tool with the security of offline software.
-            </p>
-
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Batch Processing Made Easy</h3>
-            <p class="text-slate-600 dark:text-slate-400 mb-6 leading-relaxed">
-                Converting a 50-page document one page at a time is tedious. Our tool includes a bulk extraction feature. Once your PDF is loaded, you can view thumbnails of every page. You have the flexibility to select individual pages or hit "Select All" to convert the entire document at once. Finally, instead of downloading 50 separate image files that clutter your download folder, we bundle everything into a single, organized ZIP file for easy storage and sharing.
-            </p>
-        </article>
+    <section id="why-offline" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>Why convert PDF to images locally instead of uploading to a server?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Invoices, ID cards, exam admit cards, and bank statements should not sit on third-party servers just to export a page as JPG. The PDF Mechanic renders every page inside your browser using local JavaScript and HTML5 Canvas, keeping sensitive files strictly on your own device with zero server transfer.
+      </div>
+      <p>
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Once the page loads, you can open your browser's DevTools Network tab (or even turn off Wi-Fi) while selecting a PDF and exporting images—you will see zero outbound file uploads.
+      </p>
+      <p>
+        <strong>Practical limitations to know:</strong> Because rendering happens inside your device's RAM, converting 150+ pages at Ultra HD (216 DPI) in one pass can slow down older phones. For very long documents, use Standard (108 DPI) or export 30–50 pages per batch. Also, encrypted PDFs must be unlocked first using our <a href="unlock-pdf.html" class="content-link">Unlock PDF</a> tool before pages can be rendered, and if you only want the raw photos embedded inside a document without surrounding text, use <a href="extract-images-from-pdf.html" class="content-link">Extract Images from PDF</a> instead.
+      </p>
     </section>
 
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-            </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Popular Tools</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-                </ul>
-            </div>
+    <section id="format-guide" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>Which image format and resolution should you choose for PDF pages?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Use <strong>JPG at High (144 DPI)</strong> for WhatsApp, email, and general document sharing; choose <strong>PNG at Ultra HD (216 DPI)</strong> when preserving crisp small text, CAD drawings, or print layouts; and pick <strong>WebP</strong> when embedding PDF pages on websites where fast page speed matters.
+      </div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Setting</th>
+              <th>Best Use Case</th>
+              <th>File Size</th>
+              <th>Text &amp; Edge Sharpness</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>JPG &middot; High (144 DPI)</strong></td>
+              <td>Everyday sharing, messaging apps, slides</td>
+              <td>Small to medium</td>
+              <td>Clear and readable</td>
+            </tr>
+            <tr>
+              <td><strong>PNG &middot; Ultra HD (216 DPI)</strong></td>
+              <td>Legal text, invoices, diagrams, printing</td>
+              <td>Larger (lossless)</td>
+              <td>Maximum sharpness, zero artifacts</td>
+            </tr>
+            <tr>
+              <td><strong>WebP &middot; Standard (108 DPI)</strong></td>
+              <td>Blog embeds, web portals, fast previews</td>
+              <td>Smallest</td>
+              <td>Clean for screen viewing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Need smaller image files for government job portals or websites after converting? Run the exported files through our offline <a href="image-compressor.html" class="content-link">Image Compressor</a> or <a href="web-image-optimizer.html" class="content-link">Web Image Optimizer</a>.
+      </p>
+    </section>
 
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="html-to-pdf.html" class="hover:text-brand-500 transition">HTML to PDF</a></li>
-                    <li><a href="pdf-to-images.html" class="text-white font-bold transition">PDF to JPG</a></li>
-                    <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                </ul>
-            </div>
+    <section id="comparison" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How does The PDF Mechanic compare to cloud-based PDF converters?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>The PDF Mechanic (Offline)</th>
+              <th>Cloud-Based PDF Tools</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>File Privacy</strong></td>
+              <td>100% local in browser; zero server uploads</td>
+              <td>Files uploaded and stored temporarily on remote servers</td>
+            </tr>
+            <tr>
+              <td><strong>Output Formats</strong></td>
+              <td>JPG, PNG, and WebP with 3 DPI levels</td>
+              <td>Often JPG only on free tiers; HD locked behind paywalls</td>
+            </tr>
+            <tr>
+              <td><strong>Single-Page Export</strong></td>
+              <td>Direct image download for 1 page; ZIP for 2+ pages</td>
+              <td>Frequently forces ZIP archives or limits free tasks per hour</td>
+            </tr>
+            <tr>
+              <td><strong>Speed on Slow Internet</strong></td>
+              <td>Instant local rendering after page loads</td>
+              <td>Slow upload + server queue + download wait</td>
+            </tr>
+            <tr>
+              <td><strong>Watermarks &amp; Signup</strong></td>
+              <td>None; completely free without an account</td>
+              <td>Daily limits, account walls, or upgrade prompts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Security</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="esign-pdf.html" class="hover:text-brand-500 transition">eSign PDF</a></li>
-                    <li><a href="ocr.html" class="hover:text-brand-500 transition">OCR PDF</a></li>
-                    <li><a href="protect-pdf.html" class="hover:text-brand-500 transition">Protect PDF</a></li>
-                </ul>
-            </div>
+    <section id="related-tools" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Related Offline PDF &amp; Image Tools</h2>
+      <div class="related-grid">
+        <a href="images-to-pdf.html" class="related-card">
+          <strong>Images to PDF</strong>
+          <span>Combine JPG, PNG, and WebP photos back into a single PDF offline.</span>
+        </a>
+        <a href="extract-images-from-pdf.html" class="related-card">
+          <strong>Extract Images from PDF</strong>
+          <span>Pull original embedded photos out of a PDF without page text.</span>
+        </a>
+        <a href="image-compressor.html" class="related-card">
+          <strong>Image Compressor</strong>
+          <span>Shrink exported JPG or PNG files to an exact KB target locally.</span>
+        </a>
+        <a href="web-image-optimizer.html" class="related-card">
+          <strong>Web Image Optimizer</strong>
+          <span>Resize and convert images to fast-loading WebP for websites.</span>
+        </a>
+        <a href="compress-pdf.html" class="related-card">
+          <strong>Compress PDF</strong>
+          <span>Reduce PDF file size offline before emailing or portal upload.</span>
+        </a>
+        <a href="splitter.html" class="related-card">
+          <strong>Split PDF</strong>
+          <span>Extract selected pages into separate PDF documents in your browser.</span>
+        </a>
+        <a href="ocr.html" class="related-card">
+          <strong>OCR &amp; Text Extractor</strong>
+          <span>Turn scanned PDF pages into searchable text, Word, or Excel offline.</span>
+        </a>
+        <a href="unlock-pdf.html" class="related-card">
+          <strong>Unlock PDF</strong>
+          <span>Remove password restrictions from a PDF before converting pages.</span>
+        </a>
+        <a href="pdf-to-word.html" class="related-card">
+          <strong>PDF to Word</strong>
+          <span>Convert PDF documents into editable DOCX files with zero uploads.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Are my PDF files uploaded to a server when converting to images?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Every page is rendered directly inside your browser using client-side JavaScript and HTML5 Canvas. Your PDF never leaves your device, and you can verify zero file uploads in your browser's DevTools Network tab.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Which image formats are supported for PDF conversion?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">You can export PDF pages as JPG (smallest file size for sharing), PNG (lossless quality for sharp text and diagrams), or WebP (modern compressed format for websites).</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>How do I save all PDF pages as images at once?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Upload your PDF and all pages are selected automatically by default. Pick your preferred format and resolution, then click Download ZIP to save every page in a single organized archive.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Can I convert just one specific page without downloading a ZIP file?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Click Clear, select the single page thumbnail you need, and click Download. When only one page is selected, the tool downloads that image file directly instead of wrapping it in a ZIP.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Why did my JPG export look blurry on other tools, and how do I get sharp text?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Screenshots and low-scale converters downsample text to screen resolution. Choose High (144 DPI) for sharp everyday documents or Ultra HD (216 DPI) with PNG format for small fonts, charts, or printing.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>What is the difference between PDF to Images and Extract Images from PDF?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">PDF to Images renders each full page—including text, tables, and layout—into a picture. Extract Images pulls out only the original embedded photos stored inside the PDF without surrounding text.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Can this tool convert password-protected PDF files?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Locked PDFs cannot be rendered while encrypted. If your document requires a password, remove the password first using our offline Unlock PDF tool and then load the unlocked file here.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Is there a page limit or watermark on exported images?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">There are no artificial page limits, account signups, or watermarks. Practical size depends on your device's available memory; for very large 100+ page PDFs on mobile, export in batches or use Standard resolution.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-        
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-    <script>
-        // Theme Toggle Logic
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            html.classList.add('dark');
-        } else { html.classList.remove('dark'); }
-        
-        themeToggle.addEventListener('click', () => {
-            html.classList.toggle('dark');
-            localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-        });
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-        document.getElementById('year').textContent = new Date().getFullYear();
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
-        // --- Core Tool Logic (Untouched Logic, Updated Style Classes) ---
-        let pdfDoc = null;
-        let selectedPages = new Set(); 
-        let renderedCanvases = {}; 
-
-        async function handleFile(event) {
-            const file = event.target.files[0];
-            if (!file || file.type !== 'application/pdf') return;
-
-            document.getElementById('uploadArea').classList.add('hidden');
-            document.getElementById('loading').classList.remove('hidden');
-            document.getElementById('loading').classList.add('flex'); // Add flex for centering
-
-            try {
-                const arrayBuffer = await file.arrayBuffer();
-                pdfDoc = await pdfjsLib.getDocument(arrayBuffer).promise;
-                
-                await renderGrid();
-                
-                document.getElementById('loading').classList.add('hidden');
-                document.getElementById('loading').classList.remove('flex');
-                document.getElementById('editorArea').classList.remove('hidden');
-                
-                selectAll(); 
-
-            } catch (err) {
-                console.error(err);
-                alert("Error loading PDF. Please try a valid file.");
-                location.reload();
-            }
-        }
-
-        async function renderGrid() {
-            const grid = document.getElementById('pagesGrid');
-            grid.innerHTML = '';
-            selectedPages.clear();
-            renderedCanvases = {};
-
-            for (let i = 1; i <= pdfDoc.numPages; i++) {
-                const div = document.createElement('div');
-                // Updated Styling classes for the Grid Item
-                div.className = 'relative group cursor-pointer border-2 border-transparent rounded-xl hover:shadow-xl transition-all duration-300 overflow-hidden bg-white dark:bg-slate-700 shadow-sm';
-                div.onclick = () => togglePage(i, div);
-                div.id = `page-${i}`;
-
-                const canvas = document.createElement('canvas');
-                canvas.className = 'w-full h-auto block opacity-90 group-hover:opacity-100 transition';
-                const context = canvas.getContext('2d');
-                
-                const page = await pdfDoc.getPage(i);
-                const viewport = page.getViewport({ scale: 0.5 }); 
-                canvas.height = viewport.height;
-                canvas.width = viewport.width;
-                
-                const label = document.createElement('span');
-                label.className = 'absolute bottom-3 right-3 bg-slate-900/80 text-white text-[10px] font-bold px-2 py-1 rounded backdrop-blur-sm';
-                label.innerText = `Page ${i}`;
-
-                // Check Overlay (Updated Colors)
-                const check = document.createElement('div');
-                check.className = 'absolute inset-0 bg-brand-600/20 dark:bg-brand-500/30 hidden items-center justify-center selection-overlay z-20 backdrop-blur-[1px]';
-                check.innerHTML = '<div class="bg-brand-600 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg transform scale-110"><i class="fa-solid fa-check text-xl"></i></div>';
-
-                div.appendChild(canvas);
-                div.appendChild(label);
-                div.appendChild(check);
-                grid.appendChild(div);
-
-                await page.render({ canvasContext: context, viewport: viewport }).promise;
-            }
-        }
-
-        function togglePage(pageNum, divElement) {
-            const checkOverlay = divElement.querySelector('.selection-overlay');
-            
-            if (selectedPages.has(pageNum)) {
-                selectedPages.delete(pageNum);
-                // Updated Active Classes (Blue Theme)
-                divElement.classList.remove('border-brand-500', 'ring-2', 'ring-brand-500', 'dark:border-brand-400', 'dark:ring-brand-400');
-                checkOverlay.classList.remove('flex');
-                checkOverlay.classList.add('hidden');
-            } else {
-                selectedPages.add(pageNum);
-                // Updated Active Classes (Blue Theme)
-                divElement.classList.add('border-brand-500', 'ring-2', 'ring-brand-500', 'dark:border-brand-400', 'dark:ring-brand-400');
-                checkOverlay.classList.remove('hidden');
-                checkOverlay.classList.add('flex');
-            }
-            updateCount();
-        }
-
-        function updateCount() {
-            const count = selectedPages.size;
-            document.getElementById('selectedCount').innerText = count;
-            document.getElementById('downloadBtn').disabled = count === 0;
-        }
-
-        function selectAll() {
-            for (let i = 1; i <= pdfDoc.numPages; i++) {
-                if (!selectedPages.has(i)) {
-                    togglePage(i, document.getElementById(`page-${i}`));
-                }
-            }
-        }
-
-        function deselectAll() {
-            selectedPages.forEach(i => {
-                togglePage(i, document.getElementById(`page-${i}`));
-            });
-        }
-
-        async function downloadImages() {
-            if (selectedPages.size === 0) return;
-
-            const btn = document.getElementById('downloadBtn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Processing...';
-            btn.disabled = true;
-
-            try {
-                const zip = new JSZip();
-                const folder = zip.folder("images");
-
-                const pagesToExport = Array.from(selectedPages).sort((a, b) => a - b);
-
-                for (const pageNum of pagesToExport) {
-                    const page = await pdfDoc.getPage(pageNum);
-                    const viewport = page.getViewport({ scale: 2.0 }); 
-                    const canvas = document.createElement('canvas');
-                    canvas.height = viewport.height;
-                    canvas.width = viewport.width;
-                    const ctx = canvas.getContext('2d');
-
-                    await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-
-                    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.9));
-                    folder.file(`page_${pageNum}.jpg`, blob);
-                }
-
-                const content = await zip.generateAsync({ type: "blob" });
-                saveAs(content, "PDF_Mechanic_Images.zip");
-                
-                document.getElementById('editorArea').classList.add('hidden');
-                document.getElementById('resultArea').classList.remove('hidden');
-
-            } catch (err) {
-                console.error(err);
-                alert("Error generating images.");
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-            }
-        }
-    </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script src="pdf-to-images.js?v=1" defer></script>
 </body>
-
 </html>
-

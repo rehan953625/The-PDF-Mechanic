@@ -1,513 +1,822 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>Reorder PDF Pages Offline | Organize & Rearrange PDF Free | The PDF Mechanic</title>
-    <meta name="description" content="Rearrange PDF pages securely in your browser with Drag & Drop. Organize, move, and reorder pages instantly. Mobile-friendly, free, and offline." />
-    <meta name="keywords" content="reorder pdf pages, organize pdf, rearrange pdf pages, drag and drop pdf pages, move pdf pages, pdf page organizer, free pdf tool offline, mobile pdf organizer" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/reorder-pages.html" />
-    
-     <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Reorder PDF Pages - Drag & Drop (Offline)" />
-    <meta property="og:description" content="Organize your PDF pages visually. Simply drag and drop to rearrange. Processed securely in your browser." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-reorder.png" />
+  <title>Reorder &amp; Rearrange PDF Pages Offline | The PDF Mechanic</title>
+  <meta name="description" content="Rearrange and organize PDF pages offline in your browser with visual drag-and-drop, reverse order, and touch controls. Free, zero server uploads, no watermarks." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/reorder-pages.html" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Reorder PDF Pages - Free & Secure" />
-    <meta name="twitter:description" content="Organize your PDF pages visually with drag and drop." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Reorder &amp; Rearrange PDF Pages Offline | The PDF Mechanic" />
+  <meta property="og:description" content="Drag and drop PDF pages into the exact order you want directly in your browser. Works on desktop and mobile with zero uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/reorder-pages.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
-    
-    <script>
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-    </script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Reorder &amp; Rearrange PDF Pages Offline | The PDF Mechanic" />
+  <meta name="twitter:description" content="Organize, move, and reverse PDF page order visually in your browser with zero uploads." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <script>
-      tailwind.config = {
-        darkMode: 'class', 
-        theme: {
-          extend: {
-            colors: { 
-                brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
-                dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } 
-            },
-            fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] },
-            animation: { 'fade-in': 'fadeIn 0.5s ease-out' },
-            keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
-          }
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadArea.hidden,
+    #loadingArea.hidden,
+    #editorArea.hidden,
+    #resultArea.hidden { display: none !important; }
+
+    .rp-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .rp-drop-zone { border-color: #475569; }
+    .rp-drop-zone:hover,
+    .rp-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .rp-drop-zone:hover,
+    .dark .rp-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .rp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .dark .rp-toolbar { border-bottom-color: #334155; }
+
+    .rp-btn-sm {
+      padding: 0.45rem 0.8rem;
+      border-radius: 0.6rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dark .rp-btn-sm {
+      border-color: #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .rp-btn-sm:hover { background: #e2e8f0; }
+    .dark .rp-btn-sm:hover { background: #334155; }
+
+    .rp-pages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      max-height: 560px;
+      overflow-y: auto;
+      padding: 0.25rem;
+    }
+    @media (min-width: 640px) {
+      .rp-pages-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .rp-pages-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (max-width: 340px) {
+      .rp-pages-grid { grid-template-columns: 1fr; }
+    }
+
+    .rp-page-card {
+      position: relative;
+      border-radius: 0.85rem;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+    .dark .rp-page-card {
+      border-color: #334155;
+      background: #0f172a;
+    }
+    .rp-page-card:active { cursor: grabbing; }
+    .rp-page-card.rp-chosen {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.3);
+    }
+    .rp-page-card.rp-ghost { opacity: 0.45; }
+
+    .rp-pos-badge {
+      position: absolute;
+      top: 0.45rem;
+      left: 0.45rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 0.45rem;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      z-index: 5;
+    }
+    .rp-canvas-wrap {
+      background: #ffffff;
+      padding: 0.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 120px;
+    }
+    .rp-thumb-canvas {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+    .rp-card-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem;
+      padding: 0.35rem 0.45rem;
+      background: #f1f5f9;
+      border-top: 1px solid #e2e8f0;
+    }
+    .dark .rp-card-bar {
+      background: #1e293b;
+      border-top-color: #334155;
+    }
+    .rp-orig-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #475569;
+    }
+    .dark .rp-orig-label { color: #cbd5e1; }
+    .rp-move-btn {
+      width: 1.65rem;
+      height: 1.65rem;
+      border-radius: 0.4rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .dark .rp-move-btn {
+      border-color: #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .rp-move-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .rp-spinner {
+      width: 3rem;
+      height: 3rem;
+      border: 4px solid #e2e8f0;
+      border-top-color: #2563eb;
+      border-radius: 9999px;
+      margin: 0 auto 1rem;
+      animation: rp-spin 0.8s linear infinite;
+    }
+    .dark .rp-spinner { border-color: #334155; border-top-color: #3b82f6; }
+    @keyframes rp-spin { to { transform: rotate(360deg); } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Reorder PDF Pages — The PDF Mechanic",
+    "url": "https://www.thepdfmechanic.com/reorder-pages.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Windows, macOS, Android, iOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Visual drag-and-drop PDF page organizer with live position numbers",
+      "One-click Reverse Order, Reset Order, and Move Left/Right controls",
+      "Lossless PDF page reordering preserving original text and quality",
+      "100% client-side browser processing with zero uploads and no watermarks"
+    ],
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Rearrange, organize, and reverse PDF pages visually inside your browser without uploading documents."
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Reorder PDF Pages Offline Using Drag and Drop",
+    "description": "Step-by-step guide to rearranging PDF pages visually inside your browser without uploading your document.",
+    "totalTime": "PT1M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic Reorder PDF Pages Tool"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Select or drop your PDF",
+        "text": "Choose an unlocked PDF file from your computer or phone. Page thumbnails render locally in your browser memory."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Drag and drop or use quick controls",
+        "text": "Drag page thumbnails into the sequence you want, tap the left/right arrows on mobile, or click Reverse Order to flip the entire document."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Save your reordered PDF",
+        "text": "Click Save Reordered PDF to download the newly sequenced document with original quality preserved."
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "PDF Tools", "item": "https://www.thepdfmechanic.com/index.html#tools-section" },
+      { "@type": "ListItem", "position": 3, "name": "Reorder Pages", "item": "https://www.thepdfmechanic.com/reorder-pages.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I reorder pages in a PDF without uploading it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Drop your PDF into the organizer above, wait for the visual page thumbnails to render locally, drag pages into your desired sequence (or use Reverse Order and arrow buttons), and click Save Reordered PDF."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does reordering PDF pages reduce text or image quality?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Pages are copied losslessly into the new PDF in your chosen sequence without re-compressing images or flattening text, so original clarity and searchability remain untouched."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does drag-and-drop page reordering work on Android and iPhone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. You can touch, hold, and drag any page thumbnail on mobile, or tap the dedicated left and right arrow buttons below each thumbnail for precise single-step moves."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I reverse the entire page order of a backwards-scanned PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click the Reverse Order button once to flip every page from last to first immediately, which is ideal for fixing documents fed upside-down or backwards through a scanner."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my PDF files uploaded to a server during page reordering?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Both thumbnail rendering and PDF rebuilding run 100% client-side in your browser using JavaScript. You can verify zero uploads in your browser's DevTools Network tab."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I reset back to the original page sequence if I make a mistake?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Click Reset Order anytime to restore all pages to their original sequence, and each thumbnail displays both its new # position and its original page number."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I also need to delete or rotate specific pages?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use our offline Delete PDF Pages tool to remove unwanted pages or Rotate PDF to fix sideways scans—all tools run locally with zero uploads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I reorder pages in a password-protected PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Locked PDFs must be unlocked first before their pages can be read and rearranged. Remove the password using our offline Unlock PDF tool, then load the unlocked file here."
         }
       }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Reorder PDF Pages",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "description": "A free online tool to rearrange and organize pages within a PDF document using drag and drop."
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "How do I reorder pages in a PDF?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Upload your file, wait for thumbnails to load, and then simply drag and drop the pages into your desired order."
-        }
-      },{
-        "@type": "Question",
-        "name": "Does drag and drop work on mobile?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes! Our tool is optimized for touch screens. You can tap, hold, and drag pages easily on Android and iOS devices."
-        }
-      },{
-        "@type": "Question",
-        "name": "Is my document secure?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. The process happens entirely in your browser. Your file is never uploaded to any server."
-        }
-      }]
-    }
-    </script>
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen transition-colors duration-300">
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <div class="flex items-center gap-4">
-              <a href="index.html" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-md group-hover:bg-brand-700 transition">
-                    <i class="fa-solid fa-wrench"></i>
-                </div>
-                <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-              </a>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-base shadow-md group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
           </div>
-          <div class="flex items-center gap-4">
-             <a href="index.html" class="text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 transition hidden md:block">
-                <i class="fa-solid fa-arrow-left mr-1"></i> Back Home
-             </a>
-             <button id="themeToggle" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
-             </button>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight text-slate-900 dark:text-white">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 pb-6 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="index.html#tools-section">PDF Tools</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Reorder Pages</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-800">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>
+        Visual Drag &amp; Drop &middot; Zero Uploads
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+        Reorder PDF Pages <span class="text-brand-600">Offline</span>
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+        Rearrange, organize, and reverse PDF pages visually in your browser with drag-and-drop thumbnails and one-tap mobile controls. Lossless quality, zero server uploads.
+      </p>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+
+    <section class="max-w-4xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12" aria-label="Reorder PDF Pages Tool">
+      <div class="p-6 sm:p-8">
+
+        <div id="toolAlert" class="hidden inline-alert inline-alert-error mb-5" role="alert" aria-live="polite">
+          <i class="fa-solid fa-circle-exclamation shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span id="toolAlertText"></span>
+        </div>
+
+        <div id="uploadArea">
+          <div id="dropZone" class="rp-drop-zone" role="button" tabindex="0" aria-label="Select or drag and drop a PDF file to reorder">
+            <input type="file" id="fileInput" accept="application/pdf,.pdf" class="hidden" aria-label="Choose a PDF file to reorder" />
+            <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-sm">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1.5">Select or Drop Your PDF</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Click to browse or drag a PDF here &mdash; processed 100% locally</p>
+            <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold shadow-sm">
+              <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose PDF File
+            </span>
+          </div>
+          <!-- Cloud Import Actions (managed by cloud-import.js) -->
+          <div class="cloud-actions" data-cloud-actions-for="fileInput">
+            <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="fileInput" aria-label="Import from Google Drive">
+              <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+              <span>Google Drive</span>
+            </button>
+            <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="fileInput" aria-label="Import from Dropbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+              <span>Dropbox</span>
+            </button>
           </div>
         </div>
+
+        <div id="loadingArea" class="hidden py-14 text-center">
+          <div class="rp-spinner" aria-hidden="true"></div>
+          <p id="loadingText" class="text-base font-semibold text-slate-800 dark:text-slate-200">Reading PDF document...</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Generating page thumbnails locally in your browser.</p>
+        </div>
+
+        <div id="editorArea" class="hidden">
+          <div class="rp-toolbar">
+            <div class="min-w-0">
+              <p id="fileName" class="font-bold text-sm text-slate-900 dark:text-white truncate"></p>
+              <p id="pageCountDisplay" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="reverseBtn" class="rp-btn-sm">Reverse Order</button>
+              <button type="button" id="resetOrderBtn" class="rp-btn-sm">Reset Order</button>
+              <button type="button" id="changeFileBtn" class="rp-btn-sm">Change PDF</button>
+              <button type="button" id="saveBtn" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md transition inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-download" aria-hidden="true"></i> Save Reordered PDF
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 text-center">
+            Drag thumbnails to rearrange &middot; Use <strong>&lsaquo; / &rsaquo;</strong> arrows for single-step moves &middot; Blue <strong>#</strong> badge shows new page position
+          </p>
+
+          <div id="pagesGrid" class="rp-pages-grid" aria-label="Sortable PDF page thumbnails"></div>
+        </div>
+
+        <div id="resultArea" class="hidden text-center py-6">
+          <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Your Reordered PDF Is Ready</h2>
+          <div class="stat-grid my-5">
+            <div class="stat-box"><strong id="statPages">0</strong><span>Pages</span></div>
+            <div class="stat-box"><strong id="statSize">-</strong><span>PDF size</span></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a id="downloadBtn" class="btn-download" download>
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download Reordered PDF
+            </a>
+            <button type="button" id="editOrderBtn" class="btn-secondary">Edit Order</button>
+            <button type="button" id="reorderAnotherBtn" class="btn-secondary">Reorder Another</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-brand-600 dark:text-brand-400" aria-hidden="true"></i> 100% Local Processing</span>
+        <span><i class="fa-solid fa-arrows-up-down-left-right text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Lossless Page Copy</span>
+        <span><i class="fa-solid fa-ban text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Zero Watermarks</span>
+      </div>
+    </section>
+
+    <nav class="max-w-4xl mx-auto mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#how-it-works" class="toc-pill">How It Works</a>
+        <a href="#why-offline" class="toc-pill">Privacy &amp; Quality</a>
+        <a href="#comparison" class="toc-pill">Offline vs Cloud</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
       </div>
     </nav>
 
-    <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full">
-        
-        <div class="text-center mb-10">
-            <span class="inline-block py-1 px-3 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-300 text-xs font-bold uppercase tracking-wider mb-3">Offline Tool</span>
-            <h1 class="font-display text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Reorder PDF Pages</h1>
-            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                Organize your document visually. Drag and drop pages to rearrange them instantly.
-            </p>
+    <section id="how-it-works" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How do you reorder PDF pages offline with drag and drop?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Drop your PDF into the organizer above, drag thumbnails into the exact order you want (or click <em>Reverse Order</em> to flip a backwards scan), and click <em>Save Reordered PDF</em>. Every page is copied losslessly inside your browser with zero file uploads.
+      </div>
+      <ol class="step-list">
+        <li><strong>Load your PDF locally:</strong> Click or drag your PDF file into the drop zone. Visual thumbnails render directly in your browser's memory.</li>
+        <li><strong>Arrange pages visually:</strong> Drag and drop thumbnails, tap the <code>‹</code> / <code>›</code> arrows on mobile, or hit <em>Reverse Order</em> to flip the entire deck in one click.</li>
+        <li><strong>Save losslessly:</strong> Click <em>Save Reordered PDF</em> to assemble and download the reorganized document with zero quality loss.</li>
+      </ol>
+    </section>
+
+    <section id="why-offline" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>Why rearrange PDF pages locally instead of uploading to an online organizer?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Contracts, bank statements, visa bundles, and exam certificates should never travel to remote servers just to move page 4 ahead of page 2. The PDF Mechanic copies page objects losslessly inside your browser RAM with zero network uploads and zero compression loss.
+      </div>
+      <p>
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Need to remove unwanted pages or fix sideways scans alongside reordering? Pair this tool with <a href="delete-pages.html" class="content-link">Delete PDF Pages</a>, <a href="rotate-pdf.html" class="content-link">Rotate PDF</a>, or <a href="merger.html" class="content-link">Merge PDF</a> — all running 100% locally.
+      </p>
+    </section>
+
+    <section id="comparison" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How does The PDF Mechanic compare to cloud-based PDF organizers?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>The PDF Mechanic (Offline)</th>
+              <th>Cloud-Based PDF Tools</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Document Privacy</strong></td>
+              <td>100% local in browser; zero server uploads</td>
+              <td>Full PDF uploaded to remote cloud servers</td>
+            </tr>
+            <tr>
+              <td><strong>Quick Controls</strong></td>
+              <td>Drag-and-drop + Reverse Order + Reset + Mobile arrows</td>
+              <td>Basic drag only; often awkward on phone screens</td>
+            </tr>
+            <tr>
+              <td><strong>Output Quality</strong></td>
+              <td>Lossless page copy; text and vector graphics untouched</td>
+              <td>Varies; some tools re-process or compress pages</td>
+            </tr>
+            <tr>
+              <td><strong>Limits &amp; Watermarks</strong></td>
+              <td>Completely free, unlimited files, zero watermarks</td>
+              <td>Daily task limits, account walls, or paid upgrades</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="related-tools" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Related Offline PDF Organization Tools</h2>
+      <div class="related-grid">
+        <a href="delete-pages.html" class="related-card">
+          <strong>Delete PDF Pages</strong>
+          <span>Remove blank or unwanted pages from any PDF offline.</span>
+        </a>
+        <a href="rotate-pdf.html" class="related-card">
+          <strong>Rotate PDF</strong>
+          <span>Fix upside-down or sideways scanned pages locally.</span>
+        </a>
+        <a href="merger.html" class="related-card">
+          <strong>Merge PDF</strong>
+          <span>Combine multiple PDF documents into one file in your browser.</span>
+        </a>
+        <a href="splitter.html" class="related-card">
+          <strong>Split PDF</strong>
+          <span>Extract specific page ranges into separate PDF files offline.</span>
+        </a>
+        <a href="add-page-numbers.html" class="related-card">
+          <strong>Add Page Numbers</strong>
+          <span>Stamp fresh sequential numbering after reordering pages.</span>
+        </a>
+        <a href="crop-pdf.html" class="related-card">
+          <strong>Crop PDF</strong>
+          <span>Trim margins or isolate sections of PDF pages locally.</span>
+        </a>
+        <a href="compress-pdf.html" class="related-card">
+          <strong>Compress PDF</strong>
+          <span>Shrink organized PDFs to exact KB targets with zero uploads.</span>
+        </a>
+        <a href="unlock-pdf.html" class="related-card">
+          <strong>Unlock PDF</strong>
+          <span>Remove a known password before reorganizing a locked PDF.</span>
+        </a>
+        <a href="guides.html" class="related-card">
+          <strong>All PDF Guides</strong>
+          <span>Browse step-by-step offline PDF organization tutorials.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>How do I reorder pages in a PDF without uploading it?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Drop your PDF into the organizer above, wait for the visual page thumbnails to render locally, drag pages into your desired sequence (or use Reverse Order and arrow buttons), and click Save Reordered PDF.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Does reordering PDF pages reduce text or image quality?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Pages are copied losslessly into the new PDF in your chosen sequence without re-compressing images or flattening text, so original clarity and searchability remain untouched.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Does drag-and-drop page reordering work on Android and iPhone?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. You can touch, hold, and drag any page thumbnail on mobile, or tap the dedicated left and right arrow buttons below each thumbnail for precise single-step moves.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Can I reverse the entire page order of a backwards-scanned PDF?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Click the Reverse Order button once to flip every page from last to first immediately, which is ideal for fixing documents fed upside-down or backwards through a scanner.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Are my PDF files uploaded to a server during page reordering?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Both thumbnail rendering and PDF rebuilding run 100% client-side in your browser using JavaScript. You can verify zero uploads in your browser's DevTools Network tab.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Can I reset back to the original page sequence if I make a mistake?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Click Reset Order anytime to restore all pages to their original sequence, and each thumbnail displays both its new # position and its original page number.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>What if I also need to delete or rotate specific pages?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Use our offline Delete PDF Pages tool to remove unwanted pages or Rotate PDF to fix sideways scans—all tools run locally with zero uploads.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Can I reorder pages in a password-protected PDF?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Locked PDFs must be unlocked first before their pages can be read and rearranged. Remove the password using our offline Unlock PDF tool, then load the unlocked file here.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-        <div class="bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden min-h-[500px] transition-colors relative mb-20">
-            
-            <div class="p-6 md:p-8">
-                
-                <div id="uploadArea" class="border-3 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-16 text-center hover:bg-brand-50 dark:hover:bg-brand-900/10 hover:border-brand-500 transition duration-300 cursor-pointer group relative" onclick="document.getElementById('fileInput').click()">
-                    <input type="file" id="fileInput" accept="application/pdf" class="hidden">
-                    
-                    <div class="w-24 h-24 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition duration-300">
-                        <i class="fa-solid fa-layer-group text-4xl text-brand-600"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">Select PDF File</h3>
-                    <p class="text-slate-500 dark:text-slate-400">or drop PDF here to organize</p>
-                </div>
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-                <div id="loading" class="hidden flex flex-col items-center justify-center py-20">
-                    <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-5xl mb-6"></i>
-                    <p class="text-slate-600 dark:text-slate-300 font-medium text-lg">Loading pages... Please wait</p>
-                    <p class="text-sm text-slate-400 mt-2">Generating thumbnails for your visual editor</p>
-                </div>
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
-                <div id="editorArea" class="hidden animate-fade-in">
-                    
-                    <div class="flex flex-col sm:flex-row items-center justify-between bg-slate-50 dark:bg-slate-800 p-4 rounded-xl mb-6 border border-slate-200 dark:border-slate-700 gap-4 sticky top-0 z-20 shadow-sm">
-                        <div class="flex items-center gap-3">
-                            <i class="fa-solid fa-file-pdf text-brand-600 text-2xl"></i>
-                            <div>
-                                <span id="fileName" class="block font-semibold text-slate-800 dark:text-slate-200 text-sm truncate max-w-[150px] sm:max-w-[200px]">document.pdf</span>
-                                <span class="text-xs text-slate-500" id="pageCountDisplay">0 Pages</span>
-                            </div>
-                        </div>
-                        <div class="flex gap-3 w-full sm:w-auto">
-                            <button onclick="location.reload()" class="flex-1 sm:flex-none px-4 py-2 text-slate-500 hover:text-red-500 font-medium text-sm transition border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-dark-card">
-                                Cancel
-                            </button>
-                            <button id="saveBtn" class="flex-1 sm:flex-none bg-brand-600 text-white px-6 py-2 rounded-lg font-bold text-sm hover:bg-brand-700 shadow-md transition flex items-center justify-center gap-2">
-                                <i class="fa-solid fa-download"></i> Save PDF
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="text-center mb-6">
-                        <div class="inline-flex items-center gap-2 px-4 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full text-xs font-semibold">
-                            <i class="fa-solid fa-hand-pointer"></i> Drag and Drop pages to reorder
-                        </div>
-                    </div>
-
-                    <div id="pagesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 p-2 min-h-[300px]">
-                        </div>
-
-                </div>
-
-                <div id="downloadArea" class="hidden text-center py-10 animate-fade-in">
-                    <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fa-solid fa-check text-4xl text-green-600 dark:text-green-400"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">Sorted!</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-8">Your PDF pages have been reordered successfully.</p>
-                    
-                    <a id="downloadBtn" class="inline-flex items-center justify-center bg-brand-600 text-white px-10 py-3 rounded-lg font-bold text-lg hover:bg-brand-700 shadow-md transition cursor-pointer">
-                        <i class="fa-solid fa-download mr-2"></i> Download PDF
-                    </a>
-                    
-                    <button onclick="location.reload()" class="block mx-auto mt-6 text-slate-500 hover:text-brand-600 underline text-sm">
-                        Reorder Another File
-                    </button>
-                </div>
-
-            </div>
-
-            <div class="bg-slate-50 dark:bg-slate-800/50 p-4 border-t border-slate-200 dark:border-slate-700 flex justify-center items-center gap-6 text-sm text-slate-500 dark:text-slate-400 flex-wrap">
-                <span class="flex items-center gap-2"><i class="fa-solid fa-lock text-brand-500"></i> Secure Processing</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-brand-500"></i> Drag & Drop</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-brand-500"></i> Mobile Ready</span>
-            </div>
-        </div>
-
-        <section class="mb-20">
-            <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-8 font-display">Organize Your PDF Pages with Ease</h2>
-            
-            <article class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 leading-relaxed">
-                <p class="mb-6">
-                    A disorganized PDF document can be unprofessional and confusing. Whether you scanned documents in the wrong order or merged files that need rearranging, <strong>reordering PDF pages</strong> is a common necessity. The PDF Mechanic provides the simplest, most intuitive way to fix your documents.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Why use our Reorder Tool?</h3>
-                <p class="mb-6">
-                    Unlike traditional software where you have to type page numbers manually (e.g., "1,3,2,4"), our tool offers a fully <strong>Visual Drag & Drop Interface</strong>. You see exactly what you are doing.
-                </p>
-                <ul class="list-disc pl-5 space-y-2 mb-6">
-                    <li><strong>Drag & Drop:</strong> Simply click and hold a page thumbnail to move it. It feels just like moving apps on your phone's home screen.</li>
-                    <li><strong>Mobile Optimized:</strong> We know many users work from their phones. Our interface is touch-friendly, allowing you to organize documents on the go.</li>
-                    <li><strong>100% Privacy:</strong> Your PDF is processed locally in your browser. We don't upload your file to any cloud server, ensuring total confidentiality.</li>
-                </ul>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">How to Reorder PDF Pages?</h3>
-                <ol class="list-decimal pl-5 space-y-2 mb-6">
-                    <li>Click <strong>Select PDF File</strong> and choose your document.</li>
-                    <li>Wait for the page thumbnails to generate.</li>
-                    <li><strong>Drag and Drop</strong> the pages into your desired sequence.</li>
-                    <li>Click <strong>Save PDF</strong> to download your newly organized file.</li>
-                </ol>
-
-                <div class="bg-brand-50 dark:bg-brand-900/20 p-6 rounded-2xl border-l-4 border-brand-500">
-                    <h4 class="font-bold text-brand-700 dark:text-brand-400 mb-2"><i class="fa-solid fa-lightbulb mr-2"></i>Tip</h4>
-                    <p class="text-sm">
-                        You can also use this tool to delete pages! While this is primarily for reordering, if you skip selecting a page range in other tools, here you simply organize what you want to keep (future update). For now, use the dedicated <a href="delete-pages.html" class="text-brand-600 underline">Delete Pages</a> tool for removal.
-                    </p>
-                </div>
-            </article>
-        </section>
-
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-            <div>
-                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Frequently Asked Questions</h2>
-                <div class="space-y-4">
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>How do I move pages?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">
-                            On Desktop: Click and hold a page with your mouse, then drag it. <br>
-                            On Mobile: Touch and hold a page with your finger, then drag it to the new spot.
-                        </p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Is it free?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">
-                            Yes, it is completely free to use as many times as you want.
-                        </p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Is it secure?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">
-                            Absolutely. We use browser-based technology, so your file never leaves your computer or phone.
-                        </p>
-                    </details>
-                </div>
-            </div>
-            
-             <div class="flex flex-col justify-center">
-                <div class="bg-brand-50 dark:bg-brand-900/10 rounded-3xl p-8 border border-brand-100 dark:border-brand-800/30 text-center">
-                    <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/30 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                        <i class="fa-solid fa-shield-cat"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Privacy First</h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                        We do not store or view your files. Everything happens on your device.
-                    </p>
-                    <a href="privacy.html" class="text-brand-600 font-semibold hover:text-brand-700 dark:hover:text-brand-400 text-sm">Read Privacy Policy <i class="fa-solid fa-arrow-right ml-1"></i></a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-                </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Organize & Edit</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="reorder-pages.html" class="text-white font-bold">Reorder Pages</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Legal & More</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
-
-    <script>
-        // Theme Logic
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          html.classList.add('dark');
-        } else { html.classList.remove('dark'); }
-        themeToggle.addEventListener('click', () => {
-          html.classList.toggle('dark');
-          localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-        });
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // --- Logic Variables ---
-        const fileInput = document.getElementById('fileInput');
-        const uploadArea = document.getElementById('uploadArea');
-        const editorArea = document.getElementById('editorArea');
-        const pagesGrid = document.getElementById('pagesGrid');
-        const loading = document.getElementById('loading');
-        
-        let currentFile = null;
-        let pdfBytes = null;
-        let pdfDoc = null; // PDF.js doc for rendering
-        let sortable = null;
-
-        // 1. Handle Upload
-        fileInput.addEventListener('change', async (e) => {
-            if (e.target.files && e.target.files[0]) {
-                currentFile = e.target.files[0];
-                document.getElementById('fileName').innerText = currentFile.name;
-                uploadArea.classList.add('hidden');
-                loading.classList.remove('hidden');
-
-                try {
-                    const buffer = await currentFile.arrayBuffer();
-                    pdfBytes = buffer.slice(0); // clone for saving
-                    const renderBytes = buffer.slice(0); // clone for rendering
-
-                    // Load PDFjs
-                    pdfDoc = await pdfjsLib.getDocument(renderBytes).promise;
-                    document.getElementById('pageCountDisplay').innerText = `${pdfDoc.numPages} Pages`;
-
-                    // Render Grid
-                    await renderPages();
-
-                    // Init Sortable
-                    initSortable();
-
-                    loading.classList.add('hidden');
-                    editorArea.classList.remove('hidden');
-
-                } catch (err) {
-                    console.error(err);
-                    alert("Error loading PDF");
-                    location.reload();
-                }
-            }
-        });
-
-        // 2. Render Thumbnails
-        async function renderPages() {
-            pagesGrid.innerHTML = '';
-            
-            for (let i = 1; i <= pdfDoc.numPages; i++) {
-                const page = await pdfDoc.getPage(i);
-                const viewport = page.getViewport({ scale: 0.3 }); // Small scale for speed
-                
-                // Card
-                const div = document.createElement('div');
-                div.className = "relative group cursor-grab active:cursor-grabbing border-2 border-transparent bg-slate-100 dark:bg-slate-700 rounded-lg overflow-hidden hover:shadow-lg transition-all hover:scale-105 select-none";
-                div.setAttribute('data-original-index', i - 1); // 0-based index
-
-                // Canvas
-                const canvas = document.createElement('canvas');
-                const context = canvas.getContext('2d');
-                canvas.height = viewport.height;
-                canvas.width = viewport.width;
-                canvas.className = "w-full h-auto pointer-events-none"; // pointer-events-none ensures drag works on container
-
-                await page.render({ canvasContext: context, viewport: viewport }).promise;
-
-                // Page Number Badge
-                const badge = document.createElement('div');
-                badge.className = "absolute top-2 left-2 bg-slate-900/80 text-white text-xs px-2 py-1 rounded shadow-sm";
-                badge.innerText = `Page ${i}`;
-
-                // Drag Handle (Optional visual cue)
-                const overlay = document.createElement('div');
-                overlay.className = "absolute inset-0 bg-brand-500/0 hover:bg-brand-500/10 transition flex items-center justify-center";
-                overlay.innerHTML = '<i class="fa-solid fa-up-down-left-right text-white opacity-0 group-hover:opacity-100 drop-shadow-md text-3xl"></i>';
-
-                div.appendChild(canvas);
-                div.appendChild(badge);
-                div.appendChild(overlay);
-                pagesGrid.appendChild(div);
-            }
-        }
-
-        // 3. Initialize Drag & Drop
-        function initSortable() {
-            if(sortable) sortable.destroy();
-            sortable = new Sortable(pagesGrid, {
-                animation: 150,
-                ghostClass: 'bg-brand-100', // Class applied to the placeholder
-                chosenClass: 'ring-2', // Class applied to the dragged item
-                dragClass: 'opacity-50',
-                delay: 100, // Small delay for touch to prevent accidental drags while scrolling
-                delayOnTouchOnly: true
-            });
-        }
-
-        // 4. Save PDF
-        document.getElementById('saveBtn').addEventListener('click', async () => {
-            const btn = document.getElementById('saveBtn');
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
-            btn.disabled = true;
-
-            try {
-                // Get New Order from DOM
-                const items = Array.from(pagesGrid.children);
-                const newOrderIndices = items.map(item => parseInt(item.getAttribute('data-original-index')));
-
-                // PDF Lib Logic
-                const { PDFDocument } = PDFLib;
-                const srcDoc = await PDFDocument.load(pdfBytes);
-                const newDoc = await PDFDocument.create();
-
-                const copiedPages = await newDoc.copyPages(srcDoc, newOrderIndices);
-                copiedPages.forEach(page => newDoc.addPage(page));
-
-                const pdfData = await newDoc.save();
-                const blob = new Blob([pdfData], { type: 'application/pdf' });
-                
-                // Show Result
-                document.getElementById('editorArea').classList.add('hidden');
-                document.getElementById('downloadArea').classList.remove('hidden');
-
-                const url = URL.createObjectURL(blob);
-                const link = document.getElementById('downloadBtn');
-                link.href = url;
-                const originalName = currentFile.name.replace(/\.[^/.]+$/, "");
-                link.download = `${originalName}-reordered-thepdfmechanic.pdf`;
-
-            } catch (err) {
-                console.error(err);
-                alert("Error saving PDF.");
-                btn.innerHTML = '<i class="fa-solid fa-download"></i> Save PDF';
-                btn.disabled = false;
-            }
-        });
-
-    </script>
-    <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then((registration) => {
-          console.log('ServiceWorker registration successful with scope: ', registration.scope);
-        }, (err) => {
-          console.log('ServiceWorker registration failed: ', err);
-        });
-    });
-  }
-</script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script src="reorder-pages.js?v=1" defer></script>
 </body>
-
 </html>

@@ -1,774 +1,791 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <title>Redact PDF Free Online | Permanently Remove Text, Not Just Hide It - The PDF Mechanic</title>
-    <meta name="description" content="Free PDF redaction tool that genuinely removes sensitive content, not just draws a black box over it. Permanent, verifiable, no upload — entirely in your browser." />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/redact-pdf.html" />
+  <title>Redact PDF Offline Free Permanently | The PDF Mechanic</title>
+  <meta name="description" content="Permanently redact sensitive text, numbers, and images from PDFs offline in your browser. Marked pages are pixel-flattened with zero uploads and no watermarks." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/redact-pdf.html" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Redact PDF Free — Permanently Remove Content, No Upload">
-    <meta property="og:description" content="Free tool for real PDF redaction. Content is genuinely removed, not just covered — verify it yourself.">
-    <meta property="og:url" content="https://www.thepdfmechanic.com/redact-pdf.html">
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Redact PDF Offline Free Permanently | The PDF Mechanic" />
+  <meta property="og:description" content="Permanently remove sensitive text, account numbers, and photos from PDFs locally in your browser. Real pixel-flattened redaction with zero uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/redact-pdf.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Redact PDF Free — Real Removal, Not a Black Box on Top">
-    <meta name="twitter:description" content="Free, client-side PDF redaction that actually removes the underlying content.">
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Redact PDF Offline Free Permanently | The PDF Mechanic" />
+  <meta name="twitter:description" content="Real permanent PDF redaction in your browser — rebuilds marked pages as flattened images and scrubs metadata with zero uploads." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
-    <style>
-  @font-face {
-    font-family: 'Outfit'; font-style: normal; font-weight: 700; font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadArea.hidden,
+    #redactArea.hidden,
+    #drawPreview.hidden,
+    #progressContainer.hidden,
+    #resultArea.hidden { display: none !important; }
+
+    .redact-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .redact-drop-zone { border-color: #475569; }
+    .redact-drop-zone:hover,
+    .redact-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .redact-drop-zone:hover,
+    .dark .redact-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .redact-workspace {
+      position: relative;
+      margin: 0 auto;
+      max-width: 580px;
+      touch-action: none;
+      user-select: none;
+      border-radius: 0.9rem;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      cursor: crosshair;
+    }
+    .dark .redact-workspace {
+      border-color: #334155;
+      background: #0f172a;
+    }
+    .redact-mark {
+      position: absolute;
+      background: #000000;
+      border: 1.5px solid #ef4444;
+      cursor: move;
+      box-sizing: border-box;
+    }
+    .redact-mark.is-white {
+      background: #ffffff;
+      border: 1.5px dashed #dc2626;
+    }
+    .redact-mark-delete {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 22px;
+      height: 22px;
+      background: #dc2626;
+      color: #ffffff;
+      border: 0;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 20;
+    }
+    .redact-preview {
+      position: absolute;
+      background: rgba(239, 68, 68, 0.3);
+      border: 2px dashed #dc2626;
+      pointer-events: none;
+    }
+    .redact-bar-btn {
+      padding: 0.45rem 0.75rem;
+      border-radius: 0.6rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dark .redact-bar-btn {
+      border-color: #475569;
+      background: #0f172a;
+      color: #e2e8f0;
+    }
+    .redact-bar-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .redact-select {
+      padding: 0.45rem 0.65rem;
+      border-radius: 0.6rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .dark .redact-select {
+      border-color: #475569;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Redact PDF Permanently — The PDF Mechanic",
+    "url": "https://www.thepdfmechanic.com/redact-pdf.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Windows, macOS, Android, iOS",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Permanent pixel-flattened PDF redaction (removes underlying text completely)",
+      "Unmarked pages remain lossless, searchable, and selectable",
+      "Drag to draw, drag to reposition, Undo, and Clear controls per page",
+      "Optional PDF metadata scrubbing (Title, Author, Subject, Creator)",
+      "100% client-side browser processing with zero server uploads and no watermarks"
+    ],
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Permanently redact sensitive text, numbers, and images from PDF pages locally without uploading documents to any server."
   }
-</style>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+  </script>
 
-    <link rel="stylesheet" href="common.css">
-    <style>
-/* redact-pdf.html-specific: near-black/red brand accent (matches redaction theme) + drawing marks */
-#uploadArea.drag-active { background-color: #fef2f2; border-color: #dc2626; }
-.dark #uploadArea.drag-active { background-color: rgba(220,38,38,0.12); }
-.inline-alert { display: flex; align-items: flex-start; gap: 0.65rem; padding: 0.9rem 1.1rem; border-radius: 0.85rem; font-size: 0.85rem; line-height: 1.5; }
-.callout-box { background: #fef2f2; border: 1px solid #fecaca; border-left: 4px solid #dc2626; border-radius: 0.75rem; padding: 1.25rem 1.5rem; }
-.dark .callout-box { background: rgba(127,29,29,0.18); border-color: #991b1b; border-left-color: #ef4444; }
-.callout-box-title { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: #b91c1c; font-size: 0.95rem; }
-.dark .callout-box-title { color: #fca5a5; }
-.spec-table th { background: #fef2f2; color: #b91c1c; font-weight: 700; text-align: left; padding: 0.75rem 1rem; white-space: nowrap; }
-.dark .spec-table th { background: rgba(127,29,29,0.35); color: #fca5a5; }
-.redact-mark { position: absolute; background: #000; border: 1px solid #ef4444; cursor: move; }
-.redact-mark-delete { position: absolute; top: -10px; right: -10px; width: 20px; height: 20px; background: #ef4444; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; cursor: pointer; z-index: 20; }
-.redact-preview { position: absolute; background: rgba(239,68,68,0.35); border: 2px dashed #ef4444; pointer-events: none; }
-.disabled\:opacity-40:disabled { opacity: 0.4; }
-.text-red-500 { color: #ef4444; }
-.hover\:text-red-600:hover { color: #dc2626; }
-</style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Permanently Redact Sensitive Information from a PDF Offline",
+    "description": "Step-by-step guide to burning permanent redaction marks into PDF pages locally in your browser without uploading files.",
+    "totalTime": "PT1M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic Redact PDF Tool"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "name": "Select your PDF locally",
+        "text": "Choose or drag an unlocked PDF file into the drop zone. Pages render inside your browser memory with zero uploads."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Draw and adjust redaction marks",
+        "text": "Drag over any sensitive text, account numbers, or photos to draw redaction boxes. Drag existing boxes to reposition them or use Undo and Clear on any page."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Flatten and download the redacted PDF",
+        "text": "Click Redact & Download to rebuild marked pages as flattened images with redactions burned into the pixels and optional metadata scrubbed."
+      }
+    ]
+  }
+  </script>
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Redact PDF - The PDF Mechanic",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "url": "https://www.thepdfmechanic.com/redact-pdf.html",
-      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "Free tool for genuine PDF redaction. Marked areas are permanently removed by rebuilding the page, not just covered with a black box. Runs entirely in your browser, no uploads.",
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.7", "ratingCount": "340" }
-    }
-    </script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        { "@type": "Question", "name": "Is this free redaction tool actually permanent, or just a black box on top?", "acceptedAnswer": { "@type": "Answer", "text": "Permanent. Any page with a redaction mark is rebuilt as a flattened image with the black box burned directly into the pixels, so there's no underlying text layer left behind to select, copy, or extract on that page." } },
-        { "@type": "Question", "name": "How is this different from just drawing a black rectangle over text?", "acceptedAnswer": { "@type": "Answer", "text": "Simply drawing a shape on top of a PDF page, which many tools do, leaves the original text sitting underneath, fully selectable and extractable once the shape is removed or the file is opened in another tool. This tool rebuilds the entire page as a picture instead, so there's no text underneath at all." } },
-        { "@type": "Question", "name": "Will pages I don't mark still be searchable and selectable?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Only pages with at least one redaction mark are converted to flattened images. Every other page is copied over exactly as it was, keeping its original text, quality, and searchability." } },
-        { "@type": "Question", "name": "How can I verify the redaction actually worked?", "acceptedAnswer": { "@type": "Answer", "text": "Open the downloaded file and try to select text over a black box with your mouse, or search for the redacted word using Ctrl+F. If nothing selects and nothing is found, the underlying content is genuinely gone." } },
-        { "@type": "Question", "name": "Is redacting confidential documents here actually private?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both viewing the pages and rebuilding the redacted file happen entirely inside your browser using JavaScript. The document never has to be uploaded anywhere to be redacted." } },
-        { "@type": "Question", "name": "Can I remove a redaction mark by mistake, and undo it?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, freely, right up until you download the final file - marks can be added or deleted per page at any point before that. Once downloaded, the redaction is permanent by design, so review each page before finishing." } }
-      ]
-    }
-    </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "PDF Tools", "item": "https://www.thepdfmechanic.com/index.html#tools-section" },
+      { "@type": "ListItem", "position": 3, "name": "Redact PDF", "item": "https://www.thepdfmechanic.com/redact-pdf.html" }
+    ]
+  }
+  </script>
 
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this offline PDF redaction actually permanent, or just a black box on top?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It is permanent. Every page with at least one redaction mark is rebuilt as a flattened high-resolution image with the redaction box burned directly into the pixels, leaving zero underlying text layer to select, copy, or extract."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is drawing a black rectangle on top of a PDF unsafe?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A plain black rectangle drawn over PDF text only hides it visually. Anyone can drag-select under the box, press Ctrl+F to search it, or strip the shape in a PDF editor to read the original sensitive text."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will pages without redaction marks stay searchable and selectable?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Only pages containing redaction marks are converted to flattened images. Every unmarked page is copied losslessly into the final PDF, preserving original text quality and searchability."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool also remove hidden PDF metadata?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The Scrub document metadata checkbox is enabled by default and clears the PDF's Title, Author, Subject, Keywords, Creator, and Producer fields when saving your redacted file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How can I verify that the redacted text is really gone?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Open the downloaded PDF, try selecting text over any black box with your cursor, and press Ctrl+F (or Cmd+F on Mac) to search for a redacted word. Nothing should highlight and search should return zero matches on that page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my confidential documents uploaded to any server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Rendering pages, burning redaction marks, scrubbing metadata, and saving the final PDF all happen locally in your browser using JavaScript. You can verify zero file uploads in DevTools."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I reposition or undo a redaction box before downloading?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Drag any drawn redaction box to adjust its position, click its close button to delete it, or use Undo and Clear Page before clicking Redact & Download."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I redact a password-protected PDF?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Locked PDFs must be unlocked first before pages can be rendered and rebuilt. Remove the password using our offline Unlock PDF tool, redact the file here, and optionally re-lock it with Protect PDF."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors" aria-label="Main navigation">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="index.html" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
-            </div>
-            <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-          </a>
-          <div class="flex items-center gap-4">
-            <a href="index.html" class="text-sm font-medium hover:text-brand-600 dark:hover:text-brand-500 transition hidden sm:block">
-                <i class="fa-solid fa-arrow-left mr-1" aria-hidden="true"></i> Back to Tools
-            </a>
-            <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-base shadow-md group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight text-slate-900 dark:text-white">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 pb-6 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <a href="index.html#tools-section">PDF Tools</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Redact PDF</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-800">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>
+        Permanent Pixel-Flattened Removal &middot; Zero Uploads
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+        Redact PDF Permanently <span class="text-brand-600">Offline</span>
+      </h1>
+      <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg max-w-2xl mx-auto">
+        Permanently remove sensitive text, account numbers, and images from PDFs directly in your browser. Marked pages are rebuilt into flattened pixels with metadata scrubbed and zero server uploads.
+      </p>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+
+    <section class="max-w-3xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12" aria-label="Redact PDF Tool">
+      <div class="p-6 sm:p-8">
+
+        <div id="fileError" class="hidden inline-alert inline-alert-error mb-5" role="alert" aria-live="polite">
+          <i class="fa-solid fa-circle-exclamation shrink-0 mt-0.5" aria-hidden="true"></i>
+          <span id="fileErrorText"></span>
+        </div>
+
+        <div id="uploadArea" class="redact-drop-zone" role="button" tabindex="0" aria-label="Click or drag a PDF file here to redact it">
+          <input type="file" id="fileInput" accept="application/pdf,.pdf" class="hidden" aria-label="Choose a PDF file to redact" />
+          <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl shadow-sm">
+            <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-1.5">Select or Drop Your PDF</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Works best under 50 MB &mdash; processed 100% locally in your browser</p>
+          <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-brand-600 text-white text-sm font-bold shadow-sm">
+            <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose PDF File
+          </span>
+        </div>
+        <!-- Cloud Import Actions (managed by cloud-import.js) -->
+        <div class="cloud-actions" data-cloud-actions-for="fileInput">
+          <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="fileInput" aria-label="Import from Google Drive">
+            <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+            <span>Google Drive</span>
+          </button>
+          <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="fileInput" aria-label="Import from Dropbox">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+            <span>Dropbox</span>
+          </button>
+        </div>
+
+        <div id="redactArea" class="hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-200 dark:border-slate-700">
+            <p id="fileName" class="font-bold text-slate-900 dark:text-white truncate text-sm min-w-0"></p>
+            <button id="removeFileBtn" type="button" class="btn-remove shrink-0" aria-label="Change file">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i> Change
             </button>
           </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <label for="redactColorSelect" class="text-xs font-bold text-slate-500 dark:text-slate-400">Box:</label>
+              <select id="redactColorSelect" class="redact-select">
+                <option value="black" selected>Solid Black</option>
+                <option value="white">Solid Whiteout</option>
+              </select>
+              <button id="undoMarkBtn" type="button" class="redact-bar-btn" disabled>Undo</button>
+              <button id="clearPageBtn" type="button" class="redact-bar-btn" disabled>Clear Page</button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer">
+              <input type="checkbox" id="scrubMetaCheck" checked /> Scrub metadata
+            </label>
+          </div>
+
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-3 text-center">
+            Drag to draw a redaction box &middot; Drag any box to move it &middot; Click <strong>&times;</strong> to delete
+          </p>
+
+          <div id="redactWorkspace" class="redact-workspace">
+            <img id="pageImg" class="block w-full h-auto pointer-events-none" alt="Current PDF page preview for redaction" draggable="false" />
+            <div id="marksLayer"></div>
+            <div id="drawPreview" class="redact-preview hidden"></div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 mt-4 mb-3">
+            <button id="prevPageBtn" type="button" class="redact-bar-btn" aria-label="Previous page">
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i> Prev
+            </button>
+            <span id="pageIndicator" class="text-sm font-bold text-slate-700 dark:text-slate-300">Page 1 of 1</span>
+            <button id="nextPageBtn" type="button" class="redact-bar-btn" aria-label="Next page">
+              Next <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <p id="markSummary" class="text-center text-xs text-slate-500 dark:text-slate-400 mb-5">No redaction marks yet</p>
+
+          <button id="redactBtn" type="button" disabled class="btn-primary">
+            <i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Permanently Redact &amp; Download
+          </button>
+
+          <div id="progressContainer" class="hidden mt-6 text-center py-4">
+            <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-2xl mb-2" aria-hidden="true"></i>
+            <p id="progressText" class="text-sm font-medium text-slate-600 dark:text-slate-400">Rebuilding redacted pages...</p>
+          </div>
         </div>
+
+        <div id="resultArea" class="hidden text-center py-4">
+          <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Permanent Redaction Complete</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-5 max-w-md mx-auto">Marked pages have been pixel-flattened so redacted text cannot be selected or searched.</p>
+          <div class="stat-grid mb-6">
+            <div class="stat-box"><strong id="statPages">0</strong><span>Redacted pages</span></div>
+            <div class="stat-box"><strong id="statMarks">0</strong><span>Total marks</span></div>
+            <div class="stat-box"><strong id="statSize">-</strong><span>Output size</span></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <a id="downloadLink" class="btn-download" download>
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download Redacted PDF
+            </a>
+            <button id="backToMarksBtn" type="button" class="btn-secondary">Edit Marks</button>
+            <button id="redactAnotherBtn" type="button" class="btn-secondary">Redact Another</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-brand-600 dark:text-brand-400" aria-hidden="true"></i> 100% Local Processing</span>
+        <span><i class="fa-solid fa-eye-slash text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Pixel-Flattened Removal</span>
+        <span><i class="fa-solid fa-ban text-brand-600 dark:text-brand-400" aria-hidden="true"></i> Zero Watermarks</span>
+      </div>
+    </section>
+
+    <nav class="max-w-4xl mx-auto mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#how-it-works" class="toc-pill">How It Works</a>
+        <a href="#real-vs-fake" class="toc-pill">Permanent vs Black Box</a>
+        <a href="#comparison" class="toc-pill">Offline vs Cloud</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
       </div>
     </nav>
 
-    <header class="pt-12 sm:pt-16 pb-8 sm:pb-10 text-center px-4">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-xs font-semibold mb-5 sm:mb-6 border border-red-100">
-            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> 100% Free &middot; Permanent Removal
+    <section id="how-it-works" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How do you permanently redact sensitive text from a PDF offline?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Open your PDF above, drag over any confidential names, bank account numbers, or photos to draw redaction boxes, keep <em>Scrub metadata</em> enabled, and click <em>Permanently Redact &amp; Download</em>. Marked pages are rebuilt into flattened pixels inside your browser with zero file uploads.
+      </div>
+      <ol class="step-list">
+        <li><strong>Load your document locally:</strong> Select or drag an unlocked PDF into the tool. Every page renders in your browser's RAM.</li>
+        <li><strong>Mark and fine-tune boxes:</strong> Drag to draw solid black or whiteout boxes across as many pages as needed, drag existing boxes to reposition them, or click Undo to revert.</li>
+        <li><strong>Download and verify:</strong> Save the redacted PDF, open it, and test with drag-select and <code>Ctrl+F</code> to confirm the redacted text is completely gone.</li>
+      </ol>
+    </section>
+
+    <section id="real-vs-fake" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>Why is pixel-flattened redaction permanent while drawing a black box is not?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Placing a black rectangle on top of a PDF leaves the original text layer sitting intact underneath—anyone can highlight, copy, or search it with <code>Ctrl+F</code>. This tool burns redaction boxes directly into a flattened high-resolution image of each marked page while copying unmarked pages losslessly.
+      </div>
+      <p>
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. When you enable <strong>Scrub metadata</strong>, the output file also clears hidden document properties (Title, Author, Subject, Keywords, Creator, Producer). For maximum safety on confidential contracts, bank statements, or ID proofs, you can also lock the finished document with <a href="protect-pdf.html" class="content-link">Protect PDF</a> or review our <a href="pdf-security-explained.html" class="content-link">PDF Security Explained</a> guide.
+      </p>
+    </section>
+
+    <section id="comparison" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2>How does The PDF Mechanic compare to cloud-based PDF redaction tools?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>The PDF Mechanic (Offline)</th>
+              <th>Cloud-Based PDF Tools</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Confidentiality</strong></td>
+              <td>100% local in browser; unredacted file never leaves device</td>
+              <td>Unredacted sensitive document uploaded to remote servers first</td>
+            </tr>
+            <tr>
+              <td><strong>Removal Method</strong></td>
+              <td>True pixel-flattened page rebuild + metadata scrubbing</td>
+              <td>Some free editors only draw removable black shapes on top</td>
+            </tr>
+            <tr>
+              <td><strong>Unmarked Pages</strong></td>
+              <td>Copied losslessly with full searchable text intact</td>
+              <td>Often rasterizes the entire PDF or downgrades quality</td>
+            </tr>
+            <tr>
+              <td><strong>Cost &amp; Limits</strong></td>
+              <td>Completely free, unlimited pages, zero watermarks</td>
+              <td>Redaction frequently locked behind paid subscriptions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="related-tools" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Related Offline PDF Security &amp; Editing Tools</h2>
+      <div class="related-grid">
+        <a href="protect-pdf.html" class="related-card">
+          <strong>Protect PDF</strong>
+          <span>Encrypt your redacted PDF with an AES-256 password offline.</span>
+        </a>
+        <a href="unlock-pdf.html" class="related-card">
+          <strong>Unlock PDF</strong>
+          <span>Remove a known password before redacting a locked PDF.</span>
+        </a>
+        <a href="flatten-pdf.html" class="related-card">
+          <strong>Flatten PDF</strong>
+          <span>Permanently flatten form fields and annotations locally.</span>
+        </a>
+        <a href="pdf-editor.html" class="related-card">
+          <strong>PDF Editor</strong>
+          <span>Add text, shapes, or whiteout notes in your browser.</span>
+        </a>
+        <a href="delete-pages.html" class="related-card">
+          <strong>Delete PDF Pages</strong>
+          <span>Remove entire confidential pages from a PDF offline.</span>
+        </a>
+        <a href="compress-pdf.html" class="related-card">
+          <strong>Compress PDF</strong>
+          <span>Reduce PDF file size locally after redacting pages.</span>
+        </a>
+        <a href="esign-pdf.html" class="related-card">
+          <strong>eSign PDF</strong>
+          <span>Add your signature privately without cloud signing servers.</span>
+        </a>
+        <a href="pdf-security-explained.html" class="related-card">
+          <strong>PDF Security Explained</strong>
+          <span>Learn how encryption, redaction, and safe sharing work.</span>
+        </a>
+        <a href="private-offline-pdf-tools.html" class="related-card">
+          <strong>Private Offline PDF Tools</strong>
+          <span>How to verify zero file uploads in 60 seconds using DevTools.</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="faq" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Is this offline PDF redaction actually permanent, or just a black box on top?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It is permanent. Every page with at least one redaction mark is rebuilt as a flattened high-resolution image with the redaction box burned directly into the pixels, leaving zero underlying text layer to select, copy, or extract.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Why is drawing a black rectangle on top of a PDF unsafe?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A plain black rectangle drawn over PDF text only hides it visually. Anyone can drag-select under the box, press Ctrl+F to search it, or strip the shape in a PDF editor to read the original sensitive text.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Will pages without redaction marks stay searchable and selectable?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Only pages containing redaction marks are converted to flattened images. Every unmarked page is copied losslessly into the final PDF, preserving original text quality and searchability.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Does this tool also remove hidden PDF metadata?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. The Scrub document metadata checkbox is enabled by default and clears the PDF's Title, Author, Subject, Keywords, Creator, and Producer fields when saving your redacted file.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>How can I verify that the redacted text is really gone?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Open the downloaded PDF, try selecting text over any black box with your cursor, and press Ctrl+F (or Cmd+F on Mac) to search for a redacted word. Nothing should highlight and search should return zero matches on that page.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Are my confidential documents uploaded to any server?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Rendering pages, burning redaction marks, scrubbing metadata, and saving the final PDF all happen locally in your browser using JavaScript. You can verify zero file uploads in DevTools.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Can I reposition or undo a redaction box before downloading?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Drag any drawn redaction box to adjust its position, click its close button to delete it, or use Undo and Clear Page before clicking Redact &amp; Download.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-4 font-semibold text-slate-900 dark:text-white list-none">
+            <span>Can I redact a password-protected PDF?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-slate-400 transition-transform group-open:rotate-180 shrink-0" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Locked PDFs must be unlocked first before pages can be rendered and rebuilt. Remove the password using our offline Unlock PDF tool, redact the file here, and optionally re-lock it with Protect PDF.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-        <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
-            Redact a PDF <span class="text-brand-600">Free</span>
-        </h1>
-        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto px-2">
-            Mark what to remove — genuinely removed, not just covered with a black box. Free, in your browser.
-        </p>
-    </header>
-
-    <main class="flex-grow w-full px-4 pb-16 sm:pb-20">
-
-        <div class="max-w-3xl mx-auto bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden p-5 sm:p-8 relative">
-
-            <div id="fileError" class="hidden inline-alert inline-alert-error mb-6" role="alert">
-                <i class="fa-solid fa-circle-exclamation mt-0.5" aria-hidden="true"></i>
-                <span id="fileErrorText"></span>
-            </div>
-
-            <div id="uploadArea"
-                 class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-2xl p-8 sm:p-10 text-center hover:bg-red-50 dark:hover:bg-slate-800 transition cursor-pointer group focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
-                 role="button" tabindex="0"
-                 aria-label="Click or drag a PDF file here to redact it"
-                 onclick="document.getElementById('fileInput').click()"
-                 onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();document.getElementById('fileInput').click();}"
-                 ondragover="event.preventDefault();this.classList.add('drag-active');"
-                 ondragleave="this.classList.remove('drag-active');"
-                 ondrop="handleDrop(event)">
-                <input type="file" id="fileInput" accept="application/pdf" class="hidden" aria-label="Choose a PDF file to redact" onchange="handleFileSelect(event)">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-red-100 dark:bg-red-900/30 text-red-600 rounded-full flex items-center justify-center mx-auto mb-5 sm:mb-6 group-hover:scale-110 transition-transform">
-                    <i class="fa-solid fa-eye-slash text-3xl sm:text-4xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-lg sm:text-xl font-bold text-slate-800 dark:text-white mb-2">Click or Drag PDF here</h3>
-                <p class="text-sm sm:text-base text-slate-500 dark:text-slate-400">Free &middot; Works best under 50MB &middot; Processed locally</p>
-            </div>
-
-            <div id="redactArea" class="hidden">
-                <div class="flex items-center justify-between mb-4">
-                    <p id="fileName" class="font-bold text-slate-800 dark:text-white truncate text-sm min-w-0"></p>
-                    <button onclick="resetTool()" type="button" class="text-slate-400 hover:text-red-500 transition shrink-0 ml-2" aria-label="Remove file"><i class="fa-solid fa-xmark text-xl" aria-hidden="true"></i></button>
-                </div>
-
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4 text-center">
-                    <i class="fa-solid fa-hand-pointer mr-1" aria-hidden="true"></i> Drag over anything you want permanently removed. Draw as many marks as you need on each page.
-                </p>
-
-                <div id="redactWorkspace" class="relative mx-auto touch-none select-none bg-slate-100 dark:bg-slate-900 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700" style="max-width: 560px;">
-                    <img id="pageImg" class="block w-full h-auto pointer-events-none" alt="Current page preview for marking areas to redact" draggable="false">
-                    <div id="marksLayer"></div>
-                    <div id="drawPreview" class="redact-preview hidden"></div>
-                </div>
-
-                <div class="flex items-center justify-between mt-4 mb-2">
-                    <button id="prevPageBtn" onclick="changePage(-1)" type="button" class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Previous page">
-                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
-                    </button>
-                    <div class="text-center">
-                        <p id="pageIndicator" class="text-sm font-semibold text-slate-700 dark:text-slate-300">Page 1 of 1</p>
-                        <button id="clearPageBtn" onclick="clearCurrentPageMarks()" type="button" class="text-xs text-red-500 hover:text-red-600 mt-0.5">Clear marks on this page</button>
-                    </div>
-                    <button id="nextPageBtn" onclick="changePage(1)" type="button" class="w-10 h-10 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-700 transition disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Next page">
-                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
-                    </button>
-                </div>
-
-                <p id="markSummary" class="text-center text-xs text-slate-500 dark:text-slate-400 mb-5">No marks yet</p>
-
-                <button id="redactBtn" onclick="startRedaction()" type="button" disabled class="w-full bg-brand-600 text-white py-4 rounded-xl font-bold text-lg hover:bg-brand-700 transition shadow-lg shadow-brand-500/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-eye-slash" aria-hidden="true"></i> Redact &amp; Download Free
-                </button>
-
-                <div id="progressContainer" class="hidden mt-6 text-center">
-                    <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl mb-3" aria-hidden="true"></i>
-                    <p id="progressText" class="text-sm text-slate-600 dark:text-slate-400">Rebuilding redacted pages...</p>
-                </div>
-            </div>
-
-            <div id="resultArea" class="hidden text-center py-6">
-                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <i class="fa-solid fa-check text-2xl sm:text-3xl" aria-hidden="true"></i>
-                </div>
-                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-2">Redaction Complete</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mb-8 max-w-sm mx-auto">Marked content has been permanently removed from the page.</p>
-
-                <a id="downloadLink" class="inline-flex items-center justify-center gap-2 bg-green-600 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-green-700 transition shadow-lg w-full sm:w-auto">
-                    <i class="fa-solid fa-download" aria-hidden="true"></i> Download Redacted PDF
-                </a>
-
-                <button onclick="resetTool()" type="button" class="block w-full mt-6 text-sm text-slate-500 hover:text-brand-600 dark:text-slate-400 mx-auto">Redact Another File</button>
-            </div>
-        </div>
-
-        <section class="max-w-5xl mx-auto mb-16 sm:mb-20 mt-16 sm:mt-20">
-            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-center mb-8 sm:mb-12 text-slate-900 dark:text-white font-display">
-                How to Redact a PDF for Free
-            </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-upload" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">1. Upload PDF</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Choose the document with content you need permanently removed.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-hand-pointer" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">2. Mark It</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Drag over any text, numbers, or images to redact, across as many pages as needed.</p>
-                </div>
-                <div class="text-center px-2">
-                    <div class="w-14 h-14 sm:w-16 sm:h-16 bg-blue-50 dark:bg-blue-900/20 text-brand-600 rounded-2xl flex items-center justify-center text-xl sm:text-2xl mx-auto mb-4 shadow-sm">
-                        <i class="fa-solid fa-download" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-2">3. Download, Free</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Marked content is gone for good — not hidden, actually removed.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-3xl mx-auto mb-16 sm:mb-20">
-            <div class="callout-box">
-                <div class="callout-box-title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Real Redaction, Not a Black Box on Top</div>
-                <p class="mt-2 text-sm">A shockingly common failure: a "redacted" PDF where someone can select the text right through the black rectangle, because it was only ever drawn on top. This tool rebuilds each marked page as a flattened image instead, so the black box isn't decoration — it's the only thing left where the sensitive content used to be.</p>
-            </div>
-        </section>
-
-        <section class="max-w-3xl mx-auto mb-16 sm:mb-20">
-            <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white mb-5 sm:mb-6 font-display text-center">Why Use a Free, Client-Side Redactor?</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-green-100 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-lg"><i class="fa-solid fa-ban" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Genuinely Permanent</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">Marked content can't be recovered, copied, or extracted afterward.</p>
-                </div>
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center text-lg"><i class="fa-solid fa-wifi" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Nothing Uploaded</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">The exact document you're trying to protect never leaves your device.</p>
-                </div>
-                <div class="flex flex-col items-center text-center gap-2">
-                    <div class="w-10 h-10 rounded-lg bg-purple-100 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-lg"><i class="fa-solid fa-infinity" aria-hidden="true"></i></div>
-                    <h3 class="font-bold text-slate-900 dark:text-white text-sm">Completely Free</h3>
-                    <p class="text-sm text-slate-600 dark:text-slate-400">No page limit, no watermark, no account — free for every document.</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="max-w-4xl mx-auto px-4 py-16 sm:py-20 border-t border-slate-200 dark:border-slate-800" id="redact-guide">
-            <div class="text-center mb-12 sm:mb-14">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-red-50 dark:bg-red-900/30 text-red-700 text-xs font-semibold mb-5 border border-red-100">
-                    <i class="fa-solid fa-eye-slash" aria-hidden="true"></i> The Complete Free Guide
-                </div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    How Real PDF Redaction Actually Works
-                </h2>
-                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed px-2">
-                    Why so many "redacted" PDFs quietly fail, how this free tool avoids that exact mistake, and how to verify it worked before you send anything.
-                </p>
-            </div>
-
-            <div class="text-slate-600 dark:text-slate-400 leading-relaxed space-y-10">
-
-                <div>
-                    <p>Redaction has one job: make sure specific content is genuinely gone, not just out of sight. That distinction sounds obvious until you look at how many tools — including some well-known, paid ones over the years — have gotten it wrong. Court filings, government disclosures, and corporate documents have all been caught with "redacted" text still fully readable underneath a black rectangle, because the rectangle was the only thing that actually changed.</p>
-                    <p class="mt-4">This free guide explains exactly why that failure happens, how this tool avoids it structurally rather than just visually, and how to check the result yourself rather than taking any tool's word for it — this one included.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-triangle-exclamation text-red-600" aria-hidden="true"></i> Why "Draw a Black Box" Isn't Redaction
-                    </h3>
-                    <p>A PDF page is a stack of separate elements — text, images, shapes — all positioned independently, not merged into a single flat picture. When a tool "redacts" by adding a black rectangle, it's simply placing one more shape on top of that stack, at whatever layer order it happens to land. The text underneath doesn't move, doesn't get deleted, and doesn't stop existing — it's just visually obscured by whatever's drawn over it.</p>
-                    <p class="mt-4">That's exactly why it fails so easily: select the area with a mouse, and the "hidden" text often still highlights. Copy and paste it, and it comes through untouched. Open the file in a different viewer that renders layers slightly differently, and the box can even shift out of alignment. None of this is a bug in any specific app — it's the predictable result of covering something instead of removing it.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-shield-halved text-red-600" aria-hidden="true"></i> How This Tool Actually Removes Content
-                    </h3>
-                    <p>Rather than adding a shape to the existing page, this tool rebuilds the entire page from scratch. Every page you mark gets rendered as a single flattened image, with the black boxes drawn directly into that image before anything else happens — burned into the actual pixels, at the exact position you marked. That new image becomes the page's entire content, replacing the original text and graphics completely.</p>
-                    <p class="mt-4">Because the page is now fundamentally a picture rather than a page containing separate text objects, there's nothing left underneath the black box to select, extract, or recover. The original text isn't hidden behind the mark — as far as that specific page is concerned, it no longer exists in the file at all.</p>
-                    <div class="callout-box mt-5">
-                        <div class="callout-box-title"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Why Only Marked Pages Change</div>
-                        <p class="mt-2 text-sm">Pages without any redaction marks are copied over exactly as they were — same selectable text, same quality, same file structure. Only the pages you've specifically marked get converted into flattened images, which keeps the rest of a long document fully searchable and text-based.</p>
-                    </div>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-magnifying-glass text-red-600" aria-hidden="true"></i> Verifying It Actually Worked
-                    </h3>
-                    <p>Don't just trust that redaction worked — check it, on this tool or any other. After downloading, open the redacted file and try two things: first, click and drag your mouse across one of the black boxes as if selecting text. Nothing should highlight. Second, press Ctrl+F (or Cmd+F on a Mac) and search for a word you redacted. It shouldn't be found anywhere in the document.</p>
-                    <p class="mt-4">If either check turns up the "removed" content, something is wrong — with this tool or any other you're testing — and the file shouldn't be treated as safely redacted. This thirty-second habit is worth applying to every redaction tool you ever use, not just this one.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-list-check text-red-600" aria-hidden="true"></i> What Redaction Here Doesn't Cover
-                    </h3>
-                    <p>Being honest about scope matters as much as the redaction itself. This tool removes marked visual content from the pages you select. It does not, on its own, scrub information that might exist elsewhere in the file:</p>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Document metadata</span> — author name, creation software, or edit history stored in the file's properties, separate from the page content itself.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Content on pages you didn't mark,</span> which stay exactly as they were, including any sensitive information you may have missed.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Information mentioned elsewhere in the same document</span> that refers to what you redacted — redaction removes the marked instance, not every related mention throughout the file.</li>
-                    </ul>
-                    <p class="mt-4">For a full sweep of a sensitive document, read back through the whole thing after redacting, not just the pages you remember marking.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-earth-americas text-red-600" aria-hidden="true"></i> Common Free Uses for Redaction
-                    </h3>
-                    <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Legal document production,</span> removing privileged or irrelevant material before sharing filings with opposing counsel or the public.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Financial statements,</span> hiding account numbers before sending a statement as proof of address or income.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Medical records,</span> removing patient identifiers before sharing a case for research, teaching, or a second opinion.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">HR and hiring documents,</span> removing salary details or personal identifiers before wider internal circulation.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Freedom of information responses,</span> where government and public bodies routinely need genuinely irreversible redaction, not a cosmetic one.</li>
-                        <li><span class="font-semibold text-slate-800 dark:text-slate-200">Contracts and NDAs,</span> hiding commercially sensitive figures before sharing a template or example externally.</li>
-                    </ul>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                        <i class="fa-solid fa-lock text-red-600" aria-hidden="true"></i> Free, and Nothing Leaves Your Device Either
-                    </h3>
-                    <p>Documents that need redacting are, by definition, documents containing something sensitive enough to remove. Sending that file to a server just to black out part of it adds exactly the kind of exposure redaction is meant to prevent in the first place. Every step here — viewing the pages, drawing the marks, rebuilding the final file — runs inside your browser using JavaScript.</p>
-                    <p class="mt-4">You can confirm this yourself: open your browser's developer tools, watch the Network tab while redacting, and see that the document never gets sent anywhere. Free here means no cost and no server, not a trade of your document for the convenience.</p>
-                </div>
-
-                <div>
-                    <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-5 font-display">
-                        <i class="fa-solid fa-circle-question text-red-600" aria-hidden="true"></i> Frequently Asked Questions
-                    </h3>
-                    <div class="space-y-3">
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Is this free redaction tool actually permanent, or just a black box on top?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Permanent. Any page with a redaction mark is rebuilt as a flattened image with the black box burned directly into the pixels, so there's no underlying text layer left behind to select, copy, or extract on that page.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>How is this different from just drawing a black rectangle over text?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Simply drawing a shape on top of a PDF page, which many tools do, leaves the original text sitting underneath, fully selectable and extractable once the shape is removed or the file is opened in another tool. This tool rebuilds the entire page as a picture instead, so there's no text underneath at all.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Will pages I don't mark still be searchable and selectable?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. Only pages with at least one redaction mark are converted to flattened images. Every other page is copied over exactly as it was, keeping its original text, quality, and searchability.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>How can I verify the redaction actually worked?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Open the downloaded file and try to select text over a black box with your mouse, or search for the redacted word using Ctrl+F. If nothing selects and nothing is found, the underlying content is genuinely gone.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Is redacting confidential documents here actually private?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes. Both viewing the pages and rebuilding the redacted file happen entirely inside your browser using JavaScript. The document never has to be uploaded anywhere to be redacted.</p>
-                        </details>
-                        <details class="group bg-white dark:bg-dark-card p-4 rounded-xl border border-slate-200 dark:border-dark-border cursor-pointer">
-                            <summary class="flex justify-between items-center gap-3 font-medium text-slate-800 dark:text-slate-200">
-                                <span>Can I remove a redaction mark by mistake, and undo it?</span>
-                                <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-                            </summary>
-                            <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">Yes, freely, right up until you download the final file — marks can be added or deleted per page at any point before that. Once downloaded, the redaction is permanent by design, so review each page before finishing.</p>
-                        </details>
-                    </div>
-                </div>
-
-                <div class="text-center pt-4">
-                    <p class="max-w-2xl mx-auto">The difference between real redaction and a cosmetic black box comes down to one question: does the content still exist in the file afterward? Here, the answer is deliberately no — marked pages are rebuilt from the ground up specifically so there's nothing left to find. Free, verifiable yourself in under a minute, and built around the one thing redaction is actually supposed to guarantee.</p>
-                </div>
-
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl" aria-hidden="true"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-6">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Security &amp; Edit</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="protect-pdf.html" class="hover:text-brand-500 transition">Lock PDF</a></li>
-                    <li><a href="flatten-pdf.html" class="hover:text-brand-500 transition">Flatten PDF</a></li>
-                    <li><a href="crop-pdf.html" class="hover:text-brand-500 transition">Crop PDF</a></li>
-                    <li><a href="unlock-pdf.html" class="hover:text-brand-500 transition">Unlock PDF</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Organize</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="splitter.html" class="hover:text-brand-500 transition">Split PDF</a></li>
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="extract-images-from-pdf.html" class="hover:text-brand-500 transition">Extract Images</a></li>
-                </ul>
-            </div>
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="pdf-to-excel.html" class="hover:text-brand-500 transition">PDF to Excel</a></li>
-                    <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                </ul>
-            </div>
-        </div>
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
-
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="common.js" defer></script>
-
-    <script>
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-        function showFileError(message) {
-            const box = document.getElementById('fileError');
-            document.getElementById('fileErrorText').textContent = message;
-            box.classList.remove('hidden');
-        }
-        function hideFileError() {
-            document.getElementById('fileError').classList.add('hidden');
-        }
-        function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
-
-        let selectedFile = null;
-        let pdfJsDoc = null;
-        let totalPages = 0;
-        let currentPageNum = 1;
-        // marksByPage[pageNum] = [{x, y, width, height}, ...] - all in percent of the
-        // displayed page image, so they stay valid regardless of render resolution.
-        let marksByPage = {};
-
-        const workspace = document.getElementById('redactWorkspace');
-        const marksLayer = document.getElementById('marksLayer');
-        const pageImg = document.getElementById('pageImg');
-
-        function handleFileSelect(event) {
-            const file = event.target.files[0];
-            if (file) processFile(file);
-        }
-        function handleDrop(event) {
-            event.preventDefault();
-            document.getElementById('uploadArea').classList.remove('drag-active');
-            const file = event.dataTransfer.files && event.dataTransfer.files[0];
-            if (file) processFile(file);
-        }
-
-        async function processFile(file) {
-            hideFileError();
-            if (file.type !== 'application/pdf') {
-                showFileError(`"${file.name}" doesn't look like a PDF file. Please choose a .pdf file.`);
-                return;
-            }
-            try {
-                selectedFile = file;
-                const arrayBuffer = await file.arrayBuffer();
-                pdfJsDoc = await pdfjsLib.getDocument(arrayBuffer).promise;
-                totalPages = pdfJsDoc.numPages;
-                currentPageNum = 1;
-                marksByPage = {};
-
-                document.getElementById('fileName').textContent = file.name;
-
-                document.getElementById('uploadArea').classList.remove('drag-active');
-                document.getElementById('uploadArea').classList.add('hidden');
-                document.getElementById('redactArea').classList.remove('hidden');
-
-                await renderCurrentPage();
-                updateMarkSummary();
-
-            } catch (err) {
-                console.error(err);
-                selectedFile = null;
-                showFileError("This PDF couldn't be opened. It may be corrupted, password-protected, or not a standard PDF file. If it's password-protected, unlock it first.");
-            }
-        }
-
-        async function renderCurrentPage() {
-            const page = await pdfJsDoc.getPage(currentPageNum);
-            const viewport = page.getViewport({ scale: 1.5 });
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            await page.render({ canvasContext: ctx, viewport }).promise;
-
-            pageImg.src = canvas.toDataURL('image/jpeg', 0.9);
-            page.cleanup();
-
-            document.getElementById('pageIndicator').textContent = `Page ${currentPageNum} of ${totalPages}`;
-            document.getElementById('prevPageBtn').disabled = currentPageNum <= 1;
-            document.getElementById('nextPageBtn').disabled = currentPageNum >= totalPages;
-
-            renderMarksForCurrentPage();
-        }
-
-        function renderMarksForCurrentPage() {
-            marksLayer.innerHTML = '';
-            const marks = marksByPage[currentPageNum] || [];
-            marks.forEach((mark, idx) => {
-                const el = document.createElement('div');
-                el.className = 'redact-mark';
-                el.style.left = mark.x + '%';
-                el.style.top = mark.y + '%';
-                el.style.width = mark.width + '%';
-                el.style.height = mark.height + '%';
-
-                const delBtn = document.createElement('button');
-                delBtn.type = 'button';
-                delBtn.className = 'redact-mark-delete';
-                delBtn.innerHTML = '&times;';
-                delBtn.setAttribute('aria-label', `Remove redaction mark ${idx + 1}`);
-                delBtn.onclick = (e) => {
-                    e.stopPropagation();
-                    marksByPage[currentPageNum].splice(idx, 1);
-                    renderMarksForCurrentPage();
-                    updateMarkSummary();
-                };
-                el.appendChild(delBtn);
-                marksLayer.appendChild(el);
-            });
-        }
-
-        async function changePage(delta) {
-            const newPage = currentPageNum + delta;
-            if (newPage < 1 || newPage > totalPages) return;
-            currentPageNum = newPage;
-            await renderCurrentPage();
-        }
-
-        function clearCurrentPageMarks() {
-            marksByPage[currentPageNum] = [];
-            renderMarksForCurrentPage();
-            updateMarkSummary();
-        }
-
-        function updateMarkSummary() {
-            let totalMarks = 0;
-            let pagesWithMarks = 0;
-            Object.values(marksByPage).forEach(marks => {
-                if (marks && marks.length > 0) {
-                    totalMarks += marks.length;
-                    pagesWithMarks++;
-                }
-            });
-            const summary = document.getElementById('markSummary');
-            const btn = document.getElementById('redactBtn');
-            if (totalMarks === 0) {
-                summary.textContent = 'No marks yet';
-                btn.disabled = true;
-            } else {
-                summary.textContent = `${totalMarks} mark${totalMarks > 1 ? 's' : ''} across ${pagesWithMarks} page${pagesWithMarks > 1 ? 's' : ''}`;
-                btn.disabled = false;
-            }
-        }
-
-        // --- Drawing new marks (Pointer Events: unified mouse + touch) ---
-        let isDrawing = false;
-        let drawStart = null;
-        const MIN_MARK_SIZE = 2; // percent, avoids accidental 1px marks from a stray tap
-
-        workspace.addEventListener('pointerdown', (e) => {
-            if (e.target.closest('.redact-mark-delete')) return;
-            isDrawing = true;
-            const rect = workspace.getBoundingClientRect();
-            drawStart = {
-                xPct: clamp((e.clientX - rect.left) / rect.width * 100, 0, 100),
-                yPct: clamp((e.clientY - rect.top) / rect.height * 100, 0, 100)
-            };
-            try { workspace.setPointerCapture(e.pointerId); } catch (err) {}
-        });
-
-        workspace.addEventListener('pointermove', (e) => {
-            if (!isDrawing) return;
-            const rect = workspace.getBoundingClientRect();
-            const curXPct = clamp((e.clientX - rect.left) / rect.width * 100, 0, 100);
-            const curYPct = clamp((e.clientY - rect.top) / rect.height * 100, 0, 100);
-
-            const left = Math.min(drawStart.xPct, curXPct);
-            const top = Math.min(drawStart.yPct, curYPct);
-            const width = Math.abs(curXPct - drawStart.xPct);
-            const height = Math.abs(curYPct - drawStart.yPct);
-
-            const preview = document.getElementById('drawPreview');
-            preview.classList.remove('hidden');
-            preview.style.left = left + '%';
-            preview.style.top = top + '%';
-            preview.style.width = width + '%';
-            preview.style.height = height + '%';
-        });
-
-        workspace.addEventListener('pointerup', (e) => {
-            if (!isDrawing) return;
-            isDrawing = false;
-            document.getElementById('drawPreview').classList.add('hidden');
-
-            const rect = workspace.getBoundingClientRect();
-            const curXPct = clamp((e.clientX - rect.left) / rect.width * 100, 0, 100);
-            const curYPct = clamp((e.clientY - rect.top) / rect.height * 100, 0, 100);
-
-            const left = Math.min(drawStart.xPct, curXPct);
-            const top = Math.min(drawStart.yPct, curYPct);
-            const width = Math.abs(curXPct - drawStart.xPct);
-            const height = Math.abs(curYPct - drawStart.yPct);
-
-            if (width < MIN_MARK_SIZE || height < MIN_MARK_SIZE) return; // ignore accidental taps
-
-            if (!marksByPage[currentPageNum]) marksByPage[currentPageNum] = [];
-            marksByPage[currentPageNum].push({ x: left, y: top, width, height });
-            renderMarksForCurrentPage();
-            updateMarkSummary();
-        });
-
-        // --- Apply redaction: rebuild marked pages as flattened images with the
-        //     black boxes burned into the pixels; copy unmarked pages losslessly ---
-        async function startRedaction() {
-            if (!selectedFile) return;
-            hideFileError();
-
-            document.getElementById('redactBtn').classList.add('hidden');
-            document.getElementById('progressContainer').classList.remove('hidden');
-            const progressText = document.getElementById('progressText');
-
-            try {
-                const arrayBuffer = await selectedFile.arrayBuffer();
-                const { PDFDocument } = PDFLib;
-                const srcDoc = await PDFDocument.load(arrayBuffer.slice(0));
-                const outputDoc = await PDFDocument.create();
-
-                const RENDER_SCALE = 2.0;
-
-                for (let i = 1; i <= totalPages; i++) {
-                    const marks = marksByPage[i] || [];
-                    progressText.textContent = `Processing page ${i} of ${totalPages}...`;
-
-                    if (marks.length > 0) {
-                        const page = await pdfJsDoc.getPage(i);
-                        const viewport = page.getViewport({ scale: RENDER_SCALE });
-                        const canvas = document.createElement('canvas');
-                        canvas.width = viewport.width;
-                        canvas.height = viewport.height;
-                        const ctx = canvas.getContext('2d');
-                        await page.render({ canvasContext: ctx, viewport }).promise;
-
-                        // Burn the black boxes directly into the rendered pixels.
-                        ctx.fillStyle = '#000000';
-                        marks.forEach(mark => {
-                            const x = (mark.x / 100) * canvas.width;
-                            const y = (mark.y / 100) * canvas.height;
-                            const w = (mark.width / 100) * canvas.width;
-                            const h = (mark.height / 100) * canvas.height;
-                            ctx.fillRect(x, y, w, h);
-                        });
-
-                        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.92));
-                        const imgBytes = new Uint8Array(await blob.arrayBuffer());
-                        const embeddedImg = await outputDoc.embedJpg(imgBytes);
-
-                        const pageWidthPt = canvas.width / RENDER_SCALE;
-                        const pageHeightPt = canvas.height / RENDER_SCALE;
-                        const newPage = outputDoc.addPage([pageWidthPt, pageHeightPt]);
-                        newPage.drawImage(embeddedImg, { x: 0, y: 0, width: pageWidthPt, height: pageHeightPt });
-
-                        page.cleanup();
-                        canvas.remove();
-                    } else {
-                        const [copiedPage] = await outputDoc.copyPages(srcDoc, [i - 1]);
-                        outputDoc.addPage(copiedPage);
-                    }
-                }
-
-                progressText.textContent = 'Finalizing...';
-                const outputBytes = await outputDoc.save();
-                const blob = new Blob([outputBytes], { type: 'application/pdf' });
-                showResult(blob);
-
-            } catch (err) {
-                console.error(err);
-                document.getElementById('progressContainer').classList.add('hidden');
-                document.getElementById('redactBtn').classList.remove('hidden');
-                showFileError("Something went wrong while redacting this file. Try a different file, or unlock it first if it's password-protected.");
-            }
-        }
-
-        function showResult(blob) {
-            document.getElementById('redactArea').classList.add('hidden');
-            document.getElementById('resultArea').classList.remove('hidden');
-
-            const url = URL.createObjectURL(blob);
-            const link = document.getElementById('downloadLink');
-            link.href = url;
-            const name = selectedFile.name.replace(/\.[^/.]+$/, '');
-            link.download = `${name}_redacted_PDF_Mechanic.pdf`;
-        }
-
-        function resetTool() {
-            selectedFile = null;
-            pdfJsDoc = null;
-            totalPages = 0;
-            currentPageNum = 1;
-            marksByPage = {};
-            hideFileError();
-            document.getElementById('fileInput').value = '';
-            marksLayer.innerHTML = '';
-            document.getElementById('uploadArea').classList.remove('hidden');
-            document.getElementById('redactArea').classList.add('hidden');
-            document.getElementById('resultArea').classList.add('hidden');
-            document.getElementById('redactBtn').classList.remove('hidden');
-            document.getElementById('redactBtn').disabled = true;
-            document.getElementById('progressContainer').classList.add('hidden');
-        }
-    </script>
-
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script src="redact-pdf.js?v=1" defer></script>
 </body>
 </html>

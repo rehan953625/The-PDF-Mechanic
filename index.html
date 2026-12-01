@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 
     <!-- Applies saved theme before first paint to avoid a light/dark flash -->
     <script>
@@ -17,334 +17,421 @@
       })();
     </script>
 
-    <title>Secure PDF Tools | Compress, Convert & Merge Files Offline (No Uploads)</title>
-    <meta name="description" content="Process PDFs directly in your browser. Reduce PDF size to 100kb, merge files offline on Android, and convert PDF to Word. 100% client-side privacy.">
+    <title>Free Offline PDF Tools – Compress, Merge | The PDF Mechanic</title>
+    <meta name="description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Compress, merge, convert, edit, and translate PDFs on your device with no uploads or signup." />
     <meta name="author" content="The PDF Mechanic" />
-    <meta name="robots" content="index, follow">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://www.thepdfmechanic.com/" />
 
     <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#2563eb" />
 
-    <!-- Open Graph / Social Sharing -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Secure PDF Tools – Compress, Convert & Merge Files Offline">
-    <meta property="og:description" content="Reduce PDF size to 100kb, merge files offline, and convert PDF to Word securely. 100% client-side, no uploads.">
-    <meta property="og:url" content="https://www.thepdfmechanic.com/">
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="The PDF Mechanic" />
+    <meta property="og:title" content="Free Offline PDF Tools – Compress, Merge | The PDF Mechanic" />
+    <meta property="og:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Compress to a target size, PDF to Excel or PowerPoint, 25-language translation. No signup." />
+    <meta property="og:url" content="https://www.thepdfmechanic.com/" />
+    <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free Offline PDF Tools – Compress, Merge | The PDF Mechanic" />
+    <meta name="twitter:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Compress, convert, translate and edit PDFs without uploading them." />
+    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI assistants" />
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Secure PDF Tools – Work Offline in Your Browser">
-    <meta name="twitter:description" content="Free PDF tools that work completely offline. Compress, merge, convert PDFs with full privacy.">
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/The%20PDF%20Mechanic%202.4/og-home.png">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
 
-    <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <style>
-  @font-face {
-    font-family: 'Outfit';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-  }
-</style>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
     <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "How can I reduce PDF size to 100KB without uploading it anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "Use the Compress PDF tool and set 100KB as your target. The compression runs locally in your browser, so the file is never sent to a server \u2014 it works the same way whether you're online or not." } },
-    { "@type": "Question", "name": "Is it safe to edit bank statements or Aadhaar cards using PDF Mechanic?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every tool on this page runs client-side using WebAssembly. Sensitive documents like bank statements, Aadhaar cards, and category certificates are processed entirely on your device and never leave it." } },
-    { "@type": "Question", "name": "What is the safest PDF size for most government job applications?", "acceptedAnswer": { "@type": "Answer", "text": "There's no single universal number, but 200KB is a reasonable starting target for certificates across most SSC, Railway, and banking exams, with photos and signatures needing to be smaller \u2014 typically 20-50KB and 10-20KB. Always confirm the exact figure in your specific notification, since it varies by portal and can change between cycles." } },
-    { "@type": "Question", "name": "Does compressing a PDF affect its validity for verification?", "acceptedAnswer": { "@type": "Answer", "text": "No. Compression reduces file size, usually by lowering image resolution slightly \u2014 it doesn't alter the certificate number or any text on the document. Verification checks the information on the certificate, not the size it was uploaded at." } },
-    { "@type": "Question", "name": "Can I use the same photo for SSC, Railway, and IBPS applications?", "acceptedAnswer": { "@type": "Answer", "text": "Often yes for SSC and Railway RRB, since they currently ask for very similar photo specifications. IBPS and banking exams use a different pixel dimension, so the same source photo usually needs to be resized separately for banking forms even if the file size range looks similar." } },
-    { "@type": "Question", "name": "Why does my compressed PDF still fail the upload?", "acceptedAnswer": { "@type": "Answer", "text": "The three most common reasons: the file is still fractionally over the limit, the pixel dimensions don't match what the portal expects even though the size is fine, or the format is wrong \u2014 a PDF uploaded where JPEG is required, or the reverse." } },
-    { "@type": "Question", "name": "How do I combine multiple certificates into one PDF under the size limit?", "acceptedAnswer": { "@type": "Answer", "text": "Compress each certificate individually first using Compress PDF, then combine the already-small files with Merge PDF. Compressing after merging tends to give worse, uneven results across pages." } },
-    { "@type": "Question", "name": "What if my scanned certificate becomes illegible after compressing?", "acceptedAnswer": { "@type": "Answer", "text": "Rescan the original at a lower resolution \u2014 around 150 DPI, greyscale \u2014 rather than compressing a high-resolution colour scan down aggressively. A lower-resolution scan compressed lightly is almost always clearer than a high-resolution scan compressed hard to hit the same target size." } },
-    { "@type": "Question", "name": "Can I reuse the same compressed documents across multiple exam applications?", "acceptedAnswer": { "@type": "Answer", "text": "Usually yes for certificates like marksheets, category, and income proof, as long as the target size and format match the new portal's requirements too. Photos and signatures need more care, since pixel dimensions differ between SSC, Railway, IBPS, and UPSC even when the KB range looks similar." } }
-  ]
-}
-</script>
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "The PDF Mechanic",
+      "url": "https://www.thepdfmechanic.com/",
+      "logo": "https://www.thepdfmechanic.com/android-icon-192.png",
+      "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit.",
+      "email": "mailto:rehan953625@gmail.com",
+      "sameAs": [
+        "https://apps.microsoft.com/detail/9nkmjhhm37x9"
+      ]
+    }
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "name": "The PDF Mechanic",
       "url": "https://www.thepdfmechanic.com/",
+      "inLanguage": "en",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.thepdfmechanic.com/#tools-section?q={search_term_string}",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://www.thepdfmechanic.com/?q={search_term_string}"
+        },
         "query-input": "required name=search_term_string"
       }
     }
     </script>
-
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Private PDF and image tools",
+      "url": "https://www.thepdfmechanic.com/",
+      "dateModified": "2026-11-30",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "The PDF Mechanic",
+        "url": "https://www.thepdfmechanic.com/"
+      },
+      "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "url": "https://www.thepdfmechanic.com/compress-pdf.html",
+            "name": "Compress PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "url": "https://www.thepdfmechanic.com/merger.html",
+            "name": "Merge PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "url": "https://www.thepdfmechanic.com/splitter.html",
+            "name": "Split PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "url": "https://www.thepdfmechanic.com/image-compressor.html",
+            "name": "Compress Image"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "url": "https://www.thepdfmechanic.com/ocr.html",
+            "name": "OCR PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "url": "https://www.thepdfmechanic.com/images-to-pdf.html",
+            "name": "JPG to PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "url": "https://www.thepdfmechanic.com/pdf-to-excel.html",
+            "name": "PDF to Excel"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "url": "https://www.thepdfmechanic.com/pdf-to-word.html",
+            "name": "PDF to Word"
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "url": "https://www.thepdfmechanic.com/pdf-to-images.html",
+            "name": "PDF to JPG"
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "url": "https://www.thepdfmechanic.com/add-page-numbers.html",
+            "name": "Page Numbers"
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "url": "https://www.thepdfmechanic.com/delete-pages.html",
+            "name": "Delete Pages"
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "url": "https://www.thepdfmechanic.com/word-to-pdf.html",
+            "name": "Word to PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "url": "https://www.thepdfmechanic.com/excel-to-pdf.html",
+            "name": "Excel to PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "url": "https://www.thepdfmechanic.com/watermark.html",
+            "name": "Watermark PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "url": "https://www.thepdfmechanic.com/reorder-pages.html",
+            "name": "Reorder Pages"
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "url": "https://www.thepdfmechanic.com/esign-pdf.html",
+            "name": "eSign PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "url": "https://www.thepdfmechanic.com/rotate-pdf.html",
+            "name": "Rotate PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "url": "https://www.thepdfmechanic.com/pdf-editor.html",
+            "name": "PDF Editor"
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "url": "https://www.thepdfmechanic.com/html-to-pdf.html",
+            "name": "HTML to PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 20,
+            "url": "https://www.thepdfmechanic.com/unlock-pdf.html",
+            "name": "Unlock PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 21,
+            "url": "https://www.thepdfmechanic.com/protect-pdf.html",
+            "name": "Protect PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 22,
+            "url": "https://www.thepdfmechanic.com/crop-pdf.html",
+            "name": "Crop PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 23,
+            "url": "https://www.thepdfmechanic.com/extract-images-from-pdf.html",
+            "name": "Extract Images"
+          },
+          {
+            "@type": "ListItem",
+            "position": 24,
+            "url": "https://www.thepdfmechanic.com/pdf-to-pptx.html",
+            "name": "PDF to PowerPoint"
+          },
+          {
+            "@type": "ListItem",
+            "position": 25,
+            "url": "https://www.thepdfmechanic.com/pptx-to-pdf.html",
+            "name": "PowerPoint to PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 26,
+            "url": "https://www.thepdfmechanic.com/translate-pdf.html",
+            "name": "Translate PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 27,
+            "url": "https://www.thepdfmechanic.com/flatten-pdf.html",
+            "name": "Flatten PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 28,
+            "url": "https://www.thepdfmechanic.com/redact-pdf.html",
+            "name": "Redact PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 29,
+            "url": "https://www.thepdfmechanic.com/compare-pdf.html",
+            "name": "Compare PDF"
+          },
+          {
+            "@type": "ListItem",
+            "position": 30,
+            "url": "https://www.thepdfmechanic.com/flipkart-shipping-label-crop-tool.html",
+            "name": "Flipkart Label Cropper"
+          },
+          {
+            "@type": "ListItem",
+            "position": 31,
+            "url": "https://www.thepdfmechanic.com/amazon-shipping-label-crop-tool.html",
+            "name": "Amazon Label Cropper"
+          },
+          {
+            "@type": "ListItem",
+            "position": 32,
+            "url": "https://www.thepdfmechanic.com/meesho-shipping-label-crop-tool.html",
+            "name": "Meesho Label Cropper"
+          },
+          {
+            "@type": "ListItem",
+            "position": 33,
+            "url": "https://www.thepdfmechanic.com/ecommerce-shipping-label-crop-guide.html",
+            "name": "E-Commerce Label Cropper"
+          },
+          {
+            "@type": "ListItem",
+            "position": 34,
+            "url": "https://www.thepdfmechanic.com/web-image-optimizer.html",
+            "name": "Web Image Optimizer"
+          },
+          {
+            "@type": "ListItem",
+            "position": 35,
+            "url": "https://www.thepdfmechanic.com/custom-pdf-tools-development.html",
+            "name": "Custom PDF Tools Development"
+          },
+          {
+            "@type": "ListItem",
+            "position": 36,
+            "url": "https://www.thepdfmechanic.com/photo-quality-enhancer.html",
+            "name": "Photo Quality Enhancer"
+          }
+        ]
+      }
+    }
+    </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       "name": "The PDF Mechanic Suite",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web, Android, iOS",
       "url": "https://www.thepdfmechanic.com/",
+      "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      "description": "A complete suite of free PDF tools to merge, compress, split, and convert files offline in your browser. Secure and Private.",
-      "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "ratingCount": "5400" }
+      "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Free PDF, image, OCR, translation and shipping label tools that run on your device without uploading files."
     }
     </script>
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" }
+      "@type": "FAQPage",
+      "mainEntity": [
+      { "@type": "Question", "name": "Are my files uploaded when I use these PDF tools?", "acceptedAnswer": { "@type": "Answer", "text": "No. The tools read and change your file inside your browser, on your own device. The page downloads program files, such as the Python runtime or the translation model, but your document itself is not sent to a server. You can check this yourself in your browser's developer tools by watching the Network tab while a tool runs." } },
+      { "@type": "Question", "name": "Which tools run on Python?", "acceptedAnswer": { "@type": "Answer", "text": "Compress PDF, Compress Image, PDF to Excel, PDF to PowerPoint, Edit PDF and Translate PDF use Python that runs in your browser through WebAssembly. Translate PDF also runs an AI translation model, which is a separate download. The other tools use JavaScript." } },
+      { "@type": "Question", "name": "Why does a tool take longer the first time I open it?", "acceptedAnswer": { "@type": "Answer", "text": "Python tools download the Python runtime and a few libraries on first use, and your browser keeps them for next time. Translate PDF also downloads an AI model of about 900 MB once. Later visits start much faster." } },
+      { "@type": "Question", "name": "Can I compress a PDF to 100 KB for a government form?", "acceptedAnswer": { "@type": "Answer", "text": "Often, yes: set a target size and the tool tries to reach it. The result depends on the file. Text-only PDFs shrink easily, while scans and photo-heavy pages shrink by lowering image quality, and some files cannot reach a very small target without becoming hard to read. Check the result before you submit it." } },
+      { "@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, the pages are built for small screens. Heavy jobs such as translating a long PDF need a lot of memory, so on an older phone, work with fewer pages at a time or use a computer." } },
+      { "@type": "Question", "name": "How do sellers crop A4 marketplace PDFs into 4x6 thermal shipping labels?", "acceptedAnswer": { "@type": "Answer", "text": "Open the cropper for your marketplace: Flipkart, Amazon or Meesho, or the general E-Commerce Label Cropper. It trims each label to 4x6 inches, can separate invoices and sorts by SKU, all on your device." } },
+      { "@type": "Question", "name": "How do I extract text from a scanned PDF privately?", "acceptedAnswer": { "@type": "Answer", "text": "Use OCR PDF. They read the text from the pictures of the pages in your browser, so receipts and statements are not sent to a third-party server." } },
+      { "@type": "Question", "name": "Is it free, and do I need an account?", "acceptedAnswer": { "@type": "Answer", "text": "The tools are free to use and need no signup. There are no watermarks added to your files." } }
       ]
     }
     </script>
 
-    <link rel="stylesheet" href="common.css">
-    <style>
-/* index.html-specific: wide tool-card icon color palette + FAQ accordion style */
-.-mx-4 { margin-left:-1rem;margin-right:-1rem; }
-.backdrop-blur-sm { backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px); }
-.bg-cyan-50 { background-color:#ecfeff; }
-.bg-emerald-50 { background-color:#ecfdf5; }
-.bg-gray-100 { background-color:#f3f4f6; }
-.bg-green-50 { background-color:#f0fdf4; }
-.bg-indigo-50 { background-color:#eef2ff; }
-.bg-pink-50 { background-color:#fdf2f8; }
-.bg-purple-50 { background-color:#faf5ff; }
-.bg-sky-50 { background-color:#f0f9ff; }
-.bg-slate-50\/90 { background-color:rgb(248 250 252 / 0.9); }
-.bg-slate-700 { background-color:#334155; }
-.bg-violet-50 { background-color:#f5f3ff; }
-.bg-yellow-50 { background-color:#fefce8; }
-.border-y { border-top-width:1px;border-bottom-width:1px; }
-.dark .dark\:bg-blue-800\/20 { background-color:rgb(30 64 175 / 0.2); }
-.dark .dark\:bg-cyan-900\/20 { background-color:rgb(22 78 99 / 0.2); }
-.dark .dark\:bg-emerald-900\/20 { background-color:rgb(6 78 59 / 0.2); }
-.dark .dark\:bg-gray-800 { background-color:#1f2937; }
-.dark .dark\:bg-indigo-900\/20 { background-color:rgb(49 46 129 / 0.2); }
-.dark .dark\:bg-orange-900\/20 { background-color:rgb(124 45 18 / 0.2); }
-.dark .dark\:bg-pink-900\/20 { background-color:rgb(131 24 67 / 0.2); }
-.dark .dark\:bg-rose-900\/20 { background-color:rgb(136 19 55 / 0.2); }
-.dark .dark\:bg-sky-900\/20 { background-color:rgb(12 74 110 / 0.2); }
-.dark .dark\:bg-violet-900\/20 { background-color:rgb(76 29 149 / 0.2); }
-.dark .dark\:bg-yellow-900\/20 { background-color:rgb(113 63 18 / 0.2); }
-.dark .dark\:text-slate-600 { color:#475569; }
-.gap-x-12 { column-gap:3rem; }
-.gap-y-12 { row-gap:3rem; }
-.group:hover .group-hover\:text-brand-600 { color:#2563eb; }
-.h-\[1px\] { height:1px; }
-.hover\:bg-slate-100:hover { background-color:#f1f5f9; }
-.hover\:shadow-lg:hover { box-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1); }
-.hover\:text-blue-500:hover { color:#3b82f6; }
-.hover\:text-pink-500:hover { color:#ec4899; }
-.items-start { align-items:flex-start; }
-.line-clamp-2 { overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2; }
-.max-w-lg { max-width:32rem; }
-.ml-1 { margin-left:0.25rem; }
-.opacity-100 { opacity:1; }
-.opacity-90 { opacity:0.9; }
-.overflow-x-auto { overflow-x:auto; }
-.pl-6 { padding-left:1.5rem; }
-.pr-14 { padding-right:3.5rem; }
-.pt-20 { padding-top:5rem; }
-.px-5 { padding-left:1.25rem;padding-right:1.25rem; }
-.py-0\.5 { padding-top:0.125rem;padding-bottom:0.125rem; }
-.right-4 { right:1rem; }
-.right-5 { right:1.25rem; }
-.text-\[10px\] { font-size:10px; }
-.text-blue-500 { color:#3b82f6; }
-.text-blue-700 { color:#1d4ed8; }
-.text-cyan-500 { color:#06b6d4; }
-.text-cyan-600 { color:#0891b2; }
-.text-emerald-600 { color:#059669; }
-.text-gray-600 { color:#4b5563; }
-.text-indigo-500 { color:#6366f1; }
-.text-indigo-600 { color:#4f46e5; }
-.text-orange-500 { color:#f97316; }
-.text-pink-500 { color:#ec4899; }
-.text-pink-600 { color:#db2777; }
-.text-purple-500 { color:#a855f7; }
-.text-red-500 { color:#ef4444; }
-.text-rose-500 { color:#f43f5e; }
-.text-sky-500 { color:#0ea5e9; }
-.text-violet-500 { color:#8b5cf6; }
-.text-yellow-500 { color:#eab308; }
-.top-20 { top:5rem; }
-.top-4 { top:1rem; }
-.underline-offset-2 { text-underline-offset:2px; }
-.w-8 { width:2rem; }
-.whitespace-nowrap { white-space:nowrap; }
-.z-40 { z-index:40; }
+    <link rel="stylesheet" href="common.css" />
+    <link rel="stylesheet" href="tool.css" />
+  </head>
+  <body class="font-sans page-bg flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
-/* FIX: the 6 rules below were previously sitting OUTSIDE any @media block,
-   which meant they applied at every screen width - including mobile. That's
-   what was forcing a 4-column tools grid and oversized heading text onto
-   phone screens. Properly scoped to their intended breakpoints now. */
-@media (min-width: 640px) {
-  .sm\:justify-center { justify-content:center; }
-  .sm\:mx-0 { margin-left:0;margin-right:0; }
-  .sm\:px-0 { padding-left:0;padding-right:0; }
-}
-@media (min-width: 768px) {
-  .md\:text-6xl { font-size:3.75rem;line-height:1; }
-}
-@media (min-width: 1024px) {
-  .lg\:grid-cols-3 { grid-template-columns:repeat(3,minmax(0,1fr)); }
-}
-@media (min-width: 1280px) {
-  .xl\:grid-cols-4 { grid-template-columns:repeat(4,minmax(0,1fr)); }
-}
-
-/* FAQ accordion (native <details>/<summary>, zero JS) - index.html's own style,
-   distinct from the chevron-icon accordion pattern used on individual tool pages */
-.faq-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 1rem; overflow: hidden; }
-.dark .faq-item { background: #1e293b; border-color: #334155; }
-.faq-item summary { cursor: pointer; list-style: none; padding: 1.1rem 1.25rem; font-weight: 600; color: #0f172a; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.dark .faq-item summary { color: #f8fafc; }
-.faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: '+'; font-size: 1.35rem; line-height: 1; color: #2563eb; flex-shrink: 0; transition: transform 0.2s ease; }
-.faq-item[open] summary::after { transform: rotate(45deg); }
-.faq-answer { padding: 0 1.25rem 1.15rem; color: #475569; font-size: 0.9rem; line-height: 1.65; }
-.dark .faq-answer { color: #94a3b8; }
-.hide-scrollbar::-webkit-scrollbar { display: none; }
-.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-.bg-amber-50 { background-color: #fffbeb; } .dark .dark\:bg-amber-900\/20 { background-color: rgba(120,53,15,0.2); }
-.text-amber-600 { color: #d97706; }
-.bg-teal-50 { background-color: #f0fdfa; } .dark .dark\:bg-teal-900\/20 { background-color: rgba(19,78,74,0.2); }
-.text-teal-600 { color: #0d9488; }
-.text-red-600 { color: #dc2626; }
-.text-purple-600 { color: #9333ea; }
-.text-orange-600 { color: #ea580c; }
-.decoration-brand-200 { text-decoration-color: #dbeafe; }
-.dark .group:hover .dark\:group-hover\:text-brand-500 { color: #3b82f6; }
-</style>
-
-
-    <!-- Google Ads: lightweight queue defined immediately (cheap, no network cost),
-         the actual gtag.js script loads later once the browser is idle so it never
-         competes with the critical rendering path. Fixes a bug in the previous
-         version where the conversion event fired before gtag() even existed. -->
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){ dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', 'AW-392142348');
-      gtag('event', 'conversion', {'send_to': 'AW-392142348/Z8RMCKqCzogcEIy8_roB'});
-
-      function loadGtagScript() {
-        if (window.__gtagScriptLoaded) return;
-        window.__gtagScriptLoaded = true;
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = "https://www.googletagmanager.com/gtag/js?id=AW-392142348";
-        document.head.appendChild(script);
-      }
-      window.addEventListener('load', function () {
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(loadGtagScript, { timeout: 4000 });
-        } else {
-          setTimeout(loadGtagScript, 2000);
-        }
-      });
-    </script>
-
-</head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
-
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors" aria-label="Main navigation">
+    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-700 transition-colors" aria-label="Main navigation">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="/" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+        <div class="flex min-h-16 py-2 gap-2 items-center justify-between">
+          <a href="index.html" class="flex items-center gap-2 group min-w-0">
+            <div class="w-9 h-9 shrink-0 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
+              <i class="fa-solid fa-wrench" aria-hidden="true"></i>
             </div>
-            <span class="font-display font-bold text-xl tracking-tight">The PDF Mechanic</span>
+            <span class="font-display font-bold text-xl leading-tight tracking-tight">The PDF Mechanic</span>
           </a>
 
-          <div class="flex items-center gap-5">
-             <div class="hidden md:flex gap-6 text-sm font-medium">
-                <a href="#tools-section" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Tools</a>
-                <a href="#guides" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Guides</a>
-                <a href="#seo-content" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Why Us?</a>
-                <a href="#govt-guide" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Govt. Forms</a>
-                <a href="private-offline-pdf-tools.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Privacy Guide</a>
+          <div class="flex items-center gap-5 shrink-0">
+            <div class="hidden md:flex gap-6 text-sm font-medium">
+              <a href="#tools-section" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Tools</a>
+              <a href="#guides" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Guides</a>
+              <a href="#why-pdf-mechanic" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Why Us?</a>
+              <a href="#faq" class="hover:text-brand-600 dark:hover:text-brand-500 transition">FAQ</a>
+              <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">About</a>
+              <a href="private-offline-pdf-tools.html" class="hover:text-brand-600 dark:hover:text-brand-500 transition">Privacy</a>
             </div>
-            <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+            <button id="themeToggle" type="button" class="w-10 h-10 shrink-0 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+              <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+              <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
             </button>
           </div>
         </div>
       </div>
     </nav>
 
-    <header class="relative pt-20 pb-12 text-center px-4 overflow-hidden">
-        <div class="max-w-4xl mx-auto relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-500 text-xs font-semibold mb-6 border border-brand-100 dark:border-brand-700">
-                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Offline-Ready &amp; Secure
-            </div>
-
-            <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-6 text-slate-900 dark:text-white">
-                Secure PDF Tools - <br> <span class="text-brand-600">Compress, Convert &amp; Merge</span> Files Offline
-            </h1>
-
-            <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-                Process PDFs directly in your browser. No uploads. No signup. 100% client-side privacy.
-            </p>
-
-            <div class="max-w-lg mx-auto relative group z-10 mb-8">
-                <label for="toolSearch" class="sr-only">Search for PDF tools</label>
-                <input type="text" id="toolSearch"
-                    aria-label="Search for PDF tools" placeholder="What do you want to do? (compress to 100kb, merge, pdf to word)"
-                    class="w-full pl-6 pr-14 py-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-dark-card text-slate-800 dark:text-white shadow-xl focus:outline-none focus:ring-2 focus:ring-brand-500 transition text-base"
-                    oninput="filterTools()">
-                <div class="absolute inset-y-0 right-5 flex items-center pointer-events-none text-brand-500 text-xl">
-                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                </div>
-            </div>
-
-            <div class="flex justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-500 font-medium opacity-90">
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-green-500" aria-hidden="true"></i> No File Uploads</span>
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-wifi text-blue-500" aria-hidden="true"></i> Works Offline</span>
-                <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle text-purple-500" aria-hidden="true"></i> Forever Free</span>
-            </div>
+    <header class="relative pt-16 pb-12 text-center px-4 overflow-hidden">
+      <div class="max-w-4xl mx-auto relative z-10">
+        <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-500 text-xs font-semibold mb-6 border border-brand-100 dark:border-brand-700">
+          <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> Runs on Your Device &bull; No File Uploads &bull; No Signup
         </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight mb-5 text-slate-900 dark:text-white">
+          PDF Tools That Never Upload Your Files <br /> <span class="text-brand-600">Compress, Convert &amp; Translate</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-2xl mx-auto leading-relaxed">
+          The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Shrink a PDF to a target size, turn a statement into Excel, make slides from a PDF or translate it into 25 languages directly on your device.
+        </p>
+
+        <div class="max-w-lg mx-auto relative group z-10 mb-7">
+          <label for="toolSearch" class="sr-only">Search for PDF, image, or label tools</label>
+          <input
+            type="text"
+            id="toolSearch"
+            aria-label="Search for PDF, image, or label tools"
+            placeholder="Try: compress pdf to 100kb, pdf to excel, translate pdf..."
+            class="w-full pl-6 pr-14 py-4 rounded-2xl border border-slate-200 dark:border-slate-700 surface-card text-slate-800 dark:text-white shadow-xl focus:outline-none focus:ring-2 focus:ring-brand-500 transition text-base"
+          />
+          <div class="absolute inset-y-0 right-5 flex items-center pointer-events-none text-brand-500 text-xl">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-500 font-medium opacity-90">
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved shrink-0 text-green-500" aria-hidden="true"></i> Local Browser Execution</span>
+          <span class="flex items-center gap-1.5"><i class="fa-brands fa-python shrink-0 text-blue-500" aria-hidden="true"></i> Python Engines</span>
+          <span class="flex items-center gap-1.5"><i class="fa-solid fa-check-circle shrink-0 text-purple-500" aria-hidden="true"></i> No Signup Needed</span>
+        </div>
+      </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20" id="tools-section">
-
-      <div class="sticky top-20 z-40 bg-slate-50/90 dark:bg-dark-bg/90 backdrop-blur-sm py-2 -mx-4 px-4 sm:mx-0 sm:px-0 mb-8">
-          <div class="flex overflow-x-auto hide-scrollbar gap-2 sm:justify-center whitespace-nowrap">
-            <button onclick="setCategory('all')" type="button" class="tab-btn active px-5 py-2 rounded-full text-sm font-semibold shadow-md bg-brand-600 text-white transition-all" data-cat="all">All Tools</button>
-            <button onclick="setCategory('convert')" type="button" class="tab-btn px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-dark-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all" data-cat="convert">Convert</button>
-            <button onclick="setCategory('edit')" type="button" class="tab-btn px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-dark-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all" data-cat="edit">Edit</button>
-            <button onclick="setCategory('organize')" type="button" class="tab-btn px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-dark-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all" data-cat="organize">Organize</button>
-            <button onclick="setCategory('ecommerce')" type="button" class="tab-btn px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-dark-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all" data-cat="ecommerce">E-Commerce</button>
-            <button onclick="setCategory('other')" type="button" class="tab-btn px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-dark-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all" data-cat="other">image Tools</button>
-          </div>
+    <main class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" id="tools-section">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white text-center mb-6">All free PDF and image tools</h2>
+      <div class="sticky top-20 z-40 sticky-tabs-bar backdrop-blur-sm py-2 -mx-4 px-4 sm:mx-0 sm:px-0 mb-8">
+        <div class="flex overflow-x-auto hide-scrollbar gap-2 sm:justify-center whitespace-nowrap">
+          <button type="button" class="tab-btn active" data-cat="all">All Tools</button>
+          <button type="button" class="tab-btn" data-cat="convert">Convert</button>
+          <button type="button" class="tab-btn" data-cat="edit">Edit</button>
+          <button type="button" class="tab-btn" data-cat="organize">Organize</button>
+          <button type="button" class="tab-btn" data-cat="ecommerce">E-Commerce</button>
+          <button type="button" class="tab-btn" data-cat="other">Image &amp; More</button>
+        </div>
       </div>
 
       <div id="toolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="compress pdf reduce file size (100kb). shrink, reduce, optimize">
-          <a href="compressor.html" class="absolute inset-0 z-10" aria-label="Compress PDF – Reduce file size (100kb)."></a>
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="compress pdf reduce file size without upload 100kb 200kb target size kb government form shrink optimize python">
+          <a href="compress-pdf.html" class="absolute inset-0 z-10" aria-label="Compress PDF – Reduce file size locally."></a>
           <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-brand-100 text-brand-600 px-2 py-0.5 rounded-full shadow-sm">Popular</span>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-rose-50 dark:bg-rose-900/20 text-rose-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -352,21 +439,11 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Compress PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Reduce file size (100kb).</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Shrink a PDF to a target size in KB, locally, with a Python engine.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="pdf extractor extract text & scan documents offline. ocr, extract, scan, text">
-          <a href="extractor.html" class="absolute inset-0 z-10" aria-label="PDF Extractor – Extract text & scan documents offline."></a>
-          <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-brand-100 text-brand-600 px-2 py-0.5 rounded-full shadow-sm">Popular</span>
-          <div class="flex items-start justify-between mb-4">
-            <div class="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-900/20 text-sky-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
-              <i class="fa-solid fa-eye" aria-hidden="true"></i>
-            </div>
-          </div>
-          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">PDF Extractor</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Extract text & scan documents offline.</p>
-        </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="organize" data-search="merge pdf combine pdfs offline. combine, join, binder">
-          <a href="merger.html" class="absolute inset-0 z-10" aria-label="Merge PDF – Combine PDFs offline."></a>
+
+        <div class="tool-card group opacity-100" data-cat="organize" data-search="merge pdf combine pdfs offline without internet join binder">
+          <a href="merger.html" class="absolute inset-0 z-10" aria-label="Merge PDF – Combine multiple PDFs offline."></a>
           <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-brand-100 text-brand-600 px-2 py-0.5 rounded-full shadow-sm">Popular</span>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -374,9 +451,10 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Merge PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Combine PDFs offline.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Combine multiple PDFs into one document offline.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="organize" data-search="split pdf separate pdf pages. cut, divide">
+
+        <div class="tool-card group opacity-100" data-cat="organize" data-search="split pdf separate pdf pages extract pages divide">
           <a href="splitter.html" class="absolute inset-0 z-10" aria-label="Split PDF – Separate PDF pages."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-green-50 dark:bg-green-900/20 text-green-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -384,9 +462,10 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Split PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Separate PDF pages.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Split large PDFs or extract selected pages fast.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="other" data-search="compress image reduce image file size. shrink, jpg, png">
+
+        <div class="tool-card group opacity-100" data-cat="other" data-search="compress image reduce image file size jpg png browser 50kb 100kb photo signature form">
           <a href="image-compressor.html" class="absolute inset-0 z-10" aria-label="Compress Image – Reduce image file size."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-yellow-50 dark:bg-yellow-900/20 text-yellow-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -394,10 +473,11 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Compress Image</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Reduce image file size.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Shrink photos and signatures to a target size in KB, locally.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="ocr pdf extract text from scan. scan, recognize">
-          <a href="ocr.html" class="absolute inset-0 z-10" aria-label="OCR PDF – Extract text from scan."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="ocr pdf extract text from scan offline image to text">
+          <a href="ocr.html" class="absolute inset-0 z-10" aria-label="OCR PDF – Extract text from scanned PDFs."></a>
           <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-red-100 text-red-600 px-2 py-0.5 rounded-full shadow-sm">New</span>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-900/20 text-sky-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -405,19 +485,21 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">OCR PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Extract text from scan.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Turn scanned PDFs and receipts into editable text.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="jpg to pdf images to pdf document. image, picture, gallery">
-          <a href="images-to-pdf.html" class="absolute inset-0 z-10" aria-label="JPG to PDF – Images to PDF document."></a>
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="jpg to pdf images to pdf document photo gallery">
+          <a href="images-to-pdf.html" class="absolute inset-0 z-10" aria-label="JPG to PDF – Convert images to PDF."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-900/20 text-orange-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-images" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">JPG to PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Images to PDF document.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Combine photos and images into a single PDF file.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="pdf to excel extract tables to xlsx. spreadsheet, table, convert, data">
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="pdf to excel extract tables to xlsx spreadsheet statement">
           <a href="pdf-to-excel.html" class="absolute inset-0 z-10" aria-label="PDF to Excel – Extract tables to XLSX."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-green-50 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -425,9 +507,10 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">PDF to Excel</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Extract tables to XLSX.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Turn bank statements and tables in text PDFs into XLSX files.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="pdf to word convert pdf to editable word. docx, edit, convert">
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="pdf to word convert pdf to editable word docx without upload">
           <a href="pdf-to-word.html" class="absolute inset-0 z-10" aria-label="PDF to Word – Convert PDF to editable Word."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -435,19 +518,21 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">PDF to Word</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Convert PDF to editable Word.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Convert PDF documents to editable DOCX files locally.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="pdf to jpg convert pages to hd images. photo, gallery, picture, jpeg">
-          <a href="pdf-to-images.html" class="absolute inset-0 z-10" aria-label="PDF to JPG – Convert pages to HD Images."></a>
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="pdf to jpg convert pages to hd images jpeg png">
+          <a href="pdf-to-images.html" class="absolute inset-0 z-10" aria-label="PDF to JPG – Convert PDF pages to images."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-pink-50 dark:bg-pink-900/20 text-pink-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-file-image" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">PDF to JPG</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Convert pages to HD Images.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Convert each PDF page into high-resolution images.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="organize" data-search="page numbers add numbers to pdf pages. paginate, number, count, header, footer">
+
+        <div class="tool-card group opacity-100" data-cat="organize" data-search="page numbers add numbers to pdf pages header footer">
           <a href="add-page-numbers.html" class="absolute inset-0 z-10" aria-label="Page Numbers – Add numbers to PDF pages."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-cyan-50 dark:bg-cyan-900/20 text-cyan-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -455,60 +540,66 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Page Numbers</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Add numbers to PDF pages.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Add clean page numbering across PDF headers or footers.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="organize" data-search="delete pages remove unwanted pages. remove, cut, delete, clean">
-          <a href="delete-pages.html" class="absolute inset-0 z-10" aria-label="Delete Pages – Remove unwanted pages."></a>
+
+        <div class="tool-card group opacity-100" data-cat="organize" data-search="delete pages remove unwanted pages blank pages">
+          <a href="delete-pages.html" class="absolute inset-0 z-10" aria-label="Delete Pages – Remove unwanted PDF pages."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-trash-can" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Delete Pages</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Remove unwanted pages.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Remove extra or unwanted pages from any PDF.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="word to pdf create pdf from docx. doc, create pdf">
-          <a href="word-to-pdf.html" class="absolute inset-0 z-10" aria-label="Word to PDF – Create PDF from Docx."></a>
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="word to pdf create pdf from docx doc">
+          <a href="word-to-pdf.html" class="absolute inset-0 z-10" aria-label="Word to PDF – Convert Word documents to PDF."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-800/20 text-blue-700 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-file-word" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Word to PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Create PDF from Docx.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Turn Word documents into clean, shareable PDFs.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="excel to pdf xlsx sheets to pdf. spreadsheet, xlsx, data">
-          <a href="excel-to-pdf.html" class="absolute inset-0 z-10" aria-label="Excel to PDF – XLSX sheets to PDF."></a>
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="excel to pdf xlsx sheets to pdf spreadsheet">
+          <a href="excel-to-pdf.html" class="absolute inset-0 z-10" aria-label="Excel to PDF – Convert Excel sheets to PDF."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-file-excel" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Excel to PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">XLSX sheets to PDF.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Convert XLSX spreadsheets into structured PDF pages.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="watermark pdf stamp text or image. stamp, logo, protect, copyright">
-          <a href="watermark.html" class="absolute inset-0 z-10" aria-label="Watermark PDF – Stamp text or image."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="watermark pdf stamp text or image logo draft">
+          <a href="watermark.html" class="absolute inset-0 z-10" aria-label="Watermark PDF – Add text or image watermark."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-stamp" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Watermark PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Stamp text or image.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Stamp text or brand marks across PDF pages.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="organize" data-search="reorder pages drag & drop to sort pages. sort, arrange, organize, move">
-          <a href="reorder-pages.html" class="absolute inset-0 z-10" aria-label="Reorder Pages – Drag & Drop to sort pages."></a>
+
+        <div class="tool-card group opacity-100" data-cat="organize" data-search="reorder pages drag drop sort pages arrange">
+          <a href="reorder-pages.html" class="absolute inset-0 z-10" aria-label="Reorder Pages – Sort PDF pages."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Reorder Pages</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Drag & Drop to sort pages.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Rearrange PDF page sequence with drag and drop.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="esign pdf digital signature tool. sign, contract">
-          <a href="esign-pdf.html" class="absolute inset-0 z-10" aria-label="eSign PDF – Digital Signature tool."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="esign pdf digital signature tool sign document">
+          <a href="esign-pdf.html" class="absolute inset-0 z-10" aria-label="eSign PDF – Sign PDF documents."></a>
           <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-red-100 text-red-600 px-2 py-0.5 rounded-full shadow-sm">New</span>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-pink-50 dark:bg-pink-900/20 text-pink-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
@@ -516,689 +607,593 @@
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">eSign PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Digital Signature tool.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Add signatures directly onto PDF documents locally.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="organize" data-search="rotate pdf fix page orientation. turn, flip">
-          <a href="rotate-pdf.html" class="absolute inset-0 z-10" aria-label="Rotate PDF – Fix page orientation."></a>
+
+        <div class="tool-card group opacity-100" data-cat="organize" data-search="rotate pdf fix page orientation turn flip">
+          <a href="rotate-pdf.html" class="absolute inset-0 z-10" aria-label="Rotate PDF – Rotate PDF pages."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-rotate-right" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Rotate PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Fix page orientation.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Fix sideways or upside-down scanned PDF pages.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="pdf editor add text & shapes. annotate, modify">
-          <a href="pdf-editor.html" class="absolute inset-0 z-10" aria-label="PDF Editor – Add text & shapes."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="pdf editor add text shapes annotate modify">
+          <a href="pdf-editor.html" class="absolute inset-0 z-10" aria-label="PDF Editor – Edit PDF text and shapes."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-violet-50 dark:bg-violet-900/20 text-violet-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">PDF Editor</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Add text & shapes.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Add notes, text labels, and shapes to PDF pages.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="html to pdf webpage to pdf. web, url">
-          <a href="html-to-pdf.html" class="absolute inset-0 z-10" aria-label="HTML to PDF – Webpage to PDF."></a>
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="html to pdf webpage to pdf web markup">
+          <a href="html-to-pdf.html" class="absolute inset-0 z-10" aria-label="HTML to PDF – Convert HTML to PDF."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-gray-100 dark:bg-gray-800 text-gray-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-code" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">HTML to PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Webpage to PDF.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Render HTML content into a clean PDF document.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="unlock pdf remove passwords. decrypt">
-          <a href="unlock-pdf.html" class="absolute inset-0 z-10" aria-label="Unlock PDF – Remove passwords."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="unlock pdf remove passwords decrypt">
+          <a href="unlock-pdf.html" class="absolute inset-0 z-10" aria-label="Unlock PDF – Remove PDF password."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-cyan-50 dark:bg-cyan-900/20 text-cyan-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-unlock" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Unlock PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Remove passwords.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Unlock PDFs you have rights to access locally.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="protect pdf encrypt with password. security">
-          <a href="protect-pdf.html" class="absolute inset-0 z-10" aria-label="Protect PDF – Encrypt with password."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="protect pdf encrypt with password security lock">
+          <a href="protect-pdf.html" class="absolute inset-0 z-10" aria-label="Protect PDF – Password protect PDF."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-lock" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Protect PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Encrypt with password.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Add password encryption to sensitive PDF files.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="crop pdf trim margins remove borders. crop, trim, margin">
-          <a href="crop-pdf.html" class="absolute inset-0 z-10" aria-label="Crop PDF – Trim margins and borders."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="crop pdf trim margins remove borders whitespace">
+          <a href="crop-pdf.html" class="absolute inset-0 z-10" aria-label="Crop PDF – Trim PDF margins."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-crop-simple" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Crop PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Trim margins &amp; borders.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Trim scanner edges, margins, and excess whitespace.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="other" data-search="extract images from pdf save as jpg. photos, pictures, pull out">
-          <a href="extract-images-from-pdf.html" class="absolute inset-0 z-10" aria-label="Extract Images – Pull photos out as JPG."></a>
+
+        <div class="tool-card group opacity-100" data-cat="other" data-search="extract images from pdf save as jpg photos zip">
+          <a href="extract-images-from-pdf.html" class="absolute inset-0 z-10" aria-label="Extract Images – Save embedded PDF images as JPG."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-images" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Extract Images</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Pull photos out as JPG.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Pull embedded photos out of PDFs as JPG images.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="pdf to powerpoint pptx presentation slides. ppt, slides, presentation">
-          <a href="pdf-to-pptx.html" class="absolute inset-0 z-10" aria-label="PDF to PowerPoint – Turn pages into slides."></a>
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="pdf to powerpoint pptx presentation slides">
+          <a href="pdf-to-pptx.html" class="absolute inset-0 z-10" aria-label="PDF to PowerPoint – Convert PDF to PPTX."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-900/20 text-orange-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">PDF to PowerPoint</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Turn pages into slides.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Make PPTX slides from a PDF, with editable text or page images.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="convert" data-search="powerpoint to pdf pptx to pdf convert presentation. ppt, slides">
-          <a href="pptx-to-pdf.html" class="absolute inset-0 z-10" aria-label="PowerPoint to PDF – Convert a presentation."></a>
+
+        <div class="tool-card group opacity-100" data-cat="convert" data-search="powerpoint to pdf pptx to pdf convert presentation">
+          <a href="pptx-to-pdf.html" class="absolute inset-0 z-10" aria-label="PowerPoint to PDF – Convert slides to PDF."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">PowerPoint to PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Convert a presentation.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Export presentation content into a clean PDF document.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="translate pdf 200 languages ai offline. language, hindi, translation">
-          <a href="translate-pdf.html" class="absolute inset-0 z-10" aria-label="Translate PDF – 200 languages, on-device AI."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="translate 25 languages hindi arabic spanish chinese french no upload pdf languages local translation browser">
+          <a href="translate-pdf.html" class="absolute inset-0 z-10" aria-label="Translate PDF – Local document translation."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-teal-50 dark:bg-teal-900/20 text-teal-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-language" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Translate PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">200 languages, on-device AI.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Translate PDF text between 25 languages with on-device AI.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="flatten pdf form fields free lock answers permanent. flatten, form, fields">
-          <a href="flatten-pdf.html" class="absolute inset-0 z-10" aria-label="Flatten PDF – Lock form fields, free."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="flatten pdf form fields lock answers permanent">
+          <a href="flatten-pdf.html" class="absolute inset-0 z-10" aria-label="Flatten PDF – Lock form fields."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-brand-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Flatten PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Lock form fields, free.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Lock filled form fields and annotations into static pages.</p>
         </div>
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="edit" data-search="redact pdf free permanently remove sensitive text black box. redact, censor, blackout">
-          <a href="redact-pdf.html" class="absolute inset-0 z-10" aria-label="Redact PDF – Permanently remove content, free."></a>
+
+        <div class="tool-card group opacity-100" data-cat="edit" data-search="redact pdf permanently remove sensitive text black box">
+          <a href="redact-pdf.html" class="absolute inset-0 z-10" aria-label="Redact PDF – Permanently redact sensitive content."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
             </div>
           </div>
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Redact PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Permanently remove content, free.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Black out and remove sensitive details before sharing.</p>
         </div>
-        
-        <div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="other" data-search="compare pdf diff free highlight text differences changes. compare, diff, changes">
-          <a href="compare-pdf.html" class="absolute inset-0 z-10" aria-label="Compare PDF – Highlight text differences, free."></a>
+
+        <div class="tool-card group opacity-100" data-cat="other" data-search="compare pdf diff highlight text differences changes">
+          <a href="compare-pdf.html" class="absolute inset-0 z-10" aria-label="Compare PDF – Compare text differences."></a>
           <div class="flex items-start justify-between mb-4">
             <div class="w-12 h-12 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
               <i class="fa-solid fa-code-compare" aria-hidden="true"></i>
             </div>
           </div>
-         
           <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Compare PDF</h3>
-          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Highlight text differences, free.</p>
-        </div>    
-      <!-- 1. Flipkart Label Cropper Card (Flipkart Blue & Yellow Brand Logo) -->
-<div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="ecommerce" data-search="flipkart shipping label crop tool 4x6 thermal ekart invoice separator sku sort fsn shopsy">
-  <a href="flipkart-shipping-label-crop-tool.html" class="absolute inset-0 z-10" aria-label="Flipkart Label Cropper – Crop 4x6 thermal labels, invoices & sort by SKU."></a>
-  <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-blue-100 dark:bg-blue-900/40 text-[#2874F0] dark:text-blue-400 px-2 py-0.5 rounded-full shadow-sm">Seller Tool</span>
-  <div class="flex items-start justify-between mb-4">
-    <!-- Flipkart Brand Logo SVG -->
-    <div class="w-12 h-12 rounded-xl bg-[#2874F0]/10 dark:bg-blue-950/40 flex items-center justify-center p-2.5 transition-transform group-hover:scale-110">
-      <svg viewBox="0 0 32 32" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="32" height="32" rx="7" fill="#2874F0"/>
-        <!-- Flipkart Shopping Bag Handle -->
-        <path d="M12 9.5C12 7.5 13.5 6 16 6C18.5 6 20 7.5 20 9.5" stroke="#FFE500" stroke-width="2" stroke-linecap="round"/>
-        <!-- Flipkart Yellow 'f' Logo -->
-        <path d="M19 12H13.8C13.8 12 13.8 14.2 13.8 15H17.2V16.8H13.8V22H11.5V10.2H19V12Z" fill="#FFE500"/>
-        <path d="M17.5 10.2H20.5L19.5 12H17.5V10.2Z" fill="#FFE500"/>
-      </svg>
-    </div>
-  </div>
-  <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Flipkart Label Cropper</h3>
-  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Crop 4×6" thermal labels, separate invoices &amp; sort by Ekart/SKU.</p>
-</div>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Spot additions, deletions, and text changes across PDFs.</p>
+        </div>
 
-<!-- 2. Amazon Label Cropper Card (Amazon Official Brand Logo) -->
-<div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="ecommerce" data-search="amazon shipping label crop tool easy ship fba 4x6 thermal roll ats courier sort invoice separator">
-  <a href="amazon-shipping-label-crop-tool.html" class="absolute inset-0 z-10" aria-label="Amazon Label Cropper – Crop Easy Ship & FBA labels to 4x6 thermal format."></a>
-  <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full shadow-sm">Seller Tool</span>
-  <div class="flex items-start justify-between mb-4">
-    <!-- Amazon Brand Logo -->
-    <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-[#FF9900] flex items-center justify-center text-3xl transition-transform group-hover:scale-110">
-      <i class="fa-brands fa-amazon" aria-hidden="true"></i>
-    </div>
-  </div>
-  <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Amazon Label Cropper</h3>
-  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Crop Easy Ship &amp; FBA PDFs to 4×6" roll, split invoices &amp; sort ATS.</p>
-</div>
+        <div class="tool-card group opacity-100" data-cat="ecommerce" data-search="flipkart shipping label crop tool 4x6 thermal ekart invoice separator sku sort fsn shopsy">
+          <a href="flipkart-shipping-label-crop-tool.html" class="absolute inset-0 z-10" aria-label="Flipkart Label Cropper – Crop 4x6 thermal labels."></a>
+          <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 px-2 py-0.5 rounded-full shadow-sm">Seller Tool</span>
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center p-2.5 transition-transform group-hover:scale-110">
+              <svg width="28" height="28" viewBox="0 0 32 32" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="32" height="32" rx="7" fill="#2874F0" />
+                <path d="M12 9.5C12 7.5 13.5 6 16 6C18.5 6 20 7.5 20 9.5" stroke="#FFE500" stroke-width="2" stroke-linecap="round" />
+                <path d="M19 12H13.8C13.8 12 13.8 14.2 13.8 15H17.2V16.8H13.8V22H11.5V10.2H19V12Z" fill="#FFE500" />
+                <path d="M17.5 10.2H20.5L19.5 12H17.5V10.2Z" fill="#FFE500" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Flipkart Label Cropper</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Crop 4&times;6" thermal labels, split invoices &amp; sort by SKU.</p>
+        </div>
 
-<!-- 3. Meesho Label Cropper Card (Meesho Magenta 'M' Brand Logo) -->
-<div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="ecommerce" data-search="meesho shipping label crop tool 4x6 thermal roll valmo delhivery invoice separator sku picklist">
-  <a href="meesho-shipping-label-crop-tool.html" class="absolute inset-0 z-10" aria-label="Meesho Label Cropper – Crop Meesho labels to 4x6 thermal stickers."></a>
-  <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-pink-100 dark:bg-pink-900/40 text-[#9F2062] dark:text-pink-400 px-2 py-0.5 rounded-full shadow-sm">Seller Tool</span>
-  <div class="flex items-start justify-between mb-4">
-    <!-- Meesho Brand Logo SVG -->
-    <div class="w-12 h-12 rounded-xl bg-[#9F2062]/10 dark:bg-pink-950/40 flex items-center justify-center p-2.5 transition-transform group-hover:scale-110">
-      <svg viewBox="0 0 32 32" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect width="32" height="32" rx="7" fill="#9F2062"/>
-        <!-- Meesho White 'M' Lettermark -->
-        <path d="M7.5 22V10.5L12 16.2L16 11.5L20 16.2L24.5 10.5V22H21.5V14.8L17.8 19.2H14.2L10.5 14.8V22H7.5Z" fill="white"/>
-      </svg>
-    </div>
-  </div>
-  <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Meesho Label Cropper</h3>
-  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Crop 4×6" thermal labels, separate invoices &amp; sort Valmo/SKU.</p>
-</div>
+        <div class="tool-card group opacity-100" data-cat="ecommerce" data-search="amazon shipping label crop tool easy ship fba 4x6 thermal roll ats courier sort invoice separator">
+          <a href="amazon-shipping-label-crop-tool.html" class="absolute inset-0 z-10" aria-label="Amazon Label Cropper – Crop Easy Ship and FBA labels."></a>
+          <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-amber-100 dark:bg-amber-900/40 text-amber-600 dark:text-amber-400 px-2 py-0.5 rounded-full shadow-sm">Seller Tool</span>
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 flex items-center justify-center text-3xl transition-transform group-hover:scale-110">
+              <i class="fa-brands fa-amazon" aria-hidden="true"></i>
+            </div>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Amazon Label Cropper</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Format Easy Ship &amp; FBA PDFs into 4&times;6" thermal labels.</p>
+        </div>
 
-<!-- 4. Universal E-Commerce Label Cropper Card -->
-<div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="ecommerce" data-search="ecommerce shipping label crop tool universal marketplace 4x6 thermal multi platform">
-  <a href="ecommerce-shipping-label-crop-tool.html" class="absolute inset-0 z-10" aria-label="E-Commerce Label Cropper – Universal marketplace shipping label cropping tool."></a>
-  <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 px-2 py-0.5 rounded-full shadow-sm">Seller Tool</span>
-  <div class="flex items-start justify-between mb-4">
-    <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-brand-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
-      <i class="fa-solid fa-tags" aria-hidden="true"></i>
-    </div>
-  </div>
-  <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">E-Commerce Label Cropper</h3>
-  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Crop shipping labels from any marketplace to 4×6" thermal format.</p>
-</div>
+        <div class="tool-card group opacity-100" data-cat="ecommerce" data-search="meesho shipping label crop tool 4x6 thermal roll valmo delhivery invoice separator sku picklist">
+          <a href="meesho-shipping-label-crop-tool.html" class="absolute inset-0 z-10" aria-label="Meesho Label Cropper – Crop Meesho labels."></a>
+          <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-pink-100 dark:bg-pink-900/40 text-pink-600 dark:text-pink-400 px-2 py-0.5 rounded-full shadow-sm">Seller Tool</span>
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-pink-50 dark:bg-pink-900/20 flex items-center justify-center p-2.5 transition-transform group-hover:scale-110">
+              <svg width="28" height="28" viewBox="0 0 32 32" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="32" height="32" rx="7" fill="#9F2062" />
+                <path d="M7.5 22V10.5L12 16.2L16 11.5L20 16.2L24.5 10.5V22H21.5V14.8L17.8 19.2H14.2L10.5 14.8V22H7.5Z" fill="#ffffff" />
+              </svg>
+            </div>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Meesho Label Cropper</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Crop 4&times;6" stickers, separate invoices &amp; sort SKU lists.</p>
+        </div>
 
-<!-- 5. Web Image Optimizer Card -->
-<div class="tool-card group relative flex flex-col p-5 rounded-2xl border bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-slate-200 dark:border-dark-border opacity-100" data-cat="other" data-search="web image optimizer compress resize images for website speed. png jpg webp performance">
-  <a href="web-image-optimizer.html" class="absolute inset-0 z-10" aria-label="Web Image Optimizer – Compress & resize images for faster websites."></a>
-  <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-red-100 text-red-600 px-2 py-0.5 rounded-full shadow-sm">New</span>
-  <div class="flex items-start justify-between mb-4">
-    <div class="w-12 h-12 rounded-xl bg-yellow-50 dark:bg-yellow-900/20 text-yellow-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
-      <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
-    </div>
-  </div>
-  <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Web Image Optimizer</h3>
-  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Compress & resize images for faster-loading websites.</p>
-</div>
+        <div class="tool-card group opacity-100" data-cat="ecommerce" data-search="ecommerce shipping label crop tool universal marketplace 4x6 thermal multi platform">
+          <a href="ecommerce-shipping-label-crop-guide.html" class="absolute inset-0 z-10" aria-label="E-Commerce Label Cropper – Universal label cropper."></a>
+          <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-brand-100 dark:bg-brand-900/40 text-brand-600 dark:text-brand-400 px-2 py-0.5 rounded-full shadow-sm">Seller Tool</span>
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-brand-50 dark:bg-brand-900/20 text-brand-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
+              <i class="fa-solid fa-tags" aria-hidden="true"></i>
+            </div>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">E-Commerce Label Cropper</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Crop multi-marketplace shipping labels to 4&times;6" thermal format.</p>
+        </div>
 
-<!-- 6. Custom PDF Tools Development (Services, not a self-serve tool) -->
-<div class="tool-card group relative flex flex-col p-5 rounded-2xl border-2 border-dashed bg-white dark:bg-dark-card transition-all duration-300 cursor-pointer hover:-translate-y-1 hover:shadow-lg border-brand-300 dark:border-brand-700 opacity-100" data-cat="other" data-search="custom pdf tools development hire build bespoke automation service">
-  <a href="custom-pdf-tools-development.html" class="absolute inset-0 z-10" aria-label="Custom PDF Tools Development – Get a bespoke tool built for your workflow."></a>
-  <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-slate-800 text-white px-2 py-0.5 rounded-full shadow-sm">Services</span>
-  <div class="flex items-start justify-between mb-4">
-    <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
-      <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
-    </div>
-  </div>
-  <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Need a Custom Tool?</h3>
-  <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Don't see the exact PDF workflow you need? We build bespoke tools.</p>
-</div>
+        <div class="tool-card group opacity-100" data-cat="other" data-search="web image optimizer compress resize images for website speed png jpg webp performance">
+          <a href="web-image-optimizer.html" class="absolute inset-0 z-10" aria-label="Web Image Optimizer – Optimize images for web."></a>
+          <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-red-100 text-red-600 px-2 py-0.5 rounded-full shadow-sm">New</span>
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-yellow-50 dark:bg-yellow-900/20 text-yellow-500 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
+              <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+            </div>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Web Image Optimizer</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Resize and compress images for faster website loading.</p>
+        </div>
+
+        <div class="tool-card group opacity-100" data-cat="other" data-search="photo quality enhancer ai upscale sharpen denoise image 2x 4x hd browser">
+          <a href="photo-quality-enhancer.html" class="absolute inset-0 z-10" aria-label="Photo Quality Enhancer – AI upscale and sharpen photos."></a>
+          <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-red-100 text-red-600 px-2 py-0.5 rounded-full shadow-sm">New</span>
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+            </div>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Photo Quality Enhancer</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Sharpen, denoise, and AI upscale photos 2x or 4x locally.</p>
+        </div>
+
+        <div class="tool-card tool-card-service group opacity-100" data-cat="other" data-search="custom pdf tools development hire build bespoke automation service">
+          <a href="custom-pdf-tools-development.html" class="absolute inset-0 z-10" aria-label="Custom PDF Tools Development – Bespoke tool service."></a>
+          <span class="absolute top-4 right-4 text-[10px] font-bold uppercase bg-slate-800 text-white px-2 py-0.5 rounded-full shadow-sm">Services</span>
+          <div class="flex items-start justify-between mb-4">
+            <div class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center text-2xl transition-transform group-hover:scale-110">
+              <i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i>
+            </div>
+          </div>
+          <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 dark:group-hover:text-brand-500 transition-colors">Need a Custom Tool?</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed mb-4 flex-grow">Request a custom PDF, label, or browser utility workflow.</p>
+        </div>
       </div>
-        
-      <div id="noResults" class="hidden text-center py-16">
-        <div class="text-5xl text-slate-300 dark:text-slate-600 mb-4"><i class="fa-solid fa-magnifying-glass-minus" aria-hidden="true"></i></div>
-        <p class="text-slate-500 dark:text-slate-400">No tools found matching your search.</p>
-      </div>
+      <!-- Populated dynamically via common.js only when search or category filter returns zero results -->
+      <div id="noResults" class="hidden text-center py-16" aria-live="polite"></div>
     </main>
 
-    <section class="bg-white dark:bg-dark-card py-20 border-y border-slate-200 dark:border-dark-border" id="seo-content">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-2xl sm:text-3xl font-bold text-center mb-14 text-slate-900 dark:text-white font-display">
-    Popular PDF Tasks (Free &amp; Secure)
-</h2>
-
-
-            <div class="grid md:grid-cols-2 gap-x-12 gap-y-12">
-                <article>
-                    <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
-                        <i class="fa-solid fa-compress text-brand-600" aria-hidden="true"></i> Reduce PDF size to 100kb for government forms
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                        Many portals require strict file size limits. Use our <a href="compressor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PDF Compressor</a> to reduce file size to 100kb or 200kb without losing clarity. We strip unnecessary metadata while keeping the text sharp. See our dedicated <a href="compress-pdf-100kb/" class="text-brand-600 underline decoration-brand-200 underline-offset-2">guide to compressing PDFs to exactly 100KB</a> for step-by-step settings.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
-                        <i class="fa-solid fa-shield-halved text-brand-600" aria-hidden="true"></i> Secure PDF editing for bank statements
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                        Never upload sensitive financial documents to cloud servers. Our tools run locally using WebAssembly. When you edit bank statements or Aadhaar cards here, the data never leaves your device. If you're combining several months of statements into one file for a loan or visa application, our <a href="merge-bank-statements.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">guide to merging bank statements</a> covers the safest way to do it.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
-                        <i class="fa-brands fa-android text-brand-600" aria-hidden="true"></i> Merge PDF files offline on Android &amp; iPhone
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                        Save data and battery. Once the <a href="merger.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PDF Merger</a> loads, you can turn off the internet. It works completely offline on Android Chrome and iOS Safari. Read our <a href="merge-pdf-offline-android/" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Android-specific offline merging guide</a> for phone-by-phone tips.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
-                        <i class="fa-solid fa-file-word text-brand-600" aria-hidden="true"></i> Convert PDF to Word without uploading
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                        Need to make changes to a locked file? Convert PDF to editable Word (Docx) instantly. Unlike server-side converters, we ensure your intellectual property remains private on your machine. Our <a href="pdf-to-word-no-upload/" class="text-brand-600 underline decoration-brand-200 underline-offset-2">no-upload conversion guide</a> explains exactly how the in-browser process works.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
-                        <i class="fa-solid fa-font text-brand-600" aria-hidden="true"></i> Extract text from scanned images offline
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                        Turn a photo of a document, receipt, or handwritten note into editable, searchable text using on-device OCR. Nothing is uploaded during recognition. See our <a href="image-to-text-offline/" class="text-brand-600 underline decoration-brand-200 underline-offset-2">offline image-to-text guide</a> for the best scan quality settings.
-                    </p>
-                </article>
-
-                <article>
-                    <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-3">
-                        <i class="fa-solid fa-magnifying-glass text-brand-600" aria-hidden="true"></i> A genuinely free OCR tool, no daily caps
-                    </h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                        Most "free" OCR tools cap you at a few pages a day or watermark the output. Our <a href="ocr.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">OCR PDF</a> tool has no such limits since there's no server-side cost to us. Read more in our <a href="free-ocr-tool/" class="text-brand-600 underline decoration-brand-200 underline-offset-2">free OCR tool overview</a>.
-                    </p>
-                </article>
-            </div>
-        </div>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" id="find-your-task">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Find the right PDF tool for your task</h2>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6 max-w-3xl">Start from what you need to get done. Each card opens the tool built for that job.</p>
+      <div class="hub-grid">
+        <a class="hub-card" href="compress-pdf.html"><small>Compress</small><strong>Compress a PDF to a target size in KB</strong><span>Get under a portal&#x27;s upload limit, such as 100 KB or 200 KB, and see the before and after size.</span></a>
+        <a class="hub-card" href="image-compressor.html"><small>Images</small><strong>Reduce a photo or signature to 50 KB</strong><span>Resize and compress JPG or PNG for exam forms and online applications.</span></a>
+        <a class="hub-card" href="pdf-to-excel.html"><small>Convert</small><strong>Turn a bank statement PDF into Excel</strong><span>Finds table rows and number columns in text-based PDFs and writes an XLSX.</span></a>
+        <a class="hub-card" href="pdf-to-pptx.html"><small>Convert</small><strong>Make PowerPoint slides from a PDF</strong><span>Choose editable text boxes or exact page pictures for each slide.</span></a>
+        <a class="hub-card" href="translate-pdf.html"><small>Translate</small><strong>Translate a PDF into Hindi, Arabic, Spanish and more</strong><span>25 languages, translated on your device, as Word, PDF or text.</span></a>
+        <a class="hub-card" href="ocr.html"><small>Scans</small><strong>Read text from a scanned PDF</strong><span>Turn pictures of pages into text you can copy, search and translate.</span></a>
+        <a class="hub-card" href="merger.html"><small>Organize</small><strong>Merge PDF files offline</strong><span>Combine reports, invoices or statements into one document.</span></a>
+        <a class="hub-card" href="splitter.html"><small>Organize</small><strong>Split a large PDF into parts</strong><span>Pull out selected pages or cut a long file into smaller ones.</span></a>
+        <a class="hub-card" href="pdf-editor.html"><small>Edit</small><strong>Add text, shapes and notes to a PDF</strong><span>Fill forms, label pages and mark up a document, even on a phone.</span></a>
+        <a class="hub-card" href="redact-pdf.html"><small>Privacy</small><strong>Black out sensitive details before sharing</strong><span>Remove names, numbers and addresses from a PDF page.</span></a>
+        <a class="hub-card" href="flipkart-shipping-label-crop-tool.html"><small>Sellers</small><strong>Crop Flipkart labels to 4x6</strong><span>Trim thermal labels, split invoices and sort by SKU.</span></a>
+        <a class="hub-card" href="unlock-pdf.html"><small>Access</small><strong>Unlock a PDF you have the right to open</strong><span>Remove the password from a file you own so you can edit or print it.</span></a>
+      </div>
     </section>
 
-    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="govt-guide">
-        <div class="text-center mb-14">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 text-xs font-semibold mb-5 border border-brand-100">
-                <i class="fa-solid fa-graduation-cap"></i> Exam Application Guide
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                The Complete Guide to PDF Documents for Government Job Applications
-            </h2>
-            <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-                Everything you need to know about photo, signature, and certificate size limits for SSC, IBPS, Railway RRB, UPSC and other Indian government exam portals &mdash; and how to prepare every file without uploading a single document anywhere.
-            </p>
-        </div>
-
-        <div class="prose-content max-w-none text-slate-600 dark:text-slate-400 leading-relaxed space-y-10">
-
-            <div>
-                <p>Every recruitment cycle, lakhs of candidates finish filling out an SSC, IBPS, Railway RRB, or UPSC application form only to get stuck at the very last step: the upload page. The form itself was rarely the hard part &mdash; it's the strict, portal-specific file size limits on your photograph, signature, and supporting documents that trip people up. A scanned certificate that looks perfectly fine on your phone can be 4&ndash;5 MB, while the portal wants it under 200KB. A studio photograph might be a crisp 2MB JPEG when the form caps photos at 50KB, and a single rejected upload can mean starting the whole preparation process again with the deadline clock still running.</p>
-                <p class="mt-4">This guide walks through what most major Indian government and banking exams expect from your documents, why applications get stuck even when every other detail is correct, and how to prepare everything &mdash; photo, signature, and certificates &mdash; using tools that never send your files to a server. Since Aadhaar cards, marksheets, and category certificates carry sensitive personal data, that last part matters as much as getting the size right.</p>
-                <p class="mt-4">If you just need the resizing steps without the background reading, our <a href="resize-for-govt-jobs.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2 font-semibold">dedicated photo &amp; signature resizing guide for government job applications</a> walks through the exact pixel dimensions and file sizes for each major exam, one at a time.</p>
-            </div>
-
-            <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                    <i class="fa-solid fa-circle-exclamation text-brand-600"></i> Why Your Application Gets Rejected Over File Size
-                </h3>
-                <p>Government recruitment portals are built to handle enormous concurrent traffic &mdash; sometimes crores of applicants across a single SSC or Railway cycle &mdash; on infrastructure that has to stay fast and affordable for everyone, including candidates on a slow 2G or 3G connection in a smaller town. That's the real reason behind the tight caps: a 200KB limit isn't arbitrary, it keeps upload times short and server storage manageable at that scale.</p>
-                <p class="mt-4">The practical result is that a large share of stuck or rejected applications aren't about eligibility at all &mdash; they're about a scanned document being too large, the wrong format (a PNG uploaded where JPEG is required), or the wrong pixel dimensions. A few patterns cause most of the failures:</p>
-                <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                    <li>Photos straight from a phone camera are typically 2&ndash;8 MB &mdash; nowhere close to the 20&ndash;50KB most exam portals ask for.</li>
-                    <li>Scans from a mobile scanning app are often saved as high-resolution colour PDFs, easily 3&ndash;6 MB for a single page.</li>
-                    <li>Signatures scanned along with the full A4 sheet, instead of cropped tightly, come out far larger than the 10&ndash;20KB most banking exams expect.</li>
-                    <li>Combined uploads (like "all other documents in one file") get stuck because candidates don't know how to merge several scans into one PDF, let alone hit a size target afterward.</li>
-                </ul>
-                <p class="mt-4">None of this reflects on the application itself &mdash; it's almost always a file-preparation problem, and it's fixable in a few minutes with the right sequence of steps.</p>
-            </div>
-
-            <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                    <i class="fa-solid fa-table text-brand-600"></i> Photo, Signature &amp; Document Size Chart
-                </h3>
-                <p>Requirements vary by exam and can change between recruitment cycles, so treat this table as a general starting point and always confirm the exact figure against your official notification before uploading.</p>
-                <div class="mt-5 spec-table-wrap">
-                    <table class="spec-table">
-                        <thead>
-                            <tr>
-                                <th>Exam / Portal</th>
-                                <th>Photo</th>
-                                <th>Signature</th>
-                                <th>Certificates</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>SSC (CGL, CHSL, MTS)</td>
-                                <td>20&ndash;50 KB &middot; JPEG &middot; 3.5&times;4.5cm</td>
-                                <td>10&ndash;30 KB &middot; JPEG &middot; ~4&times;2cm</td>
-                                <td>Typically 200&ndash;500 KB</td>
-                            </tr>
-                            <tr>
-                                <td>IBPS / SBI (PO, Clerk)</td>
-                                <td>20&ndash;50 KB &middot; JPEG &middot; 200&times;230px</td>
-                                <td>10&ndash;20 KB &middot; JPEG &middot; 140&times;60px</td>
-                                <td>Usually under 500 KB</td>
-                            </tr>
-                            <tr>
-                                <td>Railway RRB (NTPC, Group D)</td>
-                                <td>20&ndash;50 KB &middot; JPEG &middot; 3.5&times;4.5cm</td>
-                                <td>10&ndash;20 KB &middot; JPEG &middot; 3.5&times;1.5cm</td>
-                                <td>Typically 200&ndash;500 KB</td>
-                            </tr>
-                            <tr>
-                                <td>UPSC (Civil Services)</td>
-                                <td>20&ndash;300 KB &middot; JPEG &middot; 200&times;230px</td>
-                                <td>20&ndash;300 KB &middot; JPEG &middot; 400&times;100px</td>
-                                <td>Varies by form</td>
-                            </tr>
-                            <tr>
-                                <td>State PSCs &amp; other portals</td>
-                                <td>Commonly 20&ndash;50 KB</td>
-                                <td>Commonly 10&ndash;20 KB</td>
-                                <td>Often 100&ndash;500 KB</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p class="mt-5">A useful shortcut: Railway RRB and SSC currently ask for nearly identical photo specifications, so a photo resized for one usually works for the other. UPSC is the outlier &mdash; it allows a noticeably larger file size, so a photo prepared for UPSC will often need to be compressed further before it fits a banking or SSC form.</p>
-            </div>
-
-            <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                    <i class="fa-solid fa-list-check text-brand-600"></i> Step-by-Step: Preparing Every Document Before You Apply
-                </h3>
-                <ol class="space-y-4 list-decimal pl-5 marker:text-brand-600 marker:font-bold">
-                    <li><span class="font-semibold text-slate-800 dark:text-slate-200">Start with a good source file.</span> A well-lit, front-facing photo against a plain light background compresses far more cleanly than a shadowy or cluttered one, so you get better clarity at the same file size. For certificates, scan at around 150 DPI in greyscale rather than colour wherever the portal allows it &mdash; colour scans of plain text rarely add value and cost three to four times the file size.</li>
-                    <li><span class="font-semibold text-slate-800 dark:text-slate-200">Compress the photo and signature separately.</span> Use the <a href="image-compressor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress Image</a> tool and aim toward the lower end of your target range rather than right up against the limit &mdash; a 45KB photo against a 50KB cap leaves no room for the portal's own re-processing to push it over. Crop the signature tightly to the ink itself before compressing; empty white space around a signature only adds file size.</li>
-                    <li><span class="font-semibold text-slate-800 dark:text-slate-200">Compress each certificate PDF.</span> Run every scanned certificate, marksheet, or ID proof through <a href="compressor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress PDF</a> and pick the target size your notification specifies. If a document still won't clear the bar after compression, the original scan resolution was probably too high to begin with &mdash; rescanning at a lower DPI usually beats repeated aggressive compression, which starts to blur text.</li>
-                    <li><span class="font-semibold text-slate-800 dark:text-slate-200">Convert anything that isn't already a PDF.</span> If a certificate only exists as a photo of the physical document, run it through <a href="images-to-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">JPG to PDF</a> first &mdash; most portals expect a proper PDF for supporting documents even when they accept JPEG for the photo and signature.</li>
-                    <li><span class="font-semibold text-slate-800 dark:text-slate-200">Merge multi-document uploads into one file.</span> Where a portal asks for "all other documents" as a single upload, use <a href="merger.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Merge PDF</a> to combine the already-compressed files in the right order, then compress the merged result again if it has crept over the limit.</li>
-                    <li><span class="font-semibold text-slate-800 dark:text-slate-200">Check the result before you upload.</span> Open the compressed file and actually read it &mdash; confirm the certificate number, dates, and any seal or signature are still legible, not just that the file size number looks right. A file that technically meets the limit but is illegible can still get an application rejected at verification.</li>
-                    <li><span class="font-semibold text-slate-800 dark:text-slate-200">Keep a labelled copy of everything.</span> Save the final photo, signature, and each certificate with clear filenames in one folder. Most of these documents get reused across several applications in the same recruitment season, so you won't need to redo this work each time.</li>
-                </ol>
-            </div>
-
-            <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                    <i class="fa-solid fa-object-group text-brand-600"></i> How to Combine Multiple Certificates Into One PDF
-                </h3>
-                <p>This is one of the more common places candidates get stuck, because it's really two problems stacked together: combining several separate scans into a single document, and then getting that combined document back under the size limit.</p>
-                <p class="mt-4">The order matters here. Compress each certificate individually <em>first</em>, then merge &mdash; not the other way round. Merging first and compressing the combined file afterward often produces worse results, because a compressor applied across one large multi-page file tends to apply a single blanket setting to every page. That can over-compress a page that was already small, like a one-line ID card, while under-compressing a dense certificate that needed more work. Compressing each document to its best individual quality first, then merging the already-small files, gives far more control over the final size and keeps every page as legible as possible.</p>
-                <p class="mt-4">Once merged, check the total against the limit. Some portals size-cap "all other documents" as one combined figure, while others expect each certificate to be its own separately-limited upload &mdash; read the notification's upload instructions carefully rather than assuming, since this single detail is where a lot of otherwise well-prepared applications go wrong. If the combined file is still oversized, running <a href="compressor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress PDF</a> again on the merged file usually brings it in. And if a page needs to be dropped, reordered, or ended up upside-down after scanning, <a href="reorder-pages.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Reorder Pages</a> and <a href="rotate-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Rotate PDF</a> fix that without redoing the whole merge.</p>
-            </div>
-
-            <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                    <i class="fa-solid fa-triangle-exclamation text-brand-600"></i> Common Mistakes That Cost Candidates Their Application
-                </h3>
-                <p>A handful of avoidable mistakes account for most of the resubmitted or rejected uploads each recruitment cycle. None of them are difficult to fix once you know to look for them:</p>
-                <ul class="mt-4 space-y-2 list-disc pl-5 marker:text-brand-500">
-                    <li>Accidentally uploading the original, uncompressed file after preparing a compressed copy separately &mdash; always confirm you're selecting the right file, especially when both versions share a similar name.</li>
-                    <li>Compressing so aggressively that text becomes unreadable. A file that meets the size limit but can't be verified isn't really a valid upload.</li>
-                    <li>Using a screenshot of a document instead of a proper scan &mdash; screenshots often carry a different aspect ratio and lower clarity, and some portals reject them outright.</li>
-                    <li>Signing the physical signature sheet in capital letters or with a decorative signature that doesn't match the applicant's usual signature &mdash; several exams reject this regardless of file size.</li>
-                    <li>Leaving a file in PNG format when the portal explicitly asks for JPEG, or the reverse &mdash; the extension has to match, not just look visually similar.</li>
-                    <li>Waiting until the final hours before the deadline to discover a size mismatch, exactly when portal servers are under the heaviest load of the entire cycle.</li>
-                </ul>
-            </div>
-
-            <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                    <i class="fa-solid fa-mobile-screen text-brand-600"></i> Checking Your File Size Before You Upload
-                </h3>
-                <p>A surprising number of failed uploads come down to one thing: not knowing the actual file size before hitting submit. Checking takes a few seconds and saves a resubmission later.</p>
-                <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">On Android:</span> open Files by Google (or your file manager), long-press the file, and the size appears in the details panel or a small info icon. Most manufacturer file managers show it the same way under "Properties" or "Details".</p>
-                <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">On iPhone:</span> open the Files app, tap the "i" info button on the document, or swipe down on the file with three fingers in some iOS versions to reveal size and format at once.</p>
-                <p class="mt-4"><span class="font-semibold text-slate-800 dark:text-slate-200">On a computer:</span> right-click the file and choose Properties on Windows, or Get Info on a Mac. Both show the exact size in KB or MB near the top of the panel.</p>
-                <p class="mt-4">Since every tool here works fully offline once the page has loaded, you can prepare and re-check every document from a phone at home or in a cyber café, without needing a laptop, a fast connection, or a second visit just to get the size right.</p>
-            </div>
-
-            <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-3 font-display">
-                    <i class="fa-solid fa-lock text-brand-600"></i> Why Offline Processing Matters for These Documents
-                </h3>
-                <p>Every document discussed here &mdash; Aadhaar card, category certificate, marksheet, bank passbook &mdash; carries information most people would rather not hand to an unfamiliar server, especially when a tool only needs to resize the file, not read what's inside it.</p>
-                <p class="mt-4">Tools that process files entirely in the browser, using WebAssembly to run the compression and conversion locally on your own device, never transmit the file anywhere. Nothing is uploaded, so there's nothing sitting on a remote server to be retained or repurposed later. It also means the tool keeps working through an unreliable connection &mdash; once the page has loaded, you can switch to airplane mode and the compression, merging, or conversion still completes, since your own device is doing the work rather than a server on the other end.</p>
-                <p class="mt-4">This is a genuinely different approach from most free PDF and photo tools, which upload your file to a server, process it there, and send the result back &mdash; a round trip that's often unnecessary for a task as simple as resizing or compressing. For a one-off task that doesn't involve personal data, the difference may not matter much. For a document that includes your Aadhaar number, date of birth, category, or family income details, it's worth knowing which kind of tool you're actually using before you upload anything.</p>
-            </div>
-
-            <div>
-                <h3 class="flex items-center gap-2 text-xl font-bold text-slate-900 dark:text-white mb-5 font-display">
-                    <i class="fa-solid fa-circle-question text-brand-600"></i> Frequently Asked Questions
-                </h3>
-                <div class="space-y-3">
-                    <details class="faq-item">
-                        <summary>How can I reduce PDF size to 100KB without uploading it anywhere?</summary>
-                        <div class="faq-answer">Use the <a href="compressor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress PDF</a> tool above and set 100KB as your target. The compression runs locally in your browser, so the file is never sent to a server &mdash; it works the same way whether you're online or not.</div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Is it safe to edit bank statements or Aadhaar cards using PDF Mechanic?</summary>
-                        <div class="faq-answer">Yes. Every tool on this page runs client-side using WebAssembly. Sensitive documents like bank statements, Aadhaar cards, and category certificates are processed entirely on your device and never leave it.</div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>What is the safest PDF size for most government job applications?</summary>
-                        <div class="faq-answer">There's no single universal number, but 200KB is a reasonable starting target for certificates across most SSC, Railway, and banking exams, with photos and signatures needing to be smaller &mdash; typically 20&ndash;50KB and 10&ndash;20KB. Always confirm the exact figure in your specific notification, since it varies by portal and can change between cycles.</div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Does compressing a PDF affect its validity for verification?</summary>
-                        <div class="faq-answer">No. Compression reduces file size, usually by lowering image resolution slightly &mdash; it doesn't alter the certificate number or any text on the document. Verification checks the information on the certificate, not the size it was uploaded at.</div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Can I use the same photo for SSC, Railway, and IBPS applications?</summary>
-                        <div class="faq-answer">Often yes for SSC and Railway RRB, since they currently ask for very similar photo specifications. IBPS and banking exams use a different pixel dimension, so the same source photo usually needs to be resized separately for banking forms even if the file size range looks similar.</div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Why does my compressed PDF still fail the upload?</summary>
-                        <div class="faq-answer">The three most common reasons: the file is still fractionally over the limit (try a lower target), the pixel dimensions don't match what the portal expects even though the size is fine, or the format is wrong &mdash; a PDF uploaded where JPEG is required, or the reverse.</div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>How do I combine multiple certificates into one PDF under the size limit?</summary>
-                        <div class="faq-answer">Compress each certificate individually first using Compress PDF, then combine the already-small files with <a href="merger.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Merge PDF</a>. Compressing after merging tends to give worse, uneven results across pages.</div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>What if my scanned certificate becomes illegible after compressing?</summary>
-                        <div class="faq-answer">Rescan the original at a lower resolution &mdash; around 150 DPI, greyscale &mdash; rather than compressing a high-resolution colour scan down aggressively. A lower-resolution scan compressed lightly is almost always clearer than a high-resolution scan compressed hard to hit the same target size.</div>
-                    </details>
-                    <details class="faq-item">
-                        <summary>Can I reuse the same compressed documents across multiple exam applications?</summary>
-                        <div class="faq-answer">Usually yes for certificates like marksheets, category, and income proof, as long as the target size and format match the new portal's requirements too. Photos and signatures need more care, since pixel dimensions differ between SSC, Railway, IBPS, and UPSC even when the KB range looks similar. Keeping one labelled folder per document type, sized for each exam you're applying to, saves having to redo this from scratch every time.</div>
-                    </details>
-                </div>
-            </div>
-
-            <div class="text-center pt-4">
-                <p class="max-w-2xl mx-auto">File size limits feel like a small, technical hurdle next to months of exam preparation, but they're also one of the few parts of the process you have complete control over. None of it needs design software or technical skill, just the right order of steps and a few minutes per document. Every tool linked above works the same way: open it, drop in your file, and download the result, with nothing ever leaving your device in between.</p>
-                <a href="#tools-section" class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-2xl bg-brand-600 text-white font-semibold hover:bg-brand-700 transition-colors">
-                    <i class="fa-solid fa-arrow-up"></i> Back to All Tools
-                </a>
-            </div>
-
-        </div>
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" id="govt-exam-summary">
+      <div class="surface-card border rounded-2xl p-6 shadow-sm">
+        <div class="text-xs font-bold text-brand-600 uppercase tracking-wider mb-2">Indian Government Exam Forms (2026)</div>
+        <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-3">What are the Photo, Signature &amp; PDF Size Limits for Indian Govt Exams?</h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+          Most 2026 Indian recruitment portals (SSC, IBPS, Railway RRB, and State PSCs) require JPEG photos between 20–50 KB, signatures between 10–20 KB, and scanned certificate PDFs under 100–500 KB. Prepare every file privately on your device using <a href="image-compressor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress Image</a>, <a href="compress-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress PDF</a>, and <a href="merger.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Merge PDF</a>.
+        </p>
+        <a href="resize-for-govt-jobs.html" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700 transition">
+          Read the complete Government Job Document Size Guide <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
     </section>
 
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20" id="new-tools">
-        <div class="text-center mb-12">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-500 text-xs font-semibold mb-5 border border-brand-100 dark:border-brand-700">
-                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Recently Added
-            </div>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">New Tools: Translation, Images &amp; Presentations</h2>
-            <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">Five new additions to the toolkit, all running the same way as everything else here — entirely in your browser, with nothing ever uploaded.</p>
+    <section class="surface-card py-16 border-y transition-colors" id="why-pdf-mechanic">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">How does The PDF Mechanic compare to cloud-based PDF tools?</h2>
+        <div class="answer-box mb-6"><strong>Short answer:</strong> Unlike cloud-based PDF tools that upload your documents to remote servers and enforce daily limits or paid tiers, The PDF Mechanic runs entirely in your browser with zero file uploads, offline support after page load, no daily caps, and built-in Indian e-commerce thermal label croppers.</div>
+        <div class="spec-table-wrap">
+          <table class="spec-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>The PDF Mechanic</th>
+                <th>Cloud-Based PDF Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Server File Upload</strong></td>
+                <td>None — 100% local on your device</td>
+                <td>Files uploaded to remote servers</td>
+              </tr>
+              <tr>
+                <td><strong>Offline Support</strong></td>
+                <td>Yes (works offline once loaded)</td>
+                <td>No (requires active internet)</td>
+              </tr>
+              <tr>
+                <td><strong>Daily File Limit</strong></td>
+                <td>Unlimited &amp; no watermarks</td>
+                <td>Often restricted to 2–3 free files/day</td>
+              </tr>
+              <tr>
+                <td><strong>Account / Signup</strong></td>
+                <td>No account required</td>
+                <td>Often required to download or unlock tools</td>
+              </tr>
+              <tr>
+                <td><strong>Indian E-Commerce Label Croppers</strong></td>
+                <td>Built-in 4&times;6" tools (<a href="flipkart-shipping-label-crop-tool.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Flipkart</a>, <a href="amazon-shipping-label-crop-tool.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Amazon</a>, <a href="meesho-shipping-label-crop-tool.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Meesho</a>)</td>
+                <td>Not available</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <a href="translate-pdf.html" class="group flex gap-4 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="w-12 h-12 shrink-0 rounded-xl bg-teal-50 dark:bg-teal-900/20 text-teal-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-language" aria-hidden="true"></i></div>
-                <div>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 transition">Translate PDF into 200 Languages</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Runs an on-device AI translation model right in your browser — unlike almost every other PDF translator, your document is never sent to a server to be translated.</p>
-                </div>
-            </a>
-            <a href="extract-images-from-pdf.html" class="group flex gap-4 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="w-12 h-12 shrink-0 rounded-xl bg-purple-50 dark:bg-purple-900/20 text-purple-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-images" aria-hidden="true"></i></div>
-                <div>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 transition">Extract Images from PDF as JPG</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Pull every embedded photo out of a PDF at its original quality, with automatic filtering for tiny icons and repeated logos, then save individually or as one ZIP.</p>
-                </div>
-            </a>
-            <a href="pdf-to-pptx.html" class="group flex gap-4 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="w-12 h-12 shrink-0 rounded-xl bg-orange-50 dark:bg-orange-900/20 text-orange-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-file-powerpoint" aria-hidden="true"></i></div>
-                <div>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 transition">PDF to PowerPoint</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Turns each page into a slide, pixel-accurate to the original, ready to present or build on top of in PowerPoint or Google Slides.</p>
-                </div>
-            </a>
-            <a href="pptx-to-pdf.html" class="group flex gap-4 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="w-12 h-12 shrink-0 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i></div>
-                <div>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 transition">PowerPoint to PDF</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Extracts a presentation's text content into a clean, searchable PDF — honestly built for reading and archiving the content, not a pixel copy of the slide design.</p>
-                </div>
-            </a>
-            <a href="crop-pdf.html" class="group flex gap-4 bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1 md:col-span-2">
-                <div class="w-12 h-12 shrink-0 rounded-xl bg-amber-50 dark:bg-amber-900/20 text-amber-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-crop-simple" aria-hidden="true"></i></div>
-                <div>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mb-1 group-hover:text-brand-600 transition">Crop PDF Margins &amp; Borders</h3>
-                    <p class="text-sm text-slate-500 dark:text-slate-400">Drag a visual selection box to trim scanner borders or excess whitespace, applied to every page at once — handy before uploading a scanned document to a government portal with strict size limits.</p>
-                </div>
-            </a>
-        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-5">Want to learn more about our privacy-first architecture and Windows app? Visit our <a href="about.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">About Us page</a>.</p>
+      </div>
     </section>
 
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12" id="guides">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl font-bold text-slate-900 dark:text-white font-display">Latest Guides</h2>
-            <a href="guides.html" class="text-sm font-semibold text-brand-600 hover:text-brand-700">View All <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i></a>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <a href="how-to-merge-pdf.html" class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="text-xs font-bold text-green-600 mb-3 uppercase tracking-wider">Tutorial</div>
-                <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">How to Merge PDF Files Offline</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">Step-by-step guide to combining documents without internet...</p>
-            </a>
-
-            <a href="how-to-split-pdf.html" class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="text-xs font-bold text-green-600 mb-3 uppercase tracking-wider">Tutorial</div>
-                <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">How to Split a PDF into Separate Pages</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">Extract specific pages or divide a large PDF in seconds...</p>
-            </a>
-
-            <a href="reduce-pdf-size.html" class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="text-xs font-bold text-blue-600 mb-3 uppercase tracking-wider">Tips</div>
-                <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">Reduce PDF Size for Email</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">How to shrink large reports to fit Gmail limits...</p>
-            </a>
-
-            <a href="pdf-security-explained.html" class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="text-xs font-bold text-purple-600 mb-3 uppercase tracking-wider">Security</div>
-                <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">Why Client-side PDF tools are safer</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">Understanding the difference between server-side and local tools...</p>
-            </a>
-
-            <a href="what-is-a-pdf.html" class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-2xl p-6 hover:shadow-lg transition hover:-translate-y-1">
-                <div class="text-xs font-bold text-amber-600 mb-3 uppercase tracking-wider">Basics</div>
-                <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">What Is a PDF, Actually?</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2">The format explained simply, and why it became the universal standard...</p>
-            </a>
-        </div>
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="python-engine">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Which PDF tools run on Python in your browser?</h2>
+      <div class="answer-box mb-6"><strong>Short answer:</strong> Compress PDF, Compress Image, PDF to Excel, PDF to PowerPoint, Edit PDF, and Translate PDF run Python locally in your browser via WebAssembly inside a background worker. Your document stays on your device while proven Python libraries process it without any server backend.</div>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-4">Running Python in WebAssembly lets static web pages use reliable PDF, spreadsheet, and slide libraries directly on your processor. Because execution happens inside a background worker, the page stays responsive while large files are processed.</p>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mb-6">The trade-off is the first visit: the Python runtime and libraries are downloaded once and then cached by your browser. The translation tool also downloads an on-device AI model of about 900 MB once.</p>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Tool</th><th>What it does</th><th>Good to know</th></tr></thead>
+          <tbody>
+            <tr><td><a href="compress-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress PDF</a></td><td>Shrinks a PDF to a target size</td><td>Scans shrink by lowering image quality</td></tr>
+            <tr><td><a href="image-compressor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress Image</a></td><td>Shrinks JPG and PNG images</td><td>Choose the size in KB</td></tr>
+            <tr><td><a href="pdf-to-excel.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PDF to Excel</a></td><td>Tables and statements to XLSX</td><td>Needs selectable text; scans need OCR first</td></tr>
+            <tr><td><a href="pdf-to-pptx.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PDF to PowerPoint</a></td><td>PDF pages to PPTX slides</td><td>Editable text or exact images</td></tr>
+            <tr><td><a href="pdf-editor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Edit PDF</a></td><td>Edit text, draw, sign &amp; organize pages</td><td>Touch-friendly on phones and tablets</td></tr>
+            <tr><td><a href="translate-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Translate PDF</a></td><td>25-language translation</td><td>Machine translation; check important text</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <footer class="bg-slate-950 text-slate-400 pt-10 pb-8 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl" aria-hidden="true"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-
-                <p class="text-sm leading-relaxed text-slate-500 mb-6">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-
-                <div class="text-xs font-bold text-slate-600 uppercase tracking-wider mb-3 flex items-center gap-2">
-                   <span class="w-8 h-[1px] bg-slate-700"></span> Meet the Creator
-                </div>
-
-                <div class="flex gap-4">
-                    <a href="https://www.instagram.com/dreamerboyrehu" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-pink-500 transition text-xl" aria-label="Instagram">
-                        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/mohd-rehan-saifi-11a149429?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-blue-500 transition text-xl" aria-label="LinkedIn">
-                        <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Tools</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="ocr.html" class="hover:text-brand-500 transition">OCR Scans</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                    <li><a href="excel-to-pdf.html" class="hover:text-brand-500 transition">Excel to PDF</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Legal</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                    <li><a href="sitemap.xml" class="hover:text-brand-500 transition">Sitemap</a></li>
-                </ul>
-            </div>
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16" id="guides">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-8">
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white font-display">Practical Guides &amp; Tutorials</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Step-by-step walkthroughs for offline PDF tasks, label cropping, and file privacy.</p>
         </div>
+        <a href="guides.html" class="text-sm font-semibold text-brand-600 hover:text-brand-700 whitespace-nowrap">
+          View All <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i>
+        </a>
+      </div>
 
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="how-to-merge-pdf.html" class="guide-card group">
+          <div class="text-xs font-bold text-green-600 mb-2 uppercase tracking-wider">Offline Workflow</div>
+          <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">How to Merge PDF Files Offline</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-grow">Combine reports, invoices, or statements locally without uploading files to a cloud server.</p>
+        </a>
+
+        <a href="how-to-split-pdf.html" class="guide-card group">
+          <div class="text-xs font-bold text-green-600 mb-2 uppercase tracking-wider">Page Control</div>
+          <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">How to Split a PDF into Separate Pages</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-grow">Pull specific pages or break large multi-page PDFs into smaller files in seconds.</p>
+        </a>
+
+        <a href="reduce-pdf-size.html" class="guide-card group">
+          <div class="text-xs font-bold text-blue-600 mb-2 uppercase tracking-wider">File Optimization</div>
+          <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">Reduce PDF Size for Email &amp; Portals</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-grow">Shrink large PDFs cleanly so they stay readable while meeting attachment size limits.</p>
+        </a>
+
+        <a href="ecommerce-shipping-label-crop-guide.html" class="guide-card group">
+          <div class="text-xs font-bold text-amber-600 mb-2 uppercase tracking-wider">Seller Setup</div>
+          <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">Crop Shipping Labels for Thermal Printers</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-grow">Format marketplace label PDFs into 4&times;6" stickers and separate invoices cleanly.</p>
+        </a>
+
+        <a href="pdf-security-explained.html" class="guide-card group">
+          <div class="text-xs font-bold text-purple-600 mb-2 uppercase tracking-wider">Privacy &amp; Security</div>
+          <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">Why Client-Side PDF Tools Are Safer</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-grow">See how local browser processing protects confidential documents compared to server uploads.</p>
+        </a>
+
+        <a href="what-is-a-pdf.html" class="guide-card group">
+          <div class="text-xs font-bold text-cyan-600 mb-2 uppercase tracking-wider">Format Basics</div>
+          <h3 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-2 group-hover:text-brand-600 transition">How PDFs Work Under the Hood</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 line-clamp-2 flex-grow">Understand fonts, vector text, embedded images, and why PDFs behave differently when edited.</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="surface-card py-16 border-y transition-colors" id="seo-workflows">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-3">Workflows built for everyday and seller tasks</h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">Targeted tools for specific problems, from private document editing to thermal shipping label cropping.</p>
         </div>
-    </footer>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+          <article>
+            <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-shield-halved shrink-0 text-brand-600" aria-hidden="true"></i> Process PDFs without uploading sensitive files</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Bank statements, contracts and client records stay on your device. Use <a href="compress-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress PDF</a>, <a href="merger.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Merge PDF</a>, <a href="splitter.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Split PDF</a>, <a href="redact-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Redact PDF</a> or <a href="pdf-editor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Edit PDF</a>, and protect finished files with <a href="protect-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Protect PDF</a> or <a href="unlock-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Unlock PDF</a>.</p>
+          </article>
+          <article>
+            <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-tags shrink-0 text-brand-600" aria-hidden="true"></i> Crop 4&times;6" shipping labels and separate invoices</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Marketplace sellers lose time trimming A4 dispatch PDFs by hand. Open the <a href="flipkart-shipping-label-crop-tool.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Flipkart Label Cropper</a>, <a href="amazon-shipping-label-crop-tool.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Amazon Label Cropper</a>, <a href="meesho-shipping-label-crop-tool.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Meesho Label Cropper</a> or <a href="ecommerce-shipping-label-crop-guide.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">E-Commerce Label Cropper</a> for the complete thermal printing workflow.</p>
+          </article>
+          <article>
+            <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-file-word shrink-0 text-brand-600" aria-hidden="true"></i> Convert between PDF, Word, Excel and slides</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Move between formats with <a href="pdf-to-word.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PDF to Word</a>, <a href="word-to-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Word to PDF</a>, <a href="pdf-to-excel.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PDF to Excel</a>, <a href="excel-to-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Excel to PDF</a>, <a href="pdf-to-pptx.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PDF to PowerPoint</a> and <a href="pptx-to-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PowerPoint to PDF</a>. Turn photos into a document with <a href="images-to-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">JPG to PDF</a> or pages into pictures with <a href="pdf-to-images.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">PDF to JPG</a>.</p>
+          </article>
+          <article>
+            <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-eye shrink-0 text-brand-600" aria-hidden="true"></i> Read scanned PDFs and translate them</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Pull text from scans with <a href="ocr.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">OCR PDF</a>, then use <a href="translate-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Translate PDF</a> to read the document in another language. Need the pictures out of a file? Try <a href="extract-images-from-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Extract Images</a>.</p>
+          </article>
+          <article>
+            <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-id-card shrink-0 text-brand-600" aria-hidden="true"></i> Prepare files for government and exam portals</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Portals often set strict size limits. Use <a href="compress-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress PDF</a> for PDFs and <a href="image-compressor.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compress Image</a> for photos and signatures, then read <a href="resize-for-govt-jobs.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">the government job form guide</a> for exact sizes. For email limits, see <a href="reduce-pdf-size.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Reduce PDF Size for Email</a>.</p>
+          </article>
+          <article>
+            <h3 class="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white mb-2"><i class="fa-solid fa-layer-group shrink-0 text-brand-600" aria-hidden="true"></i> Organize pages and finish documents</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Reorder with <a href="reorder-pages.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Reorder Pages</a>, remove pages with <a href="delete-pages.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Delete Pages</a>, turn sideways scans with <a href="rotate-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Rotate PDF</a>, trim margins with <a href="crop-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Crop PDF</a>, then add <a href="add-page-numbers.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">page numbers</a>, a <a href="watermark.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">watermark</a> or a signature with <a href="esign-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">eSign PDF</a>. Compare two versions with <a href="compare-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">Compare PDF</a>.</p>
+          </article>
+        </div>
+        <p class="text-center text-sm text-slate-500 dark:text-slate-400 mt-10">Looking for something that does not exist yet? Ask for a <a href="custom-pdf-tools-development.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">custom tool</a> or read <a href="about.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">about The PDF Mechanic</a>.</p>
+      </div>
+    </section>
 
-    <script>
-      // Tool search & category filter.
-      // Cards are already rendered in the HTML (see #toolsGrid), so filtering just
-      // shows/hides existing elements instead of rebuilding the DOM on every keystroke.
-      var toolCards = Array.prototype.slice.call(document.querySelectorAll('#toolsGrid .tool-card'));
-      var noResults = document.getElementById('noResults');
-      var currentCategory = 'all';
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="verify-privacy">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">How can you verify that your PDF is not uploaded?</h2>
+      <div class="answer-box mb-6"><strong>Short answer:</strong> Press F12 in your desktop browser, open the Network tab, and run any tool. You will only see static scripts or WebAssembly engine files download—zero network requests send your document to a server. You can also test JavaScript tools offline in Airplane Mode.</div>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">To learn more about why local processing is safer, read <a href="pdf-security-explained.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">why client-side PDF tools are safer</a>, <a href="private-offline-pdf-tools.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">private, offline PDF tools explained</a>, and our <a href="about.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">About Us page</a>. For a closer look at how PDFs store text and images, see <a href="what-is-a-pdf.html" class="text-brand-600 underline decoration-brand-200 underline-offset-2">how PDFs work</a>.</p>
+    </section>
 
-      function applyFilters() {
-        var search = document.getElementById('toolSearch').value.trim().toLowerCase();
-        var visible = 0;
-        for (var i = 0; i < toolCards.length; i++) {
-          var card = toolCards[i];
-          var matchesSearch = !search || card.dataset.search.indexOf(search) !== -1;
-          var matchesCategory = currentCategory === 'all' || card.dataset.cat === currentCategory;
-          var show = matchesSearch && matchesCategory;
-          card.classList.toggle('hidden', !show);
-          if (show) visible++;
-        }
-        noResults.classList.toggle('hidden', visible !== 0);
-      }
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16" id="faq">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white text-center mb-10">Common questions about private PDF tools</h2>
+      <div class="space-y-3">
+        <details class="faq-item">
+          <summary>Are my files uploaded when I use these PDF tools?</summary>
+          <div class="faq-answer">No. The tools read and change your file inside your browser, on your own device. The page downloads program files, such as the Python runtime or the translation model, but your document itself is not sent to a server. You can check this yourself in your browser&#x27;s developer tools by watching the Network tab while a tool runs.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Which tools run on Python?</summary>
+          <div class="faq-answer">Compress PDF, Compress Image, PDF to Excel, PDF to PowerPoint, Edit PDF and Translate PDF use Python that runs in your browser through WebAssembly. Translate PDF also runs an AI translation model, which is a separate download. The other tools use JavaScript.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Why does a tool take longer the first time I open it?</summary>
+          <div class="faq-answer">Python tools download the Python runtime and a few libraries on first use, and your browser keeps them for next time. Translate PDF also downloads an AI model of about 900 MB once. Later visits start much faster.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Can I compress a PDF to 100 KB for a government form?</summary>
+          <div class="faq-answer">Often, yes: set a target size and the tool tries to reach it. The result depends on the file. Text-only PDFs shrink easily, while scans and photo-heavy pages shrink by lowering image quality, and some files cannot reach a very small target without becoming hard to read. Check the result before you submit it.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Does it work on a phone?</summary>
+          <div class="faq-answer">Yes, the pages are built for small screens. Heavy jobs such as translating a long PDF need a lot of memory, so on an older phone, work with fewer pages at a time or use a computer.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do sellers crop A4 marketplace PDFs into 4x6 thermal shipping labels?</summary>
+          <div class="faq-answer">Open the cropper for your marketplace: Flipkart, Amazon or Meesho, or the general E-Commerce Label Cropper. It trims each label to 4x6 inches, can separate invoices and sorts by SKU, all on your device.</div>
+        </details>
+        <details class="faq-item">
+          <summary>How do I extract text from a scanned PDF privately?</summary>
+          <div class="faq-answer">Use OCR PDF. They read the text from the pictures of the pages in your browser, so receipts and statements are not sent to a third-party server.</div>
+        </details>
+        <details class="faq-item">
+          <summary>Is it free, and do I need an account?</summary>
+          <div class="faq-answer">The tools are free to use and need no signup. There are no watermarks added to your files.</div>
+        </details>
+      </div>
+    </section>
 
-      function setCategory(cat) {
-        currentCategory = cat;
-        document.querySelectorAll('.tab-btn').forEach(function (btn) {
-          var isActive = btn.dataset.cat === cat;
-          btn.className = isActive
-            ? 'tab-btn active px-5 py-2 rounded-full text-sm font-semibold shadow-md bg-brand-600 text-white border-transparent transition-all'
-            : 'tab-btn px-5 py-2 rounded-full text-sm font-semibold bg-white dark:bg-dark-card text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 transition-all';
-        });
-        applyFilters();
-      }
+    <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-      function filterTools() { applyFilters(); }
-    </script>
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
     <script src="common.js" defer></script>
-
-</body>
+  </body>
 </html>

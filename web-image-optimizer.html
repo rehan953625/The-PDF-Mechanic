@@ -1,1355 +1,1092 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <!-- Primary SEO Meta Tags -->
-    <title>Core Web Vitals Image Optimizer for Web Developers | Free WebP & Responsive Tool</title>
-    <meta name="description" content="Optimize any image format into ultra-fast, Core Web Vitals friendly WebP, AVIF, and JPG assets. Generate responsive srcset, zero-CLS picture tags, and LCP-optimized hero banners. 100% private, client-side, and free.">
-    <meta name="keywords" content="core web vitals image optimizer, web image optimizer, convert image to webp online, responsive image generator, picture tag generator, lcp image optimizer, reduce image cls, image compressor for web developers, shopify image optimizer, wordpress webp converter, client side image optimizer">
-    <meta name="author" content="The PDF Mechanic" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/web-image-optimizer.html" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.thepdfmechanic.com/web-image-optimizer.html" />
-    <meta property="og:title" content="Core Web Vitals Image Optimizer for Web Developers | The PDF Mechanic" />
-    <meta property="og:description" content="Convert and compress any image into Core Web Vitals friendly WebP and AVIF assets. Instant responsive srcset generator, zero-CLS HTML snippets, and LCP hero presets." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/assets/og-web-image-optimizer.png" />
-    <meta property="og:site_name" content="The PDF Mechanic" />
+  <title>Web Image Optimizer for Core Web Vitals | The PDF Mechanic</title>
+  <meta name="description" content="Optimize images to WebP, JPEG, or PNG offline for Core Web Vitals. Generate zero-CLS picture tags, responsive srcset ZIPs, and LCP preloads — zero uploads." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/web-image-optimizer.html" />
 
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://www.thepdfmechanic.com/web-image-optimizer.html" />
-    <meta name="twitter:title" content="Core Web Vitals Image Optimizer | Developer Tool" />
-    <meta name="twitter:description" content="Boost Google PageSpeed & Lighthouse scores. Transform any photo into WebP with responsive srcset and zero-CLS picture tags." />
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/assets/og-web-image-optimizer.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Web Image Optimizer for Core Web Vitals | The PDF Mechanic" />
+  <meta property="og:description" content="Convert images to WebP, JPEG, or PNG offline. Export responsive breakpoint ZIPs, zero-CLS picture tags, and LCP preload snippets with zero server uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/web-image-optimizer.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <!-- Preconnect & Fonts for Core Web Vitals Optimization -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
-    <!-- Shared Common Stylesheet -->
-    <link rel="stylesheet" href="common.css">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Web Image Optimizer for Core Web Vitals | The PDF Mechanic" />
+  <meta name="twitter:description" content="Boost Lighthouse LCP and CLS scores offline — WebP conversion, responsive srcset ZIPs, and copy-paste HTML." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <!-- Page Specific Scoped Styling & Developer UI Overrides -->
-    <style>
-        .callout-box { background-color: #eff6ff; border: 1px solid #dbeafe; border-left-width: 4px; border-left-color: #2563eb; border-radius: 0.75rem; padding: 1.25rem; }
-        .dark .callout-box { background-color: rgba(30, 58, 138, 0.2); border-color: #1e3a8a; border-left-color: #3b82f6; }
-        .callout-box-title { color: #1d4ed8; font-weight: 700; margin-bottom: 0.5rem; }
-        .dark .callout-box-title { color: #93c5fd; }
-        .spec-table th { background-color: #f8fafc; color: #1e293b; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border-bottom: 2px solid #e2e8f0; font-size: 0.875rem; }
-        .dark .spec-table th { background-color: #1e293b; color: #f8fafc; border-bottom-color: #334155; }
-        .dev-preset-btn.active { background-color: #2563eb; color: #ffffff; border-color: #2563eb; box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3); }
-        .dark .dev-preset-btn.active { background-color: #3b82f6; color: #ffffff; border-color: #3b82f6; }
-        #uploadArea.drag-active { border-color: #2563eb; background-color: #eff6ff; }
-        .dark #uploadArea.drag-active { border-color: #3b82f6; background-color: rgba(30, 58, 138, 0.25); }
-        .code-block { font-family: 'Fira Code', ui-monospace, monospace; background-color: #0f172a; color: #e2e8f0; border-radius: 0.75rem; padding: 1rem; font-size: 0.75rem; line-height: 1.6; overflow-x: auto; position: relative; }
-        .code-tab-btn.active { border-bottom: 2px solid #3b82f6; color: #3b82f6; font-weight: 700; }
-        .dark .code-tab-btn.active { border-bottom-color: #60a5fa; color: #60a5fa; }
-        .cwv-badge-pass { background-color: #dcfce7; color: #166534; border: 1px solid #bbf7d0; font-weight: 700; }
-        .dark .cwv-badge-pass { background-color: rgba(20, 83, 45, 0.3); color: #86efac; border-color: #166534; }
-    </style>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
-    <!-- Structured Data: SoftwareApplication Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "The PDF Mechanic Core Web Vitals Image Optimizer",
-      "headline": "Core Web Vitals Image Optimizer for Web Developers",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web, All Modern Browsers",
-      "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",
-      "softwareVersion": "3.1.0",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadStep.hidden,
+    #controlsStep.hidden,
+    #processingSpinner.hidden { display: none !important; }
+
+    .wio-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .wio-drop-zone { border-color: #475569; }
+    .wio-drop-zone:hover,
+    .wio-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .wio-drop-zone:hover,
+    .dark .wio-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .wio-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .wio-workspace { grid-template-columns: 5fr 7fr; }
+    }
+
+    .wio-preview-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .dark .wio-preview-card {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .wio-preview-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 230px;
+      border-radius: 0.75rem;
+      background: #e2e8f0;
+      padding: 0.5rem;
+      overflow: hidden;
+    }
+    .dark .wio-preview-box { background: #1e293b; }
+    .wio-preview-box img {
+      max-width: 100%;
+      max-height: 290px;
+      object-fit: contain;
+      border-radius: 0.35rem;
+    }
+    .wio-spinner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: rgba(15, 23, 42, 0.65);
+      color: #ffffff;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .wio-presets-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+    @media (min-width: 520px) {
+      .wio-presets-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    .wio-preset-btn {
+      padding: 0.6rem 0.5rem;
+      border-radius: 0.75rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+    }
+    .wio-preset-btn small {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      opacity: 0.8;
+      margin-top: 0.15rem;
+    }
+    .dark .wio-preset-btn {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+    .wio-preset-btn.is-active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    .wio-select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.65rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .dark .wio-select {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    .wio-btn-primary,
+    .wio-btn-dark {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, opacity 150ms ease;
+    }
+    .wio-btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.45);
+    }
+    .wio-btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .wio-btn-dark {
+      background: #1e293b;
+      color: #ffffff;
+    }
+    .wio-btn-dark:hover:not(:disabled) { background: #0f172a; }
+    .dark .wio-btn-dark { background: #334155; }
+    .dark .wio-btn-dark:hover:not(:disabled) { background: #475569; }
+    .wio-btn-primary:disabled,
+    .wio-btn-dark:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .wio-diag-box {
+      margin-top: 1.5rem;
+      padding: 1.15rem;
+      border-radius: 1rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .dark .wio-diag-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .wio-diag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .wio-diag-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .wio-diag-card {
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+    }
+    .dark .wio-diag-card {
+      background: #1e293b;
+      border-color: #334155;
+    }
+    .wio-diag-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .dark .wio-diag-label { color: #94a3b8; }
+    .wio-diag-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin: 0.15rem 0;
+      color: #0f172a;
+    }
+    .dark .wio-diag-val { color: #f8fafc; }
+    .wio-diag-val.is-good { color: #16a34a; }
+    .dark .wio-diag-val.is-good { color: #4ade80; }
+    .wio-diag-val.is-warn { color: #d97706; }
+    .wio-diag-val.is-bad { color: #dc2626; }
+
+    .wio-code-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+    .dark .wio-code-bar { border-bottom-color: #334155; }
+    .wio-code-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .wio-code-tab {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.25rem 0.1rem;
+      cursor: pointer;
+    }
+    .wio-code-tab.is-active {
+      color: #2563eb;
+      border-bottom-color: #2563eb;
+      font-weight: 700;
+    }
+    .dark .wio-code-tab { color: #94a3b8; }
+    .dark .wio-code-tab.is-active { color: #60a5fa; border-bottom-color: #60a5fa; }
+
+    .wio-code-block {
+      margin-top: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      font-size: 0.75rem;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre;
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Core Web Vitals Web Image Optimizer - The PDF Mechanic",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+    "isAccessibleForFree": true,
+    "url": "https://www.thepdfmechanic.com/web-image-optimizer.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Optimize JPG, PNG, WebP, GIF, and SVG images into Core Web Vitals friendly WebP, JPEG, or PNG assets with responsive srcset ZIP export and zero-CLS HTML snippets.",
+    "featureList": [
+      "Core Web Vitals presets for LCP Hero Banners, E-Commerce, OpenGraph, and Thumbnails",
+      "Zero-CLS HTML5 picture tag, responsive srcset, and LCP preload snippet generator",
+      "1-click Responsive Breakpoint ZIP bundle (480w, 768w, 1200w, 1920w + HTML snippet)",
+      "Real-time payload reduction, 4G load time, aspect ratio, and EXIF metadata stripping",
+      "100% browser-based offline processing with zero uploads or watermarks"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Mohd Rehan",
+      "url": "https://www.thepdfmechanic.com/about.html"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Optimize Images for Google Core Web Vitals Offline",
+    "description": "Convert images to WebP, generate zero-CLS HTML5 picture tags, and export responsive breakpoint ZIPs directly in your browser using The PDF Mechanic.",
+    "totalTime": "PT1M",
+    "tool": {
+      "@type": "HowToTool",
+      "name": "The PDF Mechanic Web Image Optimizer"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Select or drop an image asset",
+        "text": "Click or drag any JPG, PNG, WebP, GIF, SVG, or AVIF image into the workspace. Everything loads strictly in your browser memory."
       },
-      "description": "Developer-grade image converter and compression engine. Transforms any image format into Core Web Vitals optimized WebP and AVIF assets, generates responsive HTML5 picture tags, and eliminates Cumulative Layout Shift (CLS).",
-      "featureList": [
-        "Automated Largest Contentful Paint (LCP) hero banner optimization",
-        "Zero Cumulative Layout Shift (CLS) picture tag and aspect-ratio generator",
-        "One-click Next-Gen WebP and AVIF conversion from any format (JPG, PNG, GIF, SVG, BMP, TIFF)",
-        "Automated responsive breakpoint generation (Desktop 2X, Desktop 1X, Tablet, Mobile)",
-        "Production-ready HTML copy-paste code generator with native lazy loading and async decoding",
-        "100% Client-side privacy with zero server uploads and offline support"
-      ],
-      "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "4120",
-        "bestRating": "5",
-        "worstRating": "1"
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Choose a Core Web Vitals preset or custom settings",
+        "text": "Pick LCP Hero Banner, E-Com Product, Blog/OpenGraph, Grid Thumbnail, or UI Icon, or fine-tune output codec, max width, and compression quality."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Inspect live CWV diagnostics",
+        "text": "Verify payload savings, estimated 4G load time, simplified aspect ratio, and Lighthouse LCP status in real time."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Copy HTML markup and download assets",
+        "text": "Copy the zero-CLS picture, srcset, or preload HTML snippet and download either the single optimized file or a 1-click Responsive ZIP bundle."
       }
-    }
-    </script>
+    ]
+  }
+  </script>
 
-    <!-- Structured Data: BreadcrumbList Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.thepdfmechanic.com/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Developer Tools",
-          "item": "https://www.thepdfmechanic.com/#developer-tools"
-        },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "Core Web Vitals Image Optimizer",
-          "item": "https://www.thepdfmechanic.com/web-image-optimizer.html"
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/index.html" },
+      { "@type": "ListItem", "position": 2, "name": "Web Image Optimizer", "item": "https://www.thepdfmechanic.com/web-image-optimizer.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does image optimization improve Core Web Vitals (LCP, CLS, and INP)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Compressing and resizing hero images to WebP cuts payload size so Largest Contentful Paint (LCP) finishes well under 2.5 seconds. Declaring explicit width, height, and CSS aspect-ratio eliminates Cumulative Layout Shift (CLS), and decoding=\"async\" keeps Interaction to Next Paint (INP) responsive."
         }
-      ]
-    }
-    </script>
-
-    <!-- Structured Data: HowTo Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "How to Optimize Images for Google Core Web Vitals",
-      "description": "Step-by-step developer workflow to convert images to WebP, generate responsive picture elements, and pass Google Lighthouse LCP and CLS audits.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "position": 1,
-          "name": "Select or Drop Image Asset",
-          "text": "Upload your raw JPG, PNG, GIF, SVG, or TIFF image file into the developer workspace."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 2,
-          "name": "Select Performance Preset",
-          "text": "Choose a Core Web Vitals preset (LCP Hero Banner, E-Commerce Product, Blog Featured, or UI Icon) or customize target dimensions."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 3,
-          "name": "Review Diagnostics & Lighthouse Metrics",
-          "text": "Inspect the calculated byte reduction, network transfer time estimate, and layout aspect ratio."
-        },
-        {
-          "@type": "HowToStep",
-          "position": 4,
-          "name": "Copy Production Code & Download Assets",
-          "text": "Copy the automatically generated HTML5 picture element with explicit dimensions and download your optimized WebP assets."
+      },
+      {
+        "@type": "Question",
+        "name": "What is the best WebP quality setting for websites?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "For hero banners, blog images, and product photos, a WebP quality between 72% and 82% usually delivers 70% to 90% smaller files compared to raw uploads while keeping visual sharpness virtually indistinguishable from the original."
         }
-      ]
-    }
-    </script>
-
-    <!-- Structured Data: Comprehensive FAQPage Schema -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "How does image optimization affect Google Core Web Vitals (LCP, CLS, and INP)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Images account for the majority of bytes transferred on web pages. Optimizing images directly reduces the Largest Contentful Paint (LCP) by allowing hero banners to download in under 1 second. Adding explicit width and height attributes prevents Cumulative Layout Shift (CLS), while reducing memory footprint prevents Interaction to Next Paint (INP) thread blockage."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Why should web developers convert images to WebP or AVIF?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "WebP provides 25% to 35% superior compression compared to legacy JPEG and PNG at equivalent visual quality. AVIF offers up to 50% byte savings. Using next-gen formats drastically reduces page weight, speeds up Time to First Byte (TTFB) rendering, and improves Google Lighthouse performance scores."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does this tool prevent Cumulative Layout Shift (CLS)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The tool automatically extracts native pixel dimensions and generates modern HTML5 picture and img markup containing explicit width and height attributes along with inline CSS aspect-ratio properties. This allows browser rendering engines to calculate layout boxes before image download finishes, ensuring zero layout shift."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Should hero images above the fold be lazy-loaded?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Never apply loading='lazy' to above-the-fold hero images or LCP elements. Lazy-loading delays image fetching until layout computation, severely damaging your LCP metric. Instead, use loading='eager', fetchpriority='high', and preload the asset in your HTML head."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Is my image uploaded to any server or processed in the cloud?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. All conversion, compression, canvas manipulation, and code generation algorithms execute 100% locally in your browser RAM. Your media assets never leave your computer or network."
-          }
+      },
+      {
+        "@type": "Question",
+        "name": "Should above-the-fold hero images use loading=\"lazy\"?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Lazy-loading an above-the-fold hero image delays its network fetch and hurts your LCP score. Use loading=\"eager\", fetchpriority=\"high\", and a preload link tag in the document head instead."
         }
-      ]
-    }
-    </script>
+      },
+      {
+        "@type": "Question",
+        "name": "Do the exported Responsive ZIP filenames match the generated srcset HTML?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Both the Export Responsive ZIP packager and the Responsive srcset tab use identical width-suffixed filenames (such as hero-480w.webp, hero-768w.webp, and hero-1200w.webp) and include a ready-to-paste responsive-snippet.html file inside the ZIP."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I convert transparent PNG logos into WebP without losing transparency?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. WebP supports full 8-bit alpha transparency and typically compresses transparent graphics significantly smaller than PNG while keeping clean transparent edges."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool strip EXIF metadata like GPS coordinates and camera info?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Re-encoding through the browser Canvas strips EXIF metadata, GPS tags, and embedded camera thumbnails automatically, reducing file weight and protecting privacy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my images uploaded to a server during conversion?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Resizing, WebP/JPEG/PNG encoding, ZIP bundling, and HTML snippet generation all run 100% locally in your browser with zero server uploads."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if I need to hit an exact KB limit for a government job form?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Use our companion Compress Image to KB tool, which binary-searches exact target sizes like 20KB, 50KB, or 100KB for SSC, UPSC, and IBPS portals."
+        }
+      }
+    ]
+  }
+  </script>
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-392142348"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'AW-392142348');
-    </script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-392142348"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-392142348');
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
 
-    <!-- Top Navigation Bar -->
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="/" class="flex items-center gap-2 group" aria-label="The PDF Mechanic Home">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+          <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg shrink-0">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight truncate">The PDF Mechanic</span>
+        </a>
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="hover:text-brand-600 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 sm:pt-12 pb-6 sm:pb-8 text-center px-4">
+    <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="index.html#other">Images &amp; Sellers</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">Web Image Optimizer</span>
+    </nav>
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-blue-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-blue-800">
+      <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> WebP &middot; Responsive ZIP &middot; Zero-CLS HTML &middot; Offline
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 tracking-tight">
+      Core Web Vitals <span class="text-brand-600">Image Optimizer</span>
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+      Convert images to WebP, JPEG, or PNG, export 1-click responsive breakpoint ZIPs, and generate zero-CLS <code>&lt;picture&gt;</code> &amp; LCP preload snippets offline.
+    </p>
+  </header>
+
+  <main class="flex-grow w-full px-4 pb-16">
+
+    <!-- Interactive Tool Card -->
+    <div class="max-w-5xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12">
+      <div class="p-6 sm:p-8">
+
+        <div id="fileError" class="hidden inline-alert inline-alert-error mb-5" role="alert">
+          <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
+          <span id="fileErrorText"></span>
+        </div>
+
+        <!-- Upload Step -->
+        <div id="uploadStep">
+          <div id="uploadArea" class="wio-drop-zone" role="button" tabindex="0" aria-label="Click or drag an image file here to optimize for Core Web Vitals">
+            <input type="file" id="uploadInput" accept="image/*" class="hidden" aria-label="Choose an image asset to optimize" />
+            <div class="w-20 h-20 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mx-auto mb-5">
+              <i class="fa-solid fa-file-code text-3xl text-brand-600" aria-hidden="true"></i>
             </div>
-            <span class="font-display font-bold text-xl tracking-tight text-slate-900 dark:text-white">The PDF Mechanic</span>
-          </a>
-          
-          <div class="flex items-center gap-5">
-             <div class="hidden md:flex gap-6 text-sm font-medium">
-                <a href="./index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
-                <a href="#dev-presets" class="hover:text-brand-600 dark:hover:text-brand-400 transition">CWV Presets</a>
-                <a href="#code-generator" class="hover:text-brand-600 dark:hover:text-brand-400 transition">HTML Generator</a>
-                <a href="#technical-guide" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Engineering Guide</a>
-                <a href="#faq-section" class="hover:text-brand-600 dark:hover:text-brand-400 transition">FAQ</a>
-            </div>
-            <button id="themeToggle" aria-label="Toggle Dark Mode" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500">
-                <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
-                <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+            <h2 class="font-display text-xl sm:text-2xl font-bold mb-2">Drop Any Image Asset to Optimize for CWV</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Supports JPG, PNG, WebP, GIF, SVG, and AVIF &middot; 100% browser-based encoding</p>
+            <span class="wio-btn-primary inline-flex pointer-events-none" style="width:auto;padding:0.7rem 1.5rem;">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Select Image Asset
+            </span>
+          </div>
+          <!-- Cloud Import Actions (managed by cloud-import.js) -->
+          <div class="cloud-actions" data-cloud-actions-for="uploadInput">
+            <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="uploadInput" aria-label="Import from Google Drive">
+              <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+              <span>Google Drive</span>
+            </button>
+            <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="uploadInput" aria-label="Import from Dropbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+              <span>Dropbox</span>
             </button>
           </div>
         </div>
+
+        <!-- Active Controls Step -->
+        <div id="controlsStep" class="hidden">
+          <div class="wio-workspace">
+
+            <!-- Left Preview -->
+            <div class="wio-preview-card">
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <span>OPTIMIZED PREVIEW</span>
+                <span id="previewDimensions" class="font-mono">0 &times; 0 px</span>
+              </div>
+              <div class="wio-preview-box">
+                <img id="previewImg" alt="Live optimized image preview" />
+                <div id="processingSpinner" class="hidden wio-spinner">
+                  <i class="fa-solid fa-circle-notch fa-spin text-2xl text-blue-400" aria-hidden="true"></i>
+                  <span>Encoding asset...</span>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span id="imageFileName" class="font-mono truncate text-slate-600 dark:text-slate-300">asset.png</span>
+                <span id="reductionPercentage" class="font-bold text-green-600 dark:text-green-400 shrink-0">0% smaller</span>
+              </div>
+            </div>
+
+            <!-- Right Controls -->
+            <div class="space-y-5">
+              <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-700 pb-3">
+                <div>
+                  <h2 class="font-display text-lg font-bold">Core Web Vitals Presets</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Aligned with Google Lighthouse LCP &amp; CLS thresholds</p>
+                </div>
+                <button id="resetToolBtn" type="button" class="text-xs font-semibold text-red-600 hover:underline">
+                  <i class="fa-solid fa-rotate-left mr-1" aria-hidden="true"></i> Reset
+                </button>
+              </div>
+
+              <div class="wio-presets-grid">
+                <button type="button" class="wio-preset-btn is-active" data-preset="lcp-hero">
+                  LCP Hero Banner
+                  <small>1920px &middot; WebP 75%</small>
+                </button>
+                <button type="button" class="wio-preset-btn" data-preset="ecommerce-zoom">
+                  E-Com Product
+                  <small>1200px &middot; WebP 82%</small>
+                </button>
+                <button type="button" class="wio-preset-btn" data-preset="blog-header">
+                  Blog / OpenGraph
+                  <small>1200px &middot; WebP 72%</small>
+                </button>
+                <button type="button" class="wio-preset-btn" data-preset="catalog-thumb">
+                  Grid Thumbnail
+                  <small>400px &middot; WebP 70%</small>
+                </button>
+                <button type="button" class="wio-preset-btn" data-preset="ui-icon">
+                  UI Icon / Logo
+                  <small>Original &middot; Alpha PNG</small>
+                </button>
+                <button type="button" class="wio-preset-btn" data-preset="custom-dev">
+                  Custom Config
+                  <small>Manual Controls</small>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="outputCodecSelect" class="block text-xs font-bold mb-1.5">Output Codec</label>
+                  <select id="outputCodecSelect" class="wio-select">
+                    <option value="image/webp" selected>WebP (Recommended)</option>
+                    <option value="image/jpeg">JPEG (Universal Fallback)</option>
+                    <option value="image/png">PNG (Lossless / Alpha)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="maxDimensionSelect" class="block text-xs font-bold mb-1.5">Max Width</label>
+                  <select id="maxDimensionSelect" class="wio-select font-mono">
+                    <option value="original">Original (No Downscale)</option>
+                    <option value="1920" selected>1920px (Desktop Hero)</option>
+                    <option value="1200">1200px (Content / OG)</option>
+                    <option value="768">768px (Tablet / Mobile)</option>
+                    <option value="400">400px (Grid Card)</option>
+                    <option value="200">200px (Avatar / Icon)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <label for="qualitySlider">Compression Quality</label>
+                  <span id="qualityValue" class="text-brand-600 font-mono">75%</span>
+                </div>
+                <input type="range" id="qualitySlider" min="10" max="100" value="75" class="w-full" style="accent-color:#2563eb;" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button id="downloadSingleBtn" type="button" class="wio-btn-primary">
+                  <i class="fa-solid fa-download" aria-hidden="true"></i> <span id="downloadSingleLabel">Download WebP Asset</span>
+                </button>
+                <button id="downloadResponsiveBundleBtn" type="button" class="wio-btn-dark">
+                  <i class="fa-solid fa-file-zipper" aria-hidden="true"></i> Export Responsive ZIP
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Real-Time Diagnostics -->
+          <div class="wio-diag-box">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider"><i class="fa-solid fa-gauge-high text-brand-600 mr-1" aria-hidden="true"></i> Core Web Vitals Diagnostics</span>
+              <span class="text-xs font-bold text-green-600 dark:text-green-400">EXIF Stripped &middot; Zero CLS</span>
+            </div>
+            <div class="wio-diag-grid">
+              <div class="wio-diag-card">
+                <div class="wio-diag-label">Payload Reduction</div>
+                <div id="diagReduction" class="wio-diag-val is-good">0% Saved</div>
+                <div id="diagByteCompare" class="text-xs text-slate-500 font-mono">0 KB &rarr; 0 KB</div>
+              </div>
+              <div class="wio-diag-card">
+                <div class="wio-diag-label">Est. 4G Load (9 Mbps)</div>
+                <div id="diagLoadTime" class="wio-diag-val">0 ms</div>
+                <div class="text-xs text-slate-500">Mobile transfer estimate</div>
+              </div>
+              <div class="wio-diag-card">
+                <div class="wio-diag-label">CLS Aspect Ratio</div>
+                <div id="diagAspectRatio" class="wio-diag-val">16 / 9</div>
+                <div class="text-xs text-slate-500">Explicit layout reservation</div>
+              </div>
+              <div class="wio-diag-card">
+                <div class="wio-diag-label">LCP Payload Check</div>
+                <div id="diagLcpStatus" class="wio-diag-val is-good">PASS (Good)</div>
+                <div class="text-xs text-slate-500">&lt;100 KB target for hero</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Production HTML Code Generator -->
+          <div id="code-generator">
+            <div class="wio-code-bar">
+              <div class="wio-code-tabs" role="tablist" aria-label="HTML code snippet type">
+                <button type="button" class="wio-code-tab is-active" data-code-tab="picture">&lt;picture&gt; (Zero CLS)</button>
+                <button type="button" class="wio-code-tab" data-code-tab="responsive">Responsive &lt;img srcset&gt;</button>
+                <button type="button" class="wio-code-tab" data-code-tab="preload">LCP &lt;link rel="preload"&gt;</button>
+              </div>
+              <button id="copyCodeBtn" type="button" class="wio-btn-dark" style="width:auto;padding:0.4rem 0.85rem;font-size:0.75rem;">
+                <i id="copyIcon" class="fa-solid fa-copy" aria-hidden="true"></i> <span id="copyText">Copy HTML Snippet</span>
+              </button>
+            </div>
+            <pre id="codeOutput" class="wio-code-block"></pre>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-brand-600" aria-hidden="true"></i> 100% Local Processing</span>
+        <span><i class="fa-solid fa-gauge-high text-brand-600" aria-hidden="true"></i> LCP &amp; Zero-CLS Ready</span>
+        <span><i class="fa-solid fa-ban text-brand-600" aria-hidden="true"></i> Zero Uploads &middot; Free Forever</span>
+      </div>
+    </div>
+
+    <!-- On-Page TOC -->
+    <nav class="max-w-4xl mx-auto mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#how-to-optimize" class="toc-pill">How It Works</a>
+        <a href="#codec-comparison" class="toc-pill">WebP vs AVIF vs JPG</a>
+        <a href="#offline-vs-cloud" class="toc-pill">Offline vs Cloud</a>
+        <a href="#lighthouse-fixes" class="toc-pill">Lighthouse Fixes</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
       </div>
     </nav>
 
-    <!-- Header & Hero Section -->
-    <header class="relative pt-14 pb-10 text-center px-4">
-        <div class="max-w-4xl mx-auto">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-xs font-semibold mb-6 border border-blue-200 dark:border-blue-800">
-                <i class="fa-solid fa-code text-brand-600"></i> Built for Frontend Engineers & Web Developers • 100% Client-Side
-            </div>
-            <h1 class="font-display text-4xl sm:text-5xl font-extrabold leading-tight mb-4 text-slate-900 dark:text-white">
-                Core Web Vitals <span class="text-brand-600">Image Optimizer</span>
-            </h1>
-            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 mb-6 max-w-3xl mx-auto leading-relaxed">
-                Transform any image format (JPG, PNG, GIF, SVG, TIFF, BMP) into ultra-optimized Next-Gen WebP/AVIF assets. Generate production-ready <code class="font-mono text-xs bg-slate-200 dark:bg-slate-800 px-1.5 py-0.5 rounded">&lt;picture&gt;</code> tags, eliminate Cumulative Layout Shift (CLS), and pass Google Lighthouse LCP audits with zero server uploads.
-            </p>
+    <!-- Section 1: How It Works -->
+    <section id="how-to-optimize" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">How Do You Optimize Images for Google Core Web Vitals Offline?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Drop your image into The PDF Mechanic Web Image Optimizer, pick a Core Web Vitals preset (such as <em>LCP Hero Banner</em> or <em>E-Com Product</em>), verify payload reduction and aspect ratio, and download either a single WebP/JPEG/PNG file or a 1-click Responsive ZIP bundle with matching zero-CLS HTML markup.
+      </div>
+      <ol class="step-list">
+        <li><strong>Select or drop an image asset:</strong> Load any JPG, PNG, WebP, GIF, SVG, or AVIF image locally in browser RAM.</li>
+        <li><strong>Choose a Core Web Vitals preset or custom settings:</strong> Apply tuned width and quality defaults for heroes, product galleries, blog headers, or icons.</li>
+        <li><strong>Inspect live CWV diagnostics:</strong> Check byte savings, estimated 4G download time, simplified aspect ratio, and LCP status.</li>
+        <li><strong>Copy HTML markup and download assets:</strong> Grab the matching <code>&lt;picture&gt;</code>, <code>srcset</code>, or <code>preload</code> snippet and export your single asset or multi-breakpoint ZIP.</li>
+      </ol>
+      <p>The PDF Mechanic is a client-side, browser-based offline PDF toolkit. If you need an exact KB target (such as 20 KB or 50 KB for exam portals), use our <a href="image-compressor.html" class="content-link">Compress Image to KB</a> tool instead.</p>
+    </section>
+
+    <!-- Section 2: Next-Gen Codec Comparison -->
+    <section id="codec-comparison" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Which Next-Gen Format Should You Use: WebP, AVIF, JPEG, or PNG?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Typical Savings vs JPEG</th>
+              <th>Transparency</th>
+              <th>Best Production Use</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>WebP</strong></td>
+              <td>25%&ndash;35% smaller</td>
+              <td>Yes (8-bit alpha)</td>
+              <td>Default standard for hero banners, blog photos, and e-commerce cards</td>
+            </tr>
+            <tr>
+              <td><strong>AVIF</strong></td>
+              <td>45%&ndash;55% smaller</td>
+              <td>Yes (HDR + alpha)</td>
+              <td>Ultra-light hero assets paired with WebP/JPEG fallbacks</td>
+            </tr>
+            <tr>
+              <td><strong>JPEG</strong></td>
+              <td>Baseline</td>
+              <td>No</td>
+              <td>Universal fallback inside <code>&lt;picture&gt;</code> elements</td>
+            </tr>
+            <tr>
+              <td><strong>PNG</strong></td>
+              <td>Lossless (larger on photos)</td>
+              <td>Yes (pixel-crisp)</td>
+              <td>UI icons, crisp text screenshots, and logos requiring lossless edges</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Offline vs Cloud -->
+    <section id="offline-vs-cloud" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">How Does The PDF Mechanic Compare to Cloud Image Optimizers?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>The PDF Mechanic (Offline)</th>
+              <th>Typical Cloud Image Optimizers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Asset privacy</strong></td>
+              <td>100% local in browser &mdash; zero server uploads</td>
+              <td>Unreleased product/client images uploaded to remote servers</td>
+            </tr>
+            <tr>
+              <td><strong>Responsive srcset ZIP + HTML</strong></td>
+              <td>Built-in 1-click ZIP (480w/768w/1200w/1920w + snippet)</td>
+              <td>Rarely bundled or locked behind paid developer APIs</td>
+            </tr>
+            <tr>
+              <td><strong>Zero-CLS &amp; LCP code generator</strong></td>
+              <td>Automatic exact <code>width</code>, <code>height</code> &amp; <code>preload</code> tags</td>
+              <td>Outputs raw file only without markup</td>
+            </tr>
+            <tr>
+              <td><strong>EXIF metadata stripping</strong></td>
+              <td>Automatic via Canvas re-encoding</td>
+              <td>Varies by tool settings</td>
+            </tr>
+            <tr>
+              <td><strong>Usage caps &amp; pricing</strong></td>
+              <td>Free, unlimited, no signup</td>
+              <td>Monthly quota caps or per-MB billing</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 4: Lighthouse Fixes -->
+    <section id="lighthouse-fixes" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">How Do You Fix Common Lighthouse Image Audits?</h2>
+      <ul>
+        <li><strong>&ldquo;Properly size images&rdquo;:</strong> Downscale oversized camera originals using the <em>Max Width</em> dropdown (768px or 1200px) and ship multi-width breakpoints via <em>Export Responsive ZIP</em>.</li>
+        <li><strong>&ldquo;Serve images in next-gen formats&rdquo;:</strong> Convert legacy JPEGs and PNGs to <strong>WebP</strong> at 72%&ndash;82% quality.</li>
+        <li><strong>&ldquo;Image elements do not have explicit width and height&rdquo;:</strong> Paste our generated <code>&lt;picture&gt;</code> snippet which locks both HTML dimensions and CSS <code>aspect-ratio</code>.</li>
+        <li><strong>&ldquo;Preload Largest Contentful Paint image&rdquo;:</strong> Never put <code>loading="lazy"</code> on above-the-fold heroes; use our <em>LCP Preload</em> tab with <code>fetchpriority="high"</code>.</li>
+      </ul>
+    </section>
+
+    <!-- Related Tools (9 Cards) -->
+    <section id="related-tools" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Related Offline Image &amp; PDF Tools</h2>
+      <div class="related-grid">
+        <a href="image-compressor.html" class="related-card">
+          <strong>Compress Image to KB</strong>
+          <span>Hit exact KB limits (20KB, 50KB, 100KB) for exam &amp; job forms.</span>
+        </a>
+        <a href="photo-quality-enhancer.html" class="related-card">
+          <strong>Photo Quality Enhancer</strong>
+          <span>Upscale and sharpen blurry or low-resolution photos offline.</span>
+        </a>
+        <a href="images-to-pdf.html" class="related-card">
+          <strong>Images to PDF</strong>
+          <span>Combine optimized WebP, JPG, or PNG images into one clean PDF.</span>
+        </a>
+        <a href="pdf-to-images.html" class="related-card">
+          <strong>PDF to Images</strong>
+          <span>Export PDF pages as high-resolution JPG, PNG, or WebP files.</span>
+        </a>
+        <a href="extract-images-from-pdf.html" class="related-card">
+          <strong>Extract Images from PDF</strong>
+          <span>Pull embedded photos out of any PDF before optimizing them.</span>
+        </a>
+        <a href="compress-pdf.html" class="related-card">
+          <strong>Compress PDF</strong>
+          <span>Shrink PDF file size offline for fast web downloads.</span>
+        </a>
+        <a href="html-to-pdf.html" class="related-card">
+          <strong>HTML to PDF</strong>
+          <span>Convert HTML snippets and web layouts into clean PDFs locally.</span>
+        </a>
+        <a href="resize-for-govt-jobs.html" class="related-card">
+          <strong>Govt Job Resize Guide</strong>
+          <span>Exact photo, signature, and PDF size specs for Indian exams.</span>
+        </a>
+        <a href="guides.html" class="related-card">
+          <strong>All PDF &amp; Image Guides</strong>
+          <span>Practical workflows for offline document and media tasks.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Section (8 Verbatim Matches) -->
+    <section id="faq" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>How does image optimization improve Core Web Vitals (LCP, CLS, and INP)?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Compressing and resizing hero images to WebP cuts payload size so Largest Contentful Paint (LCP) finishes well under 2.5 seconds. Declaring explicit width, height, and CSS aspect-ratio eliminates Cumulative Layout Shift (CLS), and decoding="async" keeps Interaction to Next Paint (INP) responsive.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>What is the best WebP quality setting for websites?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">For hero banners, blog images, and product photos, a WebP quality between 72% and 82% usually delivers 70% to 90% smaller files compared to raw uploads while keeping visual sharpness virtually indistinguishable from the original.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Should above-the-fold hero images use loading="lazy"?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">No. Lazy-loading an above-the-fold hero image delays its network fetch and hurts your LCP score. Use loading="eager", fetchpriority="high", and a preload link tag in the document head instead.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Do the exported Responsive ZIP filenames match the generated srcset HTML?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Both the Export Responsive ZIP packager and the Responsive srcset tab use identical width-suffixed filenames (such as hero-480w.webp, hero-768w.webp, and hero-1200w.webp) and include a ready-to-paste responsive-snippet.html file inside the ZIP.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Can I convert transparent PNG logos into WebP without losing transparency?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. WebP supports full 8-bit alpha transparency and typically compresses transparent graphics significantly smaller than PNG while keeping clean transparent edges.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Does this tool strip EXIF metadata like GPS coordinates and camera info?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Re-encoding through the browser Canvas strips EXIF metadata, GPS tags, and embedded camera thumbnails automatically, reducing file weight and protecting privacy.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Are my images uploaded to a server during conversion?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">No. Resizing, WebP/JPEG/PNG encoding, ZIP bundling, and HTML snippet generation all run 100% locally in your browser with zero server uploads.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>What if I need to hit an exact KB limit for a government job form?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Use our companion Compress Image to KB tool, which binary-searches exact target sizes like 20KB, 50KB, or 100KB for SSC, UPSC, and IBPS portals.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-    </header>
-
-    <!-- Main Tool Interface Section -->
-    <main class="flex-grow px-4 pb-16">
-        <div class="max-w-5xl mx-auto bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden">
-            
-            <!-- Upload Box / Drag & Drop Area -->
-            <div id="uploadStep" class="p-8 sm:p-12 text-center border-b border-slate-100 dark:border-slate-800 transition-colors">
-                <div id="uploadArea" class="border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-8 sm:p-12 transition-all hover:border-brand-500 cursor-pointer">
-                    <div class="w-20 h-20 bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-400 rounded-full flex items-center justify-center text-4xl mx-auto mb-5 shadow-inner">
-                        <i class="fa-solid fa-file-code" aria-hidden="true"></i>
-                    </div>
-                    <h2 class="text-2xl font-bold font-display mb-2 text-slate-800 dark:text-white">Drop Any Image Format to Optimize for CWV</h2>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-6 max-w-lg mx-auto">
-                        Accepts JPG, PNG, WEBP, GIF, SVG, BMP, AVIF, and TIFF. Real-time client-side encoding directly in your browser's WebAssembly and Canvas pipeline.
-                    </p>
-                    
-                    <input type="file" id="uploadInput" accept="image/*" class="hidden">
-                    <button type="button" onclick="document.getElementById('uploadInput').click()" class="bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3.5 px-8 rounded-xl shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1 inline-flex items-center gap-2">
-                        <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Select Image Asset
-                    </button>
-                    
-                    <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-500 dark:text-slate-400">
-                        <span class="inline-flex items-center gap-1"><i class="fa-solid fa-gauge-high text-green-500"></i> LCP &lt; 2.5s Target</span>
-                        <span class="inline-flex items-center gap-1"><i class="fa-solid fa-arrows-up-down text-blue-500"></i> Zero CLS Verified</span>
-                        <span class="inline-flex items-center gap-1"><i class="fa-solid fa-shield-halved text-emerald-500"></i> 100% Client-Side Privacy</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Active Developer Optimization Controls & Live Diagnostics (Revealed on File Select) -->
-            <div id="controlsStep" class="hidden p-6 sm:p-8 animate-fade-in space-y-8">
-                
-                <div class="grid md:grid-cols-12 gap-8 items-start">
-                    
-                    <!-- Left: Interactive Image Preview & Visual Inspection (5 Cols) -->
-                    <div class="md:col-span-5 bg-slate-100 dark:bg-slate-800/80 p-4 rounded-2xl flex flex-col items-center justify-center border border-slate-200 dark:border-slate-700 space-y-3">
-                        <div class="w-full flex justify-between items-center text-xs font-semibold text-slate-500 dark:text-slate-400">
-                            <span>OPTIMIZED VIEWPORT PREVIEW</span>
-                            <span id="previewDimensions" class="font-mono">0 &times; 0 px</span>
-                        </div>
-                        <div class="relative w-full flex items-center justify-center overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-900 min-h-[260px] p-2">
-                            <img id="previewImg" alt="Live developer preview" class="max-w-full max-h-[300px] rounded object-contain shadow-sm" />
-                            <div id="processingSpinner" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-sm flex flex-col items-center justify-center text-white gap-2">
-                                <i class="fa-solid fa-circle-notch animate-spin text-3xl text-brand-500"></i>
-                                <span class="text-xs font-semibold">Generating Core Web Vitals Assets...</span>
-                            </div>
-                        </div>
-                        <div class="w-full flex justify-between text-xs text-slate-500 dark:text-slate-400">
-                            <span id="imageFileName" class="truncate max-w-[180px] font-mono">asset.png</span>
-                            <span id="reductionPercentage" class="font-bold text-green-600 dark:text-green-400">0% reduced</span>
-                        </div>
-                    </div>
-
-                    <!-- Right: Developer Presets & Core Web Vitals Configurator (7 Cols) -->
-                    <div class="md:col-span-7 space-y-6">
-                        
-                        <!-- Header & Reset -->
-                        <div class="flex justify-between items-center pb-3 border-b border-slate-200 dark:border-slate-700">
-                            <div>
-                                <h3 class="font-bold text-lg text-slate-900 dark:text-white">Performance Target Presets</h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Automated optimizations aligned with Google Lighthouse metrics</p>
-                            </div>
-                            <button type="button" onclick="resetTool()" class="text-xs text-red-500 hover:text-red-700 dark:text-red-400 font-semibold inline-flex items-center gap-1">
-                                <i class="fa-solid fa-trash-can"></i> Reset
-                            </button>
-                        </div>
-
-                        <!-- One-Click Core Web Vitals Developer Presets -->
-                        <div id="dev-presets">
-                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                                <button type="button" onclick="applyDevPreset('lcp-hero')" id="preset-lcp-hero" class="dev-preset-btn active text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition text-center">
-                                    <i class="fa-solid fa-bolt text-amber-500 block mb-1"></i>
-                                    LCP Hero Banner
-                                    <span class="block text-[10px] font-normal opacity-80">(Desktop 1920 / 75KB)</span>
-                                </button>
-                                <button type="button" onclick="applyDevPreset('ecommerce-zoom')" id="preset-ecommerce-zoom" class="dev-preset-btn text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition text-center">
-                                    <i class="fa-solid fa-bag-shopping text-blue-500 block mb-1"></i>
-                                    E-Com Product
-                                    <span class="block text-[10px] font-normal opacity-80">(1200px / Zoom WebP)</span>
-                                </button>
-                                <button type="button" onclick="applyDevPreset('blog-header')" id="preset-blog-header" class="dev-preset-btn text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition text-center">
-                                    <i class="fa-solid fa-newspaper text-purple-500 block mb-1"></i>
-                                    Blog / OpenGraph
-                                    <span class="block text-[10px] font-normal opacity-80">(1200x630 / &lt;60KB)</span>
-                                </button>
-                                <button type="button" onclick="applyDevPreset('catalog-thumb')" id="preset-catalog-thumb" class="dev-preset-btn text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition text-center">
-                                    <i class="fa-solid fa-table-cells text-emerald-500 block mb-1"></i>
-                                    Grid Thumbnail
-                                    <span class="block text-[10px] font-normal opacity-80">(400x400 / &lt;20KB)</span>
-                                </button>
-                                <button type="button" onclick="applyDevPreset('ui-icon')" id="preset-ui-icon" class="dev-preset-btn text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition text-center">
-                                    <i class="fa-solid fa-icons text-rose-500 block mb-1"></i>
-                                    UI Icon / Logo
-                                    <span class="block text-[10px] font-normal opacity-80">(Lossless / Alpha PNG)</span>
-                                </button>
-                                <button type="button" onclick="applyDevPreset('custom-dev')" id="preset-custom-dev" class="dev-preset-btn text-xs font-semibold py-2.5 px-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-50 dark:hover:bg-brand-900/30 transition text-center">
-                                    <i class="fa-solid fa-sliders text-brand-500 block mb-1"></i>
-                                    Custom Config
-                                    <span class="block text-[10px] font-normal opacity-80">(Manual Parameters)</span>
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Format & Quality Controls -->
-                        <div class="space-y-4 pt-1">
-                            <div class="grid grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Output Codec</label>
-                                    <select id="outputCodecSelect" onchange="renderDevOptimizedImage()" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium">
-                                        <option value="image/webp" selected>WebP (97.5% Browser Support - Recommended)</option>
-                                        <option value="image/jpeg">Progressive JPEG (Universal Fallback)</option>
-                                        <option value="image/png">Optimized PNG (Logos / Transparency)</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-1.5">Max Dimension (Width)</label>
-                                    <select id="maxDimensionSelect" onchange="renderDevOptimizedImage()" class="w-full px-3 py-2 text-xs bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-500 font-medium font-mono">
-                                        <option value="original">Original Aspect (No Downscale)</option>
-                                        <option value="1920" selected>1920px (Desktop Fullscreen)</option>
-                                        <option value="1200">1200px (Content Max Width / OG)</option>
-                                        <option value="768">768px (Tablet / Mobile Hero)</option>
-                                        <option value="400">400px (Grid Thumbnail)</option>
-                                        <option value="200">200px (Avatar / Badge)</option>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="flex justify-between text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                                    <span>Lossy Compression Quality</span>
-                                    <span id="qualityValue" class="text-brand-600 dark:text-brand-400 font-bold font-mono">75%</span>
-                                </div>
-                                <input type="range" id="qualitySlider" min="10" max="100" value="75" oninput="qualityValue.innerText = this.value + '%'; renderDevOptimizedImage();" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-600">
-                                <div class="flex justify-between text-[10px] text-slate-400 mt-1">
-                                    <span>Extreme Compression (&lt;30KB)</span>
-                                    <span>High Fidelity WebP</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons -->
-                        <div class="grid grid-cols-2 gap-3 pt-2">
-                            <button id="downloadSingleBtn" type="button" class="bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-4 rounded-xl shadow-md shadow-brand-500/20 transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2 text-xs sm:text-sm">
-                                <i class="fa-solid fa-download"></i> Download WebP Asset
-                            </button>
-                            <button id="downloadResponsiveBundleBtn" type="button" onclick="generateAndDownloadResponsiveSet()" class="bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all hover:-translate-y-0.5 flex items-center justify-center gap-2 text-xs sm:text-sm">
-                                <i class="fa-solid fa-layer-group"></i> Export Responsive Set
-                            </button>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Live Core Web Vitals Diagnostics Dashboard -->
-                <div class="p-5 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-4">
-                    <div class="flex items-center justify-between">
-                        <h4 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
-                            <i class="fa-solid fa-gauge-high text-brand-600"></i> Core Web Vitals Real-Time Diagnostics
-                        </h4>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] cwv-badge-pass flex items-center gap-1">
-                            <i class="fa-solid fa-check"></i> Lighthouse Ready
-                        </span>
-                    </div>
-
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                        <div class="p-3 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-slate-700">
-                            <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Payload Reduction</div>
-                            <div id="diagReduction" class="text-base font-extrabold text-green-600 dark:text-green-400 font-mono">0% Saved</div>
-                            <div id="diagByteCompare" class="text-[10px] text-slate-400 font-mono">0 KB &rarr; 0 KB</div>
-                        </div>
-                        <div class="p-3 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-slate-700">
-                            <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">Estimated 4G Load</div>
-                            <div id="diagLoadTime" class="text-base font-extrabold text-blue-600 dark:text-blue-400 font-mono">&lt; 50 ms</div>
-                            <div class="text-[10px] text-slate-400">At 9 Mbps mobile bandwidth</div>
-                        </div>
-                        <div class="p-3 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-slate-700">
-                            <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">CLS Ratio Lock</div>
-                            <div id="diagAspectRatio" class="text-base font-extrabold text-purple-600 dark:text-purple-400 font-mono">16 / 9</div>
-                            <div class="text-[10px] text-slate-400">Zero Layout Shift Guaranteed</div>
-                        </div>
-                        <div class="p-3 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-slate-700">
-                            <div class="text-[10px] text-slate-500 dark:text-slate-400 uppercase font-bold">LCP Status</div>
-                            <div id="diagLcpStatus" class="text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-mono">PASS (&lt;1.0s)</div>
-                            <div class="text-[10px] text-slate-400">Within Good CWV threshold</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Real-Time Production HTML Code Generator Section -->
-                <div id="code-generator" class="space-y-3">
-                    <div class="flex justify-between items-center">
-                        <div class="flex gap-4 border-b border-slate-200 dark:border-slate-700 text-xs">
-                            <button type="button" onclick="switchCodeTab('picture')" id="tab-picture" class="code-tab-btn active pb-2">
-                                &lt;picture&gt; Tag (Zero CLS)
-                            </button>
-                            <button type="button" onclick="switchCodeTab('responsive')" id="tab-responsive" class="code-tab-btn pb-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
-                                Responsive &lt;img srcset&gt;
-                            </button>
-                            <button type="button" onclick="switchCodeTab('preload')" id="tab-preload" class="code-tab-btn pb-2 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
-                                LCP &lt;link rel="preload"&gt;
-                            </button>
-                        </div>
-                        <button type="button" onclick="copyGeneratedCode()" class="text-xs bg-slate-800 hover:bg-slate-700 text-white font-bold py-1.5 px-3 rounded-lg inline-flex items-center gap-1.5 transition">
-                            <i id="copyIcon" class="fa-solid fa-copy"></i> <span id="copyText">Copy HTML Snippet</span>
-                        </button>
-                    </div>
-
-                    <pre id="codeOutput" class="code-block"></pre>
-                </div>
-
-            </div>
-
-        </div>
-    </main>
-
-    <!-- Comprehensive Developer Documentation & Core Web Vitals Manual -->
-    <article class="max-w-4xl mx-auto px-4 pb-20 text-slate-800 dark:text-slate-200 leading-relaxed">
-        
-        <!-- SECTION 1: INTRODUCTION TO CORE WEB VITALS FOR IMAGES -->
-        <section id="technical-guide" class="space-y-6 mb-16">
-            <div class="border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Frontend Performance Engineering</span>
-                <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-slate-900 dark:text-white mt-1">
-                    The Complete Developer Guide to Core Web Vitals Image Optimization
-                </h2>
-            </div>
-            
-            <p class="text-base sm:text-lg text-slate-700 dark:text-slate-300">
-                In modern web engineering, website performance is no longer merely a technical luxury—it is an established Google Search ranking factor and a direct determinant of user engagement, conversion rates, and revenue. Google's <strong>Core Web Vitals (CWV)</strong> initiative establishes concrete, user-centric metrics that measure how real-world visitors experience the speed, responsiveness, and visual stability of a webpage. Across millions of audited web pages, <strong>unoptimized image payloads represent the single largest cause of failed Core Web Vitals audits</strong>, routinely destroying <em>Largest Contentful Paint (LCP)</em>, triggering abrupt <em>Cumulative Layout Shift (CLS)</em>, and increasing main-thread <em>Interaction to Next Paint (INP)</em> latency.
-            </p>
-
-            <p>
-                As digital cameras and high-DPI displays evolve, web developers face the challenge of serving crystal-clear, high-resolution imagery across heterogeneous client devices—ranging from low-bandwidth 4G mobile smartphones to high-resolution 4K desktop retina monitors. Delivering a single raw 3 MB PNG or uncompressed JPEG file to every client forces mobile processors to exhaust valuable cellular bandwidth, decode massive raster grids in memory, and delay the initial viewport paint.
-            </p>
-
-            <div class="callout-box">
-                <div class="callout-box-title"><i class="fa-solid fa-gauge-high mr-1.5"></i> The Core Web Vitals Triage for Frontend Assets</div>
-                <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
-                    <li><strong>Largest Contentful Paint (LCP &lt; 2.5s):</strong> The hero image or banner graphic in the top viewport must download and render in under 2.5 seconds.</li>
-                    <li><strong>Cumulative Layout Shift (CLS &lt; 0.1):</strong> Images must declare explicit aspect ratios or bounding dimensions so layout engines reserve viewport space prior to network completion.</li>
-                    <li><strong>Interaction to Next Paint (INP &lt; 200ms):</strong> Decompressing image matrices must not monopolize the browser's JavaScript event loop, ensuring tap and click interactions register instantly.</li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- SECTION 2: NEXT-GEN FORMAT BENCHMARK (WEBP VS AVIF VS JPEG VS PNG) -->
-        <section id="format-benchmarks" class="space-y-6 mb-16">
-            <div class="border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Codec Architecture & Comparison</span>
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
-                    Next-Gen Codec Evaluation: WebP, AVIF, JPEG XL, and Progressive JPEG
-                </h2>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">
-                    Understanding the algorithmic trade-offs, compression ratios, and browser support matrix for modern image formats.
-                </p>
-            </div>
-
-            <div class="spec-table-wrap">
-                <table class="spec-table">
-                    <thead>
-                        <tr>
-                            <th>Image Format / Codec</th>
-                            <th>Compression Method</th>
-                            <th>Average Byte Savings vs Legacy JPEG</th>
-                            <th>Global Browser Support</th>
-                            <th>Alpha Transparency & Animation</th>
-                            <th>Best Recommended Production Use</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>WebP (Google VP8)</strong></td>
-                            <td>Lossy & Lossless (Intra-prediction)</td>
-                            <td><strong>25% to 35% smaller</strong></td>
-                            <td><strong>97.5%</strong> (Universal modern)</td>
-                            <td>Yes (Full 8-bit Alpha & Animation)</td>
-                            <td>Universal standard for product galleries, thumbnails, and blog assets</td>
-                        </tr>
-                        <tr>
-                            <td><strong>AVIF (AOMedia AV1)</strong></td>
-                            <td>Lossy & Lossless (AV1 Video Frame)</td>
-                            <td><strong>45% to 55% smaller</strong></td>
-                            <td><strong>93.2%</strong> (Chrome, Firefox, Safari 16+)</td>
-                            <td>Yes (10/12-bit HDR & Alpha)</td>
-                            <td>Heavy hero banners, background graphics, high-traffic landing pages</td>
-                        </tr>
-                        <tr>
-                            <td><strong>Progressive JPEG</strong></td>
-                            <td>Lossy (Multi-scan DCT)</td>
-                            <td>Baseline (0% baseline)</td>
-                            <td><strong>100%</strong> (Universal legacy)</td>
-                            <td>No (No transparency)</td>
-                            <td>Fallback source inside <code class="font-mono text-xs">&lt;picture&gt;</code> tags for legacy clients</td>
-                        </tr>
-                        <tr>
-                            <td><strong>PNG (Deflate / LZ77)</strong></td>
-                            <td>Lossless Only</td>
-                            <td><strong>-200% larger</strong> on photos</td>
-                            <td><strong>100%</strong> (Universal legacy)</td>
-                            <td>Yes (Crisp Alpha)</td>
-                            <td>Technical diagrams, UI vector icons, screenshots with sharp text</td>
-                        </tr>
-                        <tr>
-                            <td><strong>SVG (XML Vector)</strong></td>
-                            <td>Mathematical Vector Paths</td>
-                            <td>Infinite resolution at sub-10KB</td>
-                            <td><strong>100%</strong> (Universal)</td>
-                            <td>Yes (Scalable)</td>
-                            <td>Company logos, iconography, simple geometric illustrations</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-6">1. Why WebP is the Industry Gold Standard</h3>
-            <p>
-                WebP achieves substantial byte savings over JPEG by employing <strong>intra-frame predictive coding</strong> derived from the VP8 video codec. Instead of transforming every 8 &times; 8 block in isolation (as JPEG does), WebP predicts the pixel content of a block based on neighboring decoded blocks, transmitting only the residual difference error. This virtually eliminates high-frequency noise and blocking artifacts along continuous photographic gradients.
-            </p>
-
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-6">2. AVIF: The High-Efficiency Next Horizon</h3>
-            <p>
-                AVIF leverages the sophisticated intra-prediction tools of the AV1 open-source video standard, including directional intra-prediction, chroma from luma prediction, and advanced in-loop deblocking filters. While AVIF yields the smallest byte sizes in existence, encoding AVIF assets client-side or during CI/CD build steps can require significantly higher CPU cycles than WebP. A modern frontend architecture delivers AVIF with a WebP/JPEG fallback using the HTML5 <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">&lt;picture&gt;</code> element.
-            </p>
-        </section>
-
-        <!-- SECTION 3: ELIMINATING CUMULATIVE LAYOUT SHIFT (CLS = 0) -->
-        <section id="zero-cls-guide" class="space-y-6 mb-16">
-            <div class="border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Visual Stability Architecture</span>
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
-                    How to Eliminate Cumulative Layout Shift (CLS) Entirely
-                </h2>
-            </div>
-
-            <p>
-                Cumulative Layout Shift occurs when an image file begins downloading without pre-allocated layout dimensions. As the browser parses HTML, it assigns the unrendered image element a height of zero pixels. When the binary bytes arrive over the network and decode, the browser suddenly expands the image container, pushing all subsequent paragraphs, navigation bars, and CTA buttons downwards. This creates a jarring user experience and triggers severe Google ranking penalties.
-            </p>
-
-            <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-6">The Universal 3-Step Zero-CLS Implementation:</h3>
-            <ol class="list-decimal pl-5 space-y-3 text-slate-700 dark:text-slate-300">
-                <li>
-                    <strong>Always Declare Explicit Width and Height Attributes:</strong>
-                    Modern browser rendering engines (Blink, WebKit, Gecko) automatically calculate the aspect ratio of an image if <code class="font-mono text-brand-600">width</code> and <code class="font-mono text-brand-600">height</code> attributes are provided in the HTML markup.
-                    <div class="code-block my-2">
-&lt;!-- Correct: Browser reserves layout space before download --&gt;
-&lt;img src="hero.webp" width="1920" height="1080" alt="Dashboard Banner" class="w-full h-auto" /&gt;
-                    </div>
-                </li>
-                <li>
-                    <strong>Use CSS Aspect-Ratio on Wrapper Containers:</strong>
-                    For dynamic responsive containers where dimensions vary across fluid grid columns, enforce an explicit CSS aspect ratio:
-                    <div class="code-block my-2">
-.image-container {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background-color: #f1f5f9; /* Skeleton placeholder */
-}
-                    </div>
-                </li>
-                <li>
-                    <strong>Never Lazy-Load Above-the-Fold (LCP) Elements:</strong>
-                    Applying <code class="font-mono text-brand-600">loading="lazy"</code> to an above-the-fold hero image tells the browser to defer fetching until layout completion, adding 500ms to 1500ms of artificial delay to your LCP score.
-                </li>
-            </ol>
-        </section>
-
-        <!-- SECTION 4: MASTERING RESPONSIVE IMAGES (SRCSET & SIZES) -->
-        <section id="responsive-images-deep-dive" class="space-y-6 mb-16">
-            <div class="border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Responsive Delivery</span>
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
-                    Mastering Responsive Images: Srcset, Sizes, and the Picture Element
-                </h2>
-            </div>
-
-            <p>
-                A common frontend anti-pattern is serving a desktop-optimized 1920 &times; 1080 pixel banner to a mobile client with a 375-pixel wide screen. Even if compressed to WebP, the mobile browser is forced to download 5x more pixel data than its display can physically resolve. The HTML5 <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">&lt;picture&gt;</code> and <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">srcset</code> specifications allow developers to serve the exact resolution required by each device viewport.
-            </p>
-
-            <div class="code-block">
-&lt;!-- Production-Ready Responsive Picture Element Generated by The PDF Mechanic --&gt;
-&lt;picture&gt;
-  &lt;!-- Next-Gen AVIF for cutting-edge browsers --&gt;
-  &lt;source type="image/avif" 
-          srcset="hero-480.avif 480w, hero-768.avif 768w, hero-1200.avif 1200w, hero-1920.avif 1920w" 
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 768px, 1200px" /&gt;
-  
-  &lt;!-- Modern WebP standard --&gt;
-  &lt;source type="image/webp" 
-          srcset="hero-480.webp 480w, hero-768.webp 768w, hero-1200.webp 1200w, hero-1920.webp 1920w" 
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 768px, 1200px" /&gt;
-  
-  &lt;!-- Progressive JPEG Fallback --&gt;
-  &lt;img src="hero-1200.jpg" 
-       width="1920" 
-       height="1080" 
-       alt="Optimized High-Performance Hero Banner" 
-       loading="eager" 
-       fetchpriority="high" 
-       decoding="async" 
-       class="w-full h-auto object-cover" /&gt;
-&lt;/picture&gt;
-            </div>
-        </section>
-
-        <!-- SECTION 5: FRAMEWORK & CMS INTEGRATION -->
-        <section id="framework-cms-guides" class="space-y-6 mb-16">
-            <div class="border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Framework Integration Guide</span>
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
-                    Integrating Optimized Images in Next.js, Nuxt, Astro, Shopify, and WordPress
-                </h2>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-6 text-slate-700 dark:text-slate-300">
-                <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-dark-border shadow-sm space-y-2">
-                    <h4 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                        <i class="fa-brands fa-react text-blue-500"></i> Next.js (React) next/image Architecture
-                    </h4>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                        For above-the-fold hero banners in Next.js App Router, set <code class="font-mono text-brand-600">priority={true}</code> and declare explicit <code class="font-mono text-brand-600">sizes="(max-width: 768px) 100vw, 1200px"</code>. This automatically sets <code class="font-mono">fetchpriority="high"</code> and disables lazy loading.
-                    </p>
-                    <div class="code-block text-[11px]">
-import Image from 'next/image';
-
-&lt;Image
-  src="/hero.webp"
-  alt="Dashboard Hero"
-  width={1920}
-  height={1080}
-  priority={true}
-  sizes="(max-width: 768px) 100vw, 1200px"
-  className="w-full h-auto object-cover"
-/&gt;
-                    </div>
-                </div>
-
-                <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-dark-border shadow-sm space-y-2">
-                    <h4 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                        <i class="fa-brands fa-shopify text-emerald-600"></i> Shopify Liquid Responsive Tags
-                    </h4>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                        In Shopify themes, leverage native liquid image filters to output responsive WebP srcset markup with explicit width/height parameters to guarantee 0 CLS across collection grids.
-                    </p>
-                    <div class="code-block text-[11px]">
-{{ product.featured_image | image_url: width: 1200 | image_tag:
-  widths: '400, 768, 1200',
-  sizes: '(max-width: 768px) 100vw, 1200px',
-  loading: 'lazy',
-  decoding: 'async',
-  class: 'product-zoom-img'
-}}
-                    </div>
-                </div>
-
-                <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-dark-border shadow-sm space-y-2">
-                    <h4 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                        <i class="fa-brands fa-wordpress text-blue-700"></i> WordPress & WooCommerce Optimization
-                    </h4>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                        Disable bloated unneeded image sizes via <code class="font-mono text-brand-600">functions.php</code> and upload pre-optimized WebP assets generated via The PDF Mechanic to bypass heavy PHP server-side image processing plugins.
-                    </p>
-                </div>
-
-                <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-dark-border shadow-sm space-y-2">
-                    <h4 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                        <i class="fa-solid fa-rocket text-amber-500"></i> Astro & Static Site Generators
-                    </h4>
-                    <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                        In Astro, static assets pre-converted to WebP and placed in the <code class="font-mono text-brand-600">public/</code> directory eliminate build-time image pipeline bottlenecks and allow direct edge deployment.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 6: LIGHTHOUSE AUDIT RESOLUTION HANDBOOK -->
-        <section id="lighthouse-cheatsheet" class="space-y-6 mb-16">
-            <div class="border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Audit Troubleshooting</span>
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
-                    Google Lighthouse Image Audit Diagnostic and Resolution Handbook
-                </h2>
-            </div>
-
-            <div class="space-y-4">
-                <div class="p-4 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
-                    <strong class="text-slate-900 dark:text-white text-sm flex items-center gap-2 font-bold">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> "Properly size images" (Potential savings: 500 KB - 2 MB)
-                    </strong>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                        <strong>Root Cause:</strong> The uploaded image has natural pixel dimensions (e.g. 4000 &times; 3000 px) far exceeding the rendered CSS container (e.g. 600 &times; 450 px).<br>
-                        <strong>Fix:</strong> Select the <em>Max Dimension (Width)</em> dropdown in our tool (e.g. 768px or 1200px) and export responsive breakpoints using <code class="font-mono">srcset</code>.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
-                    <strong class="text-slate-900 dark:text-white text-sm flex items-center gap-2 font-bold">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> "Serve images in next-gen formats" (Potential savings: 40% - 70%)
-                    </strong>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                        <strong>Root Cause:</strong> Page delivers legacy JPEG or PNG images to clients that support modern codecs.<br>
-                        <strong>Fix:</strong> Convert all image assets to WebP using The PDF Mechanic and wrap them in a <code class="font-mono">&lt;picture&gt;</code> tag with a legacy JPEG fallback.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
-                    <strong class="text-slate-900 dark:text-white text-sm flex items-center gap-2 font-bold">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> "Image elements do not have explicit width and height" (CLS penalty)
-                    </strong>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                        <strong>Root Cause:</strong> Omitting <code class="font-mono">width</code> and <code class="font-mono">height</code> attributes prevents the browser from allocating layout aspect ratios before download.<br>
-                        <strong>Fix:</strong> Copy our generated <code class="font-mono">&lt;picture&gt;</code> code snippet which includes exact width and height attributes plus CSS aspect ratio rules.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
-                    <strong class="text-slate-900 dark:text-white text-sm flex items-center gap-2 font-bold">
-                        <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> "Preload Largest Contentful Paint image" (LCP penalty: 800ms+)
-                    </strong>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                        <strong>Root Cause:</strong> The hero LCP image is hidden inside CSS background rules or lazy-loaded via JavaScript.<br>
-                        <strong>Fix:</strong> Use our <em>LCP &lt;link rel="preload"&gt;</em> tab to inject a high-priority preload tag into your document <code class="font-mono">&lt;head&gt;</code> and apply <code class="font-mono">fetchpriority="high"</code>.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 7: TECHNICAL GLOSSARY -->
-        <section id="dev-glossary" class="space-y-6 mb-16">
-            <div class="border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Technical Glossary</span>
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
-                    Digital Signal Processing and Web Imaging Terminology
-                </h2>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-4 text-xs">
-                <div class="p-4 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-dark-border shadow-sm space-y-1">
-                    <strong class="text-brand-600 dark:text-brand-400 font-bold block text-sm">Largest Contentful Paint (LCP)</strong>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                        A Core Web Vitals metric that measures the time taken to render the largest visible content element (often an image banner or hero graphic) in the viewport. Target: &lt; 2.5 seconds on mobile 4G.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-dark-border shadow-sm space-y-1">
-                    <strong class="text-brand-600 dark:text-brand-400 font-bold block text-sm">Cumulative Layout Shift (CLS)</strong>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                        A Core Web Vitals metric that quantifies unexpected layout shifts during page loading. Eliminating CLS requires declaring explicit image aspect ratios or width/height attributes. Target: &lt; 0.1.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-dark-border shadow-sm space-y-1">
-                    <strong class="text-brand-600 dark:text-brand-400 font-bold block text-sm">Interaction to Next Paint (INP)</strong>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                        A Core Web Vitals metric assessing UI responsiveness by measuring the latency of all user interactions (clicks, taps, key presses). Asynchronous image decoding (`decoding="async"`) prevents main-thread INP freezes. Target: &lt; 200ms.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-dark-border shadow-sm space-y-1">
-                    <strong class="text-brand-600 dark:text-brand-400 font-bold block text-sm">Structural Similarity Index (SSIM)</strong>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                        A perceptual quality metric quantifying the visual degradation of a compressed image compared to the uncompressed original based on luminance, contrast, and structural texture correlation.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-dark-border shadow-sm space-y-1">
-                    <strong class="text-brand-600 dark:text-brand-400 font-bold block text-sm">Fetch Priority API (`fetchpriority="high"`)</strong>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                        A browser hint instructing the network stack to prioritize downloading a critical resource (such as the hero LCP image) ahead of low-priority scripts and below-the-fold assets.
-                    </p>
-                </div>
-
-                <div class="p-4 bg-white dark:bg-dark-card rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-1">
-                    <strong class="text-brand-600 dark:text-brand-400 font-bold block text-sm">Device Pixel Ratio (DPR)</strong>
-                    <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-                        The ratio between physical hardware screen pixels and logical CSS pixels on high-density displays (such as 2x Apple Retina or 3x OLED displays). Managed via `srcset` resolution descriptors (1x, 2x, 3x).
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 8: DEVELOPER FAQS -->
-        <section id="faq-section" class="space-y-6 mb-16">
-            <div class="border-b border-slate-200 dark:border-slate-700 pb-4 mb-6">
-                <span class="text-xs font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Developer FAQ</span>
-                <h2 class="text-2xl sm:text-3xl font-display font-bold text-slate-900 dark:text-white mt-1">
-                    Frequently Asked Questions for Web Developers & SEO Engineers
-                </h2>
-            </div>
-
-            <div class="space-y-4">
-                
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 cursor-pointer">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 list-none flex justify-between items-center text-base">
-                        <span>How does this tool convert images without uploading them to a backend server?</span>
-                        <span class="transition group-open:rotate-180 text-brand-600"><i class="fa-solid fa-chevron-down"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-                        The PDF Mechanic utilizes modern browser Web APIs, specifically the HTML5 2D Canvas rendering context and native browser image encoders (`canvas.toBlob()`). When you drop an image, it is read into local memory as an ArrayBuffer/DataURL and re-encoded using your client device's GPU and CPU hardware acceleration. No network requests are made, ensuring complete data privacy and instant turnaround.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 cursor-pointer">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 list-none flex justify-between items-center text-base">
-                        <span>What is the optimal WebP quality setting for modern web production?</span>
-                        <span class="transition group-open:rotate-180 text-brand-600"><i class="fa-solid fa-chevron-down"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-                        For photographic hero banners and blog illustrations, a WebP quality factor between <strong>75% and 82%</strong> represents the mathematical sweet spot. It delivers an average 80% to 90% byte reduction compared to raw camera originals while preserving a Structural Similarity Index (SSIM) score above 0.95 (indistinguishable from the original to the human eye).
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 cursor-pointer">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 list-none flex justify-between items-center text-base">
-                        <span>Why does Google Lighthouse flag "Properly size images" and how do I fix it?</span>
-                        <span class="transition group-open:rotate-180 text-brand-600"><i class="fa-solid fa-chevron-down"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-                        This warning triggers when an image's rendered display size in the CSS layout is significantly smaller than the natural pixel dimensions of the downloaded file (e.g., rendering a 2400px wide image inside a 400px mobile card). Fix this by generating responsive breakpoints (400w, 768w, 1200w) using our tool and serving them via the `srcset` attribute.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 cursor-pointer">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 list-none flex justify-between items-center text-base">
-                        <span>Should I convert transparent PNGs into WebP?</span>
-                        <span class="transition group-open:rotate-180 text-brand-600"><i class="fa-solid fa-chevron-down"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-                        Yes! WebP provides full support for 8-bit alpha channel transparency (unlike standard JPEG). In lossless mode, WebP compresses transparent graphics and logos up to 26% smaller than PNG-24 while maintaining pixel-perfect transparency.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 cursor-pointer">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 list-none flex justify-between items-center text-base">
-                        <span>How does decoding="async" improve Interaction to Next Paint (INP)?</span>
-                        <span class="transition group-open:rotate-180 text-brand-600"><i class="fa-solid fa-chevron-down"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-                        By default, browsers decode raster image payloads synchronously on the main UI thread, pausing JavaScript event listeners and UI animations. Setting `decoding="async"` offloads raster decompression to a background worker thread, allowing the main thread to remain immediately responsive to user taps and scrolls.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 cursor-pointer">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 list-none flex justify-between items-center text-base">
-                        <span>How do I optimize background images set via CSS for Core Web Vitals?</span>
-                        <span class="transition group-open:rotate-180 text-brand-600"><i class="fa-solid fa-chevron-down"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-                        CSS background images (`background-image: url(...)`) suffer from delayed discovery because browsers must first download and parse the CSS stylesheet before requesting the image file. To optimize CSS background hero banners for LCP: (1) Add a <code class="font-mono text-brand-600">&lt;link rel="preload" as="image" href="hero.webp" fetchpriority="high"&gt;</code> in your HTML <code class="font-mono">&lt;head&gt;</code>, or (2) replace the CSS background with an absolute-positioned HTML <code class="font-mono">&lt;picture&gt;</code> element styled with <code class="font-mono">object-fit: cover;</code>.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 cursor-pointer">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 list-none flex justify-between items-center text-base">
-                        <span>What is the difference between sizes="100vw" and sizes="(max-width: 768px) 100vw, 1200px"?</span>
-                        <span class="transition group-open:rotate-180 text-brand-600"><i class="fa-solid fa-chevron-down"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-                        The `sizes` attribute tells the browser how wide the image will render in the layout <em>before</em> the CSS stylesheet is parsed. If your image spans the full width on mobile screens (up to 768px) but is restricted to a 1200px max-width container on desktops, specifying <code class="font-mono text-brand-600">sizes="(max-width: 768px) 100vw, 1200px"</code> prevents high-DPI desktop screens from downloading unnecessarily massive 4K images.
-                    </p>
-                </details>
-
-                <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-dark-border rounded-xl p-5 cursor-pointer">
-                    <summary class="font-bold text-slate-800 dark:text-slate-200 list-none flex justify-between items-center text-base">
-                        <span>Does this tool remove EXIF metadata (GPS location, camera model) to reduce file size?</span>
-                        <span class="transition group-open:rotate-180 text-brand-600"><i class="fa-solid fa-chevron-down"></i></span>
-                    </summary>
-                    <p class="text-slate-600 dark:text-slate-400 mt-3 text-sm leading-relaxed">
-                        Yes. When images are processed in HTML5 Canvas, all non-essential binary metadata—including camera model, shutter speed, private GPS coordinates, and embedded thumbnails—is completely stripped. This saves several kilobytes of unnecessary payload per image while protecting user privacy.
-                    </p>
-                </details>
-
-            </div>
-        </section>
-
-    </article>
-
-    <!-- Global Footer Component -->
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl" aria-hidden="true"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                
-                <p class="text-sm leading-relaxed text-slate-500 mb-6">
-                    Engineered for web developers, software architects, and privacy-conscious professionals. The client-side document and media performance suite.
-                </p>
-            </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Developer & Web Tools</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="web-image-optimizer.html" class="text-brand-400 font-semibold transition">Core Web Vitals Optimizer</a></li>
-                    <li><a href="image-compressor.html" class="hover:text-brand-500 transition">Image Compressor (KB)</a></li>
-                    <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF Converter</a></li>
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Document Tools</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF Files</a></li>
-                    <li><a href="ocr.html" class="hover:text-brand-500 transition">OCR Scans to Text</a></li>
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="excel-to-pdf.html" class="hover:text-brand-500 transition">Excel to PDF</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Legal & Architecture</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                    <li><a href="sitemap.xml" class="hover:text-brand-500 transition">XML Sitemap</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. 100% Client-Side Architecture.
-        </div>
-    </footer>
-
-    <!-- Shared Global Boilerplate Script (Theme Toggle, Year, Service Worker) -->
-    <script src="common.js" defer></script>
-
-    <!-- Developer Tool Interactive Logic Script -->
-    <script>
-        // DOM Elements
-        const uploadArea = document.getElementById('uploadArea');
-        const uploadInput = document.getElementById('uploadInput');
-        const uploadStep = document.getElementById('uploadStep');
-        const controlsStep = document.getElementById('controlsStep');
-        const previewImg = document.getElementById('previewImg');
-        const previewDimensions = document.getElementById('previewDimensions');
-        const imageFileName = document.getElementById('imageFileName');
-        const reductionPercentage = document.getElementById('reductionPercentage');
-        const outputCodecSelect = document.getElementById('outputCodecSelect');
-        const maxDimensionSelect = document.getElementById('maxDimensionSelect');
-        const qualitySlider = document.getElementById('qualitySlider');
-        const qualityValue = document.getElementById('qualityValue');
-        const processingSpinner = document.getElementById('processingSpinner');
-        const codeOutput = document.getElementById('codeOutput');
-        const downloadSingleBtn = document.getElementById('downloadSingleBtn');
-
-        // Diagnostics
-        const diagReduction = document.getElementById('diagReduction');
-        const diagByteCompare = document.getElementById('diagByteCompare');
-        const diagLoadTime = document.getElementById('diagLoadTime');
-        const diagAspectRatio = document.getElementById('diagAspectRatio');
-        const diagLcpStatus = document.getElementById('diagLcpStatus');
-
-        let originalFile = null;
-        let originalImageObject = null;
-        let optimizedBlob = null;
-        let activeCodeTab = 'picture';
-        let currentDevPreset = 'lcp-hero';
-        let isProcessing = false;
-
-        function formatBytes(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes', 'KB', 'MB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-        }
-
-        function calculateGcd(a, b) {
-            return b === 0 ? a : calculateGcd(b, a % b);
-        }
-
-        function resetTool() {
-            uploadInput.value = '';
-            originalFile = null;
-            originalImageObject = null;
-            optimizedBlob = null;
-            uploadStep.classList.remove('hidden');
-            controlsStep.classList.add('hidden');
-        }
-
-        // Drag & Drop
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.classList.add('drag-active');
-        });
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.classList.remove('drag-active');
-        });
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.classList.remove('drag-active');
-            if (e.dataTransfer.files.length > 0) {
-                handleIncomingFile(e.dataTransfer.files[0]);
-            }
-        });
-
-        uploadInput.addEventListener('change', function(e) {
-            if (e.target.files.length > 0) {
-                handleIncomingFile(e.target.files[0]);
-            }
-        });
-
-        function handleIncomingFile(file) {
-            if (!file.type.match('image.*') && !file.name.match(/\.(jpg|jpeg|png|webp|gif|svg|bmp|tiff|avif)$/i)) {
-                alert('Please select a valid raster or vector image file.');
-                return;
-            }
-            originalFile = file;
-            imageFileName.innerText = file.name;
-
-            const reader = new FileReader();
-            reader.onload = function(event) {
-                const img = new Image();
-                img.onload = function() {
-                    originalImageObject = img;
-                    uploadStep.classList.add('hidden');
-                    controlsStep.classList.remove('hidden');
-                    applyDevPreset(currentDevPreset);
-                };
-                img.src = event.target.result;
-            };
-            reader.readAsDataURL(originalFile);
-        }
-
-        // Apply Developer Presets
-        function applyDevPreset(presetKey) {
-            currentDevPreset = presetKey;
-            document.querySelectorAll('.dev-preset-btn').forEach(b => b.classList.remove('active'));
-            const activeBtn = document.getElementById('preset-' + presetKey);
-            if (activeBtn) activeBtn.classList.add('active');
-
-            if (presetKey === 'lcp-hero') {
-                outputCodecSelect.value = 'image/webp';
-                maxDimensionSelect.value = '1920';
-                qualitySlider.value = 75;
-            } else if (presetKey === 'ecommerce-zoom') {
-                outputCodecSelect.value = 'image/webp';
-                maxDimensionSelect.value = '1200';
-                qualitySlider.value = 82;
-            } else if (presetKey === 'blog-header') {
-                outputCodecSelect.value = 'image/webp';
-                maxDimensionSelect.value = '1200';
-                qualitySlider.value = 72;
-            } else if (presetKey === 'catalog-thumb') {
-                outputCodecSelect.value = 'image/webp';
-                maxDimensionSelect.value = '400';
-                qualitySlider.value = 70;
-            } else if (presetKey === 'ui-icon') {
-                outputCodecSelect.value = 'image/png';
-                maxDimensionSelect.value = 'original';
-                qualitySlider.value = 95;
-            }
-
-            qualityValue.innerText = qualitySlider.value + '%';
-            renderDevOptimizedImage();
-        }
-
-        // Render Canvas
-        async function renderDevOptimizedImage() {
-            if (!originalImageObject || isProcessing) return;
-            isProcessing = true;
-            processingSpinner.classList.remove('hidden');
-
-            const mimeType = outputCodecSelect.value;
-            const quality = parseFloat(qualitySlider.value) / 100;
-            const maxDimVal = maxDimensionSelect.value;
-
-            let targetW = originalImageObject.width;
-            let targetH = originalImageObject.height;
-
-            if (maxDimVal !== 'original') {
-                const maxDim = parseInt(maxDimVal, 10);
-                if (targetW > maxDim) {
-                    const ratio = maxDim / targetW;
-                    targetW = maxDim;
-                    targetH = Math.round(originalImageObject.height * ratio);
-                }
-            }
-
-            const canvas = document.createElement('canvas');
-            canvas.width = targetW;
-            canvas.height = targetH;
-            const ctx = canvas.getContext('2d');
-
-            if (mimeType === 'image/jpeg') {
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect(0, 0, targetW, targetH);
-            }
-
-            ctx.drawImage(originalImageObject, 0, 0, targetW, targetH);
-
-            canvas.toBlob((blob) => {
-                optimizedBlob = blob;
-                previewImg.src = URL.createObjectURL(blob);
-                previewDimensions.innerText = targetW + ' \u00D7 ' + targetH + ' px';
-
-                // Diagnostics Calculation
-                const origBytes = originalFile.size;
-                const optBytes = blob.size;
-                const savedPct = Math.round(((origBytes - optBytes) / origBytes) * 100);
-
-                diagReduction.innerText = (savedPct >= 0 ? savedPct + '% Saved' : '+' + Math.abs(savedPct) + '%');
-                diagReduction.className = savedPct >= 0 ? 'text-base font-extrabold text-green-600 dark:text-green-400 font-mono' : 'text-base font-extrabold text-amber-600 font-mono';
-                diagByteCompare.innerText = formatBytes(origBytes) + ' \u2192 ' + formatBytes(optBytes);
-                reductionPercentage.innerText = savedPct + '% reduced';
-
-                // 4G Transfer Estimation (9 Mbps = 1.125 MB/s)
-                const transferSeconds = (optBytes / (1.125 * 1024 * 1024));
-                const transferMs = Math.max(12, Math.round(transferSeconds * 1000));
-                diagLoadTime.innerText = transferMs + ' ms';
-
-                // Aspect Ratio CLS
-                const gcd = calculateGcd(targetW, targetH);
-                const rW = Math.round(targetW / gcd);
-                const rH = Math.round(targetH / gcd);
-                diagAspectRatio.innerText = (rW > 50 || rH > 50) ? (targetW / targetH).toFixed(2) + ' : 1' : rW + ' / ' + rH;
-
-                // LCP Status
-                if (optBytes < 100 * 1024) {
-                    diagLcpStatus.innerText = 'PASS (Good)';
-                    diagLcpStatus.className = 'text-base font-extrabold text-emerald-600 dark:text-emerald-400 font-mono';
-                } else if (optBytes < 250 * 1024) {
-                    diagLcpStatus.innerText = 'NEEDS WORK';
-                    diagLcpStatus.className = 'text-base font-extrabold text-amber-600 font-mono';
-                } else {
-                    diagLcpStatus.innerText = 'POOR (Heavy)';
-                    diagLcpStatus.className = 'text-base font-extrabold text-red-600 font-mono';
-                }
-
-                updateGeneratedCode(targetW, targetH);
-                processingSpinner.classList.add('hidden');
-                isProcessing = false;
-            }, mimeType, quality);
-        }
-
-        // Switch Code View Tab
-        function switchCodeTab(tabKey) {
-            activeCodeTab = tabKey;
-            document.querySelectorAll('.code-tab-btn').forEach(b => b.classList.remove('active'));
-            const btn = document.getElementById('tab-' + tabKey);
-            if (btn) btn.classList.add('active');
-
-            if (originalImageObject) {
-                const maxDimVal = maxDimensionSelect.value;
-                let targetW = originalImageObject.width;
-                let targetH = originalImageObject.height;
-                if (maxDimVal !== 'original') {
-                    const maxDim = parseInt(maxDimVal, 10);
-                    if (targetW > maxDim) {
-                        const ratio = maxDim / targetW;
-                        targetW = maxDim;
-                        targetH = Math.round(originalImageObject.height * ratio);
-                    }
-                }
-                updateGeneratedCode(targetW, targetH);
-            }
-        }
-
-        // Generate Code Snippets
-        function updateGeneratedCode(w, h) {
-            const rawName = originalFile ? originalFile.name.substring(0, originalFile.name.lastIndexOf('.')) || 'asset' : 'asset';
-            const cleanName = rawName.toLowerCase().replace(/[^a-z0-9_-]/g, '-');
-            const gcd = calculateGcd(w, h);
-            const ratioStr = (w / h).toFixed(3);
-
-            if (activeCodeTab === 'picture') {
-                codeOutput.textContent = `<picture>
-  <!-- Next-Gen AVIF for cutting-edge browsers -->
-  <source type="image/avif" srcset="${cleanName}.avif">
-  <!-- Modern WebP (97.5% support) -->
-  <source type="image/webp" srcset="${cleanName}.webp">
-  <!-- Fallback image with explicit width/height to guarantee ZERO CLS -->
-  <img src="${cleanName}.jpg" 
-       width="${w}" 
-       height="${h}" 
-       alt="${cleanName.replace(/-/g, ' ')}" 
-       loading="lazy" 
-       decoding="async" 
-       style="aspect-ratio: ${w} / ${h}; width: 100%; height: auto;" />
-</picture>`;
-            } else if (activeCodeTab === 'responsive') {
-                codeOutput.textContent = `<!-- Modern Responsive Image with Multi-Breakpoint Srcset -->
-<img src="${cleanName}-1200.webp" 
-     srcset="${cleanName}-480.webp 480w, 
-             ${cleanName}-768.webp 768w, 
-             ${cleanName}-1200.webp 1200w, 
-             ${cleanName}-1920.webp 1920w" 
-     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 768px, 1200px" 
-     width="${w}" 
-     height="${h}" 
-     alt="${cleanName.replace(/-/g, ' ')}" 
-     loading="lazy" 
-     decoding="async" />`;
-            } else if (activeCodeTab === 'preload') {
-                codeOutput.textContent = `<!-- Paste inside HTML <head> for Above-the-Fold LCP Hero Element -->
-<link rel="preload" 
-      as="image" 
-      href="${cleanName}.webp" 
-      type="image/webp" 
-      fetchpriority="high" />
-
-<!-- In Body: Hero Image with fetchpriority="high" -->
-<img src="${cleanName}.webp" 
-     width="${w}" 
-     height="${h}" 
-     alt="${cleanName.replace(/-/g, ' ')}" 
-     fetchpriority="high" 
-     loading="eager" 
-     decoding="async" />`;
-            }
-        }
-
-        // Copy Code Function
-        function copyGeneratedCode() {
-            const text = codeOutput.textContent;
-            navigator.clipboard.writeText(text).then(() => {
-                const copyText = document.getElementById('copyText');
-                const copyIcon = document.getElementById('copyIcon');
-                copyText.innerText = 'Copied to Clipboard!';
-                copyIcon.className = 'fa-solid fa-check text-green-400';
-                setTimeout(() => {
-                    copyText.innerText = 'Copy HTML Snippet';
-                    copyIcon.className = 'fa-solid fa-copy';
-                }, 2000);
-            });
-        }
-
-        // Single Download Action
-        downloadSingleBtn.addEventListener('click', function() {
-            if (!optimizedBlob || !originalFile) return;
-
-            const mimeType = outputCodecSelect.value;
-            let ext = '.webp';
-            if (mimeType === 'image/jpeg') ext = '.jpg';
-            if (mimeType === 'image/png') ext = '.png';
-
-            const rawName = originalFile.name.substring(0, originalFile.name.lastIndexOf('.')) || 'asset';
-            const cleanName = rawName.toLowerCase().replace(/[^a-z0-9_-]/g, '-');
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(optimizedBlob);
-            link.download = cleanName + '_cwv_optimized' + ext;
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        });
-
-        // Multi-Breakpoint Set Export
-        async function generateAndDownloadResponsiveSet() {
-            if (!originalImageObject || !originalFile) return;
-            const breakpoints = [1920, 1200, 768, 480];
-            const rawName = originalFile.name.substring(0, originalFile.name.lastIndexOf('.')) || 'asset';
-            const cleanName = rawName.toLowerCase().replace(/[^a-z0-9_-]/g, '-');
-
-            for (const bp of breakpoints) {
-                if (originalImageObject.width >= bp || bp === 480) {
-                    const ratio = bp / originalImageObject.width;
-                    const curW = Math.min(bp, originalImageObject.width);
-                    const curH = Math.round(originalImageObject.height * (curW / originalImageObject.width));
-
-                    const canvas = document.createElement('canvas');
-                    canvas.width = curW;
-                    canvas.height = curH;
-                    const ctx = canvas.getContext('2d');
-                    ctx.drawImage(originalImageObject, 0, 0, curW, curH);
-
-                    await new Promise((res) => {
-                        canvas.toBlob((b) => {
-                            const link = document.createElement('a');
-                            link.href = URL.createObjectURL(b);
-                            link.download = `${cleanName}-${curW}w.webp`;
-                            document.body.appendChild(link);
-                            link.click();
-                            document.body.removeChild(link);
-                            setTimeout(res, 200);
-                        }, 'image/webp', 0.78);
-                    });
-                }
-            }
-        }
-    </script>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
+
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script src="web-image-optimizer.js?v=1" defer></script>
 </body>
 </html>

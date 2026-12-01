@@ -1,858 +1,897 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-    <!-- Anti-Flash Theme Script -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-          }
-        } catch (e) {}
-      })();
-    </script>
+  <title>Merge Bank Statements Offline for Loans | The PDF Mechanic</title>
+  <meta name="description" content="Merge 3, 6, or 12 months of bank statements into one PDF offline for home loans, visas, and ITR filings. Includes SBI, HDFC, ICICI &amp; Axis password formats." />
+  <meta name="author" content="Mohd Rehan" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/merge-bank-statements.html" />
 
-    <!-- Primary Meta Tags -->
-    <title>How to Merge Bank Statements for Loan & Visa Application Securely (2026 Guide) | The PDF Mechanic</title>
-    <meta name="title" content="How to Merge Bank Statements for Loan & Visa Application Securely (2026 Guide) | The PDF Mechanic" />
-    <meta name="description" content="Exhaustive 2026 guide on how to merge 3, 6, or 12 months of bank statements into one single PDF for Home Loans, Personal Loans, Schengen/Canada Visas, and ITR filing without uploading sensitive financial data to cloud servers. 100% offline & private." />
-    <meta name="keywords" content="merge bank statements online secure, combine sbi bank statement pdf, how to merge hdfc bank statements for home loan, merge 6 months bank statement into one pdf, combine icici bank statements offline, merge bank statements for visa application, bank statement merger without password leak, itr bank statement pdf combiner, combine salary slips and bank statement pdf, sbi yono statement password, hdfc statement password format, axis bank pdf merger, client side pdf merger offline" />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="author" content="The PDF Mechanic Financial Security Team" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/merge-bank-statements.html" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://www.thepdfmechanic.com/merge-bank-statements.html" />
-    <meta property="og:title" content="How to Merge Bank Statements for Loan & Visa Applications (Secure & Offline)" />
-    <meta property="og:description" content="Applying for a Home Loan, Personal Loan, or Visa? Learn how to combine multiple monthly bank statement PDFs into one unified file without risking your financial privacy." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-bank-merge.png" />
-    <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Merge Bank Statements Offline for Loans | The PDF Mechanic" />
+  <meta property="og:description" content="Unlock, chronologically merge, and compress 6–12 months of bank statements locally in your browser with zero server uploads." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/merge-bank-statements.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <!-- Twitter Cards -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://www.thepdfmechanic.com/merge-bank-statements.html" />
-    <meta name="twitter:title" content="How to Merge Bank Statements Securely (No Data Upload)" />
-    <meta name="twitter:description" content="Combine 6 to 12 months of bank statement PDFs offline. Protect account numbers, IFSC codes, and transaction histories with 100% in-browser WebAssembly." />
-    <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-bank-merge.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Merge Bank Statements Offline for Loans | The PDF Mechanic" />
+  <meta name="twitter:description" content="Combine monthly bank statements for Home Loans, Visas, and ITR filings privately offline without uploading financial data." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="common.css">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .warn-callout {
+      padding: 1.35rem 1.5rem;
+      border-radius: 1.25rem;
+      border: 1px solid #fecaca;
+      border-left: 4px solid #dc2626;
+      background: #fef2f2;
+    }
+    .dark .warn-callout {
+      border-color: #7f1d1d;
+      border-left-color: #ef4444;
+      background: rgba(127, 29, 29, 0.22);
+    }
+    .action-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.35rem;
+      border-radius: 1.25rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .action-card {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .step-card {
+      display: flex;
+      gap: 1rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .step-card {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .step-num {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 9999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .info-card {
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .info-card {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .dark .table-wrap {
+      border-color: #334155;
+      background: #1e293b;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 540px;
+      font-size: 0.88rem;
+    }
+    .compare-table th,
+    .compare-table td {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .dark .compare-table th,
+    .dark .compare-table td {
+      border-bottom-color: #334155;
+    }
+    .compare-table thead th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .dark .compare-table thead th {
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .compare-table tbody tr:last-child td { border-bottom: 0; }
+    .guide-cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding: 1.5rem;
+      border-radius: 1.25rem;
+      border: 1px solid #bfdbfe;
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+    }
+    .dark .guide-cta-box {
+      border-color: #1e3a8a;
+      background: linear-gradient(135deg, rgba(30, 58, 138, 0.28) 0%, #1e293b 100%);
+    }
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.25rem;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .dark .meta-bar { color: #94a3b8; }
+  </style>
 
-    <script>
-      tailwind.config = {
-        darkMode: 'class', 
-        theme: {
-          extend: {
-            colors: { 
-                brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
-                dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } 
-            },
-            fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] }
-          }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "How to Merge Bank Statements Offline for Loan and Visa Applications",
+    "description": "Merge 3, 6, or 12 months of bank statements into one PDF offline for home loans, visas, and ITR filings. Includes SBI, HDFC, ICICI & Axis password formats.",
+    "image": "https://www.thepdfmechanic.com/og-home.png",
+    "datePublished": "2026-01-16",
+    "dateModified": "2026-11-30",
+    "author": {
+      "@type": "Person",
+      "name": "Mohd Rehan",
+      "url": "https://www.thepdfmechanic.com/about.html"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "The PDF Mechanic",
+      "url": "https://www.thepdfmechanic.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://www.thepdfmechanic.com/android-icon-192.png"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://www.thepdfmechanic.com/merge-bank-statements.html"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Merge Multiple Bank Statement PDFs Offline",
+    "description": "Unlock password-protected monthly e-statements, combine them in chronological order, and compress under loan or visa portal limits locally in your browser.",
+    "totalTime": "PT2M",
+    "tool": [
+      {
+        "@type": "HowToTool",
+        "name": "The PDF Mechanic Offline PDF Merger & Unlock PDF"
+      }
+    ],
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Download Monthly E-Statements",
+        "text": "Download the required 3, 6, or 12 monthly PDF e-statements from your bank portal or mobile app (SBI Yono, HDFC, ICICI, Axis, Kotak, or international banking)."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Unlock Password-Protected PDFs Locally",
+        "text": "Open The PDF Mechanic's offline Unlock PDF tool, enter your statement password once per locked file, and save decrypted copies strictly on your device."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Merge in Chronological Order",
+        "text": "Open the offline Merge PDF tool, drop all unlocked monthly statements (and optional salary slips), arrange them from oldest month to newest month, and click Merge PDF."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Compress Under Portal Upload Caps",
+        "text": "If the combined dossier exceeds a 2MB, 4MB, or 5MB loan or visa portal limit, shrink it offline with Compress PDF and optionally stamp continuous page numbers."
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://www.thepdfmechanic.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Guides",
+        "item": "https://www.thepdfmechanic.com/guides.html"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Merge Bank Statements Offline",
+        "item": "https://www.thepdfmechanic.com/merge-bank-statements.html"
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is merging bank statements offline safer than using cloud PDF tools?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Bank statements contain sensitive financial details including your full account number, CIF/Customer ID, IFSC code, home address, salary credits, loan EMIs, and UPI narrations. The PDF Mechanic is a client-side, browser-based offline PDF toolkit, so your statements stay inside local device memory and are never uploaded to any remote server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I merge password-protected SBI, HDFC, ICICI, or Axis bank statements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Encrypted PDFs cannot be merged directly. First open our offline Unlock PDF tool, enter your valid statement password to save an unlocked copy locally, and then combine all unlocked monthly files inside Merge PDF."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the common default password formats for Indian bank statements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Common defaults include: SBI Yono (last 5 digits of registered mobile + DDMM date of birth), HDFC (9-digit Customer ID or DDMMYYYY), ICICI (first 4 lowercase letters of name + DDMM), and Axis Bank (first 4 uppercase letters of name + last 4 digits of Customer ID). Always check your bank's email instructions if yours differs."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "In what chronological order should bank statements be merged for loans and visas?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Arrange statements chronologically from oldest month to newest month so the opening and closing balances flow seamlessly and your most recent salary credit and latest balance appear at the end of the file."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I combine salary slips or physical passbook scans with e-statements?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Convert passbook photos to PDF first using our offline Images to PDF tool, fix sideways pages with Rotate PDF if needed, and merge your salary slips, passbook PDF, and monthly e-statements into one single income dossier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my merged 6-month bank statement exceeds a 2MB or 4MB portal limit?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Run the combined PDF through our offline Compress PDF tool to strip redundant graphics while keeping transaction text and account numbers crisp, easily fitting under SBI (2MB), IRCC (4MB), or HDFC/VFS (5MB) portal caps."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why does a digital signature checkmark disappear after merging bank PDFs?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Cryptographic PDF signatures bind to the exact byte hash of a single file, so combining multiple PDFs invalidates individual signature containers in any PDF software. If a lender or embassy specifically demands a cryptographically signed master file, submit the original signed file alongside your merged dossier."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How many monthly bank statements can I merge at once, and is it free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "There are no daily caps, watermarks, or charges. You can merge 3, 6, 12, or 36 months of bank statements in one pass completely offline."
         }
       }
-    </script>
-
-    <!-- Schema 1: TechArticle -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "TechArticle",
-      "headline": "How to Merge Bank Statements for Loan & Visa Application Securely (2026 Guide)",
-      "description": "Comprehensive technical and procedural guide detailing how to decrypt password-protected e-statements, merge multiple monthly PDF statements in chronological order, combine salary slips, compress files under portal limits, and protect financial PII using in-browser WebAssembly.",
-      "image": "https://www.thepdfmechanic.com/og-bank-merge.png",
-      "author": {
-        "@type": "Organization",
-        "name": "The PDF Mechanic Financial Security Team",
-        "url": "https://www.thepdfmechanic.com"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "The PDF Mechanic",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.thepdfmechanic.com/favicon.svg"
-        }
-      },
-      "datePublished": "2026-01-16",
-      "dateModified": "2026-08-19",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.thepdfmechanic.com/merge-bank-statements.html"
-      }
-    }
-    </script>
-
-    <!-- Schema 2: HowTo Guide -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "HowTo",
-      "name": "How to Merge Multiple Bank Statement PDFs Offline for Loan and Visa Portals",
-      "description": "Step-by-step instructions to unlock password-protected bank statements, organize them chronologically, merge into a unified dossier, and compress under upload limits.",
-      "step": [
-        {
-          "@type": "HowToStep",
-          "name": "Download Monthly E-Statements",
-          "text": "Log into your net banking or mobile banking app (SBI Yono, HDFC NetBanking, ICICI iMobile, Axis Mobile) and download the monthly PDF e-statements for the required period (typically last 6 months)."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Unlock Password-Protected Statement PDFs",
-          "text": "If statements are encrypted with passwords (e.g. DOB + Mobile or PAN), use The PDF Mechanic's client-side Unlock PDF tool to decrypt them locally before merging."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Upload and Arrange Files Chronologically",
-          "text": "Open The PDF Mechanic Merger tool, drop your monthly statement PDFs, and arrange them in chronological order from oldest month to newest month."
-        },
-        {
-          "@type": "HowToStep",
-          "name": "Merge, Compress & Download the Unified Dossier",
-          "text": "Click 'Merge PDF' to generate a single document. If the file exceeds bank portal limits (e.g. 2MB or 5MB), run it through the offline PDF Compressor."
-        }
-      ]
-    }
-    </script>
-
-    <!-- Schema 3: FAQPage -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "Why is it dangerous to merge bank statements using generic online PDF tools?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Generic online PDF mergers upload your files to remote cloud servers. Bank statements contain highly sensitive financial Personally Identifiable Information (PII) including your full Account Number, CIF Number, IFSC, Home Address, Salary Credits, Loan Deductions, and UPI Transaction Narrations. Uploading them to unverified servers risks identity theft, financial fraud, and data scraping."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How does The PDF Mechanic ensure 100% privacy when merging bank statements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "The PDF Mechanic operates entirely inside your local web browser memory using client-side WebAssembly. No files or financial numbers are ever uploaded or transmitted across the internet. You can even turn off your Wi-Fi or mobile data once the tool loads, and it will still merge your statements perfectly."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How do I merge password-protected bank statements (SBI, HDFC, ICICI, Axis)?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "PDF mergers cannot combine encrypted files. You must first unlock each statement. Use The PDF Mechanic's offline Unlock PDF tool, enter your statement password once, save the decrypted PDF locally, and then merge the unlocked files."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What is the standard password format for SBI, HDFC, ICICI, and Axis Bank statements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "SBI Yono is typically the last 5 digits of your registered mobile number followed by your DOB (DDMM). HDFC is your Customer ID or DOB (DDMMYYYY). ICICI is first 4 letters of your name in lowercase + DOB (DDMM). Axis Bank is first 4 letters of your name in uppercase + last 4 digits of customer ID."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "In what order should monthly bank statements be arranged for loan approval?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Loan underwriters and credit appraisal officers prefer chronological order from oldest month to newest month (e.g., October -> November -> December -> January -> February -> March), with the most recent salary credits and closing balance appearing at the very end of the file."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "How can I merge my physical passbook scans with digital e-statements?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "First, convert your scanned passbook photos (JPG/PNG) into a PDF using our 'JPG to PDF' tool. Then, upload both the passbook PDF and digital e-statements into the 'Merge PDF' tool and arrange them in sequence."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "What should I do if the merged 6-month bank statement exceeds the 2MB or 5MB portal upload limit?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Pass your merged PDF through The PDF Mechanic's offline 'Compress PDF' tool. Set your target size (e.g., 2MB or 100KB per page). The compressor strips redundant vector metadata while keeping the text and transaction numbers razor sharp."
-          }
-        }
-      ]
-    }
-    </script>
-
-    <!-- Schema 4: BreadcrumbList -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://www.thepdfmechanic.com/#guides" },
-        { "@type": "ListItem", "position": 3, "name": "How to Merge Bank Statements Securely", "item": "https://www.thepdfmechanic.com/merge-bank-statements.html" }
-      ]
-    }
-    </script>
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
+<body class="font-sans bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300">
 
-    <!-- Top Navigation -->
-    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <div class="flex items-center gap-4">
-              <a href="index.html" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-md group-hover:bg-brand-700 transition">
-                    <i class="fa-solid fa-wrench"></i>
-                </div>
-                <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-              </a>
-          </div>
-
-          <div class="hidden lg:flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Home</a>
-            <span>/</span>
-            <a href="index.html#guides" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
-            <span>/</span>
-            <span class="text-brand-600 dark:text-brand-400 font-semibold">Merge Bank Statements</span>
-          </div>
-
-          <div class="flex items-center gap-3">
-             <a href="merger.html" class="bg-brand-600 hover:bg-brand-700 text-white px-3.5 py-1.5 rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1.5">
-                <i class="fa-solid fa-object-group"></i> Open Merger
-             </a>
-             <button id="themeToggle" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
-             </button>
-          </div>
+  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+        <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-sm shadow-md group-hover:bg-brand-700 transition flex-shrink-0">
+          <i class="fa-solid fa-wrench" aria-hidden="true"></i>
         </div>
+        <span class="font-display font-bold text-lg tracking-tight text-slate-900 dark:text-white truncate">The PDF Mechanic</span>
+      </a>
+
+      <div class="flex items-center gap-5">
+        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+          <a href="guides.html" class="text-brand-600 dark:text-brand-400 font-semibold">Guides</a>
+          <a href="about.html" class="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+        </div>
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500 flex-shrink-0">
+          <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+          <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+        </button>
       </div>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="guides.html">Guides</a>
+      <span aria-hidden="true">/</span>
+      <span>Merge Bank Statements</span>
     </nav>
 
-    <!-- Main Content Container -->
-    <main class="flex-grow max-w-5xl mx-auto px-4 py-12 w-full">
-        
-        <!-- Article Header -->
-        <header class="text-center mb-14">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-green-50 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-bold uppercase tracking-wider mb-4 border border-green-200 dark:border-green-800">
-                <i class="fa-solid fa-lock"></i> Financial Privacy &amp; Underwriting Masterclass • 2026 Edition
-            </div>
-            <h1 class="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white leading-tight mb-6">
-              How to Merge <span class="text-brand-600">Bank Statements</span> for Loan &amp; Visa Applications Securely
-            </h1>
-            <p class="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed mb-8">
-              A comprehensive technical guide to combining 3, 6, or 12 months of encrypted bank e-statements, salary slips, and passbook scans into one professional PDF dossier without uploading sensitive financial transaction history to third-party servers.
-            </p>
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 border-y border-slate-200 dark:border-slate-800 py-3.5">
-                <span><i class="fa-solid fa-user-shield text-brand-500 mr-1.5"></i> By The PDF Mechanic Financial Security Team</span>
-                <span>•</span>
-                <span><i class="fa-solid fa-book-open text-blue-500 mr-1.5"></i> ~7,200 Words Detailed Analysis</span>
-                <span>•</span>
-                <span><i class="fa-solid fa-microchip text-green-500 mr-1.5"></i> 100% In-Browser WebAssembly</span>
-                <span>•</span>
-                <span><i class="fa-solid fa-clock text-purple-500 mr-1.5"></i> Updated for 2026 Loan Portals</span>
-            </div>
-        </header>
+    <header class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-50 dark:bg-slate-800 border border-brand-100 dark:border-slate-700 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+        Financial Privacy Guide &middot; 100% Client-Side
+      </div>
+      <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+        How to Merge Bank Statements <span class="text-brand-600">Offline</span> for Loans &amp; Visas
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+        The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Unlock password-protected monthly e-statements, combine 3–12 months chronologically, and compress under portal caps without uploading your financial history to cloud servers.
+      </p>
+      <div class="meta-bar">
+        <span><i class="fa-regular fa-clock mr-1" aria-hidden="true"></i> 6 min read</span>
+        <span><i class="fa-regular fa-calendar mr-1" aria-hidden="true"></i> Updated Nov 2026</span>
+        <span><i class="fa-solid fa-shield-halved mr-1 text-emerald-600 dark:text-emerald-400" aria-hidden="true"></i> Zero Server Uploads</span>
+      </div>
+    </header>
 
-        <!-- Red Alert Callout: Stop Uploading Statements to Cloud Servers -->
-        <section class="my-8 p-6 sm:p-8 bg-red-50 dark:bg-red-950/30 border-l-4 border-red-500 rounded-2xl border border-red-200 dark:border-red-900/50 shadow-sm">
-            <h3 class="text-lg sm:text-xl font-bold text-red-700 dark:text-red-400 mb-3 flex items-center gap-2">
-                <i class="fa-solid fa-shield-virus text-2xl"></i> Warning: Never Upload Bank Statements to Public Cloud Converters
-            </h3>
-            <p class="text-xs sm:text-sm text-red-900/90 dark:text-red-200/90 leading-relaxed">
-                Most online PDF mergers operate by sending your document over the internet to remote cloud servers for server-side processing. A single monthly bank statement contains your <strong>Full Account Number, CIF / Customer ID, IFSC Code, Home Address, Employer Name, Exact Monthly Salary Credits, Fixed Deposit Balances, Loan Repayment Debits, and Private UPI Transactions</strong>. When uploaded to an unverified third-party website, your confidential financial identity is permanently exposed to database leaks, telemetry scrapers, and loan fraud brokers.
-            </p>
-        </section>
+    <div class="warn-callout mb-8">
+      <h2 class="font-display font-bold text-base sm:text-lg text-red-700 dark:text-red-400 mb-1.5 flex items-center gap-2">
+        <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Why You Should Never Upload Bank Statements to Cloud PDF Sites
+      </h2>
+      <p class="text-xs sm:text-sm text-red-900/90 dark:text-red-200/90 leading-relaxed">
+        Every monthly bank statement contains your full Account Number, CIF/Customer ID, IFSC code, home address, salary credits, EMI auto-debits, and private UPI narrations. Using a client-side browser tool keeps 100% of that data inside your device's local RAM — you can even turn off Wi-Fi before dropping your files.
+      </p>
+    </div>
 
-        <!-- Quick Interactive Action Cards (CTA Grid) -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 my-12">
-            
-            <div class="bg-white dark:bg-dark-card p-6 rounded-3xl border-2 border-brand-500/30 hover:border-brand-500 shadow-xl shadow-brand-500/5 transition flex flex-col justify-between group">
-                <div>
-                    <div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-900/30 text-brand-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-object-group"></i>
-                    </div>
-                    <span class="text-[10px] font-extrabold uppercase bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 px-2.5 py-1 rounded-full">Step 1: Combine</span>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mt-3 mb-2 font-display">Secure PDF Merger</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
-                        Merge 6-12 monthly bank statements in exact chronological order directly inside your device memory.
-                    </p>
-                </div>
-                <a href="merger.html" class="w-full bg-brand-600 text-white py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-center hover:bg-brand-700 transition shadow-md flex items-center justify-center gap-2">
-                    Open PDF Merger <i class="fa-solid fa-arrow-right"></i>
-                </a>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div class="action-card">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Step 1 &middot; Decrypt</span>
+          <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1 mb-1.5">Unlock Statements</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">Remove DOB/PAN/Customer ID passwords locally so encrypted e-statements can merge cleanly.</p>
+        </div>
+        <a href="unlock-pdf.html" class="w-full bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white py-2.5 px-4 rounded-xl font-bold text-xs text-center transition">Open Unlock PDF</a>
+      </div>
+
+      <div class="action-card border-brand-500">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Step 2 &middot; Combine</span>
+          <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1 mb-1.5">Merge Chronologically</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">Combine 6–12 monthly PDFs (plus salary slips) from oldest month to newest in seconds.</p>
+        </div>
+        <a href="merger.html" class="w-full bg-brand-600 hover:bg-brand-700 text-white py-2.5 px-4 rounded-xl font-bold text-xs text-center transition">Open Merge PDF</a>
+      </div>
+
+      <div class="action-card">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400">Step 3 &middot; Optimize</span>
+          <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white mt-1 mb-1.5">Compress Under Cap</h2>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mb-4 leading-relaxed">Shrink heavy 10MB dossiers below 2MB, 4MB, or 5MB portal upload limits without blurry numbers.</p>
+        </div>
+        <a href="compress-pdf.html" class="w-full bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 text-white py-2.5 px-4 rounded-xl font-bold text-xs text-center transition">Open Compress PDF</a>
+      </div>
+    </div>
+
+    <nav class="toc-pills mb-10" aria-label="On this page">
+      <a href="#step-by-step">Step-by-Step</a>
+      <a href="#bank-passwords">Bank Passwords</a>
+      <a href="#loan-visa-rules">Loan &amp; Visa Rules</a>
+      <a href="#passbook-size">Passbooks &amp; Size Caps</a>
+      <a href="#comparison">Offline vs Cloud</a>
+      <a href="#checklist">Final Checklist</a>
+      <a href="#related-tools">Related Tools</a>
+      <a href="#faq">FAQs</a>
+    </nav>
+
+    <article class="space-y-12">
+
+      <section id="step-by-step">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Do You Merge Monthly Bank Statements Offline Step by Step?</h2>
+        <div class="answer-box mb-6">
+          <p>Download your required 3, 6, or 12 monthly e-statements, remove any PDF password locally using <a href="unlock-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Unlock PDF</a>, drop all unlocked files into <a href="merger.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Merge PDF</a> in oldest-to-newest order, and click <strong>Merge PDF</strong>. Everything runs in local browser memory with zero uploads.</p>
+        </div>
+
+        <div class="space-y-4">
+          <div class="step-card">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Unlock Password-Protected Statements Locally</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Most Indian banks encrypt emailed statements. Open <a href="unlock-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Unlock PDF</a>, enter your statement password once per file, and save clean unlocked copies locally.</p>
             </div>
+          </div>
 
-            <div class="bg-white dark:bg-dark-card p-6 rounded-3xl border-2 border-cyan-500/30 hover:border-cyan-500 shadow-xl shadow-cyan-500/5 transition flex flex-col justify-between group">
-                <div>
-                    <div class="w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-cyan-900/30 text-cyan-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-unlock"></i>
-                    </div>
-                    <span class="text-[10px] font-extrabold uppercase bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 px-2.5 py-1 rounded-full">Prerequisite: Decrypt</span>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mt-3 mb-2 font-display">Unlock Statement PDF</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
-                        Remove password protection (DOB, PAN, Customer ID) locally so the files can be merged cleanly.
-                    </p>
-                </div>
-                <a href="unlock-pdf.html" class="w-full bg-cyan-600 text-white py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-center hover:bg-cyan-700 transition shadow-md flex items-center justify-center gap-2">
-                    Unlock Bank PDFs <i class="fa-solid fa-arrow-right"></i>
-                </a>
+          <div class="step-card">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Load Statements into the Offline PDF Merger</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Open <a href="merger.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Merge PDF</a> and select all 6 or 12 unlocked statements at once (you can also include salary slips or Form 16 if the portal asks for one combined income packet).</p>
             </div>
+          </div>
 
-            <div class="bg-white dark:bg-dark-card p-6 rounded-3xl border-2 border-rose-500/30 hover:border-rose-500 shadow-xl shadow-rose-500/5 transition flex flex-col justify-between group">
-                <div>
-                    <div class="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-900/30 text-rose-600 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition">
-                        <i class="fa-solid fa-compress"></i>
-                    </div>
-                    <span class="text-[10px] font-extrabold uppercase bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 px-2.5 py-1 rounded-full">Step 2: Optimize</span>
-                    <h3 class="font-bold text-lg text-slate-900 dark:text-white mt-3 mb-2 font-display">Compress PDF Dossier</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-6 leading-relaxed">
-                        Reduce your merged 6-month PDF dossier under 2MB or 5MB bank portal upload limits with zero text blur.
-                    </p>
-                </div>
-                <a href="compressor.html" class="w-full bg-rose-600 text-white py-3 px-4 rounded-xl font-bold text-xs sm:text-sm text-center hover:bg-rose-700 transition shadow-md flex items-center justify-center gap-2">
-                    Compress Dossier <i class="fa-solid fa-arrow-right"></i>
-                </a>
+          <div class="step-card">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Order Chronologically (Oldest Month to Newest)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Drag files so the oldest month comes first and the latest month sits at the end (e.g., Oct &rarr; Nov &rarr; Dec &rarr; Jan &rarr; Feb &rarr; Mar). Underwriters expect opening and closing balances to connect continuously.</p>
             </div>
+          </div>
 
-        </section>
-
-        <!-- Interactive Table of Contents -->
-        <nav class="bg-white dark:bg-dark-card p-6 sm:p-8 rounded-3xl border border-slate-200 dark:border-slate-800 mb-16 shadow-sm">
-            <h2 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white font-display mb-4 flex items-center gap-2">
-                <i class="fa-solid fa-list-ol text-brand-600"></i> Table of Contents: Complete Financial Guide
-            </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
-                <a href="#section1" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">1</span> The Banking Dilemma: Why Underwriters Demand One Combined PDF</a>
-                <a href="#section2" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">2</span> The Anatomy of Bank Statement Security &amp; Data Leak Risks</a>
-                <a href="#section3" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">3</span> Bank-by-Bank Password Formula &amp; E-Statement Formats</a>
-                <a href="#section4" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">4</span> Visa Application Requirements (Schengen, US, UK, Canada, Australia)</a>
-                <a href="#section5" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">5</span> Home Loan, Personal Loan &amp; Underwriting Criteria (FOIR &amp; CIBIL)</a>
-                <a href="#section6" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">6</span> Step-by-Step Tutorial: Decrypting, Merging &amp; Ordering Offline</a>
-                <a href="#section7" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">7</span> Merging Physical Passbook Scans with Digital E-Statements</a>
-                <a href="#section8" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">8</span> Hitting File Size Limits: Compressing 6 Months Under 2MB/5MB</a>
-                <a href="#section9" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">9</span> Adding Pagination &amp; Indexing for Loan Officers</a>
-                <a href="#section10" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">10</span> Client-Side WebAssembly Architecture: Why It Is 100% Safe</a>
-                <a href="#section11" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">11</span> Final Pre-Submission Verification Checklist</a>
-                <a href="#section12" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">12</span> Troubleshooting Errors &amp; Password Mismatches</a>
-                <a href="#section13" class="hover:text-brand-600 dark:hover:text-brand-400 flex items-center gap-2"><span class="w-5 h-5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 text-xs flex items-center justify-center font-bold">13</span> Frequently Asked Questions (Comprehensive FAQs)</a>
+          <div class="step-card">
+            <div class="step-num" aria-hidden="true">4</div>
+            <div class="min-w-0">
+              <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white mb-1">Merge, Compress &amp; Add Running Page Numbers</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Click <strong>Merge PDF</strong>. If the combined PDF exceeds portal caps, shrink it with <a href="compress-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Compress PDF</a> and optionally stamp continuous page numbers ("Page 1 of 28") using <a href="add-page-numbers.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Add Page Numbers</a>.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="bank-passwords">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">What Are the Standard Bank Statement PDF Password Formats in India?</h2>
+        <div class="answer-box mb-6">
+          <p>Most Indian banks lock emailed e-statements using a combination of your Customer ID, registered mobile number, name letters, or date of birth. Use the quick reference table below to unlock your files locally before merging (always verify against your bank's email notice if your format differs).</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Bank Name</th>
+                <th scope="col">Common Default Password Formula</th>
+                <th scope="col">Example</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">State Bank of India (SBI Yono)</td>
+                <td>Last 5 digits of registered mobile + DOB (DDMM)</td>
+                <td><code>432101508</code></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">HDFC Bank</td>
+                <td>9-digit Customer ID or DOB (DDMMYYYY)</td>
+                <td><code>123456789</code></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">ICICI Bank</td>
+                <td>First 4 letters of name (lowercase) + DOB (DDMM)</td>
+                <td><code>rahu0511</code></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Axis Bank</td>
+                <td>First 4 letters of name (UPPERCASE) + last 4 digits of Customer ID</td>
+                <td><code>VIKR4321</code></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Kotak Mahindra Bank</td>
+                <td>Customer Relationship Number (CRN)</td>
+                <td><code>987654321</code></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Punjab National Bank (PNB)</td>
+                <td>Customer ID</td>
+                <td><code>PNB12345678</code></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Bank of Baroda (BOB)</td>
+                <td>10-digit registered mobile number</td>
+                <td><code>9876543210</code></td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Canara Bank</td>
+                <td>First 4 letters of name (lowercase) + last 4 digits of mobile</td>
+                <td><code>amit4321</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="loan-visa-rules">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">What Do Home Loan Lenders and Visa Embassies Check in Merged Statements?</h2>
+        <div class="answer-box mb-6">
+          <p>Loan underwriters and visa officers look for continuous date coverage with zero missing months, matching opening and closing balances, consistent salary credits, clean FOIR (existing EMI obligations), zero cheque or NACH bounces, and a single unlocked PDF under the portal's megabyte cap.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2">Home Loans, Personal Loans &amp; ITR</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <li><strong>Salary continuity:</strong> Regular NEFT/RTGS salary credits matching Form 16 and salary slips.</li>
+              <li><strong>FOIR &amp; EMIs:</strong> Existing auto-debit obligations clearly visible for credit appraisal.</li>
+              <li><strong>Zero bounces:</strong> Clean 6-month history without inward cheque or ECS return charges.</li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-2">Schengen, Canada (IRCC), UK &amp; US Visas</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              <li><strong>Single-slot portals:</strong> Canada IRCC enforces a 4 MB max single-file upload for Proof of Financial Support.</li>
+              <li><strong>VFS / Schengen:</strong> Continuous 3–6 month statements showing legal name, bank details, and steady balance.</li>
+              <li><strong>No password lock:</strong> Embassies automatically reject password-encrypted uploads.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="passbook-size">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Do You Merge Passbook Scans and Stay Under 2MB–5MB Portal Limits?</h2>
+        <div class="answer-box mb-6">
+          <p>Scan physical passbook pages at 200–300 DPI, convert the JPG/PNG photos to PDF using <a href="images-to-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Images to PDF</a>, fix sideways pages with <a href="rotate-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Rotate PDF</a>, merge them with your digital e-statements, and shrink the combined file with <a href="compress-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Compress PDF</a> to pass 2MB (SBI), 4MB (IRCC), or 5MB (HDFC/VFS) caps.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Physical Passbook + Digital E-Statements</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Holding a cooperative bank, Gramin Bank, or IPPB passbook? Turn clean phone scans into a portrait PDF with <a href="images-to-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Images to PDF</a>, then append them directly inside <a href="merger.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Merge PDF</a>.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-base text-slate-900 dark:text-white mb-1.5">Keep Numbers Crisp While Compressing</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">A 6-month merged statement can easily reach 8–15 MB due to repeated bank logos. Use <a href="compress-pdf.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Compress PDF</a> (or see <a href="reduce-pdf-size.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Reduce PDF Size Guide</a>) to bring it under 2 MB without blurring figures.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="comparison">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">How Does The PDF Mechanic Compare to Cloud-Based PDF Mergers?</h2>
+        <div class="answer-box mb-6">
+          <p>Cloud-based PDF mergers upload your unlocked bank statements to remote servers, exposing account numbers, balances, and personal addresses. The PDF Mechanic runs entirely inside your local browser memory—passing the Air-Gap Test even with Wi-Fi switched off—with zero watermarks and zero file caps.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">The PDF Mechanic (Offline)</th>
+                <th scope="col">Cloud-Based PDF Tools</th>
+              </tr>
+            </thead>
+            <tbody class="text-slate-700 dark:text-slate-300">
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Financial PII Privacy</td>
+                <td>100% local in browser RAM (zero uploads)</td>
+                <td>Statements uploaded to third-party cloud servers</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Password Decryption</td>
+                <td>Unlocks statements locally without sending passwords</td>
+                <td>Requires sending your PDF + password to remote servers</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Air-Gap / Offline Test</td>
+                <td>Works with Wi-Fi &amp; mobile data turned off</td>
+                <td>Stops working without internet upload</td>
+              </tr>
+              <tr>
+                <td class="font-semibold text-slate-900 dark:text-white">Page &amp; File Limits</td>
+                <td>Unlimited months (3, 6, 12, 36+) &middot; Zero watermarks</td>
+                <td>Often restricts multi-file merges or daily tasks</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="checklist">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-4">What Should You Verify Before Submitting Your Merged Bank Statement?</h2>
+        <div class="answer-box mb-6">
+          <p>Before uploading to a lender or visa portal, confirm six checks: zero missing date gaps between months, legible name and address headers, no remaining password lock, file size strictly below portal caps, consistent portrait orientation, and crisp transaction numbers at 150% zoom.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="info-card">
+            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">1. Continuous Date Flow</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Month 1 closing balance matches Month 2 opening balance with zero skipped days.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">2. No Password Prompt</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Open the merged PDF in your browser or PDF viewer to confirm it opens immediately without a password.</p>
+          </div>
+          <div class="info-card">
+            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white mb-1">3. Under Portal Size Cap</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Verify file size fits comfortably below 2 MB, 4 MB, or 5 MB limits with readable transaction figures.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="guide-cta-box">
+        <div class="min-w-0">
+          <h2 class="font-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-1">Ready to combine your bank statements privately?</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Unlock, merge, and compress your 6-month dossier offline in seconds.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="merger.html" class="inline-flex items-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm px-5 py-3 rounded-xl shadow-md transition">
+            <i class="fa-solid fa-object-group" aria-hidden="true"></i> Open Merge PDF
+          </a>
+          <a href="unlock-pdf.html" class="inline-flex items-center gap-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-semibold text-sm px-4 py-3 rounded-xl transition">
+            <i class="fa-solid fa-unlock" aria-hidden="true"></i> Unlock Statement
+          </a>
+        </div>
+      </div>
+
+      <section id="related-tools">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Related Offline Financial &amp; PDF Tools</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <a href="merger.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Merge PDF Offline</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Combine monthly bank statements chronologically in your browser.</span>
+          </a>
+          <a href="unlock-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Unlock PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Remove bank statement passwords locally before merging.</span>
+          </a>
+          <a href="compress-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Compress PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Shrink 6-month PDF dossiers under 2MB–5MB portal caps.</span>
+          </a>
+          <a href="add-page-numbers.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Add Page Numbers</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Stamp continuous Page 1 of N numbering for underwriters.</span>
+          </a>
+          <a href="images-to-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Images to PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Convert physical passbook photos into portrait PDF pages.</span>
+          </a>
+          <a href="redact-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Redact PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Mask unrelated sensitive numbers locally before sharing.</span>
+          </a>
+          <a href="protect-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">Protect PDF</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Re-encrypt your final dossier with a password before emailing.</span>
+          </a>
+          <a href="how-to-merge-pdf.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">How to Merge PDFs</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Complete desktop &amp; mobile tutorial for offline PDF merging.</span>
+          </a>
+          <a href="pdf-security-explained.html" class="related-card">
+            <span class="font-display font-bold text-slate-900 dark:text-white block mb-1">PDF Security Explained</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Why client-side browser processing protects financial PII.</span>
+          </a>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-5">Frequently Asked Questions</h2>
+        <div class="space-y-3">
+          <details class="faq-item">
+            <summary>Why is merging bank statements offline safer than using cloud PDF tools?</summary>
+            <div class="faq-body">Bank statements contain sensitive financial details including your full account number, CIF/Customer ID, IFSC code, home address, salary credits, loan EMIs, and UPI narrations. The PDF Mechanic is a client-side, browser-based offline PDF toolkit, so your statements stay inside local device memory and are never uploaded to any remote server.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do I merge password-protected SBI, HDFC, ICICI, or Axis bank statements?</summary>
+            <div class="faq-body">Encrypted PDFs cannot be merged directly. First open our offline Unlock PDF tool, enter your valid statement password to save an unlocked copy locally, and then combine all unlocked monthly files inside Merge PDF.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What are the common default password formats for Indian bank statements?</summary>
+            <div class="faq-body">Common defaults include: SBI Yono (last 5 digits of registered mobile + DDMM date of birth), HDFC (9-digit Customer ID or DDMMYYYY), ICICI (first 4 lowercase letters of name + DDMM), and Axis Bank (first 4 uppercase letters of name + last 4 digits of Customer ID). Always check your bank's email instructions if yours differs.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>In what chronological order should bank statements be merged for loans and visas?</summary>
+            <div class="faq-body">Arrange statements chronologically from oldest month to newest month so the opening and closing balances flow seamlessly and your most recent salary credit and latest balance appear at the end of the file.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I combine salary slips or physical passbook scans with e-statements?</summary>
+            <div class="faq-body">Yes. Convert passbook photos to PDF first using our offline Images to PDF tool, fix sideways pages with Rotate PDF if needed, and merge your salary slips, passbook PDF, and monthly e-statements into one single income dossier.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What if my merged 6-month bank statement exceeds a 2MB or 4MB portal limit?</summary>
+            <div class="faq-body">Run the combined PDF through our offline Compress PDF tool to strip redundant graphics while keeping transaction text and account numbers crisp, easily fitting under SBI (2MB), IRCC (4MB), or HDFC/VFS (5MB) portal caps.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does a digital signature checkmark disappear after merging bank PDFs?</summary>
+            <div class="faq-body">Cryptographic PDF signatures bind to the exact byte hash of a single file, so combining multiple PDFs invalidates individual signature containers in any PDF software. If a lender or embassy specifically demands a cryptographically signed master file, submit the original signed file alongside your merged dossier.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How many monthly bank statements can I merge at once, and is it free?</summary>
+            <div class="faq-body">There are no daily caps, watermarks, or charges. You can merge 3, 6, 12, or 36 months of bank statements in one pass completely offline.</div>
+          </details>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
+        </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
         </nav>
-
-        <!-- Deep Long-Form Guide Content -->
-        <article class="prose dark:prose-invert max-w-none text-slate-700 dark:text-slate-300 text-base leading-relaxed space-y-16">
-            
-            <!-- SECTION 1 -->
-            <section id="section1" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    1. The Banking Dilemma: Why Underwriters Demand One Combined PDF Dossier
-                </h2>
-                <p>
-                    Whether you are applying for a Home Loan with <strong>SBI</strong>, <strong>HDFC Bank</strong>, or <strong>ICICI Bank</strong>, submitting financial proofs to <strong>VFS Global</strong> for a Schengen or UK tourist visa, or completing annual Income Tax audit filings with a Chartered Accountant, you will be required to submit <strong>"Last 6 Months Bank Statements"</strong>.
-                </p>
-                <p class="mt-4">
-                    However, modern net banking systems do not make this straightforward. Banks typically issue statements on a monthly cycle. By the time you download your half-yearly record, you are left with 6 to 12 separate PDF files named cryptically like <code>eStatement_Oct2025.pdf</code>, <code>eStatement_Nov2025.pdf</code>, and <code>eStatement_Dec2025.pdf</code>.
-                </p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
-                    <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <h4 class="font-bold text-red-600 dark:text-red-400 mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-xmark"></i> Submitting Separate Disjointed Files</h4>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            Uploading 6 separate monthly PDFs to an online loan portal or visa application form frequently triggers upload errors because portal input fields are typically limited to a single document upload slot. Furthermore, loan underwriters processing hundreds of files daily find disjointed attachments tedious, often leading to unread pages, delayed credit reviews, or outright procedural rejections.
-                        </p>
-                    </div>
-                    <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <h4 class="font-bold text-green-600 dark:text-green-400 mb-2 flex items-center gap-2"><i class="fa-solid fa-circle-check"></i> Submitting a Unified Chronological Dossier</h4>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                            A single, cohesive PDF arranged chronologically from oldest to newest month provides a seamless reading experience. The loan officer can verify salary continuity, track opening and closing balance trends, calculate Average Monthly Balance (AMB), and verify fixed obligations without switching browser tabs.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECTION 2 -->
-            <section id="section2" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    2. The Anatomy of Bank Statement Security: What Data Stays in Your PDF
-                </h2>
-                <p>
-                    A standard retail or current account bank statement is one of the most comprehensive Personally Identifiable Information (PII) documents in modern life. It does not just reflect numbers; it reflects your daily behavioral footprint.
-                </p>
-                <div class="bg-slate-900 text-slate-200 p-6 sm:p-8 rounded-3xl my-6 border border-slate-800 font-mono text-xs sm:text-sm shadow-xl">
-                    <div class="text-brand-400 font-bold mb-3">// Sensitive Financial Data Points Inside a Bank PDF</div>
-                    <ul class="space-y-1.5 text-slate-300">
-                        <li>• <span class="text-amber-400">Core Identity:</span> Full Name, Registered Residential Address, Email ID, Mobile Number</li>
-                        <li>• <span class="text-amber-400">Banking Coordinates:</span> 11-16 Digit Account Number, Customer ID (CIF), IFSC Code, MICR, Branch Code</li>
-                        <li>• <span class="text-amber-400">Earnings &amp; Wealth:</span> Exact Monthly Net Salary, Employer Corporate Name, Dividend Credits, Fixed Deposits</li>
-                        <li>• <span class="text-amber-400">Credit Health:</span> Existing EMI Auto-Debits (NACH / ECS), Credit Card Bill Settlements, Bounce Charges</li>
-                        <li>• <span class="text-amber-400">Private Transactions:</span> UPI IDs, Merchant Purchases, Medical Bills, Insurance Premiums</li>
-                    </ul>
-                </div>
-                <p>
-                    When you upload such a document to an online "free PDF merger", that file is transmitted to a cloud server, temporarily saved in a remote database, and processed on shared infrastructure. If that third-party server suffers a data breach, your full banking profile is exposed.
-                </p>
-            </section>
-
-            <!-- SECTION 3 -->
-            <section id="section3" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    3. Bank-by-Bank Password Formula &amp; E-Statement Formats in India
-                </h2>
-                <p>
-                    Almost every Indian bank automatically encrypts e-statements with a password to protect customer privacy in email transit. However, <strong>PDF merger tools cannot combine password-locked files</strong> without unlocking them first.
-                </p>
-                <p class="mt-2">
-                    Here is the definitive reference table of password combinations across major Indian commercial banks:
-                </p>
-
-                <div class="overflow-x-auto my-6">
-                    <table class="w-full text-left text-xs sm:text-sm border-collapse bg-white dark:bg-dark-card rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <thead>
-                            <tr class="bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold border-b border-slate-200 dark:border-slate-700">
-                                <th class="p-4">Bank Name</th>
-                                <th class="p-4">Standard Default Password Formula</th>
-                                <th class="p-4">Example Scenario</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-400">
-                            <tr>
-                                <td class="p-4 font-bold text-slate-900 dark:text-white">State Bank of India (SBI Yono / e-Statement)</td>
-                                <td class="p-4">Last 5 digits of Registered Mobile Number + Date of Birth (DDMM)</td>
-                                <td class="p-4">Mobile: 98765<strong class="text-brand-600">43210</strong>, DOB: 15/08/1995 &rarr; <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">432101508</code></td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-bold text-slate-900 dark:text-white">HDFC Bank</td>
-                                <td class="p-4">Customer ID (9 Digits) OR Date of Birth (DDMMYYYY)</td>
-                                <td class="p-4">Cust ID: <strong class="text-brand-600">123456789</strong> OR DOB: <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">15081995</code></td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-bold text-slate-900 dark:text-white">ICICI Bank</td>
-                                <td class="p-4">First 4 letters of First Name in lowercase + Date &amp; Month of Birth (DDMM)</td>
-                                <td class="p-4">Name: <strong class="text-brand-600">RAHU</strong>L, DOB: 05/11/1992 &rarr; <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">rahu0511</code></td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-bold text-slate-900 dark:text-white">Axis Bank</td>
-                                <td class="p-4">First 4 letters of Name in UPPERCASE + Last 4 digits of Customer ID</td>
-                                <td class="p-4">Name: <strong class="text-brand-600">VIKR</strong>AM, Cust ID: 98765<strong class="text-brand-600">4321</strong> &rarr; <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">VIKR4321</code></td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-bold text-slate-900 dark:text-white">Kotak Mahindra Bank</td>
-                                <td class="p-4">Customer Relationship Number (CRN) (99% cases)</td>
-                                <td class="p-4">CRN: <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">987654321</code></td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-bold text-slate-900 dark:text-white">Punjab National Bank (PNB)</td>
-                                <td class="p-4">Customer ID (Alphabetical/Numeric format)</td>
-                                <td class="p-4">Cust ID: <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">PNB12345678</code></td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-bold text-slate-900 dark:text-white">Bank of Baroda (BOB)</td>
-                                <td class="p-4">Registered Mobile Number (10 Digits)</td>
-                                <td class="p-4">Mobile: <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">9876543210</code></td>
-                            </tr>
-                            <tr>
-                                <td class="p-4 font-bold text-slate-900 dark:text-white">Canara Bank</td>
-                                <td class="p-4">First 4 letters of Name in lowercase + Last 4 digits of Mobile Number</td>
-                                <td class="p-4">Name: <strong class="text-brand-600">amit</strong>, Mobile: 98765<strong class="text-brand-600">4321</strong> &rarr; <code class="bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded">amit4321</code></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
-            <!-- SECTION 4 -->
-            <section id="section4" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    4. Visa Application Requirements: Schengen, US, UK, Canada &amp; Australia
-                </h2>
-                <p>
-                    Embassies and consulates require bank statements as undeniable proof of financial solvency and ties to your home country. Here is what major visa authorities require:
-                </p>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
-                    <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <h4 class="font-bold text-blue-600 dark:text-blue-400 mb-2 flex items-center gap-2">
-                            <i class="fa-solid fa-passport"></i> Schengen Visa (VFS Global / TLScontact)
-                        </h4>
-                        <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2">
-                            <li>• <strong>Duration:</strong> Exactly last 3 to 6 months of active bank statements.</li>
-                            <li>• <strong>Format:</strong> Continuous statement without date gaps between months.</li>
-                            <li>• <strong>Requirement:</strong> Must clearly display account holder name, official bank seal/stamp, and steady balance sufficient for the entire trip (€100+ per day per person).</li>
-                        </ul>
-                    </div>
-                    <div class="p-6 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <h4 class="font-bold text-red-600 dark:text-red-400 mb-2 flex items-center gap-2">
-                            <i class="fa-solid fa-plane-departure"></i> Canada Tourist &amp; Student Visa (IRCC)
-                        </h4>
-                        <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2">
-                            <li>• <strong>Duration:</strong> Last 4 to 6 months of comprehensive financial records.</li>
-                            <li>• <strong>Single File Rule:</strong> IRCC portal provides only ONE upload button for "Proof of Means of Financial Support" (Max 4MB). All statements, salary slips, and ITRs must be merged into one file.</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECTION 5 -->
-            <section id="section5" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    5. Home Loan &amp; Personal Loan Underwriting Standards (CIBIL &amp; FOIR)
-                </h2>
-                <p>
-                    During retail lending appraisal (Home Loans, LAP, Business Loans), a credit manager analyzes your merged bank statement for specific underwriting metrics:
-                </p>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6 text-xs sm:text-sm">
-                    <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-brand-600 dark:text-brand-400 block font-bold text-sm mb-1.5">Salary Credit Consistency</strong>
-                        <p class="text-slate-600 dark:text-slate-400">Underwriters verify that your net salary is credited around the same calendar date every month via NEFT/RTGS/ACH, matching your Form 16 and salary slips.</p>
-                    </div>
-                    <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-brand-600 dark:text-brand-400 block font-bold text-sm mb-1.5">Fixed Obligation (FOIR)</strong>
-                        <p class="text-slate-600 dark:text-slate-400">All ongoing EMI debits from other financial institutions are mapped against your declared obligations to calculate your disposable income ratio.</p>
-                    </div>
-                    <div class="p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-brand-600 dark:text-brand-400 block font-bold text-sm mb-1.5">Zero Inward Cheque Bounces</strong>
-                        <p class="text-slate-600 dark:text-slate-400">A continuous, clean 6-month statement proves that no inward cheques or NACH auto-debits were returned for insufficient funds (ECS Return).</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECTION 6 -->
-            <section id="section6" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    6. Step-by-Step Technical Tutorial: Decrypting, Merging &amp; Ordering Offline
-                </h2>
-                <p>
-                    Follow this precise workflow to create a pristine, audit-ready financial PDF dossier on The PDF Mechanic:
-                </p>
-
-                <div class="space-y-6 my-8">
-                    <div class="flex gap-4 p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-lg shrink-0">1</div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Unlock Protected PDFs Locally</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Open <a href="unlock-pdf.html" class="text-brand-600 font-bold underline">The PDF Mechanic Unlock Tool</a>. Drop your downloaded bank statement PDFs, enter your password once, and save the decrypted copies to your computer or phone.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4 p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-lg shrink-0">2</div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Open the Secure PDF Merger</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Navigate to <a href="merger.html" class="text-brand-600 font-bold underline">The PDF Mechanic Merger</a>. Drag and drop all 6 or 12 unlocked statement PDFs into the workspace at once.
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4 p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-lg shrink-0">3</div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Arrange Chronologically (Oldest to Newest)</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Drag the visual thumbnail cards to ensure the months run in strict sequential order (e.g. October &rarr; November &rarr; December &rarr; January &rarr; February &rarr; March).
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="flex gap-4 p-5 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <div class="w-10 h-10 rounded-full bg-brand-600 text-white flex items-center justify-center font-bold text-lg shrink-0">4</div>
-                        <div>
-                            <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">Generate &amp; Download Merged PDF</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                                Click <strong>"Merge PDF"</strong>. The WebAssembly engine compiles the pages in local memory and triggers an instant download with 0 bytes transmitted online.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECTION 7 -->
-            <section id="section7" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    7. Merging Physical Passbook Scans with Digital E-Statements
-                </h2>
-                <p>
-                    Many applicants hold accounts with cooperative banks, regional rural banks (Gramin Banks), or post office savings accounts (IPPB) where digital e-statements are unavailable. In such cases, you will have scanned JPEG photos of physical passbook pages.
-                </p>
-                <p class="mt-3">
-                    To merge physical scans with digital e-statements without losing clarity:
-                </p>
-                <ol class="list-decimal pl-5 space-y-2 text-xs sm:text-sm my-4">
-                    <li>Scan your passbook pages at <strong>200–300 DPI greyscale</strong> (avoid heavy shadows or flash glare).</li>
-                    <li>Convert the photo files (JPG/PNG) into a single PDF document using <a href="images-to-pdf.html" class="text-brand-600 font-bold underline">The PDF Mechanic JPG to PDF Tool</a>.</li>
-                    <li>If any pages scanned sideways, use <a href="rotate-pdf.html" class="text-brand-600 font-bold underline">Rotate PDF</a> to ensure all orientation is portrait.</li>
-                    <li>Open <a href="merger.html" class="text-brand-600 font-bold underline">Merge PDF</a>, upload your digital e-statements alongside your passbook PDF, arrange in sequence, and merge.</li>
-                </ol>
-            </section>
-
-            <!-- SECTION 8 -->
-            <section id="section8" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    8. Hitting File Size Limits: Compressing 6 Months Under 2MB/5MB
-                </h2>
-                <p>
-                    Online banking and visa submission portals enforce strict file size caps:
-                </p>
-                <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm my-3">
-                    <li>• <strong>SBI Home Loan Portal:</strong> Max 2MB per upload.</li>
-                    <li>• <strong>HDFC Loan Portal:</strong> Max 5MB.</li>
-                    <li>• <strong>Canada IRCC Visa Portal:</strong> Max 4MB total for financial support.</li>
-                    <li>• <strong>VFS Global Visa Upload:</strong> Max 2MB – 5MB.</li>
-                </ul>
-                <p class="mt-3">
-                    A merged 6-month bank statement often weighs <strong>6MB to 15MB</strong> due to repeated bank vector logos, background watermarks, and high-resolution font tables. 
-                </p>
-                <p class="mt-3">
-                    To shrink this merged file without making numbers illegible, run your merged document through <a href="compressor.html" class="text-brand-600 font-bold underline">The PDF Mechanic Compressor</a>. Our compression engine intelligently downsamples background graphics while preserving font glyph vectors, reducing a 10MB file down to <strong>under 1.5MB</strong> with razor-sharp transaction text.
-                </p>
-            </section>
-
-            <!-- SECTION 9 -->
-            <section id="section9" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    9. Adding Running Pagination &amp; Indexing for Loan Officers
-                </h2>
-                <p>
-                    When submitting a 30-page combined financial statement, each monthly PDF restarts its internal page numbering (e.g. "Page 1 of 4"). This confuses loan officers referring to specific transactions during credit appraisal calls.
-                </p>
-                <p class="mt-3">
-                    Use our <a href="add-page-numbers.html" class="text-brand-600 font-bold underline">Add Page Numbers Tool</a> after merging to stamp unified, continuous running page numbers (e.g. "Page 1 of 28", "Page 2 of 28") in the bottom-right footer. This small detail dramatically improves the professionalism of your application dossier.
-                </p>
-            </section>
-
-            <!-- SECTION 10 -->
-            <section id="section10" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    10. Client-Side WebAssembly Architecture: Why It Is 100% Safe
-                </h2>
-                <p>
-                    <strong>The PDF Mechanic</strong> is engineered differently from almost all other PDF utility websites on the internet.
-                </p>
-                <p class="mt-3">
-                    Traditional online tools upload your document to a cloud server backend (running Python or Node.js) to merge pages. <strong>The PDF Mechanic executes all binary PDF compilation locally in your web browser's RAM</strong> using WebAssembly compiled from high-performance C++ and JavaScript engines.
-                </p>
-                <div class="bg-green-50 dark:bg-green-950/30 p-6 rounded-2xl border border-green-200 dark:border-green-800 text-xs sm:text-sm text-green-900 dark:text-green-300 font-semibold my-6">
-                    <i class="fa-solid fa-circle-check mr-2 text-green-600"></i> The Air-Gap Test: You can literally turn off your internet, Wi-Fi, and mobile data after opening our Merger page. Drop your files, merge them, and save the output. It works 100% offline because zero servers are involved.
-                </div>
-            </section>
-
-            <!-- SECTION 11 -->
-            <section id="section11" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    11. Final Pre-Submission Verification Checklist for Loan &amp; Visa Portals
-                </h2>
-                <p>
-                    Before uploading your combined financial statement to your loan agent or visa portal, verify these 6 critical quality checkpoints:
-                </p>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-6 text-xs sm:text-sm">
-                    <div class="p-4 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-slate-900 dark:text-white block font-bold mb-1">✓ 1. Zero Missing Date Gaps</strong>
-                        <span>Ensure the closing balance of Month 1 exactly matches the opening balance of Month 2 without missing statement periods.</span>
-                    </div>
-                    <div class="p-4 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-slate-900 dark:text-white block font-bold mb-1">✓ 2. Name &amp; Address Visibility</strong>
-                        <span>Confirm your full legal name and address are clearly legible on the first header page of each monthly statement.</span>
-                    </div>
-                    <div class="p-4 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-slate-900 dark:text-white block font-bold mb-1">✓ 3. Complete Removal of Passwords</strong>
-                        <span>Confirm the final merged PDF opens instantly in Acrobat Reader or web browser without prompting for a password.</span>
-                    </div>
-                    <div class="p-4 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-slate-900 dark:text-white block font-bold mb-1">✓ 4. File Size Compliance</strong>
-                        <span>Check that the final document is strictly below the target portal upload limit (e.g. under 2MB or 5MB).</span>
-                    </div>
-                    <div class="p-4 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-slate-900 dark:text-white block font-bold mb-1">✓ 5. Consistent Portrait Orientation</strong>
-                        <span>Make sure no landscape passbook scan is inverted or rotated sideways.</span>
-                    </div>
-                    <div class="p-4 bg-white dark:bg-dark-card rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
-                        <strong class="text-slate-900 dark:text-white block font-bold mb-1">✓ 6. Clean Transaction Numbers</strong>
-                        <span>Zoom into the PDF at 150% to verify that transaction descriptions and credit figures have zero compression artifacts or blurring.</span>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECTION 12 -->
-            <section id="section12" class="scroll-mt-24">
-                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">
-                    12. Troubleshooting Common PDF Errors &amp; Password Mismatches
-                </h2>
-                <div class="space-y-4 my-6">
-                    <details class="bg-white dark:bg-dark-card p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
-                        <summary class="font-bold text-slate-900 dark:text-white cursor-pointer text-sm">Error: "The file is encrypted or password-protected and cannot be merged"</summary>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 pl-3 border-l-2 border-brand-500">
-                            <strong>Solution:</strong> Open our <a href="unlock-pdf.html" class="text-brand-600 font-bold underline">Unlock PDF Tool</a>, upload the locked statement, type your password once, and save the decrypted PDF. Re-upload the unlocked file to the Merger tool.
-                        </p>
-                    </details>
-                    <details class="bg-white dark:bg-dark-card p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
-                        <summary class="font-bold text-slate-900 dark:text-white cursor-pointer text-sm">Error: "Merged bank statement PDF still fails portal upload"</summary>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 pl-3 border-l-2 border-brand-500">
-                            <strong>Solution:</strong> Your combined file likely exceeds the portal's MB limit. Run the merged PDF through our <a href="compressor.html" class="text-brand-600 font-bold underline">Compress PDF Tool</a> to reduce it below 2MB.
-                        </p>
-                    </details>
-                    <details class="bg-white dark:bg-dark-card p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
-                        <summary class="font-bold text-slate-900 dark:text-white cursor-pointer text-sm">Error: "Digital signature banner appears broken after merging"</summary>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-2 pl-3 border-l-2 border-brand-500">
-                            <strong>Solution:</strong> When multiple PDF streams are merged into one file, cryptographic signature container hashes are invalidated. This is standard PDF behavior across all software (including Adobe Acrobat). For loan and visa submissions, underwriters verify the printed text, account numbers, and bank logo; if an original cryptographic signature is mandatory, banks accept the combined dossier along with the separate signed master certificate.
-                        </p>
-                    </details>
-                </div>
-            </section>
-
-            <!-- SECTION 13: FAQS -->
-            <section id="section13" class="scroll-mt-24 pt-8 border-t border-slate-200 dark:border-slate-800">
-                <div class="text-center mb-8">
-                    <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display">
-                        13. Frequently Asked Questions (Financial &amp; Technical FAQs)
-                    </h2>
-                    <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">
-                        Everything you need to know about combining bank statements safely.
-                    </p>
-                </div>
-
-                <div class="space-y-4 max-w-4xl mx-auto">
-                    <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                            <span>Why is merging bank statements locally safer than cloud tools?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                            Local processing ensures your bank account numbers, IFSC codes, home address, salary credits, and transaction descriptions are never sent over the internet or stored on a third-party server. All work happens in volatile RAM on your own device.
-                        </p>
-                    </details>
-
-                    <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                            <span>How many monthly bank statements can I merge at once?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                            There are zero arbitrary limits on The PDF Mechanic. You can merge 3 months, 6 months, 12 months, or 3 years of bank statements (100+ pages) in a single operation.
-                        </p>
-                    </details>
-
-                    <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                            <span>Can I combine salary slips with bank statements in the same PDF?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                            Yes! Many home loan and visa portals ask for income proof in one file. You can upload your 3 salary slip PDFs followed by your 6 monthly bank statement PDFs into the Merger tool and combine them into a single comprehensive income dossier.
-                        </p>
-                    </details>
-
-                    <details class="group bg-white dark:bg-dark-card border border-slate-200 dark:border-slate-700 rounded-2xl p-4 cursor-pointer transition">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white text-sm">
-                            <span>Is this tool free of cost?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500 leading-relaxed">
-                            Yes, 100% free with no hidden charges, watermarks, file limits, or account registration required.
-                        </p>
-                    </details>
-                </div>
-            </section>
-
-        </article>
-
-        <!-- Final Conversion CTA Block -->
-        <section class="mt-16 bg-gradient-to-br from-slate-900 via-brand-950 to-slate-900 text-white p-8 sm:p-12 rounded-3xl shadow-2xl text-center border border-slate-800">
-            <span class="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-brand-500/20 text-brand-400 text-xs font-bold uppercase tracking-wider mb-4 border border-brand-500/30">
-                <i class="fa-solid fa-bolt"></i> Ready to Prepare Your Financial Dossier?
-            </span>
-            <h2 class="text-2xl sm:text-4xl font-bold font-display mb-4 text-white">
-                Merge Your Bank Statements Offline in Seconds
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed">
-                100% Private, zero file uploads, and trusted by thousands of applicants for Home Loans, Visas, and ITR filings.
-            </p>
-
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="merger.html" class="bg-brand-600 hover:bg-brand-700 text-white px-8 py-4 rounded-2xl font-bold text-sm sm:text-base transition shadow-xl shadow-brand-500/25 flex items-center gap-2">
-                    <i class="fa-solid fa-object-group"></i> Open Secure PDF Merger
-                </a>
-                <a href="unlock-pdf.html" class="bg-slate-800 hover:bg-slate-700 text-white px-8 py-4 rounded-2xl font-bold text-sm sm:text-base transition border border-slate-700 flex items-center gap-2">
-                    <i class="fa-solid fa-unlock"></i> Unlock Bank Statement
-                </a>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-      <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-          <div class="col-span-1 sm:col-span-2 md:col-span-1">
-              <div class="flex items-center gap-2 mb-4 text-white">
-                  <i class="fa-solid fa-wrench text-brand-600 text-xl"></i>
-                  <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-              </div>
-              <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                  Built for speed and privacy. The world's fastest client-side PDF workspace for financial documents, government forms, and e-commerce labels.
-              </p>
-          </div>
-          <div>
-              <h4 class="text-white font-bold text-sm mb-4">Financial Tools</h4>
-              <ul class="space-y-2 text-sm">
-                  <li><a href="merger.html" class="hover:text-brand-500 transition">Merge Bank Statements</a></li>
-                  <li><a href="unlock-pdf.html" class="hover:text-brand-500 transition">Unlock Bank PDF</a></li>
-                  <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress Loan PDF</a></li>
-                  <li><a href="pdf-to-excel.html" class="hover:text-brand-500 transition">Statement to Excel</a></li>
-              </ul>
-          </div>
-          <div>
-              <h4 class="text-white font-bold text-sm mb-4">Popular Guides</h4>
-              <ul class="space-y-2 text-sm">
-                  <li><a href="merge-bank-statements.html" class="text-brand-500 font-semibold">Merge Bank Statements Guide</a></li>
-                  <li><a href="ecommerce-shipping-label-crop-guide.html" class="hover:text-brand-500 transition">Shipping Label Guide</a></li>
-                  <li><a href="how-to-merge-pdf.html" class="hover:text-brand-500 transition">How to Merge PDF</a></li>
-                  <li><a href="reduce-pdf-size.html" class="hover:text-brand-500 transition">Reduce PDF Size</a></li>
-              </ul>
-          </div>
-          <div>
-              <h4 class="text-white font-bold text-sm mb-4">Legal &amp; Privacy</h4>
-              <ul class="space-y-2 text-sm">
-                  <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                  <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                  <li><a href="sitemap.xml" class="hover:text-brand-500 transition">Sitemap</a></li>
-              </ul>
-          </div>
       </div>
-      <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-          &copy; <span id="year"></span> The PDF Mechanic. All rights reserved. 100% In-Browser Financial Privacy Guaranteed.
-      </div>
-    </footer>
 
-    <!-- Scripts -->
-    <script src="common.js" defer></script>
-    <script>
-      const themeToggle = document.getElementById('themeToggle');
-      const html = document.documentElement;
-      themeToggle.addEventListener('click', () => {
-        html.classList.toggle('dark');
-        localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-      });
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
+
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="common.js" defer></script>
 </body>
 </html>

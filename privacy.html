@@ -1,158 +1,325 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Privacy Policy | The PDF Mechanic - Secure Offline PDF Tools</title>
-    <meta name="description" content="Read the Privacy Policy for The PDF Mechanic. We guarantee 100% client-side security, zero server file uploads, and full compliance with third-party cloud integrations like Google Drive and Dropbox." />
-    <meta name="robots" content="index, follow" />
-    
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
-
-    <!-- Fonts & CDNs -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        darkMode: 'class', 
-        theme: {
-          extend: {
-            colors: { 
-                brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
-                dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } 
-            },
-            fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] }
-          }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
         }
-      }
-    </script>
-    <style>
-        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); }
-        .dark .glass-nav { background: rgba(15, 23, 42, 0.9); }
-    </style>
-</head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen transition-colors duration-300">
+      } catch (e) {}
+    })();
+  </script>
 
-    <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-dark-border transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <a href="index.html" class="flex items-center gap-2 group">
-            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
-                <i class="fa-solid fa-wrench"></i>
-            </div>
-            <span class="font-display font-bold text-xl tracking-tight">The PDF Mechanic</span>
-          </a>
-          <button id="themeToggle" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
+  <title>Privacy Policy — Zero-Upload PDF Tools | The PDF Mechanic</title>
+  <meta name="description" content="Read the Privacy Policy for The PDF Mechanic. 100% client-side browser processing, zero file uploads, no tracking cookies, and Google API Limited Use compliance." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/privacy.html" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Privacy Policy — Zero-Upload PDF Tools | The PDF Mechanic" />
+  <meta property="og:description" content="The PDF Mechanic processes every document locally in your browser with zero server uploads and full Google API Limited Use compliance." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/privacy.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Privacy Policy — Zero-Upload PDF Tools | The PDF Mechanic" />
+  <meta name="twitter:description" content="100% client-side browser processing, zero file uploads, and Google API Limited Use compliance." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
+
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy — The PDF Mechanic",
+    "url": "https://www.thepdfmechanic.com/privacy.html",
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. This Privacy Policy explains our zero-upload processing architecture, local storage usage, and Google API Limited Use compliance.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "The PDF Mechanic",
+      "url": "https://www.thepdfmechanic.com/"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://www.thepdfmechanic.com/privacy.html" }
+    ]
+  }
+  </script>
+</head>
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
+
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="flex items-center gap-2.5 group">
+          <div class="w-9 h-9 bg-brand-600 rounded-xl flex items-center justify-center text-white text-base shadow-md group-hover:bg-brand-700 transition">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
+          </div>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight text-slate-900 dark:text-white">The PDF Mechanic</span>
+        </a>
+
+        <div class="flex items-center gap-5">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+            <a href="index.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
           </button>
         </div>
       </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 pb-6 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span aria-current="page">Privacy Policy</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-brand-800">
+        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse" aria-hidden="true"></span>
+        100% Client-Side &middot; Zero File Uploads
+      </div>
+
+      <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-slate-900 dark:text-white tracking-tight">
+        Privacy <span class="text-brand-600">Policy</span>
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400">Last updated: January 2026</p>
+    </div>
+  </header>
+
+  <main class="flex-grow max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+
+    <nav class="mb-8" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#no-uploads" class="toc-pill">1. No File Uploads</a>
+        <a href="#data-collection" class="toc-pill">2. Data Collection</a>
+        <a href="#cookies-storage" class="toc-pill">3. Cookies &amp; Storage</a>
+        <a href="#cloud-integrations" class="toc-pill">4. Google Drive &amp; Dropbox</a>
+        <a href="#gdpr-ccpa" class="toc-pill">5. GDPR &amp; CCPA</a>
+        <a href="#contact" class="toc-pill">6. Contact</a>
+      </div>
     </nav>
 
-    <main class="max-w-4xl mx-auto px-4 py-16 flex-grow">
-        <div class="text-center md:text-left border-b border-slate-200 dark:border-slate-800 pb-8 mb-8">
-            <h1 class="font-display text-4xl font-extrabold mb-3 text-slate-900 dark:text-white">Privacy Policy</h1>
-            <p class="text-sm text-slate-500 dark:text-slate-400">Last updated: January 2026</p>
+    <article class="surface-card rounded-3xl shadow-xl border p-6 sm:p-10 prose-block space-y-10">
+
+      <div class="answer-box">
+        <strong>Privacy summary:</strong> The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Every PDF, image, and office file you open is processed exclusively inside your own browser memory (RAM). Your files are never uploaded to, viewed on, or stored by our servers.
+      </div>
+
+      <section id="no-uploads" class="space-y-3">
+        <h2>1. No File Uploads</h2>
+        <p>Unlike cloud-based PDF utilities, <strong>The PDF Mechanic</strong> operates entirely inside your web browser ("client-side") using JavaScript and WebAssembly. Your files are <strong>never</strong> uploaded to, processed on, or saved to our servers. All document processing—including merging, compression, editing, OCR, and conversion—takes place strictly on your local device.</p>
+        <p>You can verify this directly at any time by opening your browser's Developer Tools (Network tab) while running any tool: no document bytes are transmitted over the network.</p>
+      </section>
+
+      <section id="data-collection" class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-8">
+        <h2>2. Data Collection &amp; Processing</h2>
+        <p>Because processing runs locally on your hardware, we have no technical mechanism to view, intercept, or access your documents, invoices, bank statements, photos, or any personal data contained within your files. We do not require account registration and do not collect or store personal user profiles.</p>
+        <p>We may use basic, anonymized traffic measurement to monitor aggregate page visits and site performance, which is never associated with your documents or file contents.</p>
+      </section>
+
+      <section id="cookies-storage" class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-8">
+        <h2>3. Cookies, Local Storage &amp; Browser Cache</h2>
+        <p>Our website uses browser <code>localStorage</code> solely to remember your display theme preference (Dark or Light mode). Certain offline tools (such as WebAssembly Python or on-device AI models) use standard browser caching so required libraries load faster on repeat visits without re-downloading. We do not deploy cross-site tracking cookies or sell user data to third-party ad networks.</p>
+      </section>
+
+      <section id="cloud-integrations" class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-8">
+        <h2>4. Google API &amp; Third-Party Cloud Integrations</h2>
+        <p>The PDF Mechanic may provide optional, direct integration with external cloud storage services—specifically <strong>Google Drive</strong> and <strong>Dropbox</strong>—allowing you to import files directly into your browser for local processing. When you choose to use these integrations:</p>
+        <ul>
+          <li><strong>Explicit Consent:</strong> We only access specific user-selected files after you explicitly authenticate and select a file through the official Google Picker or Dropbox Chooser interface.</li>
+          <li><strong>No Server-Side Transmission:</strong> The contents of any file retrieved from Google Drive or Dropbox are loaded directly into your browser's temporary memory (RAM). This data is never sent, uploaded, or saved to any of our servers.</li>
+          <li><strong>Google Limited Use Compliance:</strong> The PDF Mechanic's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="content-link">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+        </ul>
+      </section>
+
+      <section id="gdpr-ccpa" class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-8">
+        <h2>5. GDPR &amp; CCPA Compliance</h2>
+        <p>We respect international privacy frameworks, including the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA):</p>
+        <ul>
+          <li><strong>Privacy by Design:</strong> Since we never collect, store, or transmit your private files or personal identifiers, there is no historical record of your documents on our systems to delete, modify, or export.</li>
+          <li><strong>No Data Sharing or Sale:</strong> We do not lease, trade, sell, or otherwise transfer your private files or document contents to any third parties.</li>
+        </ul>
+      </section>
+
+      <section id="contact" class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-8">
+        <h2>6. Contact Information</h2>
+        <p>If you have questions, feedback, or concerns regarding our offline document processing architecture or this Privacy Policy, please contact us directly:</p>
+        <p class="font-semibold text-base text-slate-900 dark:text-white">
+          Email: <a href="mailto:rehan953625@gmail.com" class="content-link">rehan953625@gmail.com</a>
+        </p>
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          You can also review our <a href="terms.html" class="content-link">Terms of Service</a> or read how browser-based PDF security works in <a href="pdf-security-explained.html" class="content-link">PDF Security Explained</a>.
+        </p>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fa-solid fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
-        
-        <div class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-300 space-y-8">
-            
-            <section class="space-y-3">
-                <h3 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="text-brand-600">1.</span> No File Uploads
-                </h3>
-                <p>Unlike other online PDF utilities, <strong>The PDF Mechanic</strong> operates entirely inside your web browser ("client-side"). Your files are <strong>never</strong> uploaded to, processed on, or saved to our servers. All document processing—including merging, compression, and conversion—takes place strictly on your local device.</p>
-            </section>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-            <section class="space-y-3">
-                <h3 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="text-brand-600">2.</span> Data Collection & Processing
-                </h3>
-                <p>Because processing runs locally on your hardware, we have no mechanism to view or access your documents, invoices, bank statements, or any personal data contained within your PDFs. We do not collect, harvest, or store personal user information. We may utilize anonymized analytics (such as Google Analytics) to monitor general website traffic patterns, but this tracking never includes or associated with file contents.</p>
-            </section>
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-            <section class="space-y-3">
-                <h3 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="text-brand-600">3.</span> Cookies & Local Storage
-                </h3>
-                <p>Our website utilizes browser local storage solely to remember your UI preference (Dark/Light mode). We do not deploy cross-site tracking cookies or use cookies for targeted behavioral advertising.</p>
-            </section>
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
-            <section class="space-y-3">
-                <h3 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="text-brand-600">4.</span> Google API & Third-Party Cloud Integrations
-                </h3>
-                <p>The PDF Mechanic provides optional, direct integration with external cloud storage services, specifically **Google Drive** and **Dropbox**, allowing you to seamlessly import files for processing. When you choose to use these features:</p>
-                <ul class="list-disc pl-6 space-y-2">
-                    <li><strong>Explicit Consent:</strong> We only access specific user-selected files after you explicitly authenticate and choose a file via the official Google Picker or Dropbox Chooser systems.</li>
-                    <li><strong>No Server-side Transmission:</strong> The contents of any file retrieved from Google Drive or Dropbox are loaded directly into your browser's temporary sandbox memory (RAM). This data is never sent, uploaded, or saved to any external servers.</li>
-                    <li><strong>Google Limited Use Compliance:</strong> The PDF Mechanic's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" class="underline text-brand-600 hover:text-brand-700">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
-                </ul>
-            </section>
-
-            <section class="space-y-3">
-                <h3 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="text-brand-600">5.</span> GDPR & CCPA Compliance
-                </h3>
-                <p>We respect international privacy frameworks, including the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA):</p>
-                <ul class="list-disc pl-6 space-y-2">
-                    <li><strong>User Rights:</strong> Since we never collect, store, or transmit your private files or personal identifiers, there is no historical record of your data on our systems for us to delete, modify, or export. Your right to privacy is preserved by design.</li>
-                    <li><strong>Information Sharing:</strong> We do not lease, trade, sell, or otherwise transfer your private data or document contents to any third parties.</li>
-                </ul>
-            </section>
-
-            <section class="space-y-3 border-t border-slate-200 dark:border-slate-800 pt-6">
-                <h3 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <span class="text-brand-600">6.</span> Contact Information
-                </h3>
-                <p>If you have questions, feedback, or concerns regarding our offline document processing architecture or this Privacy Policy, please reach out to our administration team at:</p>
-                <p class="font-semibold text-brand-600 text-lg">Email: <a href="mailto:rehan953625@gmail.com" class="hover:underline">rehan953625@gmail.com</a></p>
-            </section>
-
-        </div>
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 text-center">
-            <div class="text-xs text-slate-600">
-                &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-                <div class="mt-2 space-x-4">
-                    <a href="index.html" class="hover:text-white transition">Home</a>
-                    <a href="privacy.html" class="text-white font-bold transition">Privacy Policy</a>
-                    <a href="terms.html" class="hover:text-white transition">Terms of Use</a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script>
-      // Theme Toggle Logic
-      const themeToggle = document.getElementById('themeToggle');
-      const html = document.documentElement;
-      
-      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        html.classList.add('dark');
-      } else { 
-        html.classList.remove('dark'); 
-      }
-      
-      themeToggle.addEventListener('click', () => {
-        html.classList.toggle('dark');
-        localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-      });
-      
-      document.getElementById('year').textContent = new Date().getFullYear();
-    </script>
+  <script src="common.js" defer></script>
 </body>
 </html>

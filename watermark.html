@@ -1,729 +1,1069 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    
-    <title>Drag & Drop Watermark to PDF | Custom Position Offline | The PDF Mechanic</title>
-    <meta name="description" content="Add text or image watermarks to PDF with Drag & Drop positioning. Place watermark anywhere on the page instantly. Secure, offline, and free." />
-    <meta name="keywords" content="drag and drop watermark pdf, move watermark pdf, place watermark anywhere, pdf stamper custom position, add logo to pdf specific position, free pdf watermark tool offline" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.thepdfmechanic.com/watermark.html" />
-    
-    <!-- Favicon & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#2563eb">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
 
+  <title>Watermark PDF Offline — Text &amp; Logo | The PDF Mechanic</title>
+  <meta name="description" content="Add text or logo watermarks to PDF files offline with drag-and-drop positioning, tiled grids, rotation, and opacity controls. Free, zero uploads, no signup." />
+  <meta name="author" content="The PDF Mechanic" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://www.thepdfmechanic.com/watermark.html" />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Watermark PDF - Drag & Drop Positioning" />
-    <meta property="og:description" content="Simply drag your watermark to place it anywhere on the PDF page. Full control." />
-    <meta property="og:image" content="https://www.thepdfmechanic.com/og-watermark.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/android-icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Watermark PDF - Drag & Drop" />
-    <meta name="twitter:description" content="Simply drag your watermark to place it anywhere on the PDF page." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="The PDF Mechanic" />
+  <meta property="og:title" content="Watermark PDF Offline — Text &amp; Logo | The PDF Mechanic" />
+  <meta property="og:description" content="Drag and drop text or logo watermarks onto any PDF page or apply a tiled grid offline in your browser. Zero uploads and full WYSIWYG accuracy." />
+  <meta property="og:url" content="https://www.thepdfmechanic.com/watermark.html" />
+  <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Watermark PDF Offline — Text &amp; Logo | The PDF Mechanic" />
+  <meta name="twitter:description" content="Add custom-positioned or tiled text and logo watermarks to PDFs 100% locally in your browser." />
+  <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-    <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-    <script>
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-    </script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://unpkg.com" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
-    <script>
-      tailwind.config = {
-        darkMode: 'class', 
-        theme: {
-          extend: {
-            colors: { 
-                brand: { 50: '#eff6ff', 100: '#dbeafe', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 900: '#1e3a8a' },
-                dark: { bg: '#0f172a', card: '#1e293b', text: '#f8fafc', border: '#334155' } 
-            },
-            fontFamily: { sans: ['Inter', 'sans-serif'], display: ['Outfit', 'sans-serif'] },
-            animation: { 'fade-in': 'fadeIn 0.5s ease-out' },
-            keyframes: { fadeIn: { '0%': { opacity: '0', transform: 'translateY(10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } } }
-          }
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadArea.hidden,
+    #settingsArea.hidden,
+    #downloadArea.hidden,
+    #textOptions.hidden,
+    #imageOptions.hidden,
+    #singlePosControls.hidden,
+    #watermarkOverlay.hidden,
+    #tilePreviewLayer.hidden,
+    #loadingPreview.hidden { display: none !important; }
+
+    .wm-drop-zone {
+      border: 2px dashed #cbd5e1;
+      border-radius: 1.25rem;
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .dark .wm-drop-zone { border-color: #475569; }
+    .wm-drop-zone:hover,
+    .wm-drop-zone.drag-active {
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .dark .wm-drop-zone:hover,
+    .dark .wm-drop-zone.drag-active {
+      border-color: #3b82f6;
+      background: rgba(30, 58, 138, 0.22);
+    }
+
+    .wm-workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 960px) {
+      .wm-workspace {
+        grid-template-columns: 330px 1fr;
+        align-items: start;
+      }
+    }
+
+    .wm-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .wm-file-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 0.75rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+    }
+    .dark .wm-file-bar {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .wm-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      padding: 0.25rem;
+      border-radius: 0.75rem;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+    .dark .wm-tabs {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .wm-tab-btn {
+      padding: 0.5rem 0.65rem;
+      border-radius: 0.55rem;
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: #475569;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+    .dark .wm-tab-btn { color: #94a3b8; }
+    .wm-tab-btn.is-active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+
+    .wm-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.35rem;
+    }
+    .dark .wm-label { color: #cbd5e1; }
+
+    .wm-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 0.65rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      font-size: 0.875rem;
+    }
+    .dark .wm-input {
+      background: #0f172a;
+      color: #f8fafc;
+      border-color: #475569;
+    }
+
+    .wm-range {
+      width: 100%;
+      accent-color: #2563eb;
+      cursor: pointer;
+    }
+
+    .wm-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .wm-preset-btn {
+      padding: 0.3rem 0.55rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+    .wm-preset-btn:hover {
+      background: #dbeafe;
+      color: #1d4ed8;
+      border-color: #93c5fd;
+    }
+    .dark .wm-preset-btn {
+      background: #1e293b;
+      color: #cbd5e1;
+      border-color: #334155;
+    }
+    .dark .wm-preset-btn:hover {
+      background: rgba(37, 99, 235, 0.3);
+      color: #93c5fd;
+    }
+
+    .wm-btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: 0.8rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.5);
+      transition: background-color 150ms ease, opacity 150ms ease;
+    }
+    .wm-btn-primary:hover:not(:disabled) { background: #1d4ed8; }
+    .wm-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .wm-btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+    }
+    .dark .wm-btn-secondary {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+
+    .wm-preview-stage {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+    }
+    .dark .wm-preview-stage {
+      background: #0f172a;
+      border-color: #334155;
+    }
+
+    .wm-preview-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      box-shadow: 0 14px 32px -10px rgba(15, 23, 42, 0.35);
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .wm-preview-canvas {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+
+    .wm-overlay {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      z-index: 10;
+      padding: 0.25rem;
+      border-radius: 0.4rem;
+    }
+    .wm-overlay:hover {
+      outline: 2px dashed rgba(37, 99, 235, 0.65);
+    }
+
+    .wm-tile-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden;
+    }
+    .wm-tile-item {
+      position: absolute;
+      transform: translate(-50%, -50%);
+    }
+
+    .wm-empty-logo {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #dc2626;
+      background: rgba(254, 226, 226, 0.9);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.35rem;
+    }
+
+    .wm-loading {
+      position: absolute;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      z-index: 20;
+    }
+    .dark .wm-loading { background: rgba(15, 23, 42, 0.85); }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "Add Watermark to PDF Offline - The PDF Mechanic",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
+    "isAccessibleForFree": true,
+    "url": "https://www.thepdfmechanic.com/watermark.html",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Add drag-and-drop text or logo watermarks or repeating 3x3 tiled watermarks to every PDF page locally with zero file uploads.",
+    "featureList": [
+      "Drag-and-drop custom watermark positioning with 1:1 WYSIWYG live preview",
+      "Text watermarks (including Unicode/Hindi/Arabic) and PNG/JPG/WebP logo watermarks",
+      "Single stamp or 3x3 repeating tiled grid watermark across every page",
+      "Accurate center-pivot rotation, opacity, color, and responsive size controls",
+      "100% browser-based offline processing with zero uploads or watermarks"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Mohd Rehan",
+      "url": "https://www.thepdfmechanic.com/about.html"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Add a Text or Logo Watermark to a PDF Offline",
+    "description": "Stamp a custom-positioned or tiled text or image watermark onto PDF pages directly in your browser using The PDF Mechanic.",
+    "totalTime": "PT1M",
+    "tool": {
+      "@type": "HowToTool",
+      "name": "The PDF Mechanic Watermark PDF Tool"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Select your PDF file",
+        "text": "Click the upload box or drag and drop your PDF. Page 1 renders locally in your browser as a live WYSIWYG preview."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Choose Text or Logo watermark",
+        "text": "Type custom text (including Hindi, Arabic, or symbols), pick color and font size, or upload a PNG, JPG, or WebP logo."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Drag to position or enable Tiled Grid",
+        "text": "Drag the watermark directly on the page preview, use quick corner/center presets, or switch to Tiled Grid (3x3), then adjust rotation and opacity."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 4,
+        "name": "Apply and download",
+        "text": "Click Apply Watermark to PDF to stamp every page identically at exact proportional coordinates and save your watermarked PDF locally."
+      }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/index.html" },
+      { "@type": "ListItem", "position": 2, "name": "Add Watermark", "item": "https://www.thepdfmechanic.com/watermark.html" }
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do I position the watermark exactly where I want it?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Simply click or touch the watermark on the live page preview and drag it anywhere on the page. You can also use the Center and Corner preset buttons, fine-tune X/Y sliders, or switch to Tiled Grid mode."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does the exported PDF match the rotated preview position?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The engine calculates exact center-pivot rotation math and proportional page dimensions so your rotated text or logo lands in the exact spot shown on the preview across every page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I add a company logo (PNG, JPG, or WebP) as a watermark?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Switch to the Image tab, upload any PNG, JPG, or WebP logo, adjust its width as a percentage of the page, set opacity and rotation, and drag it into place."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I add Hindi, Arabic, or non-English text watermarks?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Standard English/Latin text is embedded as crisp vector PDF text, while Hindi, Arabic, Urdu, CJK, or emoji watermarks are automatically rendered as high-resolution transparent graphics so they never crash or show broken symbols."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this tool upload my PDF or company logo to a server?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Preview rendering and PDF watermarking both run 100% locally inside your browser using JavaScript. Your documents and logos never leave your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I add a repeating diagonal watermark across the whole page?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Switch the Layout toggle from Single to Tiled Grid (3x3). The tool automatically stamps a balanced 3x3 repeating watermark pattern across every page of your PDF."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does drag-and-drop watermarking work on mobile phones and tablets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pointer-based touch dragging lets you move the watermark smoothly with your finger on Android and iOS without accidentally scrolling the page."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can recipients easily remove my watermark afterward?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Standard PDF watermarks sit on the page layer. To make a watermark much harder to edit or strip out, run the downloaded file through our offline Flatten PDF or Protect PDF tool afterward."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What if my PDF is password-protected?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Encrypted PDFs cannot be stamped until unlocked. Use our offline Unlock PDF tool first to remove the password locally, then add your watermark here."
         }
       }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Drag & Drop Watermark PDF",
-      "applicationCategory": "ProductivityApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "description": "A free online tool to add text or image watermarks to PDF documents with drag and drop positioning."
-    }
-    </script>
-
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [{
-        "@type": "Question",
-        "name": "How do I position the watermark?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "It's easy! Just click and drag the watermark on the preview image to place it exactly where you want."
-        }
-      },{
-        "@type": "Question",
-        "name": "Does it work on Mobile?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, you can use your finger to touch and drag the watermark on your phone screen."
-        }
-      },{
-        "@type": "Question",
-        "name": "Is my document secure?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. The watermarking process happens locally in your browser using JavaScript. Your files are never uploaded to any server."
-        }
-      }]
-    }
-    </script>
+    ]
+  }
+  </script>
 </head>
-<body class="font-sans bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-dark-text flex flex-col min-h-screen transition-colors duration-300">
+<body class="page-bg font-sans flex flex-col min-h-screen transition-colors duration-300">
 
-    <nav class="sticky top-0 z-50 bg-white/90 dark:bg-dark-bg/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 transition-colors">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex h-16 items-center justify-between">
-          <div class="flex items-center gap-4">
-              <a href="index.html" class="flex items-center gap-2 group">
-                <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-md group-hover:bg-brand-700 transition">
-                    <i class="fa-solid fa-wrench"></i>
-                </div>
-                <span class="font-display font-bold text-xl tracking-tight hidden sm:block">The PDF Mechanic</span>
-              </a>
+  <nav class="sticky top-0 z-50 glass-nav border-b border-slate-200 dark:border-slate-800 transition-colors" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 group min-w-0">
+          <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg shrink-0">
+            <i class="fa-solid fa-wrench" aria-hidden="true"></i>
           </div>
-          <div class="flex items-center gap-4">
-             <a href="index.html" class="text-sm font-medium text-slate-500 hover:text-brand-600 dark:text-slate-400 transition hidden md:block">
-                <i class="fa-solid fa-arrow-left mr-1"></i> Back Home
-             </a>
-             <button id="themeToggle" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition hover:ring-2 ring-brand-500">
-                <i class="fa-solid fa-moon dark:hidden"></i>
-                <i class="fa-solid fa-sun hidden dark:block"></i>
-             </button>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight truncate">The PDF Mechanic</span>
+        </a>
+        <div class="flex items-center gap-5 shrink-0">
+          <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+            <a href="index.html" class="hover:text-brand-600 transition">All Tools</a>
+            <a href="guides.html" class="hover:text-brand-600 transition">Guides</a>
+            <a href="about.html" class="hover:text-brand-600 transition">About</a>
+          </div>
+          <button id="themeToggle" type="button" class="w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-yellow-400 flex items-center justify-center transition" aria-label="Toggle dark mode">
+            <i class="fa-solid fa-moon dark:hidden" aria-hidden="true"></i>
+            <i class="fa-solid fa-sun hidden dark:block" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header class="pt-8 sm:pt-12 pb-6 sm:pb-8 text-center px-4">
+    <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <a href="index.html#edit">Security &amp; Edit</a>
+      <span aria-hidden="true">&rsaquo;</span>
+      <span aria-current="page">Add Watermark</span>
+    </nav>
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-blue-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-blue-800">
+      <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> Drag &amp; Drop + Tiled Grid &middot; Text &amp; Logo &middot; Zero Uploads
+    </div>
+    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 tracking-tight">
+      Watermark PDF <span class="text-brand-600">Offline</span>
+    </h1>
+    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+      Drag and drop text or logo watermarks anywhere on the page — or stamp a repeating 3&times;3 grid — with exact WYSIWYG preview and zero uploads.
+    </p>
+  </header>
+
+  <main class="flex-grow w-full px-4 pb-16">
+
+    <!-- Interactive Tool Card -->
+    <div class="max-w-6xl mx-auto surface-card rounded-3xl shadow-xl border overflow-hidden relative mb-12">
+      <div class="p-6 sm:p-8">
+
+        <div id="fileError" class="hidden inline-alert inline-alert-error mb-5" role="alert">
+          <i class="fa-solid fa-circle-exclamation mt-0.5 shrink-0" aria-hidden="true"></i>
+          <span id="fileErrorText"></span>
+        </div>
+
+        <!-- Upload Area -->
+        <div id="uploadArea">
+          <div id="dropZone" class="wm-drop-zone" role="button" tabindex="0" aria-label="Click or drag a PDF file here to add a watermark">
+            <input type="file" id="fileInput" accept=".pdf,application/pdf" class="hidden" aria-label="Choose a PDF file to watermark" />
+            <div class="w-20 h-20 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mx-auto mb-5">
+              <i class="fa-solid fa-stamp text-3xl text-brand-600" aria-hidden="true"></i>
+            </div>
+            <h2 class="font-display text-xl sm:text-2xl font-bold mb-2">Select PDF File to Watermark</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Drag and drop your PDF here, or click to browse &middot; Processed 100% locally</p>
+            <span class="wm-btn-primary inline-flex pointer-events-none" style="width:auto;padding:0.65rem 1.4rem;font-size:0.9rem;">
+              <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Choose PDF File
+            </span>
+          </div>
+          <!-- Cloud Import Actions (managed by cloud-import.js) -->
+          <div class="cloud-actions" data-cloud-actions-for="fileInput">
+            <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="fileInput" aria-label="Import from Google Drive">
+              <svg width="18" height="18" viewBox="0 0 87.3 78" aria-hidden="true" style="flex-shrink:0"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>
+              <span>Google Drive</span>
+            </button>
+            <button type="button" class="cloud-btn" data-cloud-provider="dropbox" data-cloud-target="fileInput" aria-label="Import from Dropbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex-shrink:0"><path fill="#0061FF" d="M6 2 0 6l6 4 6-4-6-4zm12 0-6 4 6 4 6-4-6-4zM0 14l6 4 6-4-6-4-6 4zm18-4-6 4 6 4 6-4-6-4zM6 19.2l6 3.8 6-3.8-6-3.8-6 3.8z"/></svg>
+              <span>Dropbox</span>
+            </button>
           </div>
         </div>
+
+        <!-- Editor Area -->
+        <div id="settingsArea" class="hidden">
+          <div class="wm-workspace">
+
+            <!-- Controls Sidebar -->
+            <div class="wm-sidebar">
+              <div class="wm-file-bar">
+                <div class="min-w-0">
+                  <p id="fileName" class="font-bold text-sm truncate">document.pdf</p>
+                  <p id="fileMeta" class="text-xs text-slate-500 dark:text-slate-400"></p>
+                </div>
+                <button id="changeFileBtn" type="button" class="text-slate-400 hover:text-red-500 p-1 shrink-0" aria-label="Change PDF file" title="Change PDF file">
+                  <i class="fa-solid fa-xmark text-base" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <!-- Text vs Image Tabs -->
+              <div class="wm-tabs" role="tablist" aria-label="Watermark type">
+                <button id="tabTextBtn" type="button" role="tab" aria-selected="true" class="wm-tab-btn is-active">
+                  <i class="fa-solid fa-font mr-1" aria-hidden="true"></i> Text
+                </button>
+                <button id="tabImageBtn" type="button" role="tab" aria-selected="false" class="wm-tab-btn">
+                  <i class="fa-solid fa-image mr-1" aria-hidden="true"></i> Logo / Image
+                </button>
+              </div>
+
+              <!-- Text Options -->
+              <div id="textOptions" class="space-y-3">
+                <div>
+                  <label for="textWatermarkInput" class="wm-label"><span>Watermark Text</span></label>
+                  <input type="text" id="textWatermarkInput" class="wm-input" value="CONFIDENTIAL" placeholder="Enter text (any language)" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="colorInput" class="wm-label"><span>Color</span></label>
+                    <input type="color" id="colorInput" value="#64748b" class="wm-input" style="height:2.4rem;padding:0.2rem;cursor:pointer;" />
+                  </div>
+                  <div>
+                    <label for="fontSizeInput" class="wm-label"><span>Font Size (pt)</span></label>
+                    <input type="number" id="fontSizeInput" value="48" min="8" max="200" class="wm-input" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Image Options -->
+              <div id="imageOptions" class="hidden space-y-3">
+                <div>
+                  <label for="imageWatermarkInput" class="wm-label"><span>Upload Logo</span></label>
+                  <input type="file" id="imageWatermarkInput" accept="image/png,image/jpeg,image/webp" class="wm-input text-xs" />
+                  <p id="imageFileHint" class="text-xs text-slate-500 dark:text-slate-400 mt-1">PNG, JPG, or WebP logo</p>
+                </div>
+                <div>
+                  <label for="scaleRange" class="wm-label"><span>Logo Size</span><span id="scaleVal" class="text-brand-600">35% of page width</span></label>
+                  <input type="range" id="scaleRange" min="5" max="90" value="35" class="wm-range" />
+                </div>
+              </div>
+
+              <!-- Single vs Tiled Layout -->
+              <div>
+                <span class="wm-label"><span>Layout Mode</span></span>
+                <div class="wm-tabs" role="group" aria-label="Watermark layout mode">
+                  <button id="modeSingleBtn" type="button" class="wm-tab-btn is-active">Single (Drag)</button>
+                  <button id="modeTileBtn" type="button" class="wm-tab-btn">Tiled Grid (3&times;3)</button>
+                </div>
+              </div>
+
+              <!-- Position Presets & Sliders (Single Mode) -->
+              <div id="singlePosControls" class="space-y-3">
+                <div>
+                  <span class="wm-label"><span>Quick Position</span></span>
+                  <div class="wm-presets">
+                    <button type="button" class="wm-preset-btn" data-preset-pos="50,50">Center</button>
+                    <button type="button" class="wm-preset-btn" data-preset-pos="20,85">Top-Left</button>
+                    <button type="button" class="wm-preset-btn" data-preset-pos="80,85">Top-Right</button>
+                    <button type="button" class="wm-preset-btn" data-preset-pos="20,15">Bottom-Left</button>
+                    <button type="button" class="wm-preset-btn" data-preset-pos="80,15">Bottom-Right</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <div>
+                    <label for="xRange" class="wm-label"><span>Horizontal (X)</span></label>
+                    <input type="range" id="xRange" min="0" max="100" value="50" class="wm-range" />
+                  </div>
+                  <div>
+                    <label for="yRange" class="wm-label"><span>Vertical (Y)</span></label>
+                    <input type="range" id="yRange" min="0" max="100" value="50" class="wm-range" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Rotation & Opacity -->
+              <div>
+                <label for="rotationRange" class="wm-label"><span>Rotation</span><span id="rotVal" class="text-brand-600">45&deg;</span></label>
+                <input type="range" id="rotationRange" min="0" max="360" value="45" class="wm-range" />
+              </div>
+
+              <div>
+                <label for="opacityRange" class="wm-label"><span>Opacity</span><span id="opaVal" class="text-brand-600">40%</span></label>
+                <input type="range" id="opacityRange" min="0.05" max="1" step="0.05" value="0.4" class="wm-range" />
+              </div>
+
+              <button id="processBtn" type="button" class="wm-btn-primary">
+                <i class="fa-solid fa-stamp" aria-hidden="true"></i> Apply Watermark to PDF
+              </button>
+            </div>
+
+            <!-- Live WYSIWYG Preview -->
+            <div class="wm-preview-stage">
+              <div id="previewWrapper" class="wm-preview-wrap">
+                <canvas id="pdfPreview" class="wm-preview-canvas"></canvas>
+                <div id="watermarkOverlay" class="wm-overlay" style="left:50%;top:50%;" title="Drag to reposition watermark">
+                  <div id="watermarkElement"></div>
+                </div>
+                <div id="tilePreviewLayer" class="wm-tile-layer hidden"></div>
+              </div>
+              <div id="loadingPreview" class="wm-loading hidden" aria-live="polite">
+                <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl" aria-hidden="true"></i>
+                <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">Rendering Page 1 Preview...</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Result Area -->
+        <div id="downloadArea" class="hidden text-center py-8">
+          <div class="w-16 h-16 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 rounded-full flex items-center justify-center mx-auto mb-4">
+            <i class="fa-solid fa-check text-3xl" aria-hidden="true"></i>
+          </div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mb-2">Watermark Applied Successfully</h2>
+          <p id="resultSummary" class="text-sm sm:text-base text-slate-600 dark:text-slate-400 mb-6 max-w-lg mx-auto"></p>
+          <div class="flex flex-wrap justify-center gap-3">
+            <a id="downloadLink" class="wm-btn-primary" style="width:auto;padding:0.8rem 1.75rem;" href="#" download="watermarked.pdf">
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Download Watermarked PDF
+            </a>
+            <button id="editAgainBtn" type="button" class="wm-btn-secondary">
+              <i class="fa-solid fa-sliders" aria-hidden="true"></i> Adjust Watermark
+            </button>
+            <button id="startOverBtn" type="button" class="wm-btn-secondary">
+              <i class="fa-solid fa-rotate-right" aria-hidden="true"></i> Watermark Another PDF
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="trust-strip">
+        <span><i class="fa-solid fa-shield-halved text-brand-600" aria-hidden="true"></i> 100% Local Processing</span>
+        <span><i class="fa-solid fa-crosshairs text-brand-600" aria-hidden="true"></i> 1:1 WYSIWYG Positioning</span>
+        <span><i class="fa-solid fa-ban text-brand-600" aria-hidden="true"></i> Zero Uploads &middot; No Signup</span>
+      </div>
+    </div>
+
+    <!-- On-Page TOC -->
+    <nav class="max-w-4xl mx-auto mb-10" aria-label="On this page">
+      <div class="toc-pills">
+        <a href="#how-to-watermark" class="toc-pill">How It Works</a>
+        <a href="#wysiwyg-features" class="toc-pill">Text, Logos &amp; Grids</a>
+        <a href="#offline-vs-cloud" class="toc-pill">Offline vs Cloud</a>
+        <a href="#related-tools" class="toc-pill">Related Tools</a>
+        <a href="#faq" class="toc-pill">FAQ</a>
       </div>
     </nav>
 
-    <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full">
-        
-        <div class="text-center mb-10">
-            <span class="inline-block py-1 px-3 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-600 dark:text-brand-300 text-xs font-bold uppercase tracking-wider mb-3">Offline Tool</span>
-            <h1 class="font-display text-4xl md:text-5xl font-extrabold mb-4 text-slate-900 dark:text-white">Watermark PDF Files</h1>
-            <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-                Drag and drop your watermark anywhere on the page. Secure, fast, and easy.
-            </p>
+    <!-- Section 1: How It Works -->
+    <section id="how-to-watermark" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">How Do You Add a Custom Watermark to a PDF Offline?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Drop your PDF into The PDF Mechanic Watermark tool, choose Text (any language) or a PNG/JPG/WebP logo, drag it anywhere on the live page preview (or switch to 3&times;3 Tiled Grid), set opacity and rotation, and click <em>Apply Watermark to PDF</em>. Everything runs locally in your browser with zero uploads.
+      </div>
+      <ol class="step-list">
+        <li><strong>Select your PDF file:</strong> Click or drag your PDF into the drop zone. Page 1 renders immediately as a live WYSIWYG canvas preview.</li>
+        <li><strong>Choose Text or Logo watermark:</strong> Type text like <em>CONFIDENTIAL</em>, <em>DRAFT</em>, or Hindi/Arabic text, or upload a PNG, JPG, or WebP company logo.</li>
+        <li><strong>Drag to position or enable Tiled Grid:</strong> Drag directly on the preview, tap Center/Corner presets, or switch to <em>Tiled Grid (3&times;3)</em>, then dial in rotation and opacity.</li>
+        <li><strong>Apply and download:</strong> Click <em>Apply Watermark to PDF</em> to stamp every page proportionally and download your file immediately.</li>
+      </ol>
+      <p>The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Need to prevent edits after watermarking? Follow up locally with <a href="flatten-pdf.html" class="content-link">Flatten PDF</a> or <a href="protect-pdf.html" class="content-link">Protect PDF</a>.</p>
+    </section>
+
+    <!-- Section 2: WYSIWYG Features -->
+    <section id="wysiwyg-features" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">Why Does Center-Pivot Preview Matching Matter?</h2>
+      <div class="answer-box">
+        <strong>Short answer:</strong> Standard PDF libraries rotate text around its bottom-left corner rather than its center, causing diagonal watermarks to drift off-target. Our engine computes exact 2D center-pivot coordinates and scales previews proportionally to your PDF&rsquo;s true dimensions so what you see on screen is exactly what downloads.
+      </div>
+      <ul>
+        <li><strong>Text in any script:</strong> Latin text embeds as crisp vector Helvetica Bold; Hindi, Arabic, Urdu, CJK, and symbols automatically render as high-DPI transparent PNGs so they never crash or show broken boxes.</li>
+        <li><strong>Smart logo sizing:</strong> Logo size is controlled as a percentage of PDF page width (5%&ndash;90%) so high-resolution PNG or WebP logos fit cleanly without overflowing page edges.</li>
+        <li><strong>3&times;3 Tiled Grid mode:</strong> Protects draft proposals, sample portfolios, and property documents with an even repeating diagonal grid across every page.</li>
+      </ul>
+    </section>
+
+    <!-- Section 3: Offline vs Cloud -->
+    <section id="offline-vs-cloud" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800 prose-block">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-4">How Does The PDF Mechanic Compare to Cloud PDF Watermark Tools?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>The PDF Mechanic (Offline)</th>
+              <th>Typical Cloud Watermark Sites</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Document &amp; logo privacy</strong></td>
+              <td>100% local in browser &mdash; zero server uploads</td>
+              <td>Both PDF and brand logo uploaded to remote servers</td>
+            </tr>
+            <tr>
+              <td><strong>Interactive Drag &amp; Drop preview</strong></td>
+              <td>Yes, live 1:1 WYSIWYG mouse &amp; touch drag + 3&times;3 grid</td>
+              <td>Often fixed 9-point dropdowns with no live drag</td>
+            </tr>
+            <tr>
+              <td><strong>Unicode / Hindi / Arabic text</strong></td>
+              <td>Supported seamlessly via auto high-DPI fallback</td>
+              <td>Frequently garbled or Latin-only</td>
+            </tr>
+            <tr>
+              <td><strong>Tool watermark added?</strong></td>
+              <td>Never &mdash; only your own watermark is applied</td>
+              <td>Free tiers often stamp their own branding</td>
+            </tr>
+            <tr>
+              <td><strong>Cost &amp; limits</strong></td>
+              <td>Free, unlimited, no signup</td>
+              <td>Daily task limits or subscription paywalls</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Related Tools (9 Cards) -->
+    <section id="related-tools" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Related Offline PDF Tools</h2>
+      <div class="related-grid">
+        <a href="protect-pdf.html" class="related-card">
+          <strong>Protect PDF</strong>
+          <span>Lock watermarked PDFs with AES-256 password encryption.</span>
+        </a>
+        <a href="flatten-pdf.html" class="related-card">
+          <strong>Flatten PDF</strong>
+          <span>Bake annotations and forms into static non-editable pages.</span>
+        </a>
+        <a href="add-page-numbers.html" class="related-card">
+          <strong>Add Page Numbers</strong>
+          <span>Stamp clean header or footer page numbers across your PDF.</span>
+        </a>
+        <a href="esign-pdf.html" class="related-card">
+          <strong>eSign PDF</strong>
+          <span>Draw, type, or upload a signature onto any PDF page locally.</span>
+        </a>
+        <a href="redact-pdf.html" class="related-card">
+          <strong>Redact PDF</strong>
+          <span>Permanently black out sensitive details and strip metadata.</span>
+        </a>
+        <a href="pdf-editor.html" class="related-card">
+          <strong>PDF Editor</strong>
+          <span>Add text, shapes, and highlights directly inside your browser.</span>
+        </a>
+        <a href="compress-pdf.html" class="related-card">
+          <strong>Compress PDF</strong>
+          <span>Shrink PDF file size offline before emailing or sharing.</span>
+        </a>
+        <a href="unlock-pdf.html" class="related-card">
+          <strong>Unlock PDF</strong>
+          <span>Remove a known password locally before watermarking.</span>
+        </a>
+        <a href="pdf-security-explained.html" class="related-card">
+          <strong>PDF Security Explained</strong>
+          <span>Learn how client-side tools protect confidential documents.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- FAQ Section (9 Verbatim Matches) -->
+    <section id="faq" class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>How do I position the watermark exactly where I want it?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Simply click or touch the watermark on the live page preview and drag it anywhere on the page. You can also use the Center and Corner preset buttons, fine-tune X/Y sliders, or switch to Tiled Grid mode.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Does the exported PDF match the rotated preview position?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. The engine calculates exact center-pivot rotation math and proportional page dimensions so your rotated text or logo lands in the exact spot shown on the preview across every page.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Can I add a company logo (PNG, JPG, or WebP) as a watermark?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Switch to the Image tab, upload any PNG, JPG, or WebP logo, adjust its width as a percentage of the page, set opacity and rotation, and drag it into place.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Can I add Hindi, Arabic, or non-English text watermarks?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Standard English/Latin text is embedded as crisp vector PDF text, while Hindi, Arabic, Urdu, CJK, or emoji watermarks are automatically rendered as high-resolution transparent graphics so they never crash or show broken symbols.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Does this tool upload my PDF or company logo to a server?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">No. Preview rendering and PDF watermarking both run 100% locally inside your browser using JavaScript. Your documents and logos never leave your device.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>How do I add a repeating diagonal watermark across the whole page?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Switch the Layout toggle from Single to Tiled Grid (3x3). The tool automatically stamps a balanced 3x3 repeating watermark pattern across every page of your PDF.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Does drag-and-drop watermarking work on mobile phones and tablets?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Yes. Pointer-based touch dragging lets you move the watermark smoothly with your finger on Android and iOS without accidentally scrolling the page.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>Can recipients easily remove my watermark afterward?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Standard PDF watermarks sit on the page layer. To make a watermark much harder to edit or strip out, run the downloaded file through our offline Flatten PDF or Protect PDF tool afterward.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex justify-between items-center gap-3 font-semibold">
+            <span>What if my PDF is password-protected?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed">Encrypted PDFs cannot be stamped until unlocked. Use our offline Unlock PDF tool first to remove the password locally, then add your watermark here.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pdfm-footer" aria-label="Site footer">
+    <div class="pdfm-footer-inner">
+      <div class="pdfm-footer-top">
+        <div class="pdfm-footer-brand">
+          <a href="index.html" class="pdfm-footer-logo">
+            <span class="pdfm-footer-logo-badge" aria-hidden="true"><i class="fas fa-wrench"></i></span>
+            <span class="font-display">The PDF Mechanic</span>
+          </a>
+          <p class="pdfm-footer-desc">The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Process documents locally with zero server uploads.</p>
         </div>
+        <nav class="pdfm-footer-quick" aria-label="Quick links">
+          <a href="index.html">All Tools</a>
+          <a href="guides.html">Guides</a>
+          <a href="about.html">About Us</a>
+          <a href="https://apps.microsoft.com/detail/9nkmjhhm37x9" target="_blank" rel="noopener noreferrer">Windows App</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="sitemap.xml">Sitemap</a>
+        </nav>
+      </div>
 
-        <div class="bg-white dark:bg-dark-card rounded-3xl shadow-xl border border-slate-200 dark:border-dark-border overflow-hidden min-h-[500px] transition-colors relative mb-20">
-            
-            <div class="p-6 md:p-8">
-                
-                <div id="uploadArea" class="border-3 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl p-16 text-center hover:bg-brand-50 dark:hover:bg-brand-900/10 hover:border-brand-500 transition duration-300 cursor-pointer group relative" onclick="document.getElementById('fileInput').click()">
-                    <input type="file" id="fileInput" accept="application/pdf" class="hidden">
-                    
-                    <div class="w-24 h-24 bg-brand-50 dark:bg-brand-900/20 rounded-full flex items-center justify-center mb-6 mx-auto group-hover:scale-110 transition duration-300">
-                        <i class="fa-solid fa-up-down-left-right text-4xl text-brand-600"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">Select PDF File</h3>
-                    <p class="text-slate-500 dark:text-slate-400">or drop PDF here</p>
-                </div>
+      <nav class="pdfm-footer-acc-grid" aria-label="All tools and guides">
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">PDF Tools <span class="pdfm-footer-acc-count">16</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="compress-pdf.html">Compress PDF</a></li>
+            <li><a href="merger.html">Merge PDF</a></li>
+            <li><a href="splitter.html">Split PDF</a></li>
+            <li><a href="delete-pages.html">Delete PDF Pages</a></li>
+            <li><a href="rotate-pdf.html">Rotate PDF</a></li>
+            <li><a href="crop-pdf.html">Crop PDF</a></li>
+            <li><a href="reorder-pages.html">Reorder Pages</a></li>
+            <li><a href="pdf-editor.html">PDF Editor</a></li>
+            <li><a href="redact-pdf.html">Redact PDF</a></li>
+            <li><a href="flatten-pdf.html">Flatten PDF</a></li>
+            <li><a href="watermark.html">Add Watermark</a></li>
+            <li><a href="add-page-numbers.html">Add Page Numbers</a></li>
+            <li><a href="protect-pdf.html">Protect PDF</a></li>
+            <li><a href="unlock-pdf.html">Unlock PDF</a></li>
+            <li><a href="esign-pdf.html">eSign PDF</a></li>
+            <li><a href="compare-pdf.html">Compare PDF</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Convert &amp; OCR <span class="pdfm-footer-acc-count">12</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="pdf-to-word.html">PDF to Word</a></li>
+            <li><a href="word-to-pdf.html">Word to PDF</a></li>
+            <li><a href="pdf-to-excel.html">PDF to Excel</a></li>
+            <li><a href="excel-to-pdf.html">Excel to PDF</a></li>
+            <li><a href="pdf-to-pptx.html">PDF to PowerPoint</a></li>
+            <li><a href="pptx-to-pdf.html">PowerPoint to PDF</a></li>
+            <li><a href="pdf-to-images.html">PDF to Images</a></li>
+            <li><a href="images-to-pdf.html">Images to PDF</a></li>
+            <li><a href="html-to-pdf.html">HTML to PDF</a></li>
+            <li><a href="translate-pdf.html">Translate PDF</a></li>
+            <li><a href="ocr.html">OCR &amp; Text Extractor</a></li>
+            <li><a href="extract-images-from-pdf.html">Extract Images</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Images &amp; Sellers <span class="pdfm-footer-acc-count">7</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="image-compressor.html">Image Compressor</a></li>
+            <li><a href="web-image-optimizer.html">Web Image Optimizer</a></li>
+            <li><a href="photo-quality-enhancer.html">Photo Enhancer</a></li>
+            <li><a href="amazon-shipping-label-crop-tool.html">Amazon Label Cropper</a></li>
+            <li><a href="flipkart-shipping-label-crop-tool.html">Flipkart Label Cropper</a></li>
+            <li><a href="meesho-shipping-label-crop-tool.html">Meesho Label Cropper</a></li>
+            <li><a href="ecommerce-shipping-label-crop-guide.html">E-Commerce Label Guide</a></li>
+          </ul>
+        </details>
+        <details class="pdfm-footer-acc">
+          <summary>
+            <span class="pdfm-footer-acc-title">Guides &amp; Solutions <span class="pdfm-footer-acc-count">19</span></span>
+            <span class="pdfm-footer-acc-arrow" aria-hidden="true"></span>
+          </summary>
+          <ul class="pdfm-footer-acc-list">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="guides.html">All PDF Guides</a></li>
+            <li><a href="compress-pdf-100kb/">Compress PDF to 100KB</a></li>
+            <li><a href="merge-pdf-offline-android/">Merge PDF Offline Android</a></li>
+            <li><a href="free-ocr-tool/">Free Offline OCR Tool</a></li>
+            <li><a href="pdf-to-word-no-upload/">PDF to Word No Upload</a></li>
+            <li><a href="reduce-pdf-size.html">Reduce PDF Size Guide</a></li>
+            <li><a href="how-to-merge-pdf.html">How to Merge PDFs</a></li>
+            <li><a href="how-to-split-pdf.html">How to Split PDFs</a></li>
+            <li><a href="what-is-a-pdf.html">What is a PDF?</a></li>
+            <li><a href="pdf-security-explained.html">PDF Security Explained</a></li>
+            <li><a href="private-offline-pdf-tools.html">Private Offline PDF Tools</a></li>
+            <li><a href="resize-for-govt-jobs.html">Govt Job PDF Resize Guide</a></li>
+            <li><a href="merge-bank-statements.html">Merge Bank Statements</a></li>
+            <li><a href="custom-pdf-tools-development.html">Custom PDF Tools</a></li>
+            <li><a href="index.html">All Tools Home</a></li>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Service</a></li>
+            <li><a href="sitemap.xml">XML Sitemap</a></li>
+          </ul>
+        </details>
+      </nav>
 
-                <div id="settingsArea" class="hidden animate-fade-in flex flex-col lg:flex-row gap-8">
-                    
-                    <div class="w-full lg:w-1/3 space-y-5">
-                        
-                        <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
-                            <div class="flex items-center gap-2 overflow-hidden">
-                                <i class="fa-solid fa-file-pdf text-brand-600 text-xl"></i>
-                                <span id="fileName" class="font-semibold text-slate-800 dark:text-slate-200 text-sm truncate">doc.pdf</span>
-                            </div>
-                            <button onclick="location.reload()" class="text-slate-400 hover:text-red-500 transition"><i class="fa-solid fa-xmark"></i></button>
-                        </div>
+      <div class="pdfm-footer-bottom">
+        <span>&copy; <span id="year"></span> The PDF Mechanic. All rights reserved.</span>
+        <span>100% Client-Side &middot; Offline-Ready &middot; Zero Uploads</span>
+      </div>
+    </div>
+  </footer>
 
-                        <div class="flex gap-4 border-b border-slate-200 dark:border-slate-700">
-                            <button onclick="switchTab('text')" id="tab-text" class="pb-2 px-2 font-bold text-brand-600 border-b-2 border-brand-600 transition text-sm">Text</button>
-                            <button onclick="switchTab('image')" id="tab-image" class="pb-2 px-2 font-medium text-slate-500 dark:text-slate-400 hover:text-brand-600 transition border-b-2 border-transparent text-sm">Image</button>
-                        </div>
-
-                        <div id="textOptions" class="space-y-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Text</label>
-                                <input type="text" id="textWatermarkInput" value="CONFIDENTIAL" class="w-full border border-slate-300 dark:border-slate-600 rounded-lg p-2.5 bg-white dark:bg-dark-card text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-brand-500 outline-none text-sm" oninput="updatePreview()">
-                            </div>
-                            
-                            <div class="flex gap-4">
-                                <div class="flex-1">
-                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Color</label>
-                                    <div class="flex items-center gap-2">
-                                        <input type="color" id="colorInput" value="#cccccc" class="h-9 w-full p-1 rounded border border-slate-300 dark:border-slate-600 bg-white dark:bg-dark-card cursor-pointer" oninput="updatePreview()">
-                                    </div>
-                                </div>
-                                <div class="flex-1">
-                                    <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Font Size</label>
-                                    <input type="number" id="fontSizeInput" value="50" class="w-full border border-slate-300 dark:border-slate-600 rounded-lg p-2 bg-white dark:bg-dark-card text-slate-700 dark:text-slate-200 focus:ring-2 focus:ring-brand-500 outline-none text-sm" oninput="updatePreview()">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div id="imageOptions" class="hidden space-y-4">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Upload Logo</label>
-                                <input type="file" id="imageWatermarkInput" accept="image/png, image/jpeg" class="w-full border border-slate-300 dark:border-slate-600 rounded-lg p-2 bg-white dark:bg-dark-card text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100" onchange="handleImageUpload()">
-                            </div>
-                             <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Scale (%)</label>
-                                <input type="range" id="scaleRange" min="10" max="200" value="50" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-600" oninput="updatePreview()">
-                            </div>
-                        </div>
-
-                        <div class="space-y-4 pt-4 border-t border-slate-200 dark:border-slate-700">
-                             
-                             <div class="bg-brand-50 dark:bg-brand-900/20 p-3 rounded-lg border border-brand-100 dark:border-brand-800/50">
-                                <p class="text-xs text-brand-700 dark:text-brand-300 font-semibold flex items-center gap-2">
-                                    <i class="fa-solid fa-hand-pointer"></i>
-                                    Drag the watermark on preview to move
-                                </p>
-                             </div>
-
-                             <div class="opacity-50 hover:opacity-100 transition-opacity">
-                                <label class="block text-xs font-bold text-slate-500 mb-2">Fine Tune Position (X/Y)</label>
-                                <div class="space-y-3">
-                                    <div>
-                                        <input type="range" id="xRange" min="0" max="100" value="50" class="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-600" oninput="updateFromSliders()">
-                                    </div>
-                                    <div>
-                                        <input type="range" id="yRange" min="0" max="100" value="50" class="w-full h-1 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-600" oninput="updateFromSliders()">
-                                    </div>
-                                </div>
-                             </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex justify-between">
-                                    <span>Rotation</span>
-                                    <span id="rotVal" class="text-brand-600">45°</span>
-                                </label>
-                                <input type="range" id="rotationRange" min="0" max="360" value="45" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-600" oninput="updatePreview()">
-                            </div>
-
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1 flex justify-between">
-                                    <span>Opacity</span>
-                                    <span id="opaVal" class="text-brand-600">0.5</span>
-                                </label>
-                                <input type="range" id="opacityRange" min="0.1" max="1" step="0.1" value="0.5" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-brand-600" oninput="updatePreview()">
-                            </div>
-                        </div>
-
-                         <button id="processBtn" class="w-full bg-brand-600 text-white px-6 py-3 rounded-xl font-bold text-lg hover:bg-brand-700 shadow-lg shadow-brand-500/30 transform transition hover:-translate-y-1 flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-stamp"></i> Apply Watermark
-                        </button>
-                    </div>
-
-                    <div class="w-full lg:w-2/3 bg-slate-100 dark:bg-slate-900 rounded-xl p-4 flex items-center justify-center relative overflow-hidden min-h-[400px]">
-                        
-                        <div id="previewWrapper" class="relative shadow-2xl border border-slate-300 dark:border-slate-700 cursor-crosshair">
-                             <canvas id="pdfPreview" class="block max-w-full h-auto pointer-events-none"></canvas>
-                             
-                             <div id="watermarkOverlay" class="absolute transform -translate-x-1/2 -translate-y-1/2 z-10 cursor-move select-none touch-none hover:ring-2 ring-brand-500/50 rounded-lg p-2 transition-shadow" style="left: 50%; bottom: 50%;">
-                                 <div id="watermarkElement" class="origin-center whitespace-nowrap" style="transform: rotate(-45deg); opacity: 0.5;">
-                                     CONFIDENTIAL
-                                 </div>
-                             </div>
-
-                        </div>
-
-                        <div id="loadingPreview" class="absolute inset-0 bg-white/80 dark:bg-dark-card/80 flex flex-col items-center justify-center z-20 hidden">
-                             <i class="fa-solid fa-circle-notch fa-spin text-brand-600 text-3xl"></i>
-                             <p class="text-sm font-semibold mt-2 text-slate-700 dark:text-slate-300">Generating Preview...</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="downloadArea" class="hidden text-center py-10 animate-fade-in">
-                    <div class="w-20 h-20 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
-                        <i class="fa-solid fa-check text-4xl text-green-600 dark:text-green-400"></i>
-                    </div>
-                    <h3 class="text-2xl font-bold text-slate-800 dark:text-white mb-2">Success!</h3>
-                    <p class="text-slate-600 dark:text-slate-400 mb-8">Watermark has been applied.</p>
-                    
-                    <button id="downloadBtn" class="bg-brand-600 text-white px-10 py-3 rounded-lg font-bold text-lg hover:bg-brand-700 shadow-md transition">
-                        <i class="fa-solid fa-download mr-2"></i> Download PDF
-                    </button>
-                    
-                    <button onclick="location.reload()" class="block mx-auto mt-6 text-slate-500 hover:text-brand-600 underline text-sm">
-                        Process Another File
-                    </button>
-                </div>
-
-            </div>
-
-            <div class="bg-slate-50 dark:bg-slate-800/50 p-4 border-t border-slate-200 dark:border-slate-700 flex justify-center items-center gap-6 text-sm text-slate-500 dark:text-slate-400 flex-wrap">
-                <span class="flex items-center gap-2"><i class="fa-solid fa-lock text-brand-500"></i> Secure Processing</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-brand-500"></i> Drag & Drop</span>
-                <span class="flex items-center gap-2"><i class="fa-solid fa-crosshairs text-brand-500"></i> Custom Position</span>
-            </div>
-        </div>
-
-        <section class="mb-20">
-            <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-8 font-display">Drag & Drop Watermark on PDF</h2>
-            
-            <article class="prose dark:prose-invert max-w-none text-slate-600 dark:text-slate-400 leading-relaxed">
-                <p class="mb-6">
-                    Placing a watermark shouldn't be a guessing game. With The PDF Mechanic's <strong>Drag & Drop Watermark Tool</strong>, you can simply grab your text or logo and place it exactly where you want it on the page. No more dealing with confusing coordinates or restricted positions.
-                </p>
-
-                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">Why is Drag & Drop better?</h3>
-                <p class="mb-6">
-                    It offers the most intuitive experience. Just like you would place a sticker on a physical paper, you can move your digital watermark freely.
-                </p>
-                <ul class="list-disc pl-5 space-y-2 mb-6">
-                    <li><strong>Visual Precision:</strong> See exactly where the watermark lands relative to your text.</li>
-                    <li><strong>Touch Friendly:</strong> Works perfectly on smartphones and tablets. Just touch and drag.</li>
-                    <li><strong>Instant Feedback:</strong> What you see in the preview is exactly what you get in the final PDF.</li>
-                </ul>
-            </article>
-        </section>
-
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-20">
-            <div>
-                <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-6">Frequently Asked Questions</h2>
-                <div class="space-y-4">
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>How do I move the watermark?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">
-                            Simply click (or touch) the watermark on the preview image and drag it to your desired location.
-                        </p>
-                    </details>
-                    <details class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 cursor-pointer shadow-sm">
-                        <summary class="flex justify-between items-center font-bold text-slate-800 dark:text-white">
-                            <span>Is the position accurate?</span>
-                            <span class="transition group-open:rotate-180"><i class="fa-solid fa-chevron-down text-brand-500"></i></span>
-                        </summary>
-                        <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 pl-2 border-l-2 border-brand-500">
-                            Yes! The tool calculates the exact percentage of the position relative to the page size, ensuring it stays in the same spot on every page of your PDF.
-                        </p>
-                    </details>
-                </div>
-            </div>
-            
-             <div class="flex flex-col justify-center">
-                <div class="bg-brand-50 dark:bg-brand-900/10 rounded-3xl p-8 border border-brand-100 dark:border-brand-800/30 text-center">
-                    <div class="w-16 h-16 bg-brand-100 dark:bg-brand-900/30 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
-                        <i class="fa-solid fa-shield-cat"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Privacy First</h3>
-                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-6">
-                        We do not store or view your files. Everything happens on your device.
-                    </p>
-                    <a href="privacy.html" class="text-brand-600 font-semibold hover:text-brand-700 dark:hover:text-brand-400 text-sm">Read Privacy Policy <i class="fa-solid fa-arrow-right ml-1"></i></a>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-950 text-slate-400 pt-16 pb-8 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 mb-10">
-            <div class="col-span-1 sm:col-span-2 md:col-span-1">
-                <div class="flex items-center gap-2 mb-4 text-white">
-                    <i class="fa-solid fa-wrench text-brand-600 text-xl"></i>
-                    <span class="font-bold text-xl font-display">The PDF Mechanic</span>
-                </div>
-                <p class="text-sm leading-relaxed text-slate-500 mb-4">
-                    Built for speed and privacy. The only PDF toolkit that works 100% offline in your browser.
-                </p>
-                </div>
-            
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Organize & Edit</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="merger.html" class="hover:text-brand-500 transition">Merge PDF</a></li>
-                    <li><a href="compressor.html" class="hover:text-brand-500 transition">Compress PDF</a></li>
-                    <li><a href="watermark.html" class="text-white font-bold">Watermark PDF</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Convert</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="pdf-to-word.html" class="hover:text-brand-500 transition">PDF to Word</a></li>
-                    <li><a href="images-to-pdf.html" class="hover:text-brand-500 transition">JPG to PDF</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="text-white font-bold text-sm mb-4">Legal & More</h4>
-                <ul class="space-y-2 text-sm">
-                    <li><a href="privacy.html" class="hover:text-brand-500 transition">Privacy Policy</a></li>
-                    <li><a href="terms.html" class="hover:text-brand-500 transition">Terms of Use</a></li>
-                </ul>
-            </div>
-        </div>
-        
-        <div class="border-t border-slate-900 pt-8 text-center text-xs text-slate-600 px-4">
-            &copy; <span id="year"></span> The PDF Mechanic. All rights reserved.
-        </div>
-    </footer>
-
-    <script>
-        const themeToggle = document.getElementById('themeToggle');
-        const html = document.documentElement;
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-          html.classList.add('dark');
-        } else { html.classList.remove('dark'); }
-        themeToggle.addEventListener('click', () => {
-          html.classList.toggle('dark');
-          localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
-        });
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // --- Variables ---
-        const fileInput = document.getElementById('fileInput');
-        const uploadArea = document.getElementById('uploadArea');
-        const settingsArea = document.getElementById('settingsArea');
-        const processBtn = document.getElementById('processBtn');
-        const xRange = document.getElementById('xRange');
-        const yRange = document.getElementById('yRange');
-        const overlay = document.getElementById('watermarkOverlay');
-        const previewWrapper = document.getElementById('previewWrapper');
-        
-        let currentFile = null;
-        let pdfDocBytes = null;
-        let activeTab = 'text';
-        let uploadedImageURL = null; 
-        let uploadedImageFile = null; 
-
-        // --- 1. File Upload & Preview ---
-        fileInput.addEventListener('change', async (e) => {
-            if (e.target.files && e.target.files[0]) {
-                currentFile = e.target.files[0];
-                document.getElementById('fileName').innerText = currentFile.name;
-                uploadArea.classList.add('hidden');
-                settingsArea.classList.remove('hidden');
-                
-                document.getElementById('loadingPreview').classList.remove('hidden');
-                await renderPDFPreview(currentFile);
-                document.getElementById('loadingPreview').classList.add('hidden');
-                updatePreview();
-            }
-        });
-
-        async function renderPDFPreview(file) {
-            const arrayBuffer = await file.arrayBuffer();
-            const loadingTask = pdfjsLib.getDocument(arrayBuffer);
-            const pdf = await loadingTask.promise;
-            const page = await pdf.getPage(1);
-            
-            const canvas = document.getElementById('pdfPreview');
-            const context = canvas.getContext('2d');
-            const viewport = page.getViewport({ scale: 1 });
-            
-            canvas.height = viewport.height;
-            canvas.width = viewport.width;
-            
-            await page.render({ canvasContext: context, viewport: viewport }).promise;
-        }
-
-        // --- 2. DRAG & DROP LOGIC ---
-        let isDragging = false;
-
-        function startDrag(e) {
-            isDragging = true;
-            overlay.style.cursor = 'grabbing';
-        }
-
-        function endDrag() {
-            isDragging = false;
-            overlay.style.cursor = 'grab';
-        }
-
-        function handleDrag(e) {
-            if (!isDragging) return;
-            e.preventDefault(); // Prevent scrolling on touch
-
-            // Get pointer position (Mouse or Touch)
-            let clientX, clientY;
-            if (e.type === 'touchmove') {
-                clientX = e.touches[0].clientX;
-                clientY = e.touches[0].clientY;
-            } else {
-                clientX = e.clientX;
-                clientY = e.clientY;
-            }
-
-            // Get wrapper dimensions
-            const rect = previewWrapper.getBoundingClientRect();
-            
-            // Calculate relative position inside wrapper (in pixels)
-            let x = clientX - rect.left;
-            let y = clientY - rect.top;
-
-            // Clamp values (keep inside box)
-            x = Math.max(0, Math.min(x, rect.width));
-            y = Math.max(0, Math.min(y, rect.height));
-
-            // Convert to Percentages for sliders & logic
-            const xPercent = (x / rect.width) * 100;
-            // PDF Y is from bottom, HTML Y is from top. 
-            // Our sliders and logic use "Bottom %" internally for PDFLib usually, 
-            // BUT here we are mapping visual placement.
-            // Let's stick to storing standard coordinates in sliders as "Left %" and "Bottom %"
-            // Wait, previous code used Bottom %. Let's check updatePreview.
-            // updatePreview uses: overlay.style.bottom = y + '%'.
-            // If y=50%, it's center. If y=0%, it's bottom.
-            // So dragging UP should increase Y value.
-            
-            // HTML Y (from top) to Bottom %:
-            const yPercent = 100 - ((y / rect.height) * 100);
-
-            // Update Sliders
-            xRange.value = xPercent;
-            yRange.value = yPercent;
-
-            // Update Visuals
-            updatePreview();
-        }
-
-        // Event Listeners for Dragging
-        overlay.addEventListener('mousedown', startDrag);
-        overlay.addEventListener('touchstart', startDrag);
-
-        window.addEventListener('mouseup', endDrag);
-        window.addEventListener('touchend', endDrag);
-
-        window.addEventListener('mousemove', handleDrag);
-        window.addEventListener('touchmove', handleDrag, { passive: false });
-
-
-        // --- 3. UI Updates ---
-
-        function updateFromSliders() {
-            updatePreview();
-        }
-
-        function updatePreview() {
-            const element = document.getElementById('watermarkElement');
-            const rotation = document.getElementById('rotationRange').value;
-            const opacity = document.getElementById('opacityRange').value;
-            const x = xRange.value;
-            const y = yRange.value; 
-            
-            document.getElementById('rotVal').innerText = rotation + '°';
-            document.getElementById('opaVal').innerText = opacity;
-
-            // Update Overlay Position (Left / Bottom)
-            overlay.style.left = x + '%';
-            overlay.style.bottom = y + '%';
-
-            // Style Element
-            element.style.opacity = opacity;
-            element.style.transform = `rotate(-${rotation}deg)`; 
-
-            if(activeTab === 'text') {
-                const text = document.getElementById('textWatermarkInput').value || "CONFIDENTIAL";
-                const color = document.getElementById('colorInput').value;
-                const size = document.getElementById('fontSizeInput').value;
-                
-                element.innerHTML = text;
-                element.style.color = color;
-                element.style.fontSize = (size * 1.33) + 'px'; 
-                element.style.fontFamily = 'Helvetica, sans-serif';
-                element.style.fontWeight = 'bold';
-            } else {
-                if(uploadedImageURL) {
-                     const scale = document.getElementById('scaleRange').value;
-                     const width = 200 * (scale / 100); 
-                     element.innerHTML = `<img src="${uploadedImageURL}" style="width:${width}px; height:auto;">`;
-                } else {
-                    element.innerHTML = '<span class="text-xs text-red-500">Upload Image</span>';
-                }
-            }
-        }
-
-        function switchTab(tab) {
-            activeTab = tab;
-            if(tab === 'text') {
-                document.getElementById('textOptions').classList.remove('hidden');
-                document.getElementById('imageOptions').classList.add('hidden');
-                document.getElementById('tab-text').className = "pb-2 px-2 font-bold text-brand-600 border-b-2 border-brand-600 transition text-sm";
-                document.getElementById('tab-image').className = "pb-2 px-2 font-medium text-slate-500 dark:text-slate-400 hover:text-brand-600 transition border-b-2 border-transparent text-sm";
-            } else {
-                document.getElementById('textOptions').classList.add('hidden');
-                document.getElementById('imageOptions').classList.remove('hidden');
-                document.getElementById('tab-image').className = "pb-2 px-2 font-bold text-brand-600 border-b-2 border-brand-600 transition text-sm";
-                document.getElementById('tab-text').className = "pb-2 px-2 font-medium text-slate-500 dark:text-slate-400 hover:text-brand-600 transition border-b-2 border-transparent text-sm";
-            }
-            updatePreview();
-        }
-
-        function handleImageUpload() {
-            const input = document.getElementById('imageWatermarkInput');
-            if (input.files && input.files[0]) {
-                uploadedImageFile = input.files[0];
-                uploadedImageURL = URL.createObjectURL(uploadedImageFile);
-                updatePreview();
-            }
-        }
-
-        // Helper: Hex to RGB
-        function hexToRgb(hex) {
-            const r = parseInt(hex.slice(1, 3), 16) / 255;
-            const g = parseInt(hex.slice(3, 5), 16) / 255;
-            const b = parseInt(hex.slice(5, 7), 16) / 255;
-            return { r, g, b };
-        }
-
-        // --- 4. Process PDF ---
-        processBtn.addEventListener('click', async () => {
-            if (!currentFile) return;
-            
-            const btn = processBtn;
-            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
-            btn.disabled = true;
-
-            try {
-                const arrayBuffer = await currentFile.arrayBuffer();
-                const pdfDoc = await PDFLib.PDFDocument.load(arrayBuffer);
-                const pages = pdfDoc.getPages();
-                
-                const rotation = parseInt(document.getElementById('rotationRange').value);
-                const opacity = parseFloat(document.getElementById('opacityRange').value);
-                const xPercent = parseInt(xRange.value) / 100;
-                const yPercent = parseInt(yRange.value) / 100;
-                const { degrees } = PDFLib;
-
-                let imageEmbed = null;
-                let font = null;
-                let text = "";
-                let textColor = { r:0.8, g:0.8, b:0.8 }; 
-                let fontSize = 50;
-                let imgScaleVal = 50;
-
-                if (activeTab === 'image') {
-                    if (uploadedImageFile) {
-                        const imgBytes = await uploadedImageFile.arrayBuffer();
-                        if(uploadedImageFile.type === 'image/png') imageEmbed = await pdfDoc.embedPng(imgBytes);
-                        else imageEmbed = await pdfDoc.embedJpg(imgBytes);
-                        imgScaleVal = document.getElementById('scaleRange').value;
-                    } else {
-                        alert("Please select an image.");
-                        btn.innerHTML = '<i class="fa-solid fa-stamp"></i> Apply Watermark';
-                        btn.disabled = false;
-                        return;
-                    }
-                } else {
-                    text = document.getElementById('textWatermarkInput').value || "CONFIDENTIAL";
-                    font = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
-                    const hex = document.getElementById('colorInput').value;
-                    textColor = hexToRgb(hex);
-                    fontSize = parseInt(document.getElementById('fontSizeInput').value);
-                }
-
-                pages.forEach(page => {
-                    const { width, height } = page.getSize();
-                    let contentWidth, contentHeight;
-
-                    if (activeTab === 'text') {
-                        contentWidth = font.widthOfTextAtSize(text, fontSize);
-                        contentHeight = fontSize;
-                    } else {
-                        const scale = imgScaleVal / 100; 
-                        contentWidth = imageEmbed.width * scale;
-                        contentHeight = imageEmbed.height * scale;
-                    }
-
-                    // Calculation based on Percentage (Center Anchor)
-                    const x = (width * xPercent) - (contentWidth / 2);
-                    const y = (height * yPercent) - (contentHeight / 2);
-
-                    if (activeTab === 'text') {
-                        page.drawText(text, {
-                            x: x,
-                            y: y,
-                            size: fontSize,
-                            font: font,
-                            color: PDFLib.rgb(textColor.r, textColor.g, textColor.b),
-                            opacity: opacity,
-                            rotate: degrees(rotation),
-                        });
-                    } else if (imageEmbed) {
-                        page.drawImage(imageEmbed, {
-                            x: x,
-                            y: y,
-                            width: contentWidth,
-                            height: contentHeight,
-                            opacity: opacity,
-                            rotate: degrees(rotation),
-                        });
-                    }
-                });
-
-                pdfDocBytes = await pdfDoc.save();
-                
-                document.getElementById('settingsArea').classList.add('hidden');
-                document.getElementById('downloadArea').classList.remove('hidden');
-
-            } catch (err) {
-                console.error(err);
-                alert("Error: " + err.message);
-                btn.innerHTML = '<i class="fa-solid fa-stamp"></i> Apply Watermark';
-                btn.disabled = false;
-            }
-        });
-
-        document.getElementById('downloadBtn').addEventListener('click', () => {
-            if (!pdfDocBytes) return;
-            const blob = new Blob([pdfDocBytes], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            const name = currentFile.name.replace(/\.[^/.]+$/, "");
-            a.download = `${name}-watermarked-thepdfmechanic.pdf`;
-            document.body.appendChild(a);
-            a.click();
-            window.URL.revokeObjectURL(url);
-        });
-
-    </script>
-    <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js')
-        .then((registration) => {
-          console.log('ServiceWorker registration successful with scope: ', registration.scope);
-        }, (err) => {
-          console.log('ServiceWorker registration failed: ', err);
-        });
-    });
-  }
-</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="common.js" defer></script>
+  <script src="cloud-import.js" defer></script>
+  <script src="watermark.js?v=1" defer></script>
 </body>
-
 </html>
