@@ -22,7 +22,7 @@
     googleApiKey: 'AIzaSyDDP0nmtsb8id71F1Fn9X7aMcQlFfvrvuI',
     // Numeric Google Cloud Project Number (auto-derived from googleClientId if left blank)
     googleAppId: '104689911142',
-    googleScopes: 'https://www.googleapis.com/auth/drive.file',
+    googleScopes: 'https://www.googleapis.com/auth/drive.readonly',
     dropboxAppKey: 'tmwsv5o70l5lndh',
     scriptTimeoutMs: 15000
   };
@@ -196,6 +196,19 @@
         if (el.style.opacity === '0') el.style.display = 'none';
       }, 200);
     }, 4500);
+  }
+
+  // =========================================================================
+  // 3B. GOOGLE PICKER VIEWPORT CENTERING FIX (prevents off-screen top: 5000px)
+  // =========================================================================
+  function ensurePickerStyles() {
+    if (document.getElementById('tpm-picker-fix-css')) return;
+    const style = document.createElement('style');
+    style.id = 'tpm-picker-fix-css';
+    style.textContent =
+      '.picker-dialog-bg{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:9998!important}' +
+      '.picker-dialog{position:fixed!important;top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;z-index:9999!important;max-width:95vw!important;max-height:90vh!important}';
+    document.head.appendChild(style);
   }
 
   // =========================================================================
@@ -439,6 +452,7 @@
   }
 
   async function openGoogleDrive(btn) {
+    ensurePickerStyles();
     if (!checkProtocolSupported('Google Drive')) return;
     const input = resolveTargetInput(btn);
     if (!input) {
@@ -616,6 +630,7 @@
   }
 
   function initCloudImport() {
+    ensurePickerStyles();
     // Ensure any .cloud-actions container managed by us is visible
     document.querySelectorAll('.cloud-actions[data-cloud-actions-for]').forEach((el) => {
       el.classList.remove('hidden');
