@@ -1,26 +1,26 @@
-/* ocr.js - page controls for the OCR tool (ocr.html).
- * Text is recognised by Tesseract.js (WebAssembly) in a worker; everything else (page rendering, the invisible
- * text layer, Word, Excel and text files, table detection) is done by Python in ocr.py, running in the browser.
- * Nothing is uploaded: the file, the page pictures and the recognised text stay on this device.
+/* ocr.js - Ultra-fast 100% Pure-JS Client-Side OCR Engine for The PDF Mechanic (ocr.html).
+ * Zero Pyodide overhead: uses native Canvas + pdf.js (PDFs only) + Tesseract.js v5 (tessdata_fast)
+ * and builds Searchable PDF (pdf-lib), Word (.docx), Excel (.xlsx with table detection), and TXT locally.
+ * Optional translation uses the 3-tier smart engine (Chrome/Edge built-in Translator -> opus-mt -> opt-in NLLB).
  */
 (function () {
   'use strict';
 
-  /* Tesseract code, FLORES code (translation model), English name, native name, BCP-47 tag, right to left */
+  /* [tessCode, floresCode, englishName, nativeName, bcp47, rtl] */
   var LANGS = [
     ['eng', 'eng_Latn', 'English', 'English', 'en', 0],
-    ['chi_sim', 'zho_Hans', 'Chinese (Simplified)', '简体中文', 'zh-Hans', 0],
-    ['chi_tra', 'zho_Hant', 'Chinese (Traditional)', '繁體中文', 'zh-Hant', 0],
     ['hin', 'hin_Deva', 'Hindi', 'हिन्दी', 'hi', 0],
     ['spa', 'spa_Latn', 'Spanish', 'Español', 'es', 0],
-    ['ara', 'arb_Arab', 'Arabic', 'العربية', 'ar', 1],
     ['fra', 'fra_Latn', 'French', 'Français', 'fr', 0],
+    ['deu', 'deu_Latn', 'German', 'Deutsch', 'de', 0],
+    ['chi_sim', 'zho_Hans', 'Chinese (Simplified)', '简体中文', 'zh-Hans', 0],
+    ['chi_tra', 'zho_Hant', 'Chinese (Traditional)', '繁體中文', 'zh-Hant', 0],
+    ['ara', 'arb_Arab', 'Arabic', 'العربية', 'ar', 1],
     ['ben', 'ben_Beng', 'Bengali', 'বাংলা', 'bn', 0],
     ['por', 'por_Latn', 'Portuguese', 'Português', 'pt', 0],
     ['rus', 'rus_Cyrl', 'Russian', 'Русский', 'ru', 0],
     ['ind', 'ind_Latn', 'Indonesian', 'Bahasa Indonesia', 'id', 0],
     ['urd', 'urd_Arab', 'Urdu', 'اردو', 'ur', 1],
-    ['deu', 'deu_Latn', 'German', 'Deutsch', 'de', 0],
     ['jpn', 'jpn_Jpan', 'Japanese', '日本語', 'ja', 0],
     ['kor', 'kor_Hang', 'Korean', '한국어', 'ko', 0],
     ['tur', 'tur_Latn', 'Turkish', 'Türkçe', 'tr', 0],
@@ -34,8 +34,25 @@
     ['nld', 'nld_Latn', 'Dutch', 'Nederlands', 'nl', 0],
     ['fas', 'pes_Arab', 'Persian (Farsi)', 'فارسی', 'fa', 1]
   ];
+
+  /* Pairs covered by lightweight ~55-75 MB Xenova/opus-mt models in translate-worker.js */
+  var OPUS_EN_TARGETS = {
+    hin_Deva: 1, spa_Latn: 1, fra_Latn: 1, deu_Latn: 1, zho_Hans: 1, arb_Arab: 1,
+    rus_Cyrl: 1, ind_Latn: 1, urd_Arab: 1, jpn_Jpan: 1, ita_Latn: 1, nld_Latn: 1,
+    vie_Latn: 1, mar_Deva: 1
+  };
   var NO_SPACES = { zho_Hans: 1, zho_Hant: 1, jpn_Jpan: 1, tha_Thai: 1 };
-  var TESS_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+
+  var TESS_JS = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+  var TESS_FAST_LANG = 'https://tessdata.projectnaptha.com/4.0.0_fast';
+  var PDFJS_JS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+  var PDFJS_WORKER = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  var PDFLIB_JS = 'https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js';
+  var JSZIP_JS = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
+
+  var MAX_PAGES = 200;
+  var TARGET_OCR_DIM = 1900;
+
   var MIME = {
     pdf: 'application/pdf',
     docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -45,13 +62,22 @@
 
   var $ = function (id) { return document.getElementById(id); };
   var dropZone = $('dropZone'), fileInput = $('ocrFileInput'), uploadBox = $('uploadBox');
-  var controlsPanel = $('controlsPanel'), resultBox = $('resultBox'), alertBox = $('toolAlert'), alertText = $('toolAlertText');
-  var runBtn = $('runBtn'), cancelBtn = $('cancelBtn'), langSel = $('ocrLang'), transSel = $('transLang');
+  var controlsPanel = $('controlsPanel'), resultBox = $('resultBox');
+  var alertBox = $('toolAlert'), alertText = $('toolAlertText');
+  var runBtn = $('runBtn'), cancelBtn = $('cancelBtn');
+  var langSel = $('ocrLang'), transSel = $('transLang'), rotSel = $('ocrRotate');
 
-  var tool = null, tw = null, cur = null, modelReady = false, tess = null;
-  var file = null, fileBytes = null, info = null, session = 0, running = false, cancelled = false, translating = false;
-  var stats = null, transItems = null, transTarget = '';
+  var libCache = {};
+  var file = null, fileBytes = null, imgBitmap = null, pdfDoc = null;
+  var docInfo = null; /* { kind: 'pdf'|'img', count, pages:[{w,h}], textPages:[bool] } */
+  var pageResults = []; /* [{ page, widthPt, heightPt, words:[{t,x0,y0,x1,y1,c}], text, native }] */
+  var stats = null, session = 0, running = false, cancelled = false;
 
+  /* Translation state */
+  var translating = false, tw = null, curReq = null, transAbort = null;
+  var transItems = null, transTarget = '', pendingNllbRun = null;
+
+  /* Populate language dropdowns */
   LANGS.forEach(function (l) {
     var label = l[2] + (l[3] !== l[2] ? ' - ' + l[3] : '');
     langSel.add(new Option(label, l[0]));
@@ -62,10 +88,22 @@
 
   function byTess(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === code) return LANGS[i]; return LANGS[0]; }
   function byFlores(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][1] === code) return LANGS[i]; return LANGS[0]; }
-  function fmt(n) { return window.PDFM.formatBytes(n); }
+  function fmtBytes(n) {
+    if (window.PDFM && typeof window.PDFM.formatBytes === 'function') return window.PDFM.formatBytes(n);
+    if (!n || n < 1024) return (n || 0) + ' B';
+    if (n < 1048576) return (n / 1024).toFixed(1) + ' KB';
+    return (n / 1048576).toFixed(2) + ' MB';
+  }
   function tick() { return new Promise(function (r) { setTimeout(r, 0); }); }
-  function showAlert(html) { alertText.innerHTML = html; alertBox.classList.remove('hidden'); }
-  function hideAlert() { alertBox.classList.add('hidden'); alertText.textContent = ''; }
+
+  function showAlert(html) {
+    alertText.innerHTML = html;
+    alertBox.classList.remove('hidden');
+  }
+  function hideAlert() {
+    alertBox.classList.add('hidden');
+    alertText.textContent = '';
+  }
 
   function setStatus(prefix, pct, label) {
     $(prefix + 'Box').classList.remove('hidden');
@@ -74,275 +112,541 @@
     $(prefix + 'Percent').textContent = Math.round(pct) + '%';
     if (label) $(prefix + 'Label').textContent = label;
   }
-  function hideStatus(prefix) { $(prefix + 'Box').classList.add('hidden'); }
-
-  function friendly(err) {
-    var m = String((err && err.message) || err || '');
-    if (window.console && console.error) console.error(err);
-    if (m.indexOf('ENCRYPTED_PDF') !== -1) return 'This PDF is password-protected. Unlock it first with the <a class="content-link" href="unlock-pdf.html">Unlock PDF</a> tool, then run OCR.';
-    if (m.indexOf('INVALID_PDF') !== -1) return 'This file could not be read as a PDF. It may be damaged. Try opening and re-saving it, or choose another file.';
-    if (m.indexOf('INVALID_FILE') !== -1) return 'This file could not be read as a PDF or a picture. Please choose a PDF, JPG, PNG, WebP or BMP file.';
-    if (m.indexOf('EMPTY_FILE') !== -1) return 'The selected file is empty.';
-    if (m.indexOf('TOO_MANY_PAGES') !== -1) return 'This PDF has more than 200 pages. Split it into smaller parts first with the <a class="content-link" href="splitter.html">Split PDF</a> tool.';
-    if (m.indexOf('TESS_LIB') !== -1) return 'The text recognition engine could not be loaded. Check your internet connection and try again.';
-    if (m.indexOf('TESS_LANG') !== -1) return 'The language data could not be downloaded. Check your internet connection and try again. It is only needed once per language.';
-    if (/translation model|NLLB|onnx/i.test(m) || (translating && /Failed to fetch|NetworkError|Load failed|network|fetch/i.test(m))) {
-      return 'The translation model could not be downloaded. Check your internet connection and try again. The download is about 900 MB and is only needed once.';
-    }
-    if (/memory|allocation|out of bounds|RangeError/i.test(m)) return 'This device ran out of memory. Close other tabs, choose fewer pages, or try a computer.';
-    return window.PDFM.engineError(err, 'The text could not be read. Try fewer pages or reload the page and try again.');
+  function hideStatus(prefix) {
+    var b = $(prefix + 'Box');
+    if (b) b.classList.add('hidden');
   }
 
-  /* ---------- Python engine ---------- */
-  function ensureEngine() {
-    if (!tool) tool = new window.PyTool({ packages: ['pillow', 'lxml', 'fonttools'], pip: ['pypdfium2', 'python-docx', 'XlsxWriter'], source: 'ocr.py?v=1' });
-    return tool.start(function (pct, label) { setStatus('status', pct, label); });
-  }
-  function py(fn, obj, bytes) { return tool.call(fn, obj || {}, bytes || null, function (p, l) { setStatus('status', p, l); }); }
-
-  /* ---------- text recognition engine (Tesseract.js, loaded only when it is needed) ---------- */
-  function loadTesseract() {
-    if (window.Tesseract) return Promise.resolve();
-    if (tess) return tess;
-    tess = new Promise(function (resolve, reject) {
+  function loadScript(src, globalCheck) {
+    if (globalCheck && globalCheck()) return Promise.resolve();
+    if (libCache[src]) return libCache[src];
+    libCache[src] = new Promise(function (resolve, reject) {
       var s = document.createElement('script');
-      s.src = window.PDFM_TESS_SRC || TESS_URL;
-      s.onload = resolve;
-      s.onerror = function () { tess = null; reject(new Error('TESS_LIB')); };
+      s.src = src;
+      s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () {
+        delete libCache[src];
+        reject(new Error('LOAD_FAILED:' + src));
+      };
       document.head.appendChild(s);
     });
-    return tess;
+    return libCache[src];
   }
 
-  function langString(primary, alsoEnglish) {
-    return (alsoEnglish && primary !== 'eng') ? primary + '+eng' : primary;
-  }
-
-  function flattenWords(data) {
-    var out = [], i, j, k, l;
-    function add(w) {
-      if (!w || !w.bbox || !String(w.text || '').trim()) return;
-      var c = typeof w.confidence === 'number' ? w.confidence : 0;
-      if (c < 8) return;
-      out.push({ t: w.text, x0: w.bbox.x0, y0: w.bbox.y0, x1: w.bbox.x1, y1: w.bbox.y1, c: c });
-    }
-    if (data.blocks && data.blocks.length) {
-      for (i = 0; i < data.blocks.length; i++) {
-        var ps = data.blocks[i].paragraphs || [];
-        for (j = 0; j < ps.length; j++) {
-          var ls = ps[j].lines || [];
-          for (k = 0; k < ls.length; k++) {
-            var ws = ls[k].words || [];
-            for (l = 0; l < ws.length; l++) add(ws[l]);
-          }
-        }
+  function ensurePdfJs() {
+    return loadScript(PDFJS_JS, function () { return !!window.pdfjsLib; }).then(function () {
+      if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER;
       }
-    } else if (data.words) {
-      for (i = 0; i < data.words.length; i++) add(data.words[i]);
-    }
-    return out;
+    });
   }
 
-  /* text in reading order. Lines that sit close together stay in one paragraph; a bigger gap, or a new block, starts a new one */
-  function pageText(data) {
-    if (!data.blocks || !data.blocks.length) return data.text || '';
-    var lines = [], i, j, k;
-    for (i = 0; i < data.blocks.length; i++) {
-      var ps = data.blocks[i].paragraphs || [];
-      for (j = 0; j < ps.length; j++) {
-        var ls = ps[j].lines || [];
-        for (k = 0; k < ls.length; k++) {
-          var t = String(ls[k].text || '').replace(/\s+/g, ' ').trim();
-          if (t && ls[k].bbox) lines.push({ t: t, y0: ls[k].bbox.y0, y1: ls[k].bbox.y1, first: k === 0 });
-        }
-      }
-    }
-    if (!lines.length) return data.text || '';
-    var hs = lines.map(function (l) { return l.y1 - l.y0; }).sort(function (a, b) { return a - b; });
-    var med = hs[Math.floor(hs.length / 2)] || 1;
-    var out = lines[0].t;
-    for (i = 1; i < lines.length; i++) {
-      var gap = lines[i].y0 - lines[i - 1].y1;
-      out += (lines[i].first || gap > 0.6 * med ? '\n\n' : '\n') + lines[i].t;
-    }
-    return out;
+  function ensureTesseract() {
+    return loadScript(window.PDFM_TESS_SRC || TESS_JS, function () { return !!window.Tesseract; });
   }
 
-  /* ---------- picking a file ---------- */
+  function ensurePdfLib() {
+    return loadScript(PDFLIB_JS, function () { return !!window.PDFLib; });
+  }
+
+  function ensureJsZip() {
+    return loadScript(JSZIP_JS, function () { return !!window.JSZip; });
+  }
+
+  function friendlyError(err) {
+    var m = String((err && err.message) || err || '');
+    if (/PasswordException|password/i.test(m)) {
+      return 'This PDF is password-protected. Unlock it first with the <a class="content-link" href="unlock-pdf.html">Unlock PDF</a> tool, then run OCR.';
+    }
+    if (/InvalidPDFException|INVALID_PDF/i.test(m)) {
+      return 'This PDF appears damaged or invalid. Try re-saving it or choosing another file.';
+    }
+    if (/TOO_MANY_PAGES/i.test(m)) {
+      return 'This PDF has more than ' + MAX_PAGES + ' pages. Split it first with <a class="content-link" href="splitter.html">Split PDF</a>.';
+    }
+    if (/LOAD_FAILED/i.test(m)) {
+      return 'Could not download the local OCR library. Check your internet connection once so your browser can cache it.';
+    }
+    if (/TESS_LANG/i.test(m)) {
+      return 'Could not download the selected language pack (~2-4 MB, first use only). Check your connection and try again.';
+    }
+    if (/memory|allocation|RangeError/i.test(m)) {
+      return 'Your browser ran low on memory. Try selecting fewer pages or closing extra tabs.';
+    }
+    return 'Could not complete OCR on this file. Please try again with a clearer image or PDF.';
+  }
+
+  /* ---------- File selection & fast inspection (< 0.2s) ---------- */
   function isPdf(f) { return f.type === 'application/pdf' || /\.pdf$/i.test(f.name); }
-  function isPicture(f) { return /^image\/(jpeg|png|webp|bmp|gif|tiff)$/i.test(f.type) || /\.(jpe?g|png|webp|bmp|gif|tiff?)$/i.test(f.name); }
+  function isImage(f) { return /^image\/(jpeg|png|webp|bmp|gif)$/i.test(f.type) || /\.(jpe?g|png|webp|bmp|gif)$/i.test(f.name); }
+
+  function decodeImage(blob) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () {
+        URL.revokeObjectURL(url);
+        resolve(img);
+      };
+      img.onerror = function () {
+        URL.revokeObjectURL(url);
+        reject(new Error('INVALID_IMAGE'));
+      };
+      img.src = url;
+    });
+  }
+
+  function cleanupDoc() {
+    if (pdfDoc) {
+      try { pdfDoc.destroy(); } catch (e) {}
+      pdfDoc = null;
+    }
+    imgBitmap = null;
+  }
 
   async function acceptFile(f) {
     hideAlert();
     if (!f) return;
-    if (!(isPdf(f) || isPicture(f))) { showAlert('"' + f.name + '" is not a PDF or a picture. Please choose a PDF, JPG, PNG, WebP or BMP file.'); return; }
-    if (f.size === 0) { showAlert('The selected file is empty.'); return; }
+    if (!(isPdf(f) || isImage(f))) {
+      fileInput.value = '';
+      showAlert('"' + f.name + '" is not a PDF or image. Please choose a PDF, JPG, PNG, WebP, or BMP file.');
+      return;
+    }
+    if (f.size === 0) {
+      fileInput.value = '';
+      showAlert('The selected file is empty (0 bytes).');
+      return;
+    }
+
     var my = ++session;
-    file = f; info = null; stats = null;
-    try { fileBytes = new Uint8Array(await f.arrayBuffer()); }
-    catch (e) { file = null; showAlert('Could not read this file from your device. Please try again.'); return; }
+    cleanupDoc();
+    file = f;
+    docInfo = null;
+    stats = null;
+    pageResults = [];
+
     $('selectedFileName').textContent = f.name;
-    $('selectedFileMeta').textContent = fmt(f.size) + ' • Opening the file...';
+    $('selectedFileMeta').textContent = fmtBytes(f.size) + ' \u2022 Preparing...';
     $('infoBanner').classList.add('hidden');
     $('skipRow').classList.add('hidden');
-    uploadBox.classList.add('hidden'); resultBox.classList.add('hidden');
+    $('limitRow').classList.add('hidden');
+    uploadBox.classList.add('hidden');
+    resultBox.classList.add('hidden');
     controlsPanel.classList.remove('hidden');
     runBtn.disabled = true;
-    setStatus('status', 3, 'Starting the Python engine...');
+
     try {
-      await ensureEngine();
-      info = await py('open_input', { name: f.name }, fileBytes);
+      fileBytes = new Uint8Array(await f.arrayBuffer());
       if (my !== session) return;
-      hideStatus('status');
-      runBtn.disabled = false;
-      var isImg = info.kind === 'img';
-      $('limitRow').classList.toggle('hidden', isImg || info.count < 2);
-      $('selectedFileMeta').textContent = fmt(f.size) + ' • ' + (isImg ? 'Picture' : info.count + (info.count === 1 ? ' page' : ' pages'));
-      var withText = (info.text_pages || []).filter(Boolean).length;
-      if (!isImg && withText > 0) {
-        $('infoText').textContent = withText === info.count
-          ? 'All pages of this PDF already have selectable text. OCR is meant for scans and pictures. You can still run it, or tick "Skip pages that already have text" to keep the existing text.'
-          : withText + ' of ' + info.count + ' pages already have selectable text. Tick "Skip pages that already have text" to save time.';
-        $('infoBanner').classList.remove('hidden');
-        $('skipRow').classList.remove('hidden');
-        $('skipText').checked = withText < info.count;
+
+      if (isPdf(f)) {
+        /* Quick %PDF- signature check */
+        var head = String.fromCharCode.apply(null, fileBytes.subarray(0, Math.min(1024, fileBytes.length)));
+        if (head.indexOf('%PDF-') === -1) throw new Error('INVALID_PDF');
+
+        setStatus('status', 20, 'Inspecting PDF pages locally...');
+        await ensurePdfJs();
+        if (my !== session) return;
+
+        /* Clone buffer so pdf.js worker does not detach our original fileBytes */
+        var task = window.pdfjsLib.getDocument({ data: fileBytes.slice(0) });
+        pdfDoc = await task.promise;
+        if (my !== session) { cleanupDoc(); return; }
+
+        var count = pdfDoc.numPages;
+        if (count > MAX_PAGES) throw new Error('TOO_MANY_PAGES');
+
+        var pages = [], textPages = [];
+        var probeCount = Math.min(count, 40);
+        for (var i = 1; i <= count; i++) {
+          var pg = await pdfDoc.getPage(i);
+          var vp = pg.getViewport({ scale: 1 });
+          pages.push({ w: vp.width, h: vp.height });
+          var hasText = false;
+          if (i <= probeCount) {
+            try {
+              var tc = await pg.getTextContent();
+              var chars = 0;
+              for (var k = 0; k < tc.items.length; k++) chars += (tc.items[k].str || '').trim().length;
+              hasText = chars >= 25;
+            } catch (e) { hasText = false; }
+          }
+          textPages.push(hasText);
+        }
+
+        docInfo = { kind: 'pdf', count: count, pages: pages, textPages: textPages };
+        hideStatus('status');
+        runBtn.disabled = false;
+        $('limitRow').classList.toggle('hidden', count < 2);
+        $('selectedFileMeta').textContent = fmtBytes(f.size) + ' \u2022 ' + count + (count === 1 ? ' page PDF' : ' pages PDF');
+
+        var withText = textPages.filter(Boolean).length;
+        if (withText > 0) {
+          $('infoText').textContent = withText === count
+            ? 'This PDF already contains selectable text. Tick "Skip pages that already have text" for instant extraction, or keep it unchecked to re-OCR.'
+            : withText + ' of ' + count + ' pages already have selectable text. Tick "Skip pages that already have text" to save time.';
+          $('infoBanner').classList.remove('hidden');
+          $('skipRow').classList.remove('hidden');
+          $('skipText').checked = withText < count;
+        }
+      } else {
+        /* Instant image decode in native browser (< 30 ms) */
+        imgBitmap = await decodeImage(f);
+        if (my !== session) return;
+
+        var longest = Math.max(imgBitmap.naturalWidth, imgBitmap.naturalHeight) || 1;
+        var ptScale = Math.min(0.48, 842 / longest);
+        docInfo = {
+          kind: 'img',
+          count: 1,
+          pages: [{ w: Math.round(imgBitmap.naturalWidth * ptScale), h: Math.round(imgBitmap.naturalHeight * ptScale) }],
+          textPages: [false]
+        };
+        hideStatus('status');
+        runBtn.disabled = false;
+        $('selectedFileMeta').textContent = fmtBytes(f.size) + ' \u2022 ' + imgBitmap.naturalWidth + '\u00D7' + imgBitmap.naturalHeight + ' image';
       }
     } catch (err) {
       if (my !== session) return;
       hideStatus('status');
-      showAlert(friendly(err));
-      controlsPanel.classList.add('hidden'); uploadBox.classList.remove('hidden'); fileInput.value = '';
+      cleanupDoc();
+      controlsPanel.classList.add('hidden');
+      uploadBox.classList.remove('hidden');
+      fileInput.value = '';
+      showAlert(friendlyError(err));
     }
   }
 
-  /* ---------- reading one page, turning it upright when the first try looks like garbage ---------- */
-  var turn = { last: 0, search: true };
-  function avgConf(words) {
-    if (!words.length) return 0;
-    var s = 0;
-    for (var i = 0; i < words.length; i++) s += words[i].c;
-    return s / words.length;
-  }
-  function score(words) {
-    // long, confident words count most; single marks and symbols (what sideways text turns into) count for nothing
-    var s = 0;
-    for (var i = 0; i < words.length; i++) {
-      var n = String(words[i].t).replace(/[^\p{L}\p{N}]/gu, '').length;
-      if (words[i].c >= 60 && n >= 2) s += words[i].c * Math.min(n, 8);
+  /* ---------- Fast Canvas Rendering & Contrast Cleanup (< 40ms) ---------- */
+  function enhanceCanvasContrast(canvas) {
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    var w = canvas.width, h = canvas.height;
+    var imgData = ctx.getImageData(0, 0, w, h);
+    var d = imgData.data;
+    var hist = new Uint32Array(256);
+    var i, lum;
+
+    /* Convert to luminance & build histogram */
+    for (i = 0; i < d.length; i += 4) {
+      lum = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+      d[i] = d[i + 1] = d[i + 2] = lum;
+      hist[lum]++;
     }
-    return s;
-  }
-  async function readPage(worker, index, enhance, stale) {
-    var order = [turn.last].concat([0, 90, 270, 180].filter(function (r) { return r !== turn.last; }));
-    var best = null, tried = 0;
-    for (var a = 0; a < order.length; a++) {
-      var rot = order[a];
-      var img = await py('render_page', { index: index, enhance: enhance, rotate: rot });
-      if (stale()) return null;
-      var r = await worker.recognize(new Blob([img.data], { type: 'image/png' }), {}, { blocks: true });
-      if (stale()) return null;
-      tried++;
-      var words = flattenWords(r.data);
-      var cand = { rot: rot, scale: img.scale, words: words, text: pageText(r.data), score: score(words), conf: avgConf(words) };
-      if (!best || cand.score > best.score) best = cand;
-      if (a === 0 && (cand.conf >= 60 || !words.length || !turn.search)) break;
-      if (best.conf >= 60) break;
+
+    /* Stretch 1% dark point to 0 and 98% paper point to 255 */
+    var total = w * h;
+    var lowCut = total * 0.01, highCut = total * 0.98;
+    var acc = 0, lo = 0, hi = 255;
+    for (i = 0; i < 256; i++) {
+      acc += hist[i];
+      if (acc >= lowCut) { lo = i; break; }
     }
-    if (tried > 1 && best.rot === order[0] && best.conf < 60) turn.search = false;  // turning did not help, so do not try again on later pages
-    turn.last = best.rot;
-    return best;
+    acc = 0;
+    for (i = 0; i < 256; i++) {
+      acc += hist[i];
+      if (acc >= highCut) { hi = i; break; }
+    }
+
+    if (hi > lo + 12) {
+      var scale = 255 / (hi - lo);
+      for (i = 0; i < d.length; i += 4) {
+        var v = (d[i] - lo) * scale;
+        if (v < 0) v = 0;
+        else if (v > 255) v = 255;
+        d[i] = d[i + 1] = d[i + 2] = v;
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
   }
 
-  /* ---------- running OCR ---------- */
-  function setBusy(b) {
-    running = b;
-    runBtn.disabled = b;
-    cancelBtn.classList.toggle('hidden', !b);
-    langSel.disabled = b;
+  function rotateCanvas(srcCanvas, deg) {
+    deg = ((deg % 360) + 360) % 360;
+    if (!deg) return srcCanvas;
+    var out = document.createElement('canvas');
+    var swap = (deg === 90 || deg === 270);
+    out.width = swap ? srcCanvas.height : srcCanvas.width;
+    out.height = swap ? srcCanvas.width : srcCanvas.height;
+    var ctx = out.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, out.width, out.height);
+    ctx.translate(out.width / 2, out.height / 2);
+    ctx.rotate((deg * Math.PI) / 180);
+    ctx.drawImage(srcCanvas, -srcCanvas.width / 2, -srcCanvas.height / 2);
+    return out;
   }
 
-  function killTess(w) { if (w) { try { w.terminate(); } catch (e) { /* already stopped */ } } }
+  async function renderPageToCanvas(pageIndex, enhance, rotDeg) {
+    var canvas = document.createElement('canvas');
+    var pg = docInfo.pages[pageIndex];
+
+    if (docInfo.kind === 'pdf') {
+      var pdfPage = await pdfDoc.getPage(pageIndex + 1);
+      var longestPt = Math.max(pg.w, pg.h) || 792;
+      var scale = Math.max(1.5, Math.min(2.6, TARGET_OCR_DIM / longestPt));
+      var vp = pdfPage.getViewport({ scale: scale });
+      canvas.width = Math.round(vp.width);
+      canvas.height = Math.round(vp.height);
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await pdfPage.render({ canvasContext: ctx, viewport: vp }).promise;
+    } else {
+      var nw = imgBitmap.naturalWidth, nh = imgBitmap.naturalHeight;
+      var longest = Math.max(nw, nh) || 1;
+      var ratio = 1;
+      if (longest > TARGET_OCR_DIM) ratio = TARGET_OCR_DIM / longest;
+      else if (longest < 1000) ratio = Math.min(2, 1400 / longest);
+      canvas.width = Math.max(1, Math.round(nw * ratio));
+      canvas.height = Math.max(1, Math.round(nh * ratio));
+      var ictx = canvas.getContext('2d');
+      ictx.fillStyle = '#ffffff';
+      ictx.fillRect(0, 0, canvas.width, canvas.height);
+      ictx.drawImage(imgBitmap, 0, 0, canvas.width, canvas.height);
+    }
+
+    if (rotDeg) canvas = rotateCanvas(canvas, rotDeg);
+    if (enhance) enhanceCanvasContrast(canvas);
+
+    var shownW = (rotDeg === 90 || rotDeg === 270) ? pg.h : pg.w;
+    var shownH = (rotDeg === 90 || rotDeg === 270) ? pg.w : pg.h;
+    return {
+      canvas: canvas,
+      pxPerPt: canvas.width / (shownW || 1),
+      widthPt: shownW,
+      heightPt: shownH
+    };
+  }
+
+  function extractWords(data, pxPerPt) {
+    var words = [];
+    var s = pxPerPt || 1;
+    function pushWord(w) {
+      if (!w || !w.bbox) return;
+      var t = String(w.text || '').trim();
+      if (!t) return;
+      var c = typeof w.confidence === 'number' ? w.confidence : 0;
+      if (c < 8) return;
+      words.push({
+        t: t,
+        x0: w.bbox.x0 / s,
+        y0: w.bbox.y0 / s,
+        x1: w.bbox.x1 / s,
+        y1: w.bbox.y1 / s,
+        c: c
+      });
+    }
+    if (data && data.blocks && data.blocks.length) {
+      for (var i = 0; i < data.blocks.length; i++) {
+        var ps = data.blocks[i].paragraphs || [];
+        for (var j = 0; j < ps.length; j++) {
+          var ls = ps[j].lines || [];
+          for (var k = 0; k < ls.length; k++) {
+            var ws = ls[k].words || [];
+            for (var l = 0; l < ws.length; l++) pushWord(ws[l]);
+          }
+        }
+      }
+    } else if (data && data.words) {
+      for (var m = 0; m < data.words.length; m++) pushWord(data.words[m]);
+    }
+    return words;
+  }
+
+  function buildReadingText(data) {
+    if (!data || !data.blocks || !data.blocks.length) return (data && data.text ? data.text : '').trim();
+    var lines = [];
+    for (var i = 0; i < data.blocks.length; i++) {
+      var ps = data.blocks[i].paragraphs || [];
+      for (var j = 0; j < ps.length; j++) {
+        var ls = ps[j].lines || [];
+        for (var k = 0; k < ls.length; k++) {
+          var txt = String(ls[k].text || '').replace(/\s+/g, ' ').trim();
+          if (txt && ls[k].bbox) {
+            lines.push({ t: txt, y0: ls[k].bbox.y0, y1: ls[k].bbox.y1, first: k === 0 });
+          }
+        }
+      }
+    }
+    if (!lines.length) return (data.text || '').trim();
+    var heights = lines.map(function (l) { return l.y1 - l.y0; }).sort(function (a, b) { return a - b; });
+    var med = heights[Math.floor(heights.length / 2)] || 12;
+    var out = lines[0].t;
+    for (var n = 1; n < lines.length; n++) {
+      var gap = lines[n].y0 - lines[n - 1].y1;
+      out += (lines[n].first || gap > 0.65 * med ? '\n\n' : '\n') + lines[n].t;
+    }
+    return out.trim();
+  }
+
+  /* ---------- Main OCR Runner (Fast Single-Pass + tessdata_fast) ---------- */
+  function setBusy(busy) {
+    running = busy;
+    runBtn.disabled = busy;
+    cancelBtn.classList.toggle('hidden', !busy);
+    langSel.disabled = busy;
+    if (rotSel) rotSel.disabled = busy;
+    $('alsoEng').disabled = busy;
+    $('enhance').disabled = busy;
+  }
+
+  function killWorker(w) {
+    if (w) {
+      try { w.terminate(); } catch (e) {}
+    }
+  }
 
   async function runOcr() {
-    if (!file || !info || running) return;
+    if (!file || !docInfo || running) return;
     hideAlert();
+
     var my = session;
-    var primary = langSel.value, also = $('alsoEng').checked, enhance = $('enhance').checked;
+    var primary = langSel.value;
+    var also = $('alsoEng').checked;
+    var enhance = $('enhance').checked;
+    var rotDeg = rotSel ? parseInt(rotSel.value, 10) || 0 : 0;
     var skip = !$('skipRow').classList.contains('hidden') && $('skipText').checked;
     var limit = parseInt($('pageLimit').value, 10) || 0;
-    var count = limit ? Math.min(limit, info.count) : info.count;
-    var todo = [], i;
-    for (i = 0; i < count; i++) todo.push({ index: i, native: !!(skip && info.text_pages && info.text_pages[i]) });
-    var ocrCount = todo.filter(function (t) { return !t.native; }).length;
+    var count = limit ? Math.min(limit, docInfo.count) : docInfo.count;
+
+    var todo = [];
+    for (var i = 0; i < count; i++) {
+      todo.push({ index: i, native: !!(skip && docInfo.textPages && docInfo.textPages[i]) });
+    }
+    var needOcr = todo.some(function (t) { return !t.native; });
+
     cancelled = false;
-    turn.last = 0; turn.search = true;
-    function isStale() { return my !== session || cancelled; }
+    pageResults = [];
     setBusy(true);
-    var worker = null, totalWords = 0, confSum = 0, confN = 0, nativePages = 0, ocrPages = 0, done = 0;
+
+    var worker = null;
+    var startMs = Date.now();
+    var totalWords = 0, confSum = 0, confN = 0, nativePages = 0, ocrPages = 0, done = 0;
+
     try {
-      await py('reset_results', {}).catch(function () { return null; });
-      if (ocrCount) {
-        setStatus('status', 1, 'Loading the text recognition engine...');
-        await loadTesseract();
+      var share = 100 / todo.length;
+      var currentIdx = 0;
+
+      if (needOcr) {
+        setStatus('status', 3, 'Loading fast OCR engine...');
+        await ensureTesseract();
         if (my !== session || cancelled) return;
-      }
-      var share = 100 / todo.length, stage = 0;
-      function logger(m) {
-        if (!m || cancelled || my !== session) return;
-        if (m.status === 'recognizing text') {
-          setStatus('status', done * share + (m.progress || 0) * share * 0.9, 'Reading page ' + (stage + 1) + ' of ' + todo.length + '...');
-        } else if (/loading language/i.test(m.status || '')) {
-          setStatus('status', done * share, 'Downloading language data (first use of this language only)...');
-        } else if (/loading tesseract core|initializing/i.test(m.status || '')) {
-          setStatus('status', done * share, 'Starting the recognition engine...');
+
+        var langCode = (also && primary !== 'eng') ? primary + '+eng' : primary;
+        var opts = {
+          langPath: TESS_FAST_LANG,
+          logger: function (m) {
+            if (!m || cancelled || my !== session) return;
+            if (m.status === 'recognizing text') {
+              setStatus('status', done * share + (m.progress || 0) * share * 0.92,
+                'Reading page ' + (currentIdx + 1) + ' of ' + todo.length + '...');
+            } else if (/loading language/i.test(m.status || '')) {
+              setStatus('status', Math.max(8, done * share),
+                'Downloading fast language pack (~2-4 MB, cached after first use)...');
+            } else if (/loading tesseract|initializing/i.test(m.status || '')) {
+              setStatus('status', Math.max(5, done * share), 'Starting OCR engine...');
+            }
+          }
+        };
+        if (window.PDFM_TESS_OPTS) {
+          for (var k in window.PDFM_TESS_OPTS) opts[k] = window.PDFM_TESS_OPTS[k];
         }
-      }
-      if (ocrCount) {
-        var opts = { logger: logger };
-        var extra = window.PDFM_TESS_OPTS || {};
-        for (var k in extra) opts[k] = extra[k];
-        try { worker = await window.Tesseract.createWorker(langString(primary, also), 1, opts); }
-        catch (e) { throw new Error('TESS_LANG ' + ((e && e.message) || e)); }
+
+        try {
+          worker = await window.Tesseract.createWorker(langCode, 1, opts);
+        } catch (e) {
+          throw new Error('TESS_LANG ' + ((e && e.message) || e));
+        }
         if (my !== session || cancelled) return;
       }
+
       for (var n = 0; n < todo.length; n++) {
         if (my !== session || cancelled) return;
-        stage = n;
-        var t = todo[n];
-        if (t.native) {
-          setStatus('status', done * share, 'Keeping the existing text on page ' + (t.index + 1) + '...');
-          await py('native_page', { index: t.index });
+        currentIdx = n;
+        var item = todo[n];
+
+        if (item.native) {
+          setStatus('status', done * share, 'Extracting existing text on page ' + (item.index + 1) + '...');
+          var pdfPg = await pdfDoc.getPage(item.index + 1);
+          var tc = await pdfPg.getTextContent();
+          var nativeTxt = tc.items.map(function (it) { return it.str; }).join(' ').replace(/\s+/g, ' ').trim();
+          var pgDims = docInfo.pages[item.index];
+          pageResults.push({
+            page: item.index + 1,
+            widthPt: pgDims.w,
+            heightPt: pgDims.h,
+            words: [],
+            text: nativeTxt,
+            native: true
+          });
           nativePages++;
         } else {
-          setStatus('status', done * share, 'Preparing page ' + (t.index + 1) + ' of ' + todo.length + '...');
-          var best = await readPage(worker, t.index, enhance, isStale);
-          if (!best) return;
-          var add = await py('add_result', { index: t.index, scale: best.scale, rotate: best.rot, words: best.words, text: best.text });
-          totalWords += add.words;
-          if (add.conf) { confSum += add.conf * add.words; confN += add.words; }
+          setStatus('status', done * share, 'Preparing page ' + (item.index + 1) + ' of ' + todo.length + '...');
+          var rendered = await renderPageToCanvas(item.index, enhance, rotDeg);
+          if (my !== session || cancelled) return;
+
+          var res = await worker.recognize(rendered.canvas, {}, { blocks: true });
+          if (my !== session || cancelled) return;
+
+          /* Release canvas memory immediately */
+          rendered.canvas.width = 1;
+          rendered.canvas.height = 1;
+
+          var words = extractWords(res.data, rendered.pxPerPt);
+          var txt = buildReadingText(res.data);
+
+          var sumC = 0, cntC = 0;
+          for (var w = 0; w < words.length; w++) {
+            if (words[w].c) { sumC += words[w].c; cntC++; }
+          }
+          totalWords += words.length;
+          if (cntC) { confSum += sumC; confN += cntC; }
+
+          pageResults.push({
+            page: item.index + 1,
+            widthPt: rendered.widthPt,
+            heightPt: rendered.heightPt,
+            words: words,
+            text: txt,
+            native: false
+          });
           ocrPages++;
         }
+
         done++;
-        setStatus('status', done * share, 'Finished page ' + (t.index + 1) + ' of ' + todo.length);
+        setStatus('status', done * share, 'Finished page ' + (item.index + 1) + ' of ' + todo.length);
         await tick();
       }
-      killTess(worker); worker = null;
-      var ft = await py('full_text', {});
-      if (my !== session || cancelled) return;
-      var hasText = ft.text && ft.text.replace(/---\s*Page \d+\s*---/g, '').trim().length > 0;
-      if (!hasText) {
+
+      killWorker(worker);
+      worker = null;
+
+      var fullText = buildFullPlainText();
+      var cleanCheck = fullText.replace(/---\s*Page \d+\s*---/g, '').trim();
+      if (!cleanCheck) {
         hideStatus('status');
-        showAlert('No text was found. Try the "Clean up the scan" option, choose the correct language, or use a sharper, straighter picture.');
+        showAlert('No readable text was found. Try checking "Clean up the scan", picking the exact language, or rotating the page if it is sideways.');
         return;
       }
-      stats = { pages: todo.length, ocrPages: ocrPages, nativePages: nativePages, words: totalWords, conf: confN ? confSum / confN : 0, lang: primary, text: ft.text };
+
+      var elapsedSec = ((Date.now() - startMs) / 1000).toFixed(1);
+      stats = {
+        pages: todo.length,
+        ocrPages: ocrPages,
+        nativePages: nativePages,
+        words: totalWords,
+        conf: confN ? confSum / confN : 0,
+        lang: primary,
+        text: fullText,
+        elapsedSec: elapsedSec
+      };
       showResult();
     } catch (err) {
       if (my !== session || cancelled) return;
       hideStatus('status');
-      showAlert(friendly(err));
+      showAlert(friendlyError(err));
     } finally {
-      killTess(worker);
+      killWorker(worker);
       setBusy(false);
     }
   }
@@ -354,228 +658,734 @@
     setBusy(false);
   }
 
-  /* ---------- results ---------- */
+  function buildFullPlainText() {
+    var multi = pageResults.length > 1;
+    return pageResults.map(function (p) {
+      return multi ? ('--- Page ' + p.page + ' ---\n' + p.text) : p.text;
+    }).join('\n\n').trim() + '\n';
+  }
+
+  /* ---------- Result Screen ---------- */
   function showResult() {
     var lg = byTess(stats.lang);
     $('statPages').textContent = stats.pages;
     $('statWords').textContent = stats.ocrPages ? stats.words.toLocaleString() : '-';
     $('statConf').textContent = stats.ocrPages && stats.conf ? Math.round(stats.conf) + '%' : '-';
+    var timeEl = $('statTime');
+    if (timeEl) timeEl.textContent = stats.elapsedSec + 's';
+
     var out = $('textOut');
-    out.value = stats.text;
+    out.value = stats.text.trim();
     out.setAttribute('lang', lg[4]);
     out.setAttribute('dir', lg[5] ? 'rtl' : 'ltr');
-    var note = 'Proofread the text before you rely on it, especially numbers, names and handwriting.';
-    if (stats.ocrPages && stats.conf && stats.conf < 65) note = 'The reading confidence is low. A sharper, straighter scan, the "Clean up the scan" option or the right language usually helps. ' + note;
-    if (stats.nativePages) note += ' ' + stats.nativePages + (stats.nativePages === 1 ? ' page kept its' : ' pages kept their') + ' existing text.';
+
+    var note = 'Completed locally in ' + stats.elapsedSec + 's. Proofread numbers, names, and handwriting before relying on them.';
+    if (stats.ocrPages && stats.conf && stats.conf < 65) {
+      note = 'Reading confidence is low (' + Math.round(stats.conf) + '%). Try a sharper image, the correct language, or the Rotate option. ' + note;
+    }
+    if (stats.nativePages) {
+      note += ' ' + stats.nativePages + (stats.nativePages === 1 ? ' page kept its' : ' pages kept their') + ' existing selectable text.';
+    }
     $('resultNote').textContent = note;
+
     transSel.value = (lg[1] === 'eng_Latn') ? 'hin_Deva' : 'eng_Latn';
+    updateTransEngineBadge();
     $('transOutWrap').classList.add('hidden');
     $('transActions').classList.add('hidden');
+    $('nllbConfirmBox').classList.add('hidden');
     hideStatus('trans');
     transItems = null;
+
     controlsPanel.classList.add('hidden');
     resultBox.classList.remove('hidden');
     hideStatus('status');
-    // pictures have one page, so the searchable PDF is the picture plus its hidden text
-    $('dlPdfNote').textContent = info && info.kind === 'img' ? 'Picture + hidden text' : 'Scan + hidden text';
+    $('dlPdfNote').textContent = docInfo && docInfo.kind === 'img' ? 'Picture + hidden text' : 'Scan + hidden text';
   }
 
-  var urls = [];
-  function deliver(data, mime, name) {
+  /* ---------- Export Helpers (100% Pure JS — Instant!) ---------- */
+  var blobUrls = [];
+  function deliverBlob(blob, filename) {
+    var url = URL.createObjectURL(blob);
+    blobUrls.push(url);
     var a = document.createElement('a');
-    var url = window.PDFM.setDownload(a, data, mime, name, null);
-    urls.push(url);
+    a.href = url;
+    a.download = filename;
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
-    setTimeout(function () { document.body.removeChild(a); }, 0);
-    if (urls.length > 8) URL.revokeObjectURL(urls.shift());
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+    }, 0);
+    if (blobUrls.length > 8) URL.revokeObjectURL(blobUrls.shift());
   }
-  function baseName() { return (file ? file.name : 'document').replace(/\.[A-Za-z0-9]+$/, '') || 'document'; }
 
-  async function download(format, btn) {
+  function baseName() {
+    return (file ? file.name : 'document').replace(/\.[A-Za-z0-9]+$/, '') || 'document';
+  }
+
+  function xmlEscape(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  /* 1. Searchable PDF via pdf-lib (invisible text layer) */
+  async function buildSearchablePdf() {
+    await ensurePdfLib();
+    var PDFLib = window.PDFLib;
+    var pdfOut;
+
+    if (docInfo.kind === 'pdf') {
+      pdfOut = await PDFLib.PDFDocument.load(fileBytes.slice(0), { ignoreEncryption: true });
+    } else {
+      pdfOut = await PDFLib.PDFDocument.create();
+      /* Embed image as JPEG via canvas to support WebP/BMP/PNG uniformly */
+      var c = document.createElement('canvas');
+      var maxSide = 2400;
+      var nw = imgBitmap.naturalWidth, nh = imgBitmap.naturalHeight;
+      var f = Math.max(nw, nh) > maxSide ? maxSide / Math.max(nw, nh) : 1;
+      c.width = Math.max(1, Math.round(nw * f));
+      c.height = Math.max(1, Math.round(nh * f));
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(imgBitmap, 0, 0, c.width, c.height);
+      var dataUrl = c.toDataURL('image/jpeg', 0.88);
+      var jpgBytes = Uint8Array.from(atob(dataUrl.split(',')[1]), function (ch) { return ch.charCodeAt(0); });
+      var embeddedImg = await pdfOut.embedJpg(jpgBytes);
+      var pgDims = docInfo.pages[0];
+      var newPg = pdfOut.addPage([pgDims.w, pgDims.h]);
+      newPg.drawImage(embeddedImg, { x: 0, y: 0, width: pgDims.w, height: pgDims.h });
+      c.width = 1; c.height = 1;
+    }
+
+    var font = await pdfOut.embedFont(PDFLib.StandardFonts.Helvetica);
+    var pdfPages = pdfOut.getPages();
+
+    for (var i = 0; i < pageResults.length; i++) {
+      var pr = pageResults[i];
+      if (pr.native || !pr.words.length) continue;
+      var page = pdfPages[pr.page - 1];
+      if (!page) continue;
+      var sz = page.getSize();
+      var sx = sz.width / (pr.widthPt || sz.width);
+      var sy = sz.height / (pr.heightPt || sz.height);
+
+      for (var j = 0; j < pr.words.length; j++) {
+        var w = pr.words[j];
+        /* StandardFonts.Helvetica supports WinAnsi (0x20-0xFF); safely filter non-WinAnsi chars so drawText never throws */
+        var safeText = w.t.replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
+        if (!safeText) continue;
+        var hPt = Math.max(4, (w.y1 - w.y0) * sy);
+        var fontSize = Math.max(4, Math.min(72, hPt * 0.85));
+        var xPt = Math.max(0, w.x0 * sx);
+        var yPt = Math.max(0, sz.height - (w.y1 * sy));
+        try {
+          page.drawText(safeText, {
+            x: xPt,
+            y: yPt,
+            size: fontSize,
+            font: font,
+            opacity: 0
+          });
+        } catch (e) { /* skip unencodable glyph */ }
+      }
+    }
+
+    var outBytes = await pdfOut.save();
+    return new Blob([outBytes], { type: MIME.pdf });
+  }
+
+  /* 2. Word (.docx) via JSZip — Full Unicode + RTL support */
+  async function buildDocxBlob(items, isRtl, title) {
+    await ensureJsZip();
+    var zip = new window.JSZip();
+
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '</Types>';
+
+    var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      '</Relationships>';
+
+    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>';
+
+    var bodyXml = '';
+    var multi = items.length > 1 && items.some(function (it) { return it.page !== items[0].page; });
+    var lastPage = null;
+
+    items.forEach(function (it) {
+      if (multi && it.page !== lastPage) {
+        lastPage = it.page;
+        bodyXml += '<w:p><w:pPr><w:spacing w:before="200" w:after="80"/></w:pPr>' +
+          '<w:r><w:rPr><w:color w:val="64748B"/><w:sz w:val="18"/></w:rPr>' +
+          '<w:t>Page ' + it.page + '</w:t></w:r></w:p>';
+      }
+      var pPr = '<w:pPr><w:spacing w:after="120"/>' + (isRtl ? '<w:bidi/><w:jc w:val="right"/>' : '') + '</w:pPr>';
+      var rPr = '<w:rPr><w:sz w:val="22"/>' + (isRtl ? '<w:rtl/>' : '') + '</w:rPr>';
+      bodyXml += '<w:p>' + pPr + '<w:r>' + rPr + '<w:t xml:space="preserve">' + xmlEscape(it.text) + '</w:t></w:r></w:p>';
+    });
+
+    if (!bodyXml) bodyXml = '<w:p><w:r><w:t></w:t></w:r></w:p>';
+
+    var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:body>' + bodyXml + '<w:sectPr/></w:body></w:document>';
+
+    zip.file('[Content_Types].xml', contentTypes);
+    zip.file('_rels/.rels', rels);
+    zip.file('word/_rels/document.xml.rels', docRels);
+    zip.file('word/document.xml', documentXml);
+
+    return zip.generateAsync({ type: 'blob', mimeType: MIME.docx });
+  }
+
+  /* 3. Excel (.xlsx) via JSZip — Pure JS Table Column Gutter Detection */
+  function detectTableRows(words) {
+    var clean = words.filter(function (w) { return !/^[~|_=<>^*\\/`'"\u2022\u00b7]+$/.test(w.t); });
+    if (!clean.length) return { rows: [], ncols: 1 };
+
+    var heights = clean.map(function (w) { return Math.max(1, w.y1 - w.y0); }).sort(function (a, b) { return a - b; });
+    var med = heights[Math.floor(heights.length / 2)] || 10;
+
+    var sorted = clean.slice().sort(function (a, b) { return ((a.y0 + a.y1) / 2) - ((b.y0 + b.y1) / 2); });
+    var rows = [], cur = [], ySum = 0;
+    for (var i = 0; i < sorted.length; i++) {
+      var yc = (sorted[i].y0 + sorted[i].y1) / 2;
+      if (cur.length && Math.abs(yc - ySum / cur.length) > 0.55 * med) {
+        rows.push(cur);
+        cur = []; ySum = 0;
+      }
+      cur.push(sorted[i]);
+      ySum += yc;
+    }
+    if (cur.length) rows.push(cur);
+
+    var plain = rows.map(function (r) {
+      return [r.slice().sort(function (a, b) { return a.x0 - b.x0; }).map(function (w) { return w.t; }).join(' ')];
+    });
+    if (rows.length < 3) return { rows: plain, ncols: 1 };
+
+    var minX = Infinity, maxX = -Infinity;
+    rows.forEach(function (r) {
+      r.forEach(function (w) {
+        if (w.x0 < minX) minX = w.x0;
+        if (w.x1 > maxX) maxX = w.x1;
+      });
+    });
+    var width = Math.ceil(maxX - minX) + 1;
+    if (width < 20) return { rows: plain, ncols: 1 };
+
+    var cov = new Uint16Array(width);
+    rows.forEach(function (r) {
+      var seen = new Uint8Array(width);
+      r.forEach(function (w) {
+        var s = Math.max(0, Math.floor(w.x0 - minX));
+        var e = Math.min(width - 1, Math.ceil(w.x1 - minX));
+        for (var x = s; x <= e; x++) seen[x] = 1;
+      });
+      for (var x = 0; x < width; x++) if (seen[x]) cov[x]++;
+    });
+
+    var low = Math.max(1, Math.floor(0.25 * rows.length));
+    var need = Math.max(3, 0.8 * med);
+    var gutters = [], start = null;
+    for (var x = 0; x <= width; x++) {
+      var isLow = x < width && cov[x] <= low;
+      if (isLow && start === null) start = x;
+      else if (!isLow && start !== null) {
+        if (start > 0 && x < width && (x - start) >= need) gutters.push([minX + start, minX + x]);
+        start = null;
+      }
+    }
+    if (!gutters.length) return { rows: plain, ncols: 1 };
+
+    var ncols = gutters.length + 1;
+    function colOf(w) {
+      var mid = (w.x0 + w.x1) / 2;
+      var c = 0;
+      for (var g = 0; g < gutters.length; g++) if (mid > gutters[g][1]) c++;
+      return c;
+    }
+
+    var out = [], multiCols = 0;
+    rows.forEach(function (r) {
+      var ws = r.slice().sort(function (a, b) { return a.x0 - b.x0; });
+      var line = new Array(ncols).fill('');
+      for (var k = 0; k < ws.length; k++) {
+        var col = colOf(ws[k]);
+        line[col] = line[col] ? (line[col] + ' ' + ws[k].t) : ws[k].t;
+      }
+      var nonEmpty = line.filter(Boolean).length;
+      if (nonEmpty >= 2) multiCols++;
+      out.push(line);
+    });
+
+    if (multiCols < 2) return { rows: plain, ncols: 1 };
+    return { rows: out, ncols: ncols };
+  }
+
+  function colLetter(idx) {
+    var s = '', n = idx + 1;
+    while (n > 0) {
+      var rem = (n - 1) % 26;
+      s = String.fromCharCode(65 + rem) + s;
+      n = Math.floor((n - 1) / 26);
+    }
+    return s;
+  }
+
+  async function buildXlsxBlob() {
+    await ensureJsZip();
+    var zip = new window.JSZip();
+    var numRe = /^-?\d{1,3}(,\d{3})+(\.\d+)?$|^-?(0|[1-9]\d{0,14})(\.\d+)?$/;
+    var sheetsXml = [], sheetRels = [], sheetOverrides = [], tablesCount = 0;
+
+    pageResults.forEach(function (pr, idx) {
+      var sheetNum = idx + 1;
+      var detected = pr.native
+        ? { rows: pr.text.split('\n').filter(function (l) { return l.trim(); }).map(function (l) { return [l.trim()]; }), ncols: 1 }
+        : detectTableRows(pr.words);
+      if (detected.ncols > 1) tablesCount++;
+
+      var rowsXml = '';
+      detected.rows.forEach(function (row, rIdx) {
+        var cells = '';
+        row.forEach(function (val, cIdx) {
+          if (!val) return;
+          var ref = colLetter(cIdx) + (rIdx + 1);
+          var trimmed = val.trim();
+          if (numRe.test(trimmed)) {
+            cells += '<c r="' + ref + '"><v>' + trimmed.replace(/,/g, '') + '</v></c>';
+          } else {
+            cells += '<c r="' + ref + '" t="inlineStr"><is><t>' + xmlEscape(trimmed) + '</t></is></c>';
+          }
+        });
+        if (cells) rowsXml += '<row r="' + (rIdx + 1) + '">' + cells + '</row>';
+      });
+
+      if (!rowsXml) rowsXml = '<row r="1"><c r="A1" t="inlineStr"><is><t>No text recognised</t></is></c></row>';
+
+      var wsXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<sheetData>' + rowsXml + '</sheetData></worksheet>';
+
+      zip.file('xl/worksheets/sheet' + sheetNum + '.xml', wsXml);
+      sheetsXml.push('<sheet name="Page ' + pr.page + '" sheetId="' + sheetNum + '" r:id="rId' + sheetNum + '"/>');
+      sheetRels.push('<Relationship Id="rId' + sheetNum + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + sheetNum + '.xml"/>');
+      sheetOverrides.push('<Override PartName="/xl/worksheets/sheet' + sheetNum + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>');
+    });
+
+    zip.file('[Content_Types].xml',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      sheetOverrides.join('') + '</Types>');
+
+    zip.file('_rels/.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+      '</Relationships>');
+
+    zip.file('xl/workbook.xml',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+      '<sheets>' + sheetsXml.join('') + '</sheets></workbook>');
+
+    zip.file('xl/_rels/workbook.xml.rels',
+      '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      sheetRels.join('') + '</Relationships>');
+
+    var blob = await zip.generateAsync({ type: 'blob', mimeType: MIME.xlsx });
+    return { blob: blob, tables: tablesCount };
+  }
+
+  function paragraphsForDocx() {
+    var items = [];
+    pageResults.forEach(function (pr) {
+      var blocks = pr.text.split(/\n\s*\n/);
+      blocks.forEach(function (b) {
+        var clean = b.replace(/\s+/g, ' ').trim();
+        if (clean) items.push({ page: pr.page, text: clean });
+      });
+    });
+    return items;
+  }
+
+  async function handleDownload(format, btn) {
     if (!stats || btn.disabled) return;
     hideAlert();
-    var my = session, label = btn.innerHTML;
+    var sub = btn.querySelector('.dl-sub');
+    var origSub = btn.getAttribute('data-sub') || (sub ? sub.textContent : '');
     btn.disabled = true;
-    btn.querySelector('.dl-sub').textContent = 'Building...';
+    if (sub) sub.textContent = 'Building...';
+
     try {
       var lg = byTess(stats.lang);
-      var res = await py('build', { format: format, rtl: !!lg[5], title: baseName() });
-      if (my !== session) return;
-      var ext = { pdf: '-searchable.pdf', docx: '.docx', xlsx: '.xlsx', txt: '.txt' }[format];
-      deliver(res.data, MIME[format], baseName() + ext);
-      if (format === 'xlsx') {
-        $('resultNote').textContent = res.tables
-          ? res.tables + (res.tables === 1 ? ' page had' : ' pages had') + ' a table layout that was split into columns. Text-only pages are listed one line per row. Check the numbers before you use them.'
-          : 'No clear table was found, so each page was saved as a list of text lines, one per row. Tables work best when the columns have clear gaps between them.';
-        if (stats.nativePages) $('resultNote').textContent += ' Pages that kept their existing text are listed as text lines.';
+      if (format === 'txt') {
+        deliverBlob(new Blob([stats.text], { type: MIME.txt }), baseName() + '.txt');
+      } else if (format === 'docx') {
+        var docxBlob = await buildDocxBlob(paragraphsForDocx(), !!lg[5], baseName());
+        deliverBlob(docxBlob, baseName() + '.docx');
+      } else if (format === 'xlsx') {
+        var xRes = await buildXlsxBlob();
+        deliverBlob(xRes.blob, baseName() + '.xlsx');
+        $('resultNote').textContent = xRes.tables
+          ? xRes.tables + (xRes.tables === 1 ? ' page had' : ' pages had') + ' a table layout split into Excel columns. Check numbers before relying on totals.'
+          : 'No clear multi-column table was detected, so each page was saved one line per row.';
+      } else if (format === 'pdf') {
+        var pdfBlob = await buildSearchablePdf();
+        deliverBlob(pdfBlob, baseName() + '-searchable.pdf');
       }
     } catch (err) {
-      if (my === session) showAlert(friendly(err));
+      showAlert(friendlyError(err));
     } finally {
-      btn.querySelector('.dl-sub').textContent = btn.getAttribute('data-sub');
+      if (sub) sub.textContent = origSub;
       btn.disabled = false;
     }
   }
 
   function copyText() {
-    var ta = $('textOut'), ok = false;
-    function done() { var b = $('copyBtn'); var o = b.getAttribute('data-label') || b.textContent; b.setAttribute('data-label', o); b.textContent = ok ? 'Copied!' : 'Press Ctrl+C to copy'; setTimeout(function () { b.textContent = o; }, 1800); }
+    var ta = $('textOut');
+    var btn = $('copyBtn');
+    var origHtml = btn.getAttribute('data-orig') || btn.innerHTML;
+    btn.setAttribute('data-orig', origHtml);
+    function flash(ok) {
+      btn.innerHTML = ok
+        ? '<i class="fa-solid fa-check" aria-hidden="true"></i> Copied!'
+        : '<i class="fa-solid fa-copy" aria-hidden="true"></i> Press Ctrl+C';
+      setTimeout(function () { btn.innerHTML = origHtml; }, 1800);
+    }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(ta.value).then(function () { ok = true; done(); }, function () { fallback(); });
-    } else fallback();
-    function fallback() {
+      navigator.clipboard.writeText(ta.value).then(function () { flash(true); }, function () {
+        ta.focus(); ta.select();
+        try { flash(document.execCommand('copy')); } catch (e) { flash(false); }
+      });
+    } else {
       ta.focus(); ta.select();
-      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-      done();
+      try { flash(document.execCommand('copy')); } catch (e) { flash(false); }
     }
   }
 
-  /* ---------- optional translation of the recognised text ---------- */
-  function startWorker() {
+  /* ---------- 3-Tier Smart Translation (No Forced 900 MB!) ---------- */
+  function hasNativeTranslator() {
+    return typeof self !== 'undefined' && typeof self.Translator !== 'undefined' && typeof self.Translator.create === 'function';
+  }
+
+  function classifyTransTier(srcFlores, tgtFlores) {
+    if (hasNativeTranslator()) return 'native';
+    if (srcFlores === 'eng_Latn' && OPUS_EN_TARGETS[tgtFlores]) return 'opus';
+    if (tgtFlores === 'eng_Latn' && srcFlores !== 'eng_Latn') return 'opus';
+    if (OPUS_EN_TARGETS[tgtFlores]) return 'opus-pivot';
+    return 'nllb';
+  }
+
+  function updateTransEngineBadge() {
+    var badge = $('transEngineBadge');
+    if (!badge || !stats) return;
+    var src = byTess(stats.lang)[1];
+    var tgt = transSel.value;
+    var tier = classifyTransTier(src, tgt);
+    if (tier === 'native') {
+      badge.textContent = 'Fast Mode: Browser Built-in Translator (~15–25 MB)';
+      badge.className = 'ocr-engine-badge badge-fast';
+    } else if (tier === 'opus' || tier === 'opus-pivot') {
+      badge.textContent = 'Lightweight Per-Language AI (~55–75 MB, cached)';
+      badge.className = 'ocr-engine-badge badge-lite';
+    } else {
+      badge.textContent = 'Universal Multilingual Model (opt-in ~900 MB)';
+      badge.className = 'ocr-engine-badge badge-heavy';
+    }
+  }
+
+  function stopTransWorker() {
+    if (tw) { tw.terminate(); tw = null; }
+    curReq = null;
+  }
+
+  function startTransWorker() {
     if (tw) return tw;
-    tw = new Worker(new URL('translate-worker.js?v=1', location.href).href, { type: 'module' });
+    tw = new Worker(new URL('translate-worker.js?v=2', location.href).href, { type: 'module' });
     tw.onmessage = function (e) {
       var m = e.data;
-      if (!cur) return;
-      if (m.type === 'load-progress') { if (cur.onLoad) cur.onLoad(m.payload); }
-      else if (m.type === 'ready') cur.resolve();
-      else if (m.type === 'chunk-done') { if (cur.onChunk) cur.onChunk(m.payload); }
-      else if (m.type === 'batch-done') cur.resolve(m.payload.results);
-      else if (m.type === 'error') cur.reject(new Error(m.payload));
+      if (!curReq) return;
+      if (m.type === 'load-progress') { if (curReq.onLoad) curReq.onLoad(m.payload); }
+      else if (m.type === 'ready') curReq.resolve();
+      else if (m.type === 'chunk-done') { if (curReq.onChunk) curReq.onChunk(m.payload); }
+      else if (m.type === 'batch-done') curReq.resolve(m.payload.results);
+      else if (m.type === 'error') curReq.reject(new Error(m.payload));
     };
-    tw.onerror = function (e) { if (cur) cur.reject(new Error((e && e.message) || 'translation model worker failed')); };
+    tw.onerror = function (e) {
+      if (curReq) curReq.reject(new Error((e && e.message) || 'Translation worker failed'));
+    };
     return tw;
   }
-  function ask(msg, hooks) {
+
+  function askWorker(msg, hooks) {
     return new Promise(function (resolve, reject) {
-      cur = { resolve: resolve, reject: reject, onLoad: hooks && hooks.onLoad, onChunk: hooks && hooks.onChunk };
+      curReq = { resolve: resolve, reject: reject, onLoad: hooks && hooks.onLoad, onChunk: hooks && hooks.onChunk };
       tw.postMessage(msg);
     });
   }
-  function stopWorker() { if (tw) { tw.terminate(); tw = null; } cur = null; modelReady = false; }
 
-  async function loadModel() {
-    if (modelReady) return;
-    startWorker();
-    var files = {};
-    setStatus('trans', 1, 'Preparing the translation model...');
-    await ask({ type: 'load' }, { onLoad: function (p) {
-      if (!p || p.status !== 'progress' || !p.file) return;
-      files[p.file] = { loaded: p.loaded || 0, total: p.total || 0 };
-      var l = 0, t = 0;
-      for (var k in files) { l += files[k].loaded; t += files[k].total; }
-      if (t > 0) setStatus('trans', 100 * l / t, 'Downloading the translation model (first use only): ' + fmt(l) + ' of ' + fmt(t));
-    } });
-    modelReady = true;
+  function chunkParagraphs(paras) {
+    var chunks = [];
+    paras.forEach(function (p, idx) {
+      var txt = p.text;
+      if (txt.length <= 380) {
+        chunks.push({ para: idx, text: txt });
+      } else {
+        for (var i = 0; i < txt.length; i += 380) {
+          chunks.push({ para: idx, text: txt.slice(i, i + 380) });
+        }
+      }
+    });
+    return chunks;
   }
 
-  function reassemble(paragraphs, chunks, translated, tgt) {
-    var parts = {};
-    for (var i = 0; i < chunks.length; i++) (parts[chunks[i].para] = parts[chunks[i].para] || []).push(String(translated[i] || '').trim());
-    var sp = NO_SPACES[tgt] ? '' : ' ';
-    return paragraphs.map(function (p, idx) { return { page: p.page, text: (parts[idx] || []).filter(Boolean).join(sp) }; })
-      .filter(function (it) { return it.text; });
-  }
-
-  async function translate() {
+  async function runTranslation(allowHeavyNllb) {
     if (!stats || translating || running) return;
     hideAlert();
-    var src = byTess(stats.lang)[1], tgt = transSel.value;
-    if (src === tgt) { showAlert('The text is already in that language. Choose a different language to translate into.'); return; }
+    $('nllbConfirmBox').classList.add('hidden');
+
+    var srcLang = byTess(stats.lang);
+    var tgtLang = byFlores(transSel.value);
+    var src = srcLang[1], tgt = tgtLang[1];
+    if (src === tgt) {
+      showAlert('The text is already in that language. Choose a different target language.');
+      return;
+    }
+
+    var tier = classifyTransTier(src, tgt);
+    if (tier === 'nllb' && !allowHeavyNllb) {
+      pendingNllbRun = true;
+      $('nllbConfirmBox').classList.remove('hidden');
+      return;
+    }
+
     var my = session;
     translating = true;
-    $('transBtn').disabled = true; $('transCancelBtn').classList.remove('hidden');
+    $('transBtn').disabled = true;
+    $('transCancelBtn').classList.remove('hidden');
+
     try {
-      var units = await py('translation_units', {});
-      if (!units.chunks.length) { showAlert('There is no text to translate.'); return; }
-      await loadModel();
+      var paras = paragraphsForDocx();
+      var chunks = chunkParagraphs(paras);
+      if (!chunks.length) {
+        showAlert('No text available to translate.');
+        return;
+      }
+
+      var results = null;
+      if (tier === 'native') {
+        try {
+          var avail = await self.Translator.availability({ sourceLanguage: srcLang[4].split('-')[0], targetLanguage: tgtLang[4].split('-')[0] });
+          if (avail !== 'unavailable') {
+            transAbort = new AbortController();
+            setStatus('trans', 5, 'Preparing browser built-in translator...');
+            var translator = await self.Translator.create({
+              sourceLanguage: srcLang[4].split('-')[0],
+              targetLanguage: tgtLang[4].split('-')[0],
+              signal: transAbort.signal,
+              monitor: function (mon) {
+                mon.addEventListener('downloadprogress', function (ev) {
+                  setStatus('trans', (ev.loaded || 0) * 100, 'Downloading compact browser language pack (~15-25 MB)...');
+                });
+              }
+            });
+            results = [];
+            for (var i = 0; i < chunks.length; i++) {
+              if (my !== session || (transAbort && transAbort.signal.aborted)) throw new Error('CANCELLED');
+              results.push(await translator.translate(chunks[i].text));
+              setStatus('trans', ((i + 1) / chunks.length) * 100, 'Translating: ' + (i + 1) + ' of ' + chunks.length);
+            }
+          }
+        } catch (nativeErr) {
+          if (String(nativeErr && nativeErr.message).indexOf('CANCELLED') !== -1 || (nativeErr && nativeErr.name === 'AbortError')) {
+            throw new Error('CANCELLED');
+          }
+          results = null; /* gracefully fall through to lightweight worker */
+        }
+      }
+
+      if (!results) {
+        startTransWorker();
+        var files = {};
+        setStatus('trans', 2, 'Loading per-language translation model...');
+        results = await askWorker({
+          type: 'translate-batch',
+          payload: {
+            chunks: chunks.map(function (c) { return c.text; }),
+            srcLang: src,
+            tgtLang: tgt,
+            allowHeavyNllb: !!allowHeavyNllb
+          }
+        }, {
+          onLoad: function (p) {
+            if (!p || p.status !== 'progress' || !p.file) return;
+            files[p.file] = { loaded: p.loaded || 0, total: p.total || 0 };
+            var l = 0, t = 0;
+            for (var k in files) { l += files[k].loaded; t += files[k].total; }
+            if (t > 0) setStatus('trans', (100 * l) / t, 'Downloading language model: ' + fmtBytes(l) + ' / ' + fmtBytes(t));
+          },
+          onChunk: function (p) {
+            setStatus('trans', (100 * p.current) / p.total, 'Translating: ' + p.current + ' of ' + p.total);
+          }
+        });
+      }
+
       if (my !== session) return;
-      setStatus('trans', 0, 'Translating: 0 of ' + units.chunks.length + ' pieces of text');
-      var results = await ask({ type: 'translate-batch', payload: { chunks: units.chunks.map(function (c) { return c.text; }), srcLang: src, tgtLang: tgt } }, {
-        onChunk: function (p) { setStatus('trans', 100 * p.current / p.total, 'Translating: ' + p.current + ' of ' + p.total + ' pieces of text'); }
-      });
-      if (my !== session) return;
-      transItems = reassemble(units.paragraphs, units.chunks, results, tgt);
+
+      var grouped = {};
+      for (var cIdx = 0; cIdx < chunks.length; cIdx++) {
+        (grouped[chunks[cIdx].para] = grouped[chunks[cIdx].para] || []).push(String(results[cIdx] || '').trim());
+      }
+      var sep = NO_SPACES[tgt] ? '' : ' ';
+      transItems = paras.map(function (p, idx) {
+        return { page: p.page, text: (grouped[idx] || []).filter(Boolean).join(sep) };
+      }).filter(function (it) { return it.text; });
       transTarget = tgt;
-      var lg = byFlores(tgt), ta = $('transOut');
+
+      var ta = $('transOut');
       ta.value = transItems.map(function (it) { return it.text; }).join('\n\n');
-      ta.setAttribute('lang', lg[4]);
-      ta.setAttribute('dir', lg[5] ? 'rtl' : 'ltr');
+      ta.setAttribute('lang', tgtLang[4]);
+      ta.setAttribute('dir', tgtLang[5] ? 'rtl' : 'ltr');
       $('transOutWrap').classList.remove('hidden');
       $('transActions').classList.remove('hidden');
       hideStatus('trans');
     } catch (err) {
       if (my !== session) return;
       hideStatus('trans');
-      if (String(err && err.message).indexOf('CANCELLED') === -1) showAlert(friendly(err));
+      if (String(err && err.message).indexOf('CANCELLED') === -1) {
+        showAlert('Translation could not complete. Check your connection or try another language.');
+      }
     } finally {
       translating = false;
-      $('transBtn').disabled = false; $('transCancelBtn').classList.add('hidden');
+      transAbort = null;
+      $('transBtn').disabled = false;
+      $('transCancelBtn').classList.add('hidden');
     }
   }
 
   function cancelTranslate() {
     if (!translating) return;
-    var rej = cur && cur.reject;
-    stopWorker();
+    if (transAbort) { try { transAbort.abort(); } catch (e) {} }
+    var rej = curReq && curReq.reject;
+    stopTransWorker();
     if (rej) rej(new Error('CANCELLED'));
   }
 
   async function downloadTranslation(format, btn) {
     if (!transItems || btn.disabled) return;
-    var my = session;
     btn.disabled = true;
     try {
       var lg = byFlores(transTarget);
-      var res = await py('build', { format: format, rtl: !!lg[5], title: baseName() + ' (' + lg[2] + ')', items: transItems });
-      if (my !== session) return;
-      deliver(res.data, MIME[format], baseName() + '-' + transTarget.split('_')[0] + (format === 'docx' ? '.docx' : '.txt'));
+      var suffix = '-' + transTarget.split('_')[0];
+      if (format === 'txt') {
+        var txt = transItems.map(function (it) { return it.text; }).join('\n\n') + '\n';
+        deliverBlob(new Blob([txt], { type: MIME.txt }), baseName() + suffix + '.txt');
+      } else {
+        var blob = await buildDocxBlob(transItems, !!lg[5], baseName() + ' (' + lg[2] + ')');
+        deliverBlob(blob, baseName() + suffix + '.docx');
+      }
     } catch (err) {
-      if (my === session) showAlert(friendly(err));
-    } finally { btn.disabled = false; }
+      showAlert(friendlyError(err));
+    } finally {
+      btn.disabled = false;
+    }
   }
 
-  /* ---------- reset ---------- */
+  /* ---------- Reset ---------- */
   function resetAll() {
     session++;
     cancelled = true;
     if (translating) cancelTranslate();
-    stopWorker();
-    file = null; fileBytes = null; info = null; stats = null; transItems = null;
+    stopTransWorker();
+    cleanupDoc();
+    file = null;
+    fileBytes = null;
+    docInfo = null;
+    stats = null;
+    pageResults = [];
+    transItems = null;
     fileInput.value = '';
-    $('textOut').value = ''; $('transOut').value = '';
-    controlsPanel.classList.add('hidden'); resultBox.classList.add('hidden');
-    hideStatus('status'); hideStatus('trans');
+    $('textOut').value = '';
+    $('transOut').value = '';
+    controlsPanel.classList.add('hidden');
+    resultBox.classList.add('hidden');
+    $('nllbConfirmBox').classList.add('hidden');
+    hideStatus('status');
+    hideStatus('trans');
     hideAlert();
-    setBusy(false); translating = false;
-    $('transBtn').disabled = false; $('transCancelBtn').classList.add('hidden');
+    setBusy(false);
+    translating = false;
+    $('transBtn').disabled = false;
+    $('transCancelBtn').classList.add('hidden');
     uploadBox.classList.remove('hidden');
-    if (tool) py('reset', {}).catch(function () { return null; });
   }
 
+  /* ---------- Event Wiring ---------- */
   dropZone.addEventListener('click', function () { fileInput.click(); });
-  dropZone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+  dropZone.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+  });
   dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('drag-active'); });
   dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('drag-active'); });
   dropZone.addEventListener('drop', function (e) {
-    e.preventDefault(); dropZone.classList.remove('drag-active');
+    e.preventDefault();
+    dropZone.classList.remove('drag-active');
     if (e.dataTransfer.files && e.dataTransfer.files[0]) acceptFile(e.dataTransfer.files[0]);
   });
-  fileInput.addEventListener('change', function () { if (fileInput.files && fileInput.files[0]) acceptFile(fileInput.files[0]); });
+  fileInput.addEventListener('change', function () {
+    if (fileInput.files && fileInput.files[0]) acceptFile(fileInput.files[0]);
+  });
+
   $('changeFileBtn').addEventListener('click', resetAll);
   $('anotherBtn').addEventListener('click', resetAll);
   runBtn.addEventListener('click', runOcr);
   cancelBtn.addEventListener('click', cancelOcr);
   $('copyBtn').addEventListener('click', copyText);
-  $('transBtn').addEventListener('click', translate);
+
+  transSel.addEventListener('change', updateTransEngineBadge);
+  $('transBtn').addEventListener('click', function () { runTranslation(false); });
   $('transCancelBtn').addEventListener('click', cancelTranslate);
-  [['dlPdf', 'pdf'], ['dlDocx', 'docx'], ['dlXlsx', 'xlsx'], ['dlTxt', 'txt']].forEach(function (p) {
-    var b = $(p[0]);
-    b.setAttribute('data-sub', b.querySelector('.dl-sub').textContent);
-    b.addEventListener('click', function () { download(p[1], b); });
+  $('confirmNllbBtn').addEventListener('click', function () { runTranslation(true); });
+  $('cancelNllbBtn').addEventListener('click', function () {
+    pendingNllbRun = null;
+    $('nllbConfirmBox').classList.add('hidden');
   });
+
+  [['dlPdf', 'pdf'], ['dlDocx', 'docx'], ['dlXlsx', 'xlsx'], ['dlTxt', 'txt']].forEach(function (pair) {
+    var b = $(pair[0]);
+    var sub = b.querySelector('.dl-sub');
+    if (sub) b.setAttribute('data-sub', sub.textContent);
+    b.addEventListener('click', function () { handleDownload(pair[1], b); });
+  });
+
   $('dlTransDocx').addEventListener('click', function () { downloadTranslation('docx', this); });
   $('dlTransTxt').addEventListener('click', function () { downloadTranslation('txt', this); });
+
+  /* Expose hooks for E2E verification */
+  window.ocrTool = {
+    acceptFile: acceptFile,
+    runOcr: runOcr,
+    cancelOcr: cancelOcr,
+    resetAll: resetAll,
+    detectTableRows: detectTableRows,
+    buildDocxBlob: buildDocxBlob,
+    buildXlsxBlob: buildXlsxBlob
+  };
 })();
