@@ -421,18 +421,26 @@
   function extractWords(data, pxPerPt) {
     var words = [];
     var s = pxPerPt || 1;
-    function pushWord(w) {
+    function pushWord(w, lineY0, lineY1, baseY) {
       if (!w || !w.bbox) return;
       var t = String(w.text || '').trim();
       if (!t) return;
       var c = typeof w.confidence === 'number' ? w.confidence : 0;
       if (c < 8) return;
+      var wy0 = w.bbox.y0 / s;
+      var wy1 = w.bbox.y1 / s;
+      var ly0 = typeof lineY0 === 'number' ? lineY0 / s : wy0;
+      var ly1 = typeof lineY1 === 'number' ? lineY1 / s : wy1;
+      var lh = Math.max(4, ly1 - ly0);
+      var by = typeof baseY === 'number' ? baseY / s : (ly1 - 0.22 * lh);
       words.push({
         t: t,
         x0: w.bbox.x0 / s,
-        y0: w.bbox.y0 / s,
+        y0: wy0,
         x1: w.bbox.x1 / s,
-        y1: w.bbox.y1 / s,
+        y1: wy1,
+        lh: lh,
+        by: by,
         c: c
       });
     }
@@ -442,8 +450,14 @@
         for (var j = 0; j < ps.length; j++) {
           var ls = ps[j].lines || [];
           for (var k = 0; k < ls.length; k++) {
-            var ws = ls[k].words || [];
-            for (var l = 0; l < ws.length; l++) pushWord(ws[l]);
+            var ln = ls[k];
+            var ws = ln.words || [];
+            var ly0 = ln.bbox ? ln.bbox.y0 : undefined;
+            var ly1 = ln.bbox ? ln.bbox.y1 : undefined;
+            var baseY = (ln.baseline && typeof ln.baseline.y0 === 'number' && typeof ln.baseline.y1 === 'number')
+              ? (ln.baseline.y0 + ln.baseline.y1) / 2
+              : undefined;
+            for (var l = 0; l < ws.length; l++) pushWord(ws[l], ly0, ly1, baseY);
           }
         }
       }
@@ -774,23 +788,52 @@
       var sx = sz.width / (pr.widthPt || sz.width);
       var sy = sz.height / (pr.heightPt || sz.height);
 
+      var canTransform = typeof PDFLib.pushGraphicsState === 'function' &&
+        typeof PDFLib.concatTransformationMatrix === 'function' &&
+        typeof PDFLib.popGraphicsState === 'function';
+
       for (var j = 0; j < pr.words.length; j++) {
         var w = pr.words[j];
         /* StandardFonts.Helvetica supports WinAnsi (0x20-0xFF); safely filter non-WinAnsi chars so drawText never throws */
         var safeText = w.t.replace(/[^\x20-\x7E\xA0-\xFF]/g, '');
         if (!safeText) continue;
-        var hPt = Math.max(4, (w.y1 - w.y0) * sy);
-        var fontSize = Math.max(4, Math.min(72, hPt * 0.85));
+
+        /* Use uniform line height & exact Tesseract baseline so words on the same line match height & alignment */
+        var lineHPt = Math.max(4, (w.lh || (w.y1 - w.y0)) * sy);
+        var fontSize = Math.max(4, Math.min(72, lineHPt * 0.82));
         var xPt = Math.max(0, w.x0 * sx);
-        var yPt = Math.max(0, sz.height - (w.y1 * sy));
+        var baseFromTop = (typeof w.by === 'number' ? w.by : (w.y1 - 0.22 * (w.y1 - w.y0))) * sy;
+        var yPt = Math.max(0, sz.height - baseFromTop);
+
+        /* Horizontally scale text to match exact pixel-box width so selection highlight fits word 1:1 */
+        var targetWidthPt = Math.max(1, (w.x1 - w.x0) * sx);
+        var naturalWidthPt = 0;
+        try { naturalWidthPt = font.widthOfTextAtSize(safeText, fontSize); } catch (e) { naturalWidthPt = 0; }
+        var hScale = naturalWidthPt > 0 ? Math.max(0.45, Math.min(2.4, targetWidthPt / naturalWidthPt)) : 1;
+
         try {
-          page.drawText(safeText, {
-            x: xPt,
-            y: yPt,
-            size: fontSize,
-            font: font,
-            opacity: 0
-          });
+          if (canTransform) {
+            page.pushOperators(
+              PDFLib.pushGraphicsState(),
+              PDFLib.concatTransformationMatrix(hScale, 0, 0, 1, xPt, yPt)
+            );
+            page.drawText(safeText, {
+              x: 0,
+              y: 0,
+              size: fontSize,
+              font: font,
+              opacity: 0
+            });
+            page.pushOperators(PDFLib.popGraphicsState());
+          } else {
+            page.drawText(safeText, {
+              x: xPt,
+              y: yPt,
+              size: fontSize,
+              font: font,
+              opacity: 0
+            });
+          }
         } catch (e) { /* skip unencodable glyph */ }
       }
     }
