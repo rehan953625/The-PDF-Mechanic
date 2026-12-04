@@ -16,8 +16,8 @@
     })();
   </script>
 
-  <title>Translate PDF Offline in 25 Languages | The PDF Mechanic</title>
-  <meta name="description" content="Translate PDF documents offline across 25 languages including Hindi, Arabic, Spanish, and French. Downloads only your selected language pack with zero file uploads." />
+  <title>Translate PDF Offline (Keep Layout) | The PDF Mechanic</title>
+  <meta name="description" content="Translate PDF documents offline across 25 languages while preserving original page layout, images, slides, and tables. Downloads only your selected language pack with zero uploads." />
   <meta name="author" content="The PDF Mechanic" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://www.thepdfmechanic.com/translate-pdf.html" />
@@ -33,14 +33,14 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The PDF Mechanic" />
-  <meta property="og:title" content="Translate PDF Offline in 25 Languages | The PDF Mechanic" />
-  <meta property="og:description" content="Translate PDF text privately on your device. Downloads only the selected language pair (~20-65 MB) instead of bulky multi-language models. Zero uploads." />
+  <meta property="og:title" content="Translate PDF Offline (Keep Layout) | The PDF Mechanic" />
+  <meta property="og:description" content="Translate PDF slides, brochures, and reports privately on your device while keeping original images, colors, and layout intact. Zero server uploads." />
   <meta property="og:url" content="https://www.thepdfmechanic.com/translate-pdf.html" />
   <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Translate PDF Offline in 25 Languages | The PDF Mechanic" />
-  <meta name="twitter:description" content="Fast, per-language on-device PDF translator for 25 languages. Export Word, PDF, or Text with zero uploads." />
+  <meta name="twitter:title" content="Translate PDF Offline (Keep Layout) | The PDF Mechanic" />
+  <meta name="twitter:description" content="Layout-preserving per-language offline PDF translator for 25 languages." />
   <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,7 +70,27 @@
     #resultBox.hidden,
     #infoBanner.hidden,
     #cancelBtn.hidden,
-    #nllbConfirmBox.hidden { display: none !important; }
+    #nllbConfirmBox.hidden,
+    #bilingualRow.hidden { display: none !important; }
+
+    .tr-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .tr-action-row .btn-primary {
+      flex: 1 1 200px;
+      width: auto;
+      white-space: nowrap;
+    }
+    .tr-action-row .btn-secondary {
+      flex: 0 0 auto;
+      width: auto;
+      white-space: nowrap;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
 
     .tr-engine-badge {
       display: flex;
@@ -132,7 +152,7 @@
   {
     "@context": "https://schema.org",
     "@type": ["SoftwareApplication", "WebApplication"],
-    "name": "Translate PDF Offline - The PDF Mechanic",
+    "name": "Translate PDF Offline (Keep Layout) - The PDF Mechanic",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
     "isAccessibleForFree": true,
@@ -142,12 +162,12 @@
       "price": "0",
       "priceCurrency": "USD"
     },
-    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Translate PDF text across 25 languages directly on your device using native browser language packs (~15-25 MB) or lightweight per-language ONNX models (~55-75 MB) with zero file uploads.",
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Translate PDF documents across 25 languages locally while keeping original slides, images, tables, and colors intact, or export editable Word and Text files.",
     "featureList": [
+      "Layout-preserving PDF translation: keeps original images, slides, tables, and page colors intact",
       "Per-language on-device download: ~15-25 MB via native browser Translator API or ~55-75 MB lightweight ONNX pack",
-      "Translate PDF text across 25 languages including Hindi, Arabic, Chinese, Spanish, and French",
-      "Export as editable Word (.docx), printable PDF, or plain Text (.txt) with optional bilingual side-by-side layout",
-      "Python WebAssembly engine rebuilds columns, wrapped lines, and hyphenated words before translating",
+      "Pure-JS engine with zero Pyodide startup lag across 25 languages including Hindi, Arabic, Chinese, Spanish, and French",
+      "Also exports editable Word (.docx) or Plain Text (.txt) with optional bilingual review mode",
       "100% private client-side processing with zero file uploads and no watermarks"
     ],
     "author": {
@@ -162,8 +182,8 @@
   {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    "name": "How to Translate a PDF Offline Without Uploading",
-    "description": "Translate PDF text across 25 languages on your own device using lightweight per-language models in The PDF Mechanic.",
+    "name": "How to Translate a PDF Offline While Keeping Original Layout",
+    "description": "Translate PDF documents across 25 languages on your own device while preserving images, slides, and tables using The PDF Mechanic.",
     "totalTime": "PT2M",
     "tool": {
       "@type": "HowToTool",
@@ -174,25 +194,25 @@
         "@type": "HowToStep",
         "position": 1,
         "name": "Select your PDF document",
-        "text": "Click or drag your PDF into the drop zone. Python reads selectable text in reading order inside your browser."
+        "text": "Click or drag your PDF into the upload area, or import from Google Drive or Dropbox. Text blocks and exact coordinates are read locally in seconds."
       },
       {
         "@type": "HowToStep",
         "position": 2,
         "name": "Choose source and target languages",
-        "text": "Pick from 25 languages. The tool automatically selects the lightest on-device engine for your browser and chosen language pair."
+        "text": "Pick from 25 languages. The live indicator selects the lightest on-device engine for your browser and chosen language pair."
       },
       {
         "@type": "HowToStep",
         "position": 3,
-        "name": "Pick output format and page range",
-        "text": "Select Word (.docx), PDF, or Text (.txt), optionally enable bilingual paragraphs, and choose all pages or a quick 3-page test."
+        "name": "Choose Keep Layout PDF, Word, or Text",
+        "text": "Keep Original Layout PDF preserves images, slides, and tables in place, while Word (.docx) and Text (.txt) create editable text files with optional bilingual paragraphs."
       },
       {
         "@type": "HowToStep",
         "position": 4,
         "name": "Translate and download locally",
-        "text": "Click Translate PDF. Only your chosen language pack downloads once and caches in your browser, then your translated file downloads locally."
+        "text": "Click Translate PDF. Translation runs 100% on your device and downloads your finished file with zero server uploads."
       }
     ]
   }
@@ -216,10 +236,18 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Does this tool preserve original PDF layout, images, slides, and tables?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. In the default Keep Layout PDF mode, each page is rendered with all original images, logos, tables, and colors intact, and each translated text block is neatly placed directly into its original position with matched background and contrast."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How does this tool avoid downloading a huge 900 MB file?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "It uses a smart 3-tier per-language engine. On Chrome and Edge, it uses the browser's built-in on-device Translator API which downloads only a tiny ~15-25 MB language pack. On Firefox or Safari, it downloads only a single lightweight ~55-75 MB OPUS-MT model for your chosen language pair instead of a 200-language bundle."
+          "text": "It uses a smart 3-tier per-language engine. On Chrome and Edge, it uses the browser's built-in on-device Translator API (~15-25 MB per language pack). On Firefox or Safari, it downloads only a single lightweight ~55-75 MB OPUS-MT model for your chosen language pair."
         }
       },
       {
@@ -227,31 +255,23 @@
         "name": "Does this tool upload my PDF to any server?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Both text extraction (via Python WebAssembly) and translation run 100% locally on your device. Only the language model files are fetched once and cached; your PDF content never leaves your browser."
+          "text": "No. Text coordinate extraction, on-device translation, and layout-preserving PDF or Word generation all run 100% locally in your browser. Your PDF content never leaves your device."
         }
       },
       {
         "@type": "Question",
-        "name": "Which languages can I translate between?",
+        "name": "Which 25 languages are supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Twenty-five languages: English, Chinese (Simplified and Traditional), Hindi, Spanish, Arabic, French, Bengali, Portuguese, Russian, Indonesian, Urdu, German, Japanese, Korean, Turkish, Vietnamese, Italian, Tamil, Telugu, Marathi, Thai, Polish, Dutch, and Persian."
+          "text": "English, Hindi, Spanish, French, German, Chinese (Simplified and Traditional), Arabic, Bengali, Portuguese, Russian, Indonesian, Urdu, Japanese, Korean, Turkish, Vietnamese, Italian, Tamil, Telugu, Marathi, Thai, Polish, Dutch, and Persian."
         }
       },
       {
         "@type": "Question",
-        "name": "Is the translation accurate enough for legal or official documents?",
+        "name": "When should I choose Word (.docx) instead of Keep Layout PDF?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Treat it as a fast, private first draft rather than a certified translation. Always verify names, numbers, dates, and technical or legal terms using the bilingual option before relying on the output for official submissions."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Will images, tables, and complex page layouts be preserved?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. The tool rebuilds reading-order paragraphs (including multi-column pages and hyphenated lines) and translates the text cleanly. Images, headers, and table grids are omitted. Enable the bilingual checkbox to keep original paragraphs underneath for side-by-side checking."
+          "text": "Choose Keep Layout PDF for presentations, brochures, invoices, and reports where visuals matter. Choose Word (.docx) when you want to edit the translated text freely or enable bilingual side-by-side review."
         }
       },
       {
@@ -259,23 +279,15 @@
         "name": "Can it translate a scanned PDF or photo of a document?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Only after OCR. Scanned pages contain images rather than selectable text. Run the file through our offline OCR tool first to add a text layer, then translate the resulting PDF here."
+          "text": "Run scanned PDFs through our offline OCR tool first to add a selectable text layer, then open the Searchable PDF here to translate it locally."
         }
       },
       {
         "@type": "Question",
-        "name": "Which output format should I choose: Word, PDF, or Text?",
+        "name": "Does Hindi, Urdu, or Arabic text render properly?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Word (.docx) is best for editing and automatically handles scripts like Hindi, Arabic, Urdu, Chinese, and Tamil cleanly. Plain Text (.txt) is lightest for copy-pasting, while PDF is ideal for quick viewing and printing."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Hindi, Urdu, or Arabic text display properly?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Arabic, Urdu, and Persian paragraphs are properly marked right-to-left (RTL), and Devanagari, Bengali, Tamil, Telugu, and CJK scripts are styled cleanly in Word, Text, and PDF outputs."
+          "text": "Yes. Arabic, Urdu, and Persian are rendered right-to-left (RTL), and Devanagari, Bengali, Tamil, Telugu, and CJK scripts use clean Unicode shaping in both PDF and Word outputs."
         }
       },
       {
@@ -283,7 +295,7 @@
         "name": "What if my PDF is password-protected or over 200 pages?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Unlock password-protected PDFs locally with our Unlock PDF tool first. For files longer than 200 pages, use our Split PDF tool to divide the document into smaller parts before translating."
+          "text": "Unlock password-protected PDFs locally with our Unlock PDF tool first. For files longer than 200 pages, split them with our Split PDF tool before translating."
         }
       }
     ]
@@ -326,13 +338,13 @@
       <span aria-current="page">Translate PDF</span>
     </nav>
     <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-blue-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-blue-800">
-      <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> Per-Language Smart Pack &bull; 25 Languages &bull; Zero Uploads
+      <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> Keeps Original Layout &bull; 25 Languages &bull; Zero Uploads
     </div>
     <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 tracking-tight">
-      Translate PDF <span class="text-brand-600">Offline</span>
+      Translate PDF <span class="text-brand-600">Keep Layout</span>
     </h1>
     <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-      Translate PDFs across 25 languages directly on your device. Downloads only the language pack you pick (~20&ndash;65 MB) &mdash; zero server uploads, no browser lag.
+      Translate PDF slides, invoices, and reports across 25 languages directly on your device &mdash; keeping original images, tables, and colors intact with zero server uploads.
     </p>
   </header>
 
@@ -351,7 +363,7 @@
             <i class="fa-solid fa-language" aria-hidden="true"></i>
           </div>
           <h2 class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">Click or Drag a PDF Here</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400">25 languages &bull; Per-language on-device translation &bull; Zero uploads</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">25 languages &bull; Preserves original page layout &bull; Zero uploads</p>
         </div>
         <!-- Cloud Import Actions (managed by cloud-import.js) -->
         <div class="cloud-actions" data-cloud-actions-for="pdfFileInput">
@@ -367,7 +379,7 @@
       </div>
 
       <div id="controlsPanel" class="hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 mb-5">
           <div class="flex items-center gap-3 min-w-0">
             <div class="w-12 h-12 shrink-0 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-xl">
               <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
@@ -397,32 +409,30 @@
           </div>
         </div>
 
-        <!-- Live Smart Engine Indicator -->
         <div id="engineBadge" class="tr-engine-badge" aria-live="polite">
           <i id="engineIcon" class="fa-solid fa-bolt mt-0.5 shrink-0" aria-hidden="true"></i>
           <span id="engineBadgeText">Checking fastest on-device engine for your selected language pair...</span>
         </div>
 
-        <!-- Opt-in Confirmation ONLY if rare pair on Firefox/Safari needs 900 MB NLLB fallback -->
         <div id="nllbConfirmBox" class="hidden tr-confirm-box" role="region" aria-label="Large model download confirmation">
           <p class="font-bold mb-1"><i class="fa-solid fa-triangle-exclamation mr-1" aria-hidden="true"></i> Large Universal Model Required for This Pair on Your Browser</p>
-          <p class="mb-3">This specific language pair does not have a lightweight ~60 MB pack in this browser. You can open this page in <strong>Chrome or Edge</strong> for a fast ~20 MB built-in pack, or opt in to download the universal ~900 MB model once over Wi-Fi.</p>
+          <p class="mb-3">This language pair does not have a compact ~60 MB pack in this browser. Open in <strong>Chrome or Edge</strong> for a ~20 MB pack, or opt in to download the universal ~900 MB model once.</p>
           <div class="flex flex-wrap gap-2">
-            <button type="button" id="confirmNllbBtn" class="btn-primary text-xs py-2 px-4">Download Universal Model (~900 MB) &amp; Translate</button>
+            <button type="button" id="confirmNllbBtn" class="btn-primary text-xs py-2 px-4" style="width:auto">Download Universal Model (~900 MB)</button>
             <button type="button" id="dismissNllbBtn" class="btn-secondary text-xs py-2 px-4">Cancel</button>
           </div>
         </div>
 
-        <div class="mb-6">
-          <span class="field-label" id="fmtLabel">Download as</span>
+        <div class="mb-5">
+          <span class="field-label" id="fmtLabel">Output mode</span>
           <div class="seg" id="fmtGroup" role="group" aria-labelledby="fmtLabel">
-            <label class="seg-item is-active"><input type="radio" name="fmt" value="docx" checked /> Word<small>Editable, best</small></label>
-            <label class="seg-item"><input type="radio" name="fmt" value="pdf" /> PDF<small>Easy to share</small></label>
-            <label class="seg-item"><input type="radio" name="fmt" value="txt" /> Text<small>Lightest</small></label>
+            <label class="seg-item is-active"><input type="radio" name="fmt" value="pdf-layout" checked /> Keep Layout PDF<small>Images &amp; design intact</small></label>
+            <label class="seg-item"><input type="radio" name="fmt" value="docx" /> Word (.docx)<small>Editable text</small></label>
+            <label class="seg-item"><input type="radio" name="fmt" value="txt" /> Plain Text<small>Lightest .txt</small></label>
           </div>
         </div>
 
-        <div class="mb-6">
+        <div class="mb-5">
           <label for="pageLimit" class="field-label">Pages to translate</label>
           <select id="pageLimit" class="field-input">
             <option value="0">All pages</option>
@@ -433,18 +443,18 @@
           </select>
         </div>
 
-        <div class="mb-6">
-          <label class="check-row"><input type="checkbox" id="bilingual" /> <span>Show the original text under each translated paragraph (good for checking accuracy)</span></label>
+        <div id="bilingualRow" class="hidden mb-5">
+          <label class="check-row"><input type="checkbox" id="bilingual" /> <span>Show original text under each translated paragraph (bilingual review)</span></label>
         </div>
 
-        <div class="flex flex-wrap gap-3 items-center">
+        <div class="tr-action-row">
           <button type="button" id="runBtn" class="btn-primary"><i class="fa-solid fa-language" aria-hidden="true"></i> Translate PDF</button>
           <button type="button" id="cancelBtn" class="hidden btn-secondary"><i class="fa-solid fa-ban" aria-hidden="true"></i> Cancel</button>
         </div>
 
-        <div id="statusBox" class="hidden mt-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4" aria-live="polite">
+        <div id="statusBox" class="hidden mt-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4" aria-live="polite">
           <div class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
-            <span id="statusLabel" class="min-w-0">Loading engine...</span>
+            <span id="statusLabel" class="min-w-0">Preparing...</span>
             <span id="statusPercent" class="shrink-0">0%</span>
           </div>
           <div class="progress-track"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
@@ -458,7 +468,7 @@
         <p class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-2">Your Translation Is Ready</p>
         <div class="stat-grid">
           <div class="stat-box"><strong id="statPages">0</strong><span>Pages translated</span></div>
-          <div class="stat-box"><strong id="statParas">0</strong><span>Paragraphs</span></div>
+          <div class="stat-box"><strong id="statParas">0</strong><span>Text blocks</span></div>
           <div class="stat-box"><strong id="statSize">-</strong><span>File size</span></div>
         </div>
         <div id="previewBox" class="preview-box"></div>
@@ -471,48 +481,51 @@
 
       <div class="trust-strip mt-6 -mx-6 sm:-mx-8 -mb-6 sm:-mb-8">
         <span><i class="fa-solid fa-shield-halved text-brand-600" aria-hidden="true"></i> 100% Local Processing</span>
-        <span><i class="fa-solid fa-feather-pointed text-brand-600" aria-hidden="true"></i> Per-Language Smart Packs</span>
+        <span><i class="fa-solid fa-layer-group text-brand-600" aria-hidden="true"></i> Layout-Preserving PDF</span>
         <span><i class="fa-solid fa-ban text-brand-600" aria-hidden="true"></i> Zero Uploads &middot; No Signup</span>
       </div>
     </div>
 
-    <!-- On-page navigation -->
     <nav class="max-w-4xl mx-auto mb-12" aria-label="On this page">
       <div class="toc-pills">
         <a class="toc-pill" href="#how-to-translate">How It Works</a>
-        <a class="toc-pill" href="#smart-packs">Per-Language Engine</a>
+        <a class="toc-pill" href="#layout-mode">Keep Layout Mode</a>
         <a class="toc-pill" href="#languages">25 Languages</a>
         <a class="toc-pill" href="#offline-vs-cloud">Offline vs Cloud</a>
-        <a class="toc-pill" href="#formats">Word, PDF or Text</a>
         <a class="toc-pill" href="#related-tools">Related Tools</a>
         <a class="toc-pill" href="#faq">FAQ</a>
       </div>
     </nav>
 
     <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="how-to-translate">
-      <h2 class="text-2xl sm:text-3xl font-bold font-display mb-4">How Do You Translate a PDF Offline Without Uploading It?</h2>
+      <h2 class="text-2xl sm:text-3xl font-bold font-display mb-4">How Do You Translate a PDF Offline Without Losing Layout?</h2>
       <div class="answer-box mb-6">
-        <strong>Short answer:</strong> Open your PDF in The PDF Mechanic Translate PDF tool, select your source and target languages, choose Word (.docx), PDF, or Text, and click <em>Translate PDF</em>. Python extracts reading-order paragraphs locally and a per-language on-device AI engine translates them with zero server uploads.
+        <strong>Short answer:</strong> Open your PDF in The PDF Mechanic Translate PDF tool, select your source and target languages, keep <em>Keep Layout PDF</em> selected, and click <em>Translate PDF</em>. Your browser preserves every slide, image, table, and color while replacing text blocks in place &mdash; with zero server uploads.
       </div>
       <ol class="step-list mb-6">
-        <li><strong>Select your PDF document:</strong> Drop your file in. The local Python WebAssembly engine reads columns, wrapped lines, and hyphenated words.</li>
-        <li><strong>Choose source and target languages:</strong> Pick from 25 languages. The live engine badge shows whether your browser will use a ~15&ndash;25 MB native language pack or a ~55&ndash;75 MB lightweight ONNX model.</li>
-        <li><strong>Pick output format &amp; options:</strong> Choose editable Word (.docx), shareable PDF, or lightweight Text (.txt), plus optional bilingual paragraphs.</li>
-        <li><strong>Translate and download locally:</strong> Only your selected language pack downloads once and caches in your browser, then your translated file saves directly to your device.</li>
+        <li><strong>Select your PDF document:</strong> Drop your file in or import from Google Drive / Dropbox. Text blocks and exact coordinates are read locally in seconds.</li>
+        <li><strong>Choose languages:</strong> Pick from 25 languages. Chrome and Edge use a compact ~15&ndash;25 MB native language pack; other browsers use ~55&ndash;75 MB per-language ONNX packs.</li>
+        <li><strong>Pick output format:</strong> Use <em>Keep Layout PDF</em> to preserve visual design, or choose <em>Word (.docx)</em> / <em>Plain Text</em> for editable bilingual output.</li>
+        <li><strong>Download locally:</strong> Save your translated document straight to your device with zero server queues or watermarks.</li>
       </ol>
-      <p>The PDF Mechanic is a client-side, browser-based offline PDF toolkit. If your PDF is a scanned image with no selectable text, run it through our <a class="content-link" href="ocr.html">OCR &amp; Text Extractor</a> first.</p>
+      <p>The PDF Mechanic is a client-side, browser-based offline PDF toolkit. For scanned PDFs without selectable text, run <a class="content-link" href="ocr.html">OCR &amp; Text Extractor</a> first.</p>
     </section>
 
-    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="smart-packs">
-      <h2 class="text-2xl sm:text-3xl font-bold font-display mb-4">How Does Per-Language Downloading Prevent Browser Hangs?</h2>
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="layout-mode">
+      <h2 class="text-2xl sm:text-3xl font-bold font-display mb-4">How Does Keep Layout Mode Work Inside Your Browser?</h2>
       <div class="answer-box mb-6">
-        <strong>Short answer:</strong> Older browser translators forced every visitor to download a single 900 MB 200-language bundle, freezing phones and low-RAM laptops. Our upgraded 3-tier engine downloads only the exact language pair you pick &mdash; ~15&ndash;25 MB natively on Chrome/Edge or ~55&ndash;75 MB via quantized OPUS-MT on Firefox/Safari.
+        <strong>Short answer:</strong> Instead of dumping plain text onto blank pages, our pure-JS engine renders each original PDF page at high resolution, samples the exact background color behind each text block, masks the original text cleanly, and auto-fits the translated text into the same box with matching contrast.
       </div>
-      <ul>
-        <li><strong>Tier 1 &mdash; Native Browser Translator API (Chrome &amp; Edge):</strong> Uses your browser&rsquo;s built-in on-device engine. Downloads a ~15&ndash;25 MB language pack in native C++ outside JavaScript RAM, translating pages in seconds with zero tab lag.</li>
-        <li><strong>Tier 2 &mdash; Lightweight Per-Language ONNX (Firefox, Safari &amp; fallback):</strong> Loads only the specific quantized <code>Xenova/opus-mt-*</code> model (~55&ndash;75 MB) in a background Web Worker, automatically disposing old models to keep memory flat.</li>
-        <li><strong>Tier 3 &mdash; Opt-In Universal Fallback:</strong> Only if a rare language pair is unavailable in Tier 1 and Tier 2 will the tool ask your permission before downloading the universal model &mdash; never silently.</li>
-      </ul>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Mode</th><th>Best For</th><th>What Stays Intact</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Keep Layout PDF</strong></td><td>Presentations, brochures, invoices, reports</td><td>Images, logos, tables, colors, slide dimensions &amp; page count</td></tr>
+            <tr><td><strong>Word (.docx)</strong></td><td>Editing &amp; bilingual proofreading</td><td>Clean editable Unicode paragraphs (with native RTL support)</td></tr>
+            <tr><td><strong>Plain Text (.txt)</strong></td><td>Quick reading &amp; copy-pasting</td><td>Smallest UTF-8 text file with page markers</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="languages">
@@ -520,18 +533,18 @@
       <p>Translate between any of the 25 languages below, including full right-to-left (RTL) support for Arabic, Urdu, and Persian, plus Indic and CJK scripts:</p>
       <ul class="lang-grid">
         <li><strong>English</strong> &bull; Latin</li>
-        <li><strong>Chinese (Simplified)</strong> - &#x7B80;&#x4F53;&#x4E2D;&#x6587;</li>
-        <li><strong>Chinese (Traditional)</strong> - &#x7E41;&#x9AD4;&#x4E2D;&#x6587;</li>
         <li><strong>Hindi</strong> - &#x0939;&#x093F;&#x0928;&#x094D;&#x0926;&#x0940;</li>
         <li><strong>Spanish</strong> - Espa&ntilde;ol</li>
-        <li><strong>Arabic</strong> - &#x0627;&#x0644;&#x0639;&#x0631;&#x0628;&#x064A;&#x0629; (RTL)</li>
         <li><strong>French</strong> - Fran&ccedil;ais</li>
+        <li><strong>German</strong> - Deutsch</li>
+        <li><strong>Chinese (Simplified)</strong> - &#x7B80;&#x4F53;&#x4E2D;&#x6587;</li>
+        <li><strong>Chinese (Traditional)</strong> - &#x7E41;&#x9AD4;&#x4E2D;&#x6587;</li>
+        <li><strong>Arabic</strong> - &#x0627;&#x0644;&#x0639;&#x0631;&#x0628;&#x064A;&#x0629; (RTL)</li>
         <li><strong>Bengali</strong> - &#x09AC;&#x09BE;&#x0982;&#x09B2;&#x09BE;</li>
         <li><strong>Portuguese</strong> - Portugu&ecirc;s</li>
         <li><strong>Russian</strong> - &#x0420;&#x0443;&#x0441;&#x0441;&#x043A;&#x0438;&#x0439;</li>
         <li><strong>Indonesian</strong> - Bahasa Indonesia</li>
         <li><strong>Urdu</strong> - &#x0627;&#x0631;&#x062F;&#x0648; (RTL)</li>
-        <li><strong>German</strong> - Deutsch</li>
         <li><strong>Japanese</strong> - &#x65E5;&#x672C;&#x8A9E;</li>
         <li><strong>Korean</strong> - &#xD55C;&#xAD6D;&#xC5B4;</li>
         <li><strong>Turkish</strong> - T&uuml;rk&ccedil;e</li>
@@ -565,44 +578,23 @@
               <td>Full PDF uploaded to remote cloud servers</td>
             </tr>
             <tr>
+              <td><strong>Original layout preservation</strong></td>
+              <td>Yes &mdash; images, slides &amp; tables preserved locally</td>
+              <td>Requires sending confidential PDFs to servers</td>
+            </tr>
+            <tr>
               <td><strong>Model download size</strong></td>
               <td>Only your chosen language (~15&ndash;75 MB, cached once)</td>
-              <td>None, but requires uploading every document</td>
+              <td>None, but uploads every file you translate</td>
             </tr>
             <tr>
-              <td><strong>Safe for contracts &amp; medical PDFs</strong></td>
-              <td>Yes &mdash; zero server storage or logging</td>
-              <td>Subject to third-party data retention policies</td>
-            </tr>
-            <tr>
-              <td><strong>Bilingual review mode</strong></td>
-              <td>Built-in original paragraph under each translation</td>
-              <td>Rarely included on free tiers</td>
-            </tr>
-            <tr>
-              <td><strong>Cost &amp; page caps</strong></td>
-              <td>Free, no account, up to 200 pages per run</td>
-              <td>Strict page/character caps or paid subscriptions</td>
+              <td><strong>Cost &amp; page limits</strong></td>
+              <td>Free, no signup, up to 200 pages per run</td>
+              <td>Strict character/page caps or paid plans</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="formats">
-      <h2 class="text-2xl sm:text-3xl font-bold font-display mb-4">Word, PDF, or Text: Which Output Format Should You Pick?</h2>
-      <div class="spec-table-wrap">
-        <table class="spec-table">
-          <thead><tr><th>Property</th><th>Word (.docx)</th><th>PDF</th><th>Plain Text (.txt)</th></tr></thead>
-          <tbody>
-            <tr><td><strong>Editable</strong></td><td>Yes</td><td>No</td><td>Yes</td></tr>
-            <tr><td><strong>Selectable text</strong></td><td>Yes</td><td>Rendered as page images</td><td>Yes</td></tr>
-            <tr><td><strong>Hindi, Arabic &amp; CJK scripts</strong></td><td>Best &mdash; automatic font mapping</td><td>Uses local device fonts</td><td>UTF-8 plain text</td></tr>
-            <tr><td><strong>Right-to-left (RTL)</strong></td><td>Native RTL paragraph direction</td><td>Drawn right-to-left</td><td>Plain UTF-8</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="mt-4">Need to split a long PDF before translating, or shrink the result? Use <a class="content-link" href="splitter.html">Split PDF</a> or <a class="content-link" href="compress-pdf.html">Compress PDF</a> locally.</p>
     </section>
 
     <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700" id="related-tools">
@@ -625,10 +617,18 @@
       <div class="space-y-3">
         <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
           <summary class="flex items-center justify-between gap-3 font-semibold">
+            <span>Does this tool preserve original PDF layout, images, slides, and tables?</span>
+            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. In the default Keep Layout PDF mode, each page is rendered with all original images, logos, tables, and colors intact, and each translated text block is neatly placed directly into its original position with matched background and contrast.</p>
+        </details>
+
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold">
             <span>How does this tool avoid downloading a huge 900 MB file?</span>
             <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It uses a smart 3-tier per-language engine. On Chrome and Edge, it uses the browser's built-in on-device Translator API which downloads only a tiny ~15-25 MB language pack. On Firefox or Safari, it downloads only a single lightweight ~55-75 MB OPUS-MT model for your chosen language pair instead of a 200-language bundle.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It uses a smart 3-tier per-language engine. On Chrome and Edge, it uses the browser's built-in on-device Translator API (~15-25 MB per language pack). On Firefox or Safari, it downloads only a single lightweight ~55-75 MB OPUS-MT model for your chosen language pair.</p>
         </details>
 
         <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
@@ -636,31 +636,23 @@
             <span>Does this tool upload my PDF to any server?</span>
             <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Both text extraction (via Python WebAssembly) and translation run 100% locally on your device. Only the language model files are fetched once and cached; your PDF content never leaves your browser.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Text coordinate extraction, on-device translation, and layout-preserving PDF or Word generation all run 100% locally in your browser. Your PDF content never leaves your device.</p>
         </details>
 
         <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
           <summary class="flex items-center justify-between gap-3 font-semibold">
-            <span>Which languages can I translate between?</span>
+            <span>Which 25 languages are supported?</span>
             <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Twenty-five languages: English, Chinese (Simplified and Traditional), Hindi, Spanish, Arabic, French, Bengali, Portuguese, Russian, Indonesian, Urdu, German, Japanese, Korean, Turkish, Vietnamese, Italian, Tamil, Telugu, Marathi, Thai, Polish, Dutch, and Persian.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">English, Hindi, Spanish, French, German, Chinese (Simplified and Traditional), Arabic, Bengali, Portuguese, Russian, Indonesian, Urdu, Japanese, Korean, Turkish, Vietnamese, Italian, Tamil, Telugu, Marathi, Thai, Polish, Dutch, and Persian.</p>
         </details>
 
         <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
           <summary class="flex items-center justify-between gap-3 font-semibold">
-            <span>Is the translation accurate enough for legal or official documents?</span>
+            <span>When should I choose Word (.docx) instead of Keep Layout PDF?</span>
             <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Treat it as a fast, private first draft rather than a certified translation. Always verify names, numbers, dates, and technical or legal terms using the bilingual option before relying on the output for official submissions.</p>
-        </details>
-
-        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
-          <summary class="flex items-center justify-between gap-3 font-semibold">
-            <span>Will images, tables, and complex page layouts be preserved?</span>
-            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. The tool rebuilds reading-order paragraphs (including multi-column pages and hyphenated lines) and translates the text cleanly. Images, headers, and table grids are omitted. Enable the bilingual checkbox to keep original paragraphs underneath for side-by-side checking.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Choose Keep Layout PDF for presentations, brochures, invoices, and reports where visuals matter. Choose Word (.docx) when you want to edit the translated text freely or enable bilingual side-by-side review.</p>
         </details>
 
         <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
@@ -668,23 +660,15 @@
             <span>Can it translate a scanned PDF or photo of a document?</span>
             <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Only after OCR. Scanned pages contain images rather than selectable text. Run the file through our offline OCR tool first to add a text layer, then translate the resulting PDF here.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Run scanned PDFs through our offline OCR tool first to add a selectable text layer, then open the Searchable PDF here to translate it locally.</p>
         </details>
 
         <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
           <summary class="flex items-center justify-between gap-3 font-semibold">
-            <span>Which output format should I choose: Word, PDF, or Text?</span>
+            <span>Does Hindi, Urdu, or Arabic text render properly?</span>
             <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Word (.docx) is best for editing and automatically handles scripts like Hindi, Arabic, Urdu, Chinese, and Tamil cleanly. Plain Text (.txt) is lightest for copy-pasting, while PDF is ideal for quick viewing and printing.</p>
-        </details>
-
-        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
-          <summary class="flex items-center justify-between gap-3 font-semibold">
-            <span>Does Hindi, Urdu, or Arabic text display properly?</span>
-            <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Arabic, Urdu, and Persian paragraphs are properly marked right-to-left (RTL), and Devanagari, Bengali, Tamil, Telugu, and CJK scripts are styled cleanly in Word, Text, and PDF outputs.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Arabic, Urdu, and Persian are rendered right-to-left (RTL), and Devanagari, Bengali, Tamil, Telugu, and CJK scripts use clean Unicode shaping in both PDF and Word outputs.</p>
         </details>
 
         <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
@@ -692,7 +676,7 @@
             <span>What if my PDF is password-protected or over 200 pages?</span>
             <span class="transition group-open:rotate-180 shrink-0"><i class="fa-solid fa-chevron-down text-brand-600" aria-hidden="true"></i></span>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Unlock password-protected PDFs locally with our Unlock PDF tool first. For files longer than 200 pages, use our Split PDF tool to divide the document into smaller parts before translating.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Unlock password-protected PDFs locally with our Unlock PDF tool first. For files longer than 200 pages, split them with our Split PDF tool before translating.</p>
         </details>
       </div>
     </section>
@@ -817,576 +801,6 @@
 
   <script src="common.js" defer></script>
   <script src="cloud-import.js" defer></script>
-  <script src="py-tool.js" defer></script>
-  <script>
-(function () {
-  'use strict';
-
-  /* [nllbCode, English name, native name, BCP-47 tag] */
-  var LANGS = [
-    ["eng_Latn", "English", "English", "en"],
-    ["zho_Hans", "Chinese (Simplified)", "简体中文", "zh-Hans"],
-    ["zho_Hant", "Chinese (Traditional)", "繁體中文", "zh-Hant"],
-    ["hin_Deva", "Hindi", "हिन्दी", "hi"],
-    ["spa_Latn", "Spanish", "Español", "es"],
-    ["arb_Arab", "Arabic", "العربية", "ar"],
-    ["fra_Latn", "French", "Français", "fr"],
-    ["ben_Beng", "Bengali", "বাংলা", "bn"],
-    ["por_Latn", "Portuguese", "Português", "pt"],
-    ["rus_Cyrl", "Russian", "Русский", "ru"],
-    ["ind_Latn", "Indonesian", "Bahasa Indonesia", "id"],
-    ["urd_Arab", "Urdu", "اردو", "ur"],
-    ["deu_Latn", "German", "Deutsch", "de"],
-    ["jpn_Jpan", "Japanese", "日本語", "ja"],
-    ["kor_Hang", "Korean", "한국어", "ko"],
-    ["tur_Latn", "Turkish", "Türkçe", "tr"],
-    ["vie_Latn", "Vietnamese", "Tiếng Việt", "vi"],
-    ["ita_Latn", "Italian", "Italiano", "it"],
-    ["tam_Taml", "Tamil", "தமிழ்", "ta"],
-    ["tel_Telu", "Telugu", "తెలుగు", "te"],
-    ["mar_Deva", "Marathi", "मराठी", "mr"],
-    ["tha_Thai", "Thai", "ไทย", "th"],
-    ["pol_Latn", "Polish", "Polski", "pl"],
-    ["nld_Latn", "Dutch", "Nederlands", "nl"],
-    ["pes_Arab", "Persian (Farsi)", "فارسی", "fa"]
-  ];
-
-  var RTL = { arb_Arab: 1, urd_Arab: 1, pes_Arab: 1 };
-  var NO_SPACES = { zho_Hans: 1, zho_Hant: 1, jpn_Jpan: 1, tha_Thai: 1 };
-  var OPUS_EN_TO_SUPPORTED = {
-    hin_Deva: 1, spa_Latn: 1, fra_Latn: 1, deu_Latn: 1, arb_Arab: 1,
-    zho_Hans: 1, zho_Hant: 1, rus_Cyrl: 1, ita_Latn: 1, ind_Latn: 1,
-    vie_Latn: 1, nld_Latn: 1, urd_Arab: 1, mar_Deva: 1
-  };
-  var FONT_STACK = 'system-ui, "Segoe UI", "Noto Sans", "Nirmala UI", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Thai", "Leelawadee UI", "Noto Sans Arabic", Tahoma, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Yu Gothic", "Hiragino Sans", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif';
-  var JSPDF_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
-
-  var $ = function (id) { return document.getElementById(id); };
-  var dropZone = $('dropZone'), fileInput = $('pdfFileInput'), uploadBox = $('uploadBox');
-  var controlsPanel = $('controlsPanel'), resultBox = $('resultBox'), statusBox = $('statusBox');
-  var alertBox = $('toolAlert'), alertText = $('toolAlertText'), runBtn = $('runBtn'), cancelBtn = $('cancelBtn');
-  var srcSel = $('srcLang'), tgtSel = $('tgtLang');
-  var engineBadge = $('engineBadge'), engineBadgeText = $('engineBadgeText'), engineIcon = $('engineIcon');
-  var nllbConfirmBox = $('nllbConfirmBox'), confirmNllbBtn = $('confirmNllbBtn'), dismissNllbBtn = $('dismissNllbBtn');
-
-  var tool = null, tw = null, cur = null, nativeAbort = null;
-  var nativeCache = new Map();
-  var file = null, fileBytes = null, ex = null, downloadUrl = null, session = 0, running = false;
-  var detectedTier = { tier: 'opus', label: '' };
-
-  LANGS.forEach(function (l) {
-    var label = l[1] + (l[2] !== l[1] ? ' - ' + l[2] : '');
-    srcSel.add(new Option(label, l[0]));
-    tgtSel.add(new Option(label, l[0]));
-  });
-  srcSel.value = 'eng_Latn';
-  tgtSel.value = 'hin_Deva';
-
-  function langInfo(code) { for (var i = 0; i < LANGS.length; i++) if (LANGS[i][0] === code) return LANGS[i]; return LANGS[0]; }
-  function showAlert(html) { alertText.innerHTML = html; alertBox.classList.remove('hidden'); }
-  function hideAlert() { alertBox.classList.add('hidden'); alertText.textContent = ''; }
-  function setStatus(pct, label) {
-    statusBox.classList.remove('hidden');
-    pct = Math.max(0, Math.min(100, pct));
-    $('progressFill').style.width = pct + '%';
-    $('statusPercent').textContent = Math.round(pct) + '%';
-    if (label) $('statusLabel').textContent = label;
-  }
-  function fmt(n) { return window.PDFM ? window.PDFM.formatBytes(n) : (Math.round(n / 1024) + ' KB'); }
-  function radioValue(name) { var el = document.querySelector('input[name="' + name + '"]:checked'); return el ? el.value : ''; }
-  function syncSegments(groupId) {
-    var items = document.querySelectorAll('#' + groupId + ' .seg-item');
-    for (var i = 0; i < items.length; i++) items[i].classList.toggle('is-active', items[i].querySelector('input').checked);
-  }
-  function tick() { return new Promise(function (r) { setTimeout(r, 0); }); }
-
-  function hasOpusSupport(src, tgt) {
-    if (src === tgt) return false;
-    if (tgt === 'eng_Latn') return true; // OPUS_TO_EN or opus-mt-mul-en
-    if (src === 'eng_Latn') return !!OPUS_EN_TO_SUPPORTED[tgt];
-    return !!OPUS_EN_TO_SUPPORTED[tgt]; // 2-step pivot via English
-  }
-
-  /* ---------- Tier Detection (Native Browser Translator -> Per-Language OPUS-MT -> Opt-In NLLB) ---------- */
-  async function checkNativeAvailability(srcTag, tgtTag) {
-    if (typeof self === 'undefined' || !('Translator' in self) || typeof self.Translator.availability !== 'function') {
-      return 'unavailable';
-    }
-    try {
-      var st = await self.Translator.availability({ sourceLanguage: srcTag, targetLanguage: tgtTag });
-      return st || 'unavailable';
-    } catch (e) {
-      return 'unavailable';
-    }
-  }
-
-  async function refreshEngineBadge() {
-    if (nllbConfirmBox) nllbConfirmBox.classList.add('hidden');
-    var src = srcSel.value, tgt = tgtSel.value;
-    if (src === tgt) {
-      detectedTier = { tier: 'same' };
-      engineBadge.className = 'tr-engine-badge is-warn';
-      engineIcon.className = 'fa-solid fa-circle-info mt-0.5 shrink-0';
-      engineBadgeText.textContent = 'Source and target languages are identical. Pick two different languages.';
-      return;
-    }
-
-    var srcInfo = langInfo(src), tgtInfo = langInfo(tgt);
-    var nativeStatus = await checkNativeAvailability(srcInfo[3], tgtInfo[3]);
-
-    if (nativeStatus === 'available' || nativeStatus === 'downloadable' || nativeStatus === 'downloading') {
-      detectedTier = { tier: 'native', status: nativeStatus };
-      engineBadge.className = 'tr-engine-badge is-fast';
-      engineIcon.className = 'fa-solid fa-bolt mt-0.5 shrink-0';
-      engineBadgeText.textContent = nativeStatus === 'available'
-        ? 'Instant On-Device Mode: ' + srcInfo[1] + ' → ' + tgtInfo[1] + ' is already installed in your browser (0 MB download, zero lag).'
-        : 'Fast Browser Mode: Downloads only the ' + srcInfo[1] + ' → ' + tgtInfo[1] + ' pack (~15-25 MB natively, zero browser hang).';
-      return;
-    }
-
-    if (hasOpusSupport(src, tgt)) {
-      var isPivot = src !== 'eng_Latn' && tgt !== 'eng_Latn';
-      detectedTier = { tier: 'opus', isPivot: isPivot };
-      engineBadge.className = 'tr-engine-badge';
-      engineIcon.className = 'fa-solid fa-feather-pointed mt-0.5 shrink-0';
-      engineBadgeText.textContent = isPivot
-        ? 'Lightweight Per-Language Pack: Downloads only ' + srcInfo[1] + ' → English → ' + tgtInfo[1] + ' (~110 MB total, 8x smaller than 900 MB) and caches for reuse.'
-        : 'Lightweight Per-Language Pack: Downloads only ' + srcInfo[1] + ' → ' + tgtInfo[1] + ' (~55-75 MB once, 12x smaller than 900 MB).';
-      return;
-    }
-
-    detectedTier = { tier: 'nllb' };
-    engineBadge.className = 'tr-engine-badge is-warn';
-    engineIcon.className = 'fa-solid fa-triangle-exclamation mt-0.5 shrink-0';
-    engineBadgeText.textContent = 'Rare pair on this browser: requires the universal ~900 MB model (opt-in before download), or open in Chrome/Edge for a ~20 MB pack.';
-  }
-
-  function friendly(err) {
-    var m = String((err && err.message) || err || '');
-    if (window.console && console.error) console.error(err);
-    if (m.indexOf('ENCRYPTED_PDF') !== -1) return 'This PDF is password-protected. Unlock it first with the <a class="content-link" href="unlock-pdf.html">Unlock PDF</a> tool, then translate it.';
-    if (m.indexOf('INVALID_PDF') !== -1) return 'This file could not be read as a PDF. It may be damaged. Try opening and re-saving it, or choose another file.';
-    if (m.indexOf('NO_TEXT_LAYER') !== -1) return 'No selectable text was found, so this looks like a scanned PDF. Run it through the <a class="content-link" href="ocr.html">OCR tool</a> first, then translate the result.';
-    if (m.indexOf('TOO_MANY_PAGES') !== -1) return 'This PDF has more than 200 pages. Split it into smaller parts first with the <a class="content-link" href="splitter.html">Split PDF</a> tool.';
-    if (m.indexOf('PDF_LIB') !== -1) return 'The PDF writer could not be loaded. Check your connection, or choose Word or Text instead.';
-    if (/Failed to fetch|NetworkError|Load failed|network|Unable to load|fetch/i.test(m)) return 'The language pack could not be downloaded. Check your internet connection and try again.';
-    if (/memory|allocation|out of bounds|RangeError|abort/i.test(m)) return 'This device ran out of memory while translating. Close other tabs, choose fewer pages, or try Chrome/Edge for native low-RAM translation.';
-    return window.PDFM ? window.PDFM.engineError(err, 'The translation could not finish. Try fewer pages or reload the page and try again.') : 'The translation could not finish. Please try again.';
-  }
-
-  /* ---------- Python engine (reading the PDF, building Word/Text) ---------- */
-  function ensureEngine() {
-    if (!tool) tool = new window.PyTool({ packages: ['lxml'], pip: ['pypdfium2', 'python-docx'], source: 'translate-pdf.py?v=1' });
-    return tool.start(function (pct, label) { setStatus(pct, label); });
-  }
-
-  /* ---------- Tier 1: Native Browser Translator API ---------- */
-  async function translateWithNative(chunks, srcTag, tgtTag, mySession) {
-    var key = srcTag + '>' + tgtTag;
-    var translator = nativeCache.get(key);
-    nativeAbort = new AbortController();
-
-    if (!translator) {
-      setStatus(2, 'Preparing native ' + srcTag.toUpperCase() + ' → ' + tgtTag.toUpperCase() + ' language pack...');
-      translator = await self.Translator.create({
-        sourceLanguage: srcTag,
-        targetLanguage: tgtTag,
-        signal: nativeAbort.signal,
-        monitor: function (m) {
-          m.addEventListener('downloadprogress', function (ev) {
-            if (mySession !== session) return;
-            var pct = Math.round((ev.loaded || 0) * 100);
-            setStatus(pct, 'Downloading browser language pack (first use only): ' + pct + '%');
-          });
-        }
-      });
-      nativeCache.set(key, translator);
-    }
-
-    var results = [];
-    for (var i = 0; i < chunks.length; i++) {
-      if (mySession !== session || (nativeAbort && nativeAbort.signal.aborted)) {
-        throw new Error('CANCELLED');
-      }
-      var translated = await translator.translate(chunks[i]);
-      results.push(translated || '');
-      setStatus(100 * (i + 1) / chunks.length, 'Translating natively: ' + (i + 1) + ' of ' + chunks.length + ' pieces');
-      if (i % 5 === 0) await tick();
-    }
-    return results;
-  }
-
-  /* ---------- Tier 2 & 3: Lightweight ONNX Worker ---------- */
-  function startWorker() {
-    if (tw) return tw;
-    tw = new Worker(new URL('translate-worker.js?v=2', location.href).href, { type: 'module' });
-    tw.onmessage = function (e) {
-      var m = e.data;
-      if (!cur) return;
-      if (m.type === 'load-progress') { if (cur.onLoad) cur.onLoad(m.payload); }
-      else if (m.type === 'chunk-done') { if (cur.onChunk) cur.onChunk(m.payload); }
-      else if (m.type === 'batch-done') cur.resolve(m.payload.results);
-      else if (m.type === 'error') cur.reject(new Error(m.payload));
-    };
-    tw.onerror = function (e) { if (cur) cur.reject(new Error((e && e.message) || 'Translation worker failed')); };
-    return tw;
-  }
-
-  function askWorker(msg, hooks) {
-    startWorker();
-    return new Promise(function (resolve, reject) {
-      cur = { resolve: resolve, reject: reject, onLoad: hooks && hooks.onLoad, onChunk: hooks && hooks.onChunk };
-      tw.postMessage(msg);
-    });
-  }
-
-  function stopWorker() {
-    if (tw) { tw.terminate(); tw = null; }
-    cur = null;
-  }
-
-  async function translateWithWorker(chunks, src, tgt, mode) {
-    var stepLabel = mode === 'opus' ? 'lightweight language pack' : 'universal model';
-    setStatus(1, 'Loading ' + stepLabel + '...');
-    return askWorker(
-      { type: 'translate-batch', payload: { chunks: chunks, srcLang: src, tgtLang: tgt, mode: mode } },
-      {
-        onLoad: function (p) {
-          if (!p || !p.total) return;
-          var pct = 100 * p.loaded / p.total;
-          var stepNote = p.totalSteps > 1 ? ' (step ' + (p.stepIndex + 1) + '/' + p.totalSteps + ')' : '';
-          setStatus(pct, 'Downloading ' + stepLabel + stepNote + ': ' + fmt(p.loaded) + ' of ' + fmt(p.total));
-        },
-        onChunk: function (p) {
-          setStatus(100 * p.current / p.total, 'Translating: ' + p.current + ' of ' + p.total + ' pieces');
-        }
-      }
-    );
-  }
-
-  /* ---------- reading the PDF ---------- */
-  async function acceptFile(f) {
-    hideAlert();
-    if (!f) return;
-    if (!(f.type === 'application/pdf' || /\.pdf$/i.test(f.name))) { showAlert('"' + f.name + '" does not look like a PDF file. Please choose a .pdf file.'); return; }
-    if (f.size === 0) { showAlert('The selected PDF file is empty.'); return; }
-    var my = ++session;
-    file = f; ex = null;
-    try { fileBytes = new Uint8Array(await f.arrayBuffer()); }
-    catch (e) { file = null; showAlert('Could not read this file from your device. Please try again.'); return; }
-    $('selectedFileName').textContent = f.name;
-    $('selectedFileMeta').textContent = fmt(f.size) + ' • Reading the text...';
-    $('infoBanner').classList.add('hidden');
-    uploadBox.classList.add('hidden'); resultBox.classList.add('hidden');
-    controlsPanel.classList.remove('hidden');
-    runBtn.disabled = true;
-    refreshEngineBadge();
-    setStatus(3, 'Starting the Python engine...');
-    try {
-      await ensureEngine();
-      var res = await tool.call('extract_paragraphs', {}, fileBytes, function (p, l) { setStatus(p, l); });
-      if (my !== session) return;
-      ex = res;
-      statusBox.classList.add('hidden');
-      runBtn.disabled = false;
-      $('selectedFileMeta').textContent = fmt(f.size) + ' • ' + res.pages + (res.pages === 1 ? ' page' : ' pages') + ' • about ' +
-        res.chars.toLocaleString() + ' characters of text';
-      if (res.pages_with_text < res.pages) {
-        $('infoText').textContent = (res.pages - res.pages_with_text) + ' of ' + res.pages + ' pages have no selectable text (pictures or scans). Those pages are skipped. Use OCR first if you need them translated.';
-        $('infoBanner').classList.remove('hidden');
-      }
-    } catch (err) {
-      if (my !== session) return;
-      statusBox.classList.add('hidden');
-      showAlert(friendly(err));
-      controlsPanel.classList.add('hidden'); uploadBox.classList.remove('hidden'); fileInput.value = '';
-    }
-  }
-
-  function subset(limit) {
-    if (!limit) return { paragraphs: ex.paragraphs, chunks: ex.chunks };
-    var map = {}, paras = [], chunks = [];
-    for (var i = 0; i < ex.paragraphs.length; i++) {
-      if (ex.paragraphs[i].page <= limit) { map[i] = paras.length; paras.push(ex.paragraphs[i]); }
-    }
-    for (var j = 0; j < ex.chunks.length; j++) {
-      var c = ex.chunks[j];
-      if (map[c.para] !== undefined) chunks.push({ para: map[c.para], page: c.page, text: c.text });
-    }
-    return { paragraphs: paras, chunks: chunks };
-  }
-
-  function reassemble(paragraphs, chunks, translated) {
-    var parts = {};
-    for (var i = 0; i < chunks.length; i++) {
-      (parts[chunks[i].para] = parts[chunks[i].para] || []).push(String(translated[i] || '').trim());
-    }
-    var noSp = NO_SPACES[tgtSel.value] ? '' : ' ';
-    return paragraphs.map(function (p, idx) {
-      return { page: p.page, orig: p.text, text: (parts[idx] || []).filter(Boolean).join(noSp) };
-    });
-  }
-
-  /* ---------- PDF output ---------- */
-  function loadJsPdf() {
-    if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve();
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
-      s.src = JSPDF_URL; s.onload = resolve; s.onerror = function () { reject(new Error('PDF_LIB')); };
-      document.head.appendChild(s);
-    });
-  }
-
-  function wrapText(ctx, text, maxW, code) {
-    var tokens, joiner;
-    if (NO_SPACES[code]) {
-      joiner = '';
-      tokens = (typeof Intl !== 'undefined' && Intl.Segmenter)
-        ? Array.from(new Intl.Segmenter(langInfo(code)[3], { granularity: 'word' }).segment(text), function (s) { return s.segment; })
-        : Array.from(text);
-    } else { joiner = ' '; tokens = text.split(/\s+/); }
-    var lines = [], line = '';
-    function pushLong(tok) {
-      var piece = '';
-      Array.from(tok).forEach(function (ch) {
-        if (ctx.measureText(piece + ch).width > maxW && piece) { lines.push(piece); piece = ch; } else piece += ch;
-      });
-      return piece;
-    }
-    tokens.forEach(function (tok) {
-      if (!tok) return;
-      var cand = line ? line + joiner + tok : tok;
-      if (ctx.measureText(cand).width <= maxW) { line = cand; return; }
-      if (line) lines.push(line);
-      line = ctx.measureText(tok).width > maxW ? pushLong(tok) : tok;
-    });
-    if (line) lines.push(line);
-    return lines;
-  }
-
-  async function buildPdf(items, code, srcCode, bilingual, title, onProgress) {
-    await loadJsPdf();
-    var jsPDF = window.jspdf.jsPDF;
-    var doc = new jsPDF({ unit: 'pt', format: 'a4' });
-    doc.setProperties({ title: title || 'Translated document', subject: 'Machine translation created in the browser by The PDF Mechanic' });
-    var W = 595.28, H = 841.89, M = 50, scale = 2, usable = W - 2 * M;
-    var rtl = !!RTL[code], tgtTag = langInfo(code)[3], srcTag = langInfo(srcCode)[3];
-    var fontPx = 13, canvas, ctx, y, pageCount = 0, first = true;
-
-    function begin() {
-      canvas = document.createElement('canvas');
-      canvas.width = Math.round(W * scale); canvas.height = Math.round(H * scale);
-      ctx = canvas.getContext('2d');
-      ctx.scale(scale, scale);
-      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-      ctx.textBaseline = 'top';
-      y = M;
-    }
-    function flush() {
-      if (!first) doc.addPage();
-      first = false;
-      doc.addImage(canvas.toDataURL('image/png'), 'PNG', 0, 0, W, H, undefined, 'SLOW');
-      pageCount++;
-      canvas.width = 1; canvas.height = 1;
-    }
-    function setFont(px, color, tag, isRtl) {
-      ctx.font = px + 'px ' + FONT_STACK;
-      ctx.fillStyle = color;
-      if ('lang' in ctx) ctx.lang = tag;
-      ctx.direction = isRtl ? 'rtl' : 'ltr';
-      ctx.textAlign = isRtl ? 'right' : 'left';
-    }
-    async function drawBlock(text, px, color, tag, isRtl, codeForWrap, gap) {
-      setFont(px, color, tag, isRtl);
-      var h = px * 1.6, lines = wrapText(ctx, text, usable, codeForWrap);
-      for (var i = 0; i < lines.length; i++) {
-        if (y + h > H - M) { flush(); await tick(); begin(); setFont(px, color, tag, isRtl); }
-        ctx.fillText(lines[i], isRtl ? M + usable : M, y + 2);
-        y += h;
-      }
-      y += gap;
-    }
-
-    begin();
-    var lastPage = null;
-    for (var i = 0; i < items.length; i++) {
-      var it = items[i];
-      if (it.page !== lastPage) {
-        lastPage = it.page;
-        y += i ? 8 : 0;
-        await drawBlock('Page ' + it.page, 9, '#6b7280', 'en', false, 'eng_Latn', 2);
-      }
-      await drawBlock(it.text, fontPx, '#1e1e1e', tgtTag, rtl, code, bilingual ? 2 : 8);
-      if (bilingual) await drawBlock(it.orig, 10, '#6b7280', srcTag, !!RTL[srcCode], srcCode, 8);
-      if (i % 20 === 0) { onProgress(100 * i / items.length); await tick(); }
-    }
-    flush();
-    onProgress(100);
-    return { data: new Uint8Array(doc.output('arraybuffer')), pages: pageCount };
-  }
-
-  /* ---------- main flow ---------- */
-  function setBusy(b) {
-    running = b;
-    runBtn.disabled = b;
-    cancelBtn.classList.toggle('hidden', !b);
-    srcSel.disabled = tgtSel.disabled = b;
-  }
-
-  async function translate(forceNllb) {
-    if (!file || !ex || running) return;
-    hideAlert();
-    if (nllbConfirmBox) nllbConfirmBox.classList.add('hidden');
-
-    var src = srcSel.value, tgt = tgtSel.value;
-    if (src === tgt) { showAlert('The original and target languages are the same. Choose two different languages.'); return; }
-
-    var my = session, fmtSel = radioValue('fmt') || 'docx', bilingual = $('bilingual').checked;
-    var limit = parseInt($('pageLimit').value, 10) || 0;
-    var sub = subset(limit);
-    if (!sub.chunks.length) { showAlert('The pages you chose have no selectable text. Pick more pages or run OCR first.'); return; }
-
-    var srcInfo = langInfo(src), tgtInfo = langInfo(tgt);
-    var chunkTexts = sub.chunks.map(function (c) { return c.text; });
-
-    // Never silently download 900 MB — ask user opt-in if neither native API nor lightweight OPUS-MT covers this pair
-    if (!forceNllb && detectedTier.tier === 'nllb') {
-      nllbConfirmBox.classList.remove('hidden');
-      return;
-    }
-
-    setBusy(true);
-    try {
-      var results = null;
-
-      if (!forceNllb && detectedTier.tier === 'native') {
-        try {
-          results = await translateWithNative(chunkTexts, srcInfo[3], tgtInfo[3], my);
-        } catch (nativeErr) {
-          if (String(nativeErr && nativeErr.message).indexOf('CANCELLED') !== -1 || (nativeErr && nativeErr.name === 'AbortError')) {
-            throw new Error('CANCELLED');
-          }
-          // Fall back seamlessly to lightweight OPUS-MT if native API fails at runtime
-          if (hasOpusSupport(src, tgt)) {
-            results = await translateWithWorker(chunkTexts, src, tgt, 'opus');
-          } else {
-            throw nativeErr;
-          }
-        }
-      } else if (!forceNllb && hasOpusSupport(src, tgt)) {
-        try {
-          results = await translateWithWorker(chunkTexts, src, tgt, 'opus');
-        } catch (opusErr) {
-          if (String(opusErr && opusErr.message).indexOf('OPUS_PAIR_UNAVAILABLE') !== -1) {
-            nllbConfirmBox.classList.remove('hidden');
-            statusBox.classList.add('hidden');
-            return;
-          }
-          throw opusErr;
-        }
-      } else {
-        results = await translateWithWorker(chunkTexts, src, tgt, 'nllb');
-      }
-
-      if (my !== session || !results) return;
-      setStatus(0, 'Building your file...');
-      var base = file.name.replace(/\.pdf$/i, '') || 'translated';
-      var items = reassemble(sub.paragraphs, sub.chunks, results);
-      var data, mime, ext;
-      var tag = '-' + tgt.split('_')[0];
-      if (fmtSel === 'pdf') {
-        var pr = await buildPdf(items, tgt, src, bilingual, base + ' (' + tgtInfo[1] + ')', function (p) { setStatus(p, 'Building your PDF...'); });
-        data = pr.data; mime = 'application/pdf'; ext = '.pdf';
-      } else {
-        var opts = { target: tgt, paragraphs: sub.paragraphs, chunks: sub.chunks, translated: results, bilingual: bilingual, title: base + ' (' + tgtInfo[1] + ')' };
-        var res = await tool.call(fmtSel === 'docx' ? 'build_docx' : 'build_txt', opts, null, function (p, l) { setStatus(p, l); });
-        data = res.data;
-        mime = fmtSel === 'docx' ? 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' : 'text/plain;charset=utf-8';
-        ext = fmtSel === 'docx' ? '.docx' : '.txt';
-      }
-      if (my !== session) return;
-      var pagesDone = {};
-      sub.paragraphs.forEach(function (p) { pagesDone[p.page] = 1; });
-      $('statPages').textContent = Object.keys(pagesDone).length;
-      $('statParas').textContent = items.length;
-      $('statSize').textContent = fmt(data.length);
-      var pv = $('previewBox');
-      pv.textContent = '';
-      items.slice(0, 3).forEach(function (it) {
-        var p = document.createElement('p');
-        p.textContent = it.text.length > 280 ? it.text.slice(0, 280) + '...' : it.text;
-        p.setAttribute('lang', tgtInfo[3]);
-        p.setAttribute('dir', RTL[tgt] ? 'rtl' : 'ltr');
-        pv.appendChild(p);
-      });
-      $('resultNote').textContent = 'This is a machine translation. Check names, numbers and technical terms before you use it. Layout, tables and images are not carried over.' +
-        (fmtSel === 'pdf' ? ' In this PDF the words are drawn as pictures, so they cannot be selected.' : '');
-      downloadUrl = window.PDFM.setDownload($('downloadBtn'), data, mime, base + tag + ext, downloadUrl);
-      controlsPanel.classList.add('hidden');
-      resultBox.classList.remove('hidden');
-      statusBox.classList.add('hidden');
-    } catch (err) {
-      if (my !== session) return;
-      statusBox.classList.add('hidden');
-      if (String(err && err.message).indexOf('CANCELLED') === -1 && (!err || err.name !== 'AbortError')) {
-        showAlert(friendly(err));
-      }
-    } finally {
-      nativeAbort = null;
-      setBusy(false);
-    }
-  }
-
-  function cancel() {
-    if (!running) return;
-    if (nativeAbort) {
-      try { nativeAbort.abort(); } catch (e) {}
-      nativeAbort = null;
-    }
-    var rej = cur && cur.reject;
-    stopWorker();
-    if (rej) rej(new Error('CANCELLED'));
-    statusBox.classList.add('hidden');
-  }
-
-  function resetAll() {
-    session++;
-    if (running) { cancel(); }
-    if (downloadUrl) { URL.revokeObjectURL(downloadUrl); downloadUrl = null; }
-    file = null; fileBytes = null; ex = null;
-    fileInput.value = '';
-    if (nllbConfirmBox) nllbConfirmBox.classList.add('hidden');
-    controlsPanel.classList.add('hidden'); resultBox.classList.add('hidden'); statusBox.classList.add('hidden');
-    hideAlert();
-    setBusy(false);
-    uploadBox.classList.remove('hidden');
-  }
-
-  dropZone.addEventListener('click', function () { fileInput.click(); });
-  dropZone.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
-  dropZone.addEventListener('dragover', function (e) { e.preventDefault(); dropZone.classList.add('drag-active'); });
-  dropZone.addEventListener('dragleave', function () { dropZone.classList.remove('drag-active'); });
-  dropZone.addEventListener('drop', function (e) {
-    e.preventDefault(); dropZone.classList.remove('drag-active');
-    if (e.dataTransfer.files && e.dataTransfer.files[0]) acceptFile(e.dataTransfer.files[0]);
-  });
-  fileInput.addEventListener('change', function () { if (fileInput.files && fileInput.files[0]) acceptFile(fileInput.files[0]); });
-  $('changeFileBtn').addEventListener('click', resetAll);
-  $('anotherBtn').addEventListener('click', resetAll);
-  $('swapBtn').addEventListener('click', function () {
-    var a = srcSel.value; srcSel.value = tgtSel.value; tgtSel.value = a;
-    refreshEngineBadge();
-  });
-  srcSel.addEventListener('change', refreshEngineBadge);
-  tgtSel.addEventListener('change', refreshEngineBadge);
-  runBtn.addEventListener('click', function () { translate(false); });
-  if (confirmNllbBtn) confirmNllbBtn.addEventListener('click', function () { translate(true); });
-  if (dismissNllbBtn) dismissNllbBtn.addEventListener('click', function () { nllbConfirmBox.classList.add('hidden'); });
-  cancelBtn.addEventListener('click', cancel);
-  $('fmtGroup').addEventListener('change', function () { syncSegments('fmtGroup'); });
-
-  refreshEngineBadge();
-})();
-  </script>
+  <script src="translate-pdf.js?v=2" defer></script>
 </body>
 </html>
