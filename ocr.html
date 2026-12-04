@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests" />
 
-  <!-- Applies saved theme before first paint to avoid a light/dark flash -->
   <script>
     (function () {
       try {
@@ -18,12 +17,11 @@
   </script>
 
   <title>Free Offline OCR PDF to Word, Excel, Text | The PDF Mechanic</title>
-  <meta name="description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Run free OCR on scanned PDFs and photos to searchable PDF, Word, Excel, or text in 25 languages with zero uploads." />
+  <meta name="description" content="Run fast offline OCR on scanned PDFs and photos in your browser. Export Searchable PDF, Word (.docx), Excel (.xlsx), or Text in 25 languages with zero uploads." />
   <meta name="author" content="The PDF Mechanic" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://www.thepdfmechanic.com/ocr.html" />
 
-  <!-- Favicon & PWA -->
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -33,45 +31,306 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#2563eb" />
 
-  <!-- Open Graph / Social Sharing -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="The PDF Mechanic" />
   <meta property="og:title" content="Free Offline OCR PDF to Word, Excel, Text | The PDF Mechanic" />
-  <meta property="og:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Turn scanned PDFs and photos into searchable PDF, Word, Excel, or text in 25 languages on your device." />
+  <meta property="og:description" content="Fast client-side OCR in 25 languages. Turn scanned PDFs and photos into Searchable PDF, Word, Excel, or Text directly in your browser with zero uploads." />
   <meta property="og:url" content="https://www.thepdfmechanic.com/ocr.html" />
   <meta property="og:image" content="https://www.thepdfmechanic.com/og-home.png" />
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Free Offline OCR PDF to Word, Excel, Text | The PDF Mechanic" />
-  <meta name="twitter:description" content="The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Scanned PDF to searchable PDF, Word, Excel, or text in 25 languages with zero uploads." />
+  <meta name="twitter:description" content="Turn scanned PDFs and photos into Searchable PDF, Word, Excel, or Text in seconds — 100% locally." />
   <meta name="twitter:image" content="https://www.thepdfmechanic.com/og-home.png" />
   <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI assistants" />
 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preload" href="https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face {
+      font-family: 'Outfit';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://fonts.gstatic.com/s/outfit/v11/QdbQKvLOfvyp4_82O7h26e3c.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  </style>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" /></noscript>
 
+  <link rel="stylesheet" href="common.css" />
+  <link rel="stylesheet" href="tool.css" />
+  <style>
+    .inline-alert.hidden,
+    #uploadBox.hidden,
+    #controlsPanel.hidden,
+    #resultBox.hidden,
+    #statusBox.hidden,
+    #cancelBtn.hidden,
+    #infoBanner.hidden,
+    #skipRow.hidden,
+    #limitRow.hidden,
+    #transCancelBtn.hidden,
+    #transBox.hidden,
+    #transOutWrap.hidden,
+    #transActions.hidden,
+    #nllbConfirmBox.hidden { display: none !important; }
+
+    /* Scoped OCR UI Components */
+    .ocr-icon-circle {
+      width: 4rem;
+      height: 4rem;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.75rem;
+    }
+    .ocr-icon-teal { background: #f0fdfa; color: #0d9488; }
+    .dark .ocr-icon-teal { background: rgba(13, 148, 136, 0.18); color: #2dd4bf; }
+    .ocr-icon-green { background: #dcfce7; color: #16a34a; }
+    .dark .ocr-icon-green { background: rgba(22, 163, 74, 0.22); color: #4ade80; }
+
+    .ocr-controls-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    @media (min-width: 640px) {
+      .ocr-controls-grid { grid-template-columns: 2fr 1fr; }
+    }
+
+    .ocr-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+    .ocr-action-row .btn-primary {
+      flex: 1 1 200px;
+      width: auto;
+      white-space: nowrap;
+    }
+    .ocr-action-row .btn-secondary {
+      flex: 0 0 auto;
+      width: auto;
+      white-space: nowrap;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    .ocr-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin: 1.25rem 0 1.5rem;
+    }
+    @media (min-width: 640px) {
+      .ocr-stat-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .ocr-stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.9rem;
+      padding: 0.9rem 0.75rem;
+      text-align: center;
+    }
+    .dark .ocr-stat-box {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .ocr-stat-box strong {
+      display: block;
+      font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: #0f172a;
+      margin-bottom: 0.2rem;
+    }
+    .dark .ocr-stat-box strong { color: #f8fafc; }
+    .ocr-stat-box span {
+      font-size: 0.75rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+    .dark .ocr-stat-box span { color: #94a3b8; }
+
+    /* Styled 2x2 Download Buttons */
+    .dl-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 520px) {
+      .dl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .dl-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 0.9rem;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease;
+    }
+    .dl-btn:hover:not(:disabled) {
+      border-color: #2563eb;
+      background: #eff6ff;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 16px -6px rgba(37, 99, 235, 0.25);
+    }
+    .dl-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .dark .dl-btn {
+      background: #1e293b;
+      border-color: #334155;
+      color: #f8fafc;
+    }
+    .dark .dl-btn:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: #0f172a;
+    }
+    .dl-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .dl-icon-pdf { background: #fee2e2; color: #dc2626; }
+    .dark .dl-icon-pdf { background: rgba(220, 38, 38, 0.2); color: #f87171; }
+    .dl-icon-docx { background: #dbeafe; color: #2563eb; }
+    .dark .dl-icon-docx { background: rgba(37, 99, 235, 0.2); color: #60a5fa; }
+    .dl-icon-xlsx { background: #dcfce7; color: #16a34a; }
+    .dark .dl-icon-xlsx { background: rgba(22, 163, 74, 0.2); color: #4ade80; }
+    .dl-icon-txt { background: #f1f5f9; color: #475569; }
+    .dark .dl-icon-txt { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
+    .dl-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .dl-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      line-height: 1.25;
+    }
+    .dl-sub {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: #64748b;
+      margin-top: 0.1rem;
+    }
+    .dark .dl-sub { color: #94a3b8; }
+
+    /* Full-width Readable Textarea */
+    .ocr-text {
+      width: 100%;
+      min-height: 240px;
+      padding: 1rem;
+      border-radius: 0.85rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+    .ocr-text:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+    }
+    .dark .ocr-text {
+      background: #0f172a;
+      border-color: #334155;
+      color: #f1f5f9;
+    }
+
+    /* Translation Card */
+    .trans-card {
+      margin-top: 1.75rem;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .dark .trans-card {
+      background: #0f172a;
+      border-color: #334155;
+    }
+    .ocr-engine-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+      margin-bottom: 0.75rem;
+    }
+    .badge-fast { background: #dcfce7; color: #166534; }
+    .dark .badge-fast { background: rgba(22, 163, 74, 0.22); color: #86efac; }
+    .badge-lite { background: #dbeafe; color: #1e40af; }
+    .dark .badge-lite { background: rgba(37, 99, 235, 0.22); color: #93c5fd; }
+    .badge-heavy { background: #fef3c7; color: #92400e; }
+    .dark .badge-heavy { background: rgba(217, 119, 6, 0.22); color: #fcd34d; }
+
+    .nllb-confirm {
+      margin-top: 0.85rem;
+      padding: 0.9rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid #f59e0b;
+      background: #fffbeb;
+      color: #78350f;
+      font-size: 0.82rem;
+    }
+    .dark .nllb-confirm {
+      background: rgba(180, 83, 9, 0.18);
+      border-color: #d97706;
+      color: #fde68a;
+    }
+  </style>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "OCR PDF - The PDF Mechanic",
+    "@type": ["SoftwareApplication", "WebApplication"],
+    "name": "OCR PDF & Image to Text Offline - The PDF Mechanic",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": "Web, Android, iOS",
+    "operatingSystem": "Web, Windows, macOS, Linux, Android, iOS",
     "url": "https://www.thepdfmechanic.com/ocr.html",
     "isAccessibleForFree": true,
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "featureList": [
-      "OCR scanned PDFs and photos in 25 languages on your own device",
-      "Download a searchable PDF, an editable Word file, an Excel sheet with tables split into columns, or plain text",
-      "Optional on-device translation of the recognised text into 25 languages",
-      "No upload, no signup; language data is downloaded once and kept by your browser"
+      "Fast pure-JS client-side OCR in 25 languages with zero Pyodide startup delay",
+      "Exports Searchable PDF, editable Word (.docx), Excel (.xlsx) with table detection, and plain Text (.txt)",
+      "Optional smart per-language on-device translation without forced 900 MB downloads",
+      "Works on scanned PDFs, JPG, PNG, WebP, and BMP photos with zero server uploads"
     ],
-    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Free OCR that runs in your browser: turn scanned PDFs and images into searchable PDF, Word, Excel or text in 25 languages without uploading the file."
+    "description": "The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Run fast free OCR in your browser to convert scanned PDFs and photos into Searchable PDF, Word, Excel, or Text across 25 languages without uploading files.",
+    "author": {
+      "@type": "Person",
+      "name": "Mohd Rehan",
+      "url": "https://www.thepdfmechanic.com/about.html"
+    }
   }
   </script>
 
@@ -80,12 +339,14 @@
     "@context": "https://schema.org",
     "@type": "HowTo",
     "name": "How to OCR a Scanned PDF or Image Offline Without Uploading",
-    "description": "Extract editable text and create searchable PDF, Word, Excel, or TXT files directly in your browser across 25 languages.",
+    "description": "Extract editable text and create Searchable PDF, Word, Excel, or TXT files directly in your browser across 25 languages.",
+    "totalTime": "PT1M",
+    "tool": { "@type": "HowToTool", "name": "The PDF Mechanic Offline OCR Tool" },
     "step": [
-      { "@type": "HowToStep", "name": "Choose Your Scanned PDF or Photo", "text": "Drop or select a scanned PDF, JPG, PNG, WebP, or BMP image from your computer or phone." },
-      { "@type": "HowToStep", "name": "Select the Document Language", "text": "Pick the primary language from 25 supported languages, and keep the English option checked if the page also contains English words or numbers." },
-      { "@type": "HowToStep", "name": "Run On-Device OCR", "text": "Press Start OCR to clean up the scan and recognize text locally in your browser without uploading the file." },
-      { "@type": "HowToStep", "name": "Download or Translate", "text": "Save the output as a Searchable PDF, Word (.docx), Excel (.xlsx), or plain text (.txt), or optionally translate the text on-device." }
+      { "@type": "HowToStep", "position": 1, "name": "Choose Your Scanned PDF or Photo", "text": "Drop or select a scanned PDF, JPG, PNG, WebP, or BMP image from your computer, phone, Google Drive, or Dropbox." },
+      { "@type": "HowToStep", "position": 2, "name": "Select Language and Rotation", "text": "Pick the primary language from 25 supported languages, keep English checked for mixed pages, and set rotation if the scan is sideways." },
+      { "@type": "HowToStep", "position": 3, "name": "Run Fast On-Device OCR", "text": "Click Start OCR to enhance contrast and recognize text locally in seconds with zero uploads." },
+      { "@type": "HowToStep", "position": 4, "name": "Download or Translate", "text": "Save the output instantly as Searchable PDF, Word (.docx), Excel (.xlsx), or Text (.txt), or copy and translate locally." }
     ]
   }
   </script>
@@ -95,7 +356,7 @@
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/" },
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.thepdfmechanic.com/index.html" },
       { "@type": "ListItem", "position": 2, "name": "OCR PDF", "item": "https://www.thepdfmechanic.com/ocr.html" }
     ]
   }
@@ -106,25 +367,19 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "How do I make a scanned PDF searchable for free?", "acceptedAnswer": { "@type": "Answer", "text": "Choose the scanned PDF on this page, pick the language of the text and press Start OCR. When it finishes, download the searchable PDF. It looks exactly like your scan, with an invisible text layer added on top, so you can search it, select words and copy them. Everything runs on your device and the file is not uploaded." } },
-      { "@type": "Question", "name": "Is my file uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Python and the text recognition engine run in your browser. The PDF, the page pictures and the recognised text stay on your device. The tool only downloads its own program files and the language data, and it keeps them for the next visit." } },
-      { "@type": "Question", "name": "What can I download after OCR?", "acceptedAnswer": { "@type": "Answer", "text": "Four things: a searchable PDF (your scan plus hidden text), a Word file (.docx) with the text in editable paragraphs, an Excel file (.xlsx) with one sheet per page and tables split into columns where clear columns were found, and a plain text file (.txt). You can also copy the text straight from the box on the page." } },
-      { "@type": "Question", "name": "Can it read handwriting?", "acceptedAnswer": { "@type": "Answer", "text": "Only neat, separate, print-style handwriting, and with mistakes. The engine is built for printed text, so cursive and fast handwriting are often misread. Use a sharp picture taken straight on, turn on the clean-up option, and expect to proofread. For important handwritten documents, always check the result by eye." } },
-      { "@type": "Question", "name": "Which languages are supported?", "acceptedAnswer": { "@type": "Answer", "text": "Twenty-five: English, Chinese (Simplified and Traditional), Hindi, Spanish, Arabic, French, Bengali, Portuguese, Russian, Indonesian, Urdu, German, Japanese, Korean, Turkish, Vietnamese, Italian, Tamil, Telugu, Marathi, Thai, Polish, Dutch and Persian. Pick one main language, and tick the English option if the page also contains English words or numbers." } },
-      { "@type": "Question", "name": "Why does it download language data the first time?", "acceptedAnswer": { "@type": "Answer", "text": "The recognition engine needs a small data file for each language, usually a few megabytes. It is downloaded once and stored by your browser, so later scans in the same language start faster. Use a good connection the first time." } },
-      { "@type": "Question", "name": "Can it turn a table in a scan into an Excel sheet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, when the table has clear gaps between its columns. The tool looks for those gaps on each page and puts the words into rows and columns. Numbers become real numbers. Tight tables, merged cells, and tables with lines but no gaps may come out in the wrong columns, so check the totals before you use the sheet." } },
-      { "@type": "Question", "name": "Can I translate the text after OCR?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, as an optional step. Choose a language under Translate the text and an AI model that runs on your device translates it. The first use downloads a model of about 900 MB, which your browser keeps. You can download the translation as Word or text. It is not applied to the searchable PDF or the Excel file." } },
-      { "@type": "Question", "name": "Why is the result wrong or full of strange characters?", "acceptedAnswer": { "@type": "Answer", "text": "Most often the wrong language was chosen, the scan is blurry or skewed, or the page has a photo background. Choose the right language, turn on Clean up the scan, and use a sharper, straighter picture at a resolution of at least 200 to 300 dpi. Very small print, stamps and colored backgrounds are the hardest." } },
-      { "@type": "Question", "name": "Does it keep the layout in the Word file?", "acceptedAnswer": { "@type": "Answer", "text": "No. The Word file contains the text in reading order as normal paragraphs, which is easy to edit. Columns, tables, pictures, headers and fonts are not rebuilt. If the layout matters, keep the searchable PDF, which looks identical to the original." } },
-      { "@type": "Question", "name": "How long does OCR take and is there a page limit?", "acceptedAnswer": { "@type": "Answer", "text": "A clear page usually takes a few seconds on a modern computer, and longer on a phone. The tool reads up to 200 pages in one file. For a long document, use the pages option to try the first few pages first, or split the PDF with the Split PDF tool." } },
-      { "@type": "Question", "name": "Can I use a photo from my phone instead of a PDF?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Choose a JPG, PNG, WebP or BMP picture. Take it in good light, hold the phone straight above the page, and fill the frame. The tool straightens the phone's rotation, then reads the text and can give you the same four downloads, including a searchable PDF." } },
-      { "@type": "Question", "name": "Does it work on password-protected PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "No. A protected PDF cannot be opened here. If you are allowed to open the file, remove the password first with the Unlock PDF tool, then run OCR." } }
+      { "@type": "Question", "name": "How do I make a scanned PDF searchable for free?", "acceptedAnswer": { "@type": "Answer", "text": "Choose your scanned PDF or photo above, select the document language, and click Start OCR. When recognition finishes in a few seconds, click Searchable PDF to download your original scan with an invisible selectable text layer." } },
+      { "@type": "Question", "name": "Is my file uploaded to a server during OCR?", "acceptedAnswer": { "@type": "Answer", "text": "No. Page rendering, contrast cleanup, text recognition, and Searchable PDF, Word, Excel, and Text exports all run 100% locally in your browser using JavaScript and WebAssembly. Your document never leaves your device." } },
+      { "@type": "Question", "name": "What formats can I download after OCR?", "acceptedAnswer": { "@type": "Answer", "text": "You can download four formats from a single run: Searchable PDF (.pdf), editable Word (.docx), Excel (.xlsx) with automatic table column detection, and plain Text (.txt), plus 1-click Copy Text." } },
+      { "@type": "Question", "name": "How fast is offline browser OCR?", "acceptedAnswer": { "@type": "Answer", "text": "Using lightweight fast language packs (~2-4 MB cached after first use) and native Canvas rendering, a typical page finishes in 3 to 6 seconds on desktop browsers with zero heavy runtime downloads." } },
+      { "@type": "Question", "name": "Which 25 languages are supported?", "acceptedAnswer": { "@type": "Answer", "text": "English, Hindi, Spanish, French, German, Chinese (Simplified and Traditional), Arabic, Bengali, Portuguese, Russian, Indonesian, Urdu, Japanese, Korean, Turkish, Vietnamese, Italian, Tamil, Telugu, Marathi, Thai, Polish, Dutch, and Persian." } },
+      { "@type": "Question", "name": "Can it convert a scanned table into an Excel spreadsheet?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The tool analyzes word coordinates to find vertical column gaps, aligns rows into an Excel (.xlsx) sheet, and stores clean numeric values as real numbers. Always verify totals on tight or merged tables." } },
+      { "@type": "Question", "name": "Can it read handwriting?", "acceptedAnswer": { "@type": "Answer", "text": "Neat, separate block-letter handwriting is partially readable, while cursive or fast notes often contain errors. Keep Clean up the scan checked, photograph straight on in even light, and proofread important details." } },
+      { "@type": "Question", "name": "Can I translate the extracted text without downloading a huge model?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On Chrome and Edge, translation uses your browser's built-in Translator API (~15-25 MB per language). On other browsers, it uses lightweight per-language models (~55-75 MB) and asks for confirmation before any large fallback download." } },
+      { "@type": "Question", "name": "Does it work on phone photos (JPG, PNG, WebP)?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select any JPG, PNG, WebP, or BMP photo from your phone or computer. If the photo is sideways, choose 90 or 270 degrees in the Page Orientation dropdown before clicking Start OCR." } },
+      { "@type": "Question", "name": "Does OCR work on password-protected PDFs?", "acceptedAnswer": { "@type": "Answer", "text": "No. Encrypted PDFs must be unlocked first using our offline Unlock PDF tool before running OCR." } }
     ]
   }
   </script>
-
-  <link rel="stylesheet" href="common.css" />
-  <link rel="stylesheet" href="tool.css" />
 </head>
 <body class="font-sans page-bg flex flex-col min-h-screen selection:bg-brand-500 selection:text-white transition-colors duration-300">
 
@@ -135,7 +390,7 @@
           <div class="w-9 h-9 shrink-0 bg-brand-600 rounded-lg flex items-center justify-center text-white text-lg shadow-lg group-hover:bg-brand-700 transition">
             <i class="fa-solid fa-wrench" aria-hidden="true"></i>
           </div>
-          <span class="font-display font-bold text-xl leading-tight tracking-tight">The PDF Mechanic</span>
+          <span class="font-display font-bold text-xl leading-tight tracking-tight truncate">The PDF Mechanic</span>
         </a>
 
         <div class="flex items-center gap-5 shrink-0">
@@ -153,22 +408,22 @@
     </div>
   </nav>
 
-  <header class="pt-12 pb-10 text-center px-4">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+  <header class="pt-10 pb-8 text-center px-4">
+    <nav class="breadcrumb justify-center mb-4" aria-label="Breadcrumb">
       <a href="index.html">Home</a>
       <span aria-hidden="true">&rsaquo;</span>
-      <a href="index.html#tools-section">PDF Tools</a>
+      <a href="index.html#convert">Convert &amp; OCR</a>
       <span aria-hidden="true">&rsaquo;</span>
       <span aria-current="page">OCR PDF</span>
     </nav>
-    <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 dark:bg-rose-900/20 text-red-600 dark:text-slate-200 text-xs font-semibold mb-5 border border-slate-200 dark:border-slate-700">
-      <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> 25 Languages &bull; Searchable PDF, Word, Excel &bull; Zero Uploads
+    <div class="inline-flex flex-wrap justify-center items-center gap-2 px-4 py-1.5 rounded-full bg-brand-50 dark:bg-brand-900/30 text-brand-700 dark:text-blue-300 text-xs font-semibold mb-4 border border-brand-100 dark:border-blue-800">
+      <span class="w-2 h-2 shrink-0 rounded-full bg-green-500 animate-pulse"></span> Fast Pure-JS Engine &bull; 25 Languages &bull; Zero Uploads
     </div>
-    <h1 class="font-display text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4">
-      OCR PDF and Images to Searchable PDF, Word, Excel or Text
+    <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3 tracking-tight">
+      Offline OCR PDF &amp; Image <span class="text-brand-600">to Text</span>
     </h1>
     <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto leading-relaxed">
-      The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Make scanned PDFs, receipts, invoices, and phone photos searchable and editable in 25 languages directly on your device—with zero server uploads.
+      The PDF Mechanic is a client-side, browser-based offline PDF toolkit. Extract editable text from scanned PDFs and photos in seconds &mdash; export Searchable PDF, Word, Excel, or TXT with zero server uploads.
     </p>
   </header>
 
@@ -180,15 +435,17 @@
         <span id="toolAlertText"></span>
       </div>
 
+      <!-- Upload Box -->
       <div id="uploadBox">
-        <div id="dropZone" class="upload-dropzone" role="button" tabindex="0" aria-label="Click or drag a scanned PDF or a picture here to run OCR">
-          <input type="file" id="ocrFileInput" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,image/bmp,.jpg,.jpeg,.png,.webp,.bmp" class="hidden" aria-label="Choose a scanned PDF or a picture" />
-          <div class="w-16 h-16 rounded-full bg-teal-50 dark:bg-teal-900/20 text-teal-600 flex items-center justify-center text-3xl mx-auto mb-4">
+        <div id="dropZone" class="upload-dropzone" role="button" tabindex="0" aria-label="Click or drag a scanned PDF or image here to run OCR">
+          <input type="file" id="ocrFileInput" accept="application/pdf,.pdf,image/jpeg,image/png,image/webp,image/bmp,.jpg,.jpeg,.png,.webp,.bmp" class="hidden" aria-label="Choose a scanned PDF or image" />
+          <div class="ocr-icon-circle ocr-icon-teal">
             <i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i>
           </div>
           <p class="font-display font-bold text-xl text-slate-900 dark:text-white mb-2">Click or Drag a Scan Here</p>
-          <p class="text-sm text-slate-500 dark:text-slate-400">PDF, JPG, PNG or WebP &bull; 25 languages &bull; Read on your device</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">PDF, JPG, PNG, WebP or BMP &bull; 25 languages &bull; 100% local in browser</p>
         </div>
+
         <!-- Cloud Import Actions (managed by cloud-import.js) -->
         <div class="cloud-actions" data-cloud-actions-for="ocrFileInput">
           <button type="button" class="cloud-btn" data-cloud-provider="gdrive" data-cloud-target="ocrFileInput" aria-label="Import from Google Drive">
@@ -202,15 +459,16 @@
         </div>
       </div>
 
+      <!-- Controls Panel -->
       <div id="controlsPanel" class="hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 mb-5">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-12 h-12 shrink-0 rounded-lg bg-red-100 text-red-600 flex items-center justify-center text-xl">
+            <div class="w-11 h-11 shrink-0 rounded-lg bg-blue-100 dark:bg-blue-900/30 text-brand-600 flex items-center justify-center text-xl">
               <i class="fa-solid fa-file-lines" aria-hidden="true"></i>
             </div>
             <div class="min-w-0">
-              <p id="selectedFileName" class="font-bold text-base text-slate-900 dark:text-white truncate"></p>
-              <p id="selectedFileMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+              <p id="selectedFileName" class="font-bold text-sm sm:text-base text-slate-900 dark:text-white truncate"></p>
+              <p id="selectedFileMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
             </div>
           </div>
           <button type="button" id="changeFileBtn" class="btn-remove"><i class="fa-solid fa-xmark" aria-hidden="true"></i> Change File</button>
@@ -221,23 +479,33 @@
           <span id="infoText"></span>
         </div>
 
-        <div class="mb-6">
-          <label for="ocrLang" class="field-label">Language of the text in the file</label>
-          <select id="ocrLang" class="field-input"></select>
-          <p class="field-hint">Choosing the right language is the biggest factor in accuracy.</p>
+        <div class="ocr-controls-grid">
+          <div>
+            <label for="ocrLang" class="field-label">Document language</label>
+            <select id="ocrLang" class="field-input"></select>
+          </div>
+          <div>
+            <label for="ocrRotate" class="field-label">Page orientation</label>
+            <select id="ocrRotate" class="field-input">
+              <option value="0">Upright (0&deg;)</option>
+              <option value="90">Rotate 90&deg; CW</option>
+              <option value="180">Rotate 180&deg;</option>
+              <option value="270">Rotate 270&deg; CCW</option>
+            </select>
+          </div>
         </div>
 
-        <div class="mb-4">
-          <label class="check-row"><input type="checkbox" id="alsoEng" checked /> <span>The page also has English words or numbers</span></label>
+        <div class="mb-3">
+          <label class="check-row"><input type="checkbox" id="alsoEng" checked /> <span>Also recognize English words &amp; numbers</span></label>
         </div>
-        <div class="mb-4">
-          <label class="check-row"><input type="checkbox" id="enhance" checked /> <span>Clean up the scan first (better contrast, helps faded or grey pages)</span></label>
+        <div class="mb-3">
+          <label class="check-row"><input type="checkbox" id="enhance" checked /> <span>Clean up scan contrast (helps faded scans &amp; phone photos)</span></label>
         </div>
-        <div id="skipRow" class="hidden mb-4">
+        <div id="skipRow" class="hidden mb-3">
           <label class="check-row"><input type="checkbox" id="skipText" /> <span>Skip pages that already have selectable text</span></label>
         </div>
 
-        <div id="limitRow" class="hidden mb-6">
+        <div id="limitRow" class="hidden mb-4">
           <label for="pageLimit" class="field-label">Pages to read</label>
           <select id="pageLimit" class="field-input">
             <option value="0">All pages</option>
@@ -250,75 +518,111 @@
         </div>
 
         <div class="inline-alert inline-alert-info">
-          <i class="fa-solid fa-download mt-1 shrink-0" aria-hidden="true"></i>
-          <span>The first run in each language downloads a small language file. Your browser keeps it, so the next run starts faster.</span>
+          <i class="fa-solid fa-bolt mt-1 shrink-0" aria-hidden="true"></i>
+          <span>Fast Pure-JS OCR: downloads only a tiny ~2&ndash;4 MB language pack once and caches it in your browser.</span>
         </div>
 
-        <div class="flex flex-wrap gap-3 items-center">
+        <div class="ocr-action-row">
           <button type="button" id="runBtn" class="btn-primary"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> Start OCR</button>
           <button type="button" id="cancelBtn" class="hidden btn-secondary"><i class="fa-solid fa-ban" aria-hidden="true"></i> Cancel</button>
         </div>
 
-        <div id="statusBox" class="hidden mt-6 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4" aria-live="polite">
+        <div id="statusBox" class="hidden mt-5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4" aria-live="polite">
           <div class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
-            <span id="statusLabel" class="min-w-0">Loading Python engine...</span>
+            <span id="statusLabel" class="min-w-0">Starting OCR...</span>
             <span id="statusPercent" class="shrink-0">0%</span>
           </div>
           <div class="progress-track"><div id="statusFill" class="progress-fill" style="width:0%"></div></div>
         </div>
       </div>
 
-      <div id="resultBox" class="hidden py-4">
+      <!-- Result Box -->
+      <div id="resultBox" class="hidden py-2">
         <div class="text-center">
-          <div class="w-16 h-16 rounded-full bg-green-50 dark:bg-green-900/20 text-green-600 flex items-center justify-center text-3xl mx-auto mb-4">
+          <div class="ocr-icon-circle ocr-icon-green">
             <i class="fa-solid fa-check" aria-hidden="true"></i>
           </div>
-          <p class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-2">Your Text Is Ready</p>
-        </div>
-        <div class="stat-grid">
-          <div class="stat-box"><strong id="statPages">0</strong><span>Pages</span></div>
-          <div class="stat-box"><strong id="statWords">0</strong><span>Words read</span></div>
-          <div class="stat-box"><strong id="statConf">-</strong><span>Confidence</span></div>
+          <p class="font-display font-bold text-2xl text-slate-900 dark:text-white mb-1">Your Text Is Ready</p>
         </div>
 
-        <p class="field-label">Download</p>
+        <div class="ocr-stat-grid">
+          <div class="ocr-stat-box"><strong id="statPages">0</strong><span>Pages</span></div>
+          <div class="ocr-stat-box"><strong id="statWords">0</strong><span>Words read</span></div>
+          <div class="ocr-stat-box"><strong id="statConf">-</strong><span>Confidence</span></div>
+          <div class="ocr-stat-box"><strong id="statTime">-</strong><span>Time taken</span></div>
+        </div>
+
+        <p class="field-label">Download Format</p>
         <div class="dl-grid">
-          <button type="button" id="dlPdf" class="dl-btn"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i><span>Searchable PDF<small class="dl-sub" id="dlPdfNote">Scan + hidden text</small></span></button>
-          <button type="button" id="dlDocx" class="dl-btn"><i class="fa-solid fa-file-word" aria-hidden="true"></i><span>Word<small class="dl-sub">Editable text</small></span></button>
-          <button type="button" id="dlXlsx" class="dl-btn"><i class="fa-solid fa-file-excel" aria-hidden="true"></i><span>Excel<small class="dl-sub">Tables to columns</small></span></button>
-          <button type="button" id="dlTxt" class="dl-btn"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Text<small class="dl-sub">Plain .txt</small></span></button>
+          <button type="button" id="dlPdf" class="dl-btn">
+            <span class="dl-icon dl-icon-pdf" aria-hidden="true"><i class="fa-solid fa-file-pdf"></i></span>
+            <span class="dl-meta"><span class="dl-title">Searchable PDF</span><small class="dl-sub" id="dlPdfNote">Scan + hidden text</small></span>
+          </button>
+          <button type="button" id="dlDocx" class="dl-btn">
+            <span class="dl-icon dl-icon-docx" aria-hidden="true"><i class="fa-solid fa-file-word"></i></span>
+            <span class="dl-meta"><span class="dl-title">Word (.docx)</span><small class="dl-sub">Editable document</small></span>
+          </button>
+          <button type="button" id="dlXlsx" class="dl-btn">
+            <span class="dl-icon dl-icon-xlsx" aria-hidden="true"><i class="fa-solid fa-file-excel"></i></span>
+            <span class="dl-meta"><span class="dl-title">Excel (.xlsx)</span><small class="dl-sub">Tables to columns</small></span>
+          </button>
+          <button type="button" id="dlTxt" class="dl-btn">
+            <span class="dl-icon dl-icon-txt" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+            <span class="dl-meta"><span class="dl-title">Plain Text (.txt)</span><small class="dl-sub">Lightweight UTF-8</small></span>
+          </button>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-          <label for="textOut" class="field-label" style="margin-bottom:0">Recognised text</label>
-          <button type="button" id="copyBtn" class="btn-remove"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy text</button>
+          <label for="textOut" class="field-label" style="margin-bottom:0">Recognised Text</label>
+          <button type="button" id="copyBtn" class="btn-remove"><i class="fa-solid fa-copy" aria-hidden="true"></i> Copy Text</button>
         </div>
         <textarea id="textOut" class="ocr-text" readonly spellcheck="false"></textarea>
         <p id="resultNote" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-3 mb-2"></p>
 
+        <!-- Smart 3-Tier Translation Card -->
         <div class="trans-card">
-          <p class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Translate the text (optional)</p>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-3">An AI model runs on your device. The first use downloads about 900 MB, which your browser keeps. Word and text downloads only.</p>
+          <p class="font-display font-bold text-lg text-slate-900 dark:text-white mb-1">Translate Extracted Text (Optional)</p>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-3">Uses your browser&rsquo;s built-in Translator API or a compact per-language model locally &mdash; zero server uploads.</p>
+          <span id="transEngineBadge" class="ocr-engine-badge badge-fast">Fast Per-Language Local Translation</span>
+
           <label for="transLang" class="field-label">Translate into</label>
           <select id="transLang" class="field-input mb-3"></select>
-          <div class="flex flex-wrap gap-3 items-center">
-            <button type="button" id="transBtn" class="btn-secondary"><i class="fa-solid fa-language" aria-hidden="true"></i> Translate the text</button>
+
+          <div class="ocr-action-row" style="margin-top:0.5rem">
+            <button type="button" id="transBtn" class="btn-secondary"><i class="fa-solid fa-language" aria-hidden="true"></i> Translate Text</button>
             <button type="button" id="transCancelBtn" class="hidden btn-secondary"><i class="fa-solid fa-ban" aria-hidden="true"></i> Cancel</button>
           </div>
-          <div id="transBox" class="hidden mt-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4" aria-live="polite">
+
+          <div id="nllbConfirmBox" class="hidden nllb-confirm">
+            <p class="font-semibold mb-2">This language pair requires the universal multilingual model (~900 MB, cached after first download). Continue?</p>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="confirmNllbBtn" class="btn-primary" style="padding:0.45rem 0.9rem;font-size:0.8rem">Download &amp; Translate</button>
+              <button type="button" id="cancelNllbBtn" class="btn-secondary" style="padding:0.45rem 0.9rem;font-size:0.8rem">Cancel</button>
+            </div>
+          </div>
+
+          <div id="transBox" class="hidden mt-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-4" aria-live="polite">
             <div class="flex items-center justify-between gap-3 text-xs font-semibold text-slate-700 dark:text-slate-200 mb-2">
               <span id="transLabel" class="min-w-0">Preparing...</span>
               <span id="transPercent" class="shrink-0">0%</span>
             </div>
             <div class="progress-track"><div id="transFill" class="progress-fill" style="width:0%"></div></div>
           </div>
+
           <div id="transOutWrap" class="hidden mt-4">
-            <label for="transOut" class="field-label">Translation</label>
+            <label for="transOut" class="field-label">Translated Text</label>
             <textarea id="transOut" class="ocr-text" readonly spellcheck="false"></textarea>
           </div>
-          <div id="transActions" class="hidden dl-grid mt-4">
-            <button type="button" id="dlTransDocx" class="dl-btn"><i class="fa-solid fa-file-word" aria-hidden="true"></i><span>Translation as Word<small class="dl-sub">Editable</small></span></button>
-            <button type="button" id="dlTransTxt" class="dl-btn"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>Translation as Text<small class="dl-sub">Plain .txt</small></span></button>
+
+          <div id="transActions" class="hidden dl-grid mt-4" style="margin-bottom:0">
+            <button type="button" id="dlTransDocx" class="dl-btn">
+              <span class="dl-icon dl-icon-docx" aria-hidden="true"><i class="fa-solid fa-file-word"></i></span>
+              <span class="dl-meta"><span class="dl-title">Translation as Word</span><small class="dl-sub">Editable .docx</small></span>
+            </button>
+            <button type="button" id="dlTransTxt" class="dl-btn">
+              <span class="dl-icon dl-icon-txt" aria-hidden="true"><i class="fa-solid fa-file-lines"></i></span>
+              <span class="dl-meta"><span class="dl-title">Translation as Text</span><small class="dl-sub">Plain .txt</small></span>
+            </button>
           </div>
         </div>
 
@@ -328,296 +632,182 @@
       </div>
     </div>
 
-    <!-- On-page navigation -->
-    <nav class="max-w-4xl mx-auto mb-14" aria-label="On this page">
-      <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 text-center">On this page</p>
+    <!-- On-Page TOC -->
+    <nav class="max-w-4xl mx-auto mb-12" aria-label="On this page">
       <div class="toc-pills">
-        <a class="toc-pill" href="#how-to-ocr">How to OCR</a>
-        <a class="toc-pill" href="#which-format">Which format</a>
-        <a class="toc-pill" href="#handwriting">Handwriting</a>
-        <a class="toc-pill" href="#tables-to-excel">Tables to Excel</a>
-        <a class="toc-pill" href="#languages">25 languages</a>
-        <a class="toc-pill" href="#translate-text">Translate</a>
-        <a class="toc-pill" href="#comparison">vs Cloud OCR</a>
-        <a class="toc-pill" href="#private-offline">Private</a>
-        <a class="toc-pill" href="#accuracy-tips">Tips</a>
-        <a class="toc-pill" href="#troubleshooting">Fixes</a>
+        <a class="toc-pill" href="#how-to-ocr">How It Works</a>
+        <a class="toc-pill" href="#which-format">Export Formats</a>
+        <a class="toc-pill" href="#languages">25 Languages</a>
+        <a class="toc-pill" href="#comparison">Offline vs Cloud</a>
+        <a class="toc-pill" href="#related-tools">Related Tools</a>
         <a class="toc-pill" href="#faq">FAQ</a>
       </div>
     </nav>
 
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="how-to-ocr">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How do I OCR a scanned PDF or photo without uploading it?</h2>
-      <div class="prose-block">
-        <div class="answer-box mb-6"><strong>Short answer:</strong> Choose your scanned PDF or photo above, select the document's language from 25 supported options, and press <em>Start OCR</em>. Your browser runs Python and Tesseract locally on your own device so you can download a searchable PDF, Word, Excel, or plain text file with zero server uploads.</div>
-        <ol class="step-list mb-6">
-          <li><strong>Choose the file.</strong> A scanned PDF, or a JPG, PNG, WebP or BMP picture. The tool tells you how many pages it found and whether some already contain selectable text.</li>
-          <li><strong>Pick the language.</strong> This matters more than anything else. Tick the English option if the page also has English words, product codes or numbers.</li>
-          <li><strong>Press Start OCR.</strong> Each page is cleaned up, read, and checked. A progress bar shows the current page.</li>
-          <li><strong>Download what you need.</strong> Searchable PDF to keep the original look, Word to edit, Excel for tables, text to paste anywhere. You can also copy the text from the box.</li>
-        </ol>
-        <p>If your PDF already has selectable text, you do not need OCR. Just copy it, or use <a class="content-link" href="pdf-to-word.html">PDF to Word</a>. To change words in a PDF, use <a class="content-link" href="pdf-editor.html">Edit PDF</a>.</p>
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="how-to-ocr">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">How Do You OCR a Scanned PDF or Photo Offline?</h2>
+      <div class="answer-box mb-5"><strong>Short answer:</strong> Select your scanned PDF or phone photo above, pick the document&rsquo;s language from 25 options, and click <em>Start OCR</em>. Our pure-JS engine cleans contrast and runs Tesseract WebAssembly locally in seconds so you can download Searchable PDF, Word, Excel, or Text with zero server uploads.</div>
+      <ol class="step-list mb-5">
+        <li><strong>Select your scan or photo:</strong> Drop a scanned PDF, JPG, PNG, WebP, or BMP file &mdash; or import directly from Google Drive or Dropbox.</li>
+        <li><strong>Choose language &amp; orientation:</strong> Select the main script and rotate sideways photos if needed.</li>
+        <li><strong>Run fast local OCR:</strong> Each page renders on native Canvas and finishes in seconds using cached fast language packs (~2&ndash;4 MB).</li>
+        <li><strong>Download or translate:</strong> Export Searchable PDF, editable Word, structured Excel, or plain Text immediately.</li>
+      </ol>
+      <p>The PDF Mechanic is a client-side, browser-based offline PDF toolkit. If your PDF already has selectable text, you can convert it directly with <a class="content-link" href="pdf-to-word.html">PDF to Word</a> or <a class="content-link" href="pdf-to-excel.html">PDF to Excel</a>.</p>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="which-format">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">Which OCR Output Format Should You Download?</h2>
+      <div class="answer-box mb-5"><strong>Short answer:</strong> Choose <strong>Searchable PDF</strong> to keep the exact scan appearance with Ctrl+F search, <strong>Word (.docx)</strong> to edit paragraphs, <strong>Excel (.xlsx)</strong> to split scanned tables into columns with real numbers, or <strong>Plain Text (.txt)</strong> for fast copying.</div>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Format</th><th>Best For</th><th>What You Get</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Searchable PDF</strong></td><td>Archiving scans &amp; official forms</td><td>Original scan pages plus an invisible searchable text layer.</td></tr>
+            <tr><td><strong>Word (.docx)</strong></td><td>Editing contracts, letters &amp; notes</td><td>Clean editable Unicode paragraphs (supports RTL for Arabic/Urdu/Persian).</td></tr>
+            <tr><td><strong>Excel (.xlsx)</strong></td><td>Invoices, receipts &amp; statements</td><td>One sheet per page with automatic column-gap detection and numeric values.</td></tr>
+            <tr><td><strong>Plain Text (.txt)</strong></td><td>Quick pasting &amp; scripts</td><td>Lightweight UTF-8 text file with page markers.</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="which-format">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">Should I download Searchable PDF, Word, Excel, or Text?</h2>
-      <div class="prose-block">
-        <div class="answer-box mb-6"><strong>Short answer:</strong> Download a Searchable PDF to preserve your original scan while making it Ctrl+F searchable, Word (.docx) to edit paragraphs freely, Excel (.xlsx) to extract scanned invoices or tables into columns with real numbers, or plain Text (.txt) for fast copying into another app.</div>
-        <div class="spec-table-wrap">
-          <table class="spec-table">
-            <thead><tr><th>Download</th><th>Best for</th><th>What you get</th></tr></thead>
-            <tbody>
-              <tr><td>Searchable PDF</td><td>Archiving and sharing a scan that you can search</td><td>The same pages as your scan, with an invisible text layer. You can find words, select and copy them.</td></tr>
-              <tr><td>Word (.docx)</td><td>Editing or reusing the text</td><td>Plain paragraphs in reading order. No columns, images or original fonts.</td></tr>
-              <tr><td>Excel (.xlsx)</td><td>Invoices, statements and lists</td><td>One sheet per page. Tables with clear gaps are split into columns, and numbers are saved as numbers.</td></tr>
-              <tr><td>Text (.txt)</td><td>Pasting into another app or feeding a script</td><td>The lightest file, with a page marker between pages.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p>You can download several formats from the same run. Nothing has to be read again.</p>
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="languages">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">Which 25 Languages Does Offline OCR Support?</h2>
+      <p>Pick your document&rsquo;s primary language and keep the English checkbox ticked for bills, IDs, or forms that mix English words and digits:</p>
+      <ul class="lang-grid">
+        <li><strong>English</strong> &bull; Latin</li>
+        <li><strong>Hindi</strong> &ndash; हिन्दी &bull; Devanagari</li>
+        <li><strong>Marathi</strong> &ndash; मराठी &bull; Devanagari</li>
+        <li><strong>Bengali</strong> &ndash; বাংলা &bull; Bengali</li>
+        <li><strong>Tamil</strong> &ndash; தமிழ் &bull; Tamil</li>
+        <li><strong>Telugu</strong> &ndash; తెలుగు &bull; Telugu</li>
+        <li><strong>Urdu</strong> &ndash; اردو &bull; Arabic (RTL)</li>
+        <li><strong>Arabic</strong> &ndash; العربية &bull; Arabic (RTL)</li>
+        <li><strong>Persian</strong> &ndash; فارسی &bull; Arabic (RTL)</li>
+        <li><strong>Spanish</strong> &ndash; Español &bull; Latin</li>
+        <li><strong>French</strong> &ndash; Français &bull; Latin</li>
+        <li><strong>German</strong> &ndash; Deutsch &bull; Latin</li>
+        <li><strong>Portuguese</strong> &ndash; Português &bull; Latin</li>
+        <li><strong>Italian</strong> &ndash; Italiano &bull; Latin</li>
+        <li><strong>Dutch</strong> &ndash; Nederlands &bull; Latin</li>
+        <li><strong>Polish</strong> &ndash; Polski &bull; Latin</li>
+        <li><strong>Turkish</strong> &ndash; Türkçe &bull; Latin</li>
+        <li><strong>Russian</strong> &ndash; Русский &bull; Cyrillic</li>
+        <li><strong>Indonesian</strong> &ndash; Bahasa &bull; Latin</li>
+        <li><strong>Vietnamese</strong> &ndash; Tiếng Việt &bull; Latin</li>
+        <li><strong>Thai</strong> &ndash; ไทย &bull; Thai</li>
+        <li><strong>Chinese (Simplified)</strong> &ndash; 简体中文</li>
+        <li><strong>Chinese (Traditional)</strong> &ndash; 繁體中文</li>
+        <li><strong>Japanese</strong> &ndash; 日本語</li>
+        <li><strong>Korean</strong> &ndash; 한국어</li>
+      </ul>
+    </section>
+
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700 prose-block" id="comparison">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-4">How Does The PDF Mechanic Compare to Cloud OCR Websites?</h2>
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead><tr><th>Feature</th><th>The PDF Mechanic (Offline)</th><th>Cloud OCR Websites</th></tr></thead>
+          <tbody>
+            <tr><td><strong>File Privacy</strong></td><td>100% local in browser &mdash; zero server uploads</td><td>Uploads private IDs, bills &amp; scans to remote servers</td></tr>
+            <tr><td><strong>Speed &amp; Startup</strong></td><td>Pure-JS engine (~3&ndash;6s/page, no server queues)</td><td>Upload wait + server queue + download</td></tr>
+            <tr><td><strong>Export Formats</strong></td><td>Searchable PDF, Word, Excel &amp; Text &mdash; all free</td><td>Word/Excel often locked behind paywalls</td></tr>
+            <tr><td><strong>Daily Limits</strong></td><td>Unlimited runs, no signup, no watermarks</td><td>Often capped at 3&ndash;15 pages/day</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="handwriting">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">Can offline browser OCR read handwriting?</h2>
-      <div class="prose-block">
-        <div class="answer-box mb-6"><strong>Short answer:</strong> Partially—it handles neat, separate block-letter printing with occasional mistakes, but struggles with cursive or fast notes. Because this tool uses local Tesseract to keep your documents private on your device rather than uploading to cloud handwriting models, always proofread handwritten output carefully.</div>
-        <ul class="list-disc pl-6 mb-4">
-          <li>Write or photograph in good light, straight on, with no shadows.</li>
-          <li>Keep Clean up the scan turned on.</li>
-          <li>Block letters and filled-in forms read far better than joined-up writing.</li>
-          <li>Always read the result against the original. Do not rely on handwriting OCR for numbers, names or legal text without checking.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="tables-to-excel">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How does OCR turn a scanned table into an Excel sheet?</h2>
-      <div class="prose-block">
-        <div class="answer-box mb-6"><strong>Short answer:</strong> After Tesseract reads every word and its coordinates on the page, Python detects consistent vertical gaps as column boundaries, aligns rows into an XLSX sheet, converts currency and percentages into real Excel numbers, and keeps leading-zero ID codes as text so Excel does not alter them.</div>
-        <p>This works best on clean, printed tables with clear spacing, such as invoices, tax receipts, price lists, and bank statements. It is less reliable on very tight tables, merged cells and photos taken at an angle. If a page has no clear table, that sheet simply lists the text one line per row. Check totals and decimal points before you use the figures. To convert a PDF that already has real text, <a class="content-link" href="pdf-to-excel.html">PDF to Excel</a> is more accurate.</p>
-      </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="languages">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">Which 25 languages does offline OCR support?</h2>
-      <div class="prose-block">
-        <p>Pick one main language for the file. If the page mixes it with English, keep the English option ticked and both are read together. Pages that mix two non-English scripts are best read in two runs.</p>
-        <ul class="lang-grid">
-          <li><strong>English</strong> &bull; Latin</li>
-          <li><strong>Chinese (Simplified)</strong> - 简体中文 &bull; Han (Simplified)</li>
-          <li><strong>Chinese (Traditional)</strong> - 繁體中文 &bull; Han (Traditional)</li>
-          <li><strong>Hindi</strong> - हिन्दी &bull; Devanagari</li>
-          <li><strong>Spanish</strong> - Español &bull; Latin</li>
-          <li><strong>Arabic</strong> - العربية &bull; Arabic, right to left</li>
-          <li><strong>French</strong> - Français &bull; Latin</li>
-          <li><strong>Bengali</strong> - বাংলা &bull; Bengali</li>
-          <li><strong>Portuguese</strong> - Português &bull; Latin</li>
-          <li><strong>Russian</strong> - Русский &bull; Cyrillic</li>
-          <li><strong>Indonesian</strong> - Bahasa Indonesia &bull; Latin</li>
-          <li><strong>Urdu</strong> - اردو &bull; Arabic (Nastaliq style), right to left</li>
-          <li><strong>German</strong> - Deutsch &bull; Latin</li>
-          <li><strong>Japanese</strong> - 日本語 &bull; Kanji and kana</li>
-          <li><strong>Korean</strong> - 한국어 &bull; Hangul</li>
-          <li><strong>Turkish</strong> - Türkçe &bull; Latin</li>
-          <li><strong>Vietnamese</strong> - Tiếng Việt &bull; Latin</li>
-          <li><strong>Italian</strong> - Italiano &bull; Latin</li>
-          <li><strong>Tamil</strong> - தமிழ் &bull; Tamil</li>
-          <li><strong>Telugu</strong> - తెలుగు &bull; Telugu</li>
-          <li><strong>Marathi</strong> - मराठी &bull; Devanagari</li>
-          <li><strong>Thai</strong> - ไทย &bull; Thai</li>
-          <li><strong>Polish</strong> - Polski &bull; Latin</li>
-          <li><strong>Dutch</strong> - Nederlands &bull; Latin</li>
-          <li><strong>Persian (Farsi)</strong> - فارسی &bull; Arabic, right to left</li>
-        </ul>
-        <p class="mt-4">Arabic, Urdu and Persian text is marked right to left in the Word file. Hindi, Marathi, Bengali, Tamil, Telugu, Thai, Chinese, Japanese and Korean are saved in Unicode, so they stay selectable and searchable.</p>
-      </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="translate-text">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">Can I translate scanned PDF text privately after OCR?</h2>
-      <div class="prose-block">
-        <div class="answer-box mb-6"><strong>Short answer:</strong> Yes. After OCR finishes, pick any of 25 target languages in the optional translation panel to run an on-device AI model locally in your browser. The model (~900 MB) downloads once and stays cached, exporting editable Word or plain text translations without uploading your text.</div>
-        <p>Translation applies to the text, not to the layout. It is not added to the searchable PDF or the Excel file. It is a machine translation, so have important legal, medical, or immigration documents reviewed by a qualified translator. To translate a PDF that already has selectable text, use <a class="content-link" href="translate-pdf.html">Translate PDF</a> directly.</p>
-      </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="comparison">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How does The PDF Mechanic compare to cloud-based OCR tools?</h2>
-      <div class="prose-block">
-        <div class="answer-box mb-6"><strong>Short answer:</strong> Unlike cloud-based OCR websites that upload sensitive receipts, contracts, tax forms, and medical records to remote servers and cap free daily pages, The PDF Mechanic runs OCR locally in your browser with zero uploads, 25 languages, four export formats, and no daily cap.</div>
-        <div class="spec-table-wrap">
-          <table class="spec-table">
-            <thead><tr><th>Feature</th><th>The PDF Mechanic</th><th>Cloud-Based OCR Tools</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Server File Upload</strong></td><td>None — 100% local on device</td><td>Uploaded to remote servers</td></tr>
-              <tr><td><strong>Daily Page / File Limit</strong></td><td>No daily caps (up to 200 pages/file)</td><td>Often restricted to 3–15 free pages/day</td></tr>
-              <tr><td><strong>Export Formats</strong></td><td>Searchable PDF, Word, Excel &amp; TXT</td><td>Often locked behind paid tiers</td></tr>
-              <tr><td><strong>Account / Watermarks</strong></td><td>No signup, zero watermarks</td><td>Frequently required for DOCX/XLSX</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="private-offline">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">Why does private, on-device OCR matter for sensitive documents?</h2>
-      <div class="prose-block">
-        <p>Scans are often the most confidential files people handle—identity cards, passports, medical records, tax returns, bank statements, visa paperwork, and signed contracts. Most online OCR services upload your pages to a third-party server. Here Python and Tesseract run locally inside your browser so your pages and extracted text never leave your computer or phone. Read more on our <a class="content-link" href="about.html">About Us</a>, <a class="content-link" href="private-offline-pdf-tools.html">Private Offline PDF Tools</a>, and <a class="content-link" href="pdf-security-explained.html">PDF Security Explained</a> pages.</p>
-        <p>An internet connection is needed the first time to download the tool's engine and the language data. After that your browser keeps them cached for fast offline reuse.</p>
-      </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="accuracy-tips">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">Tips for more accurate OCR</h2>
-      <div class="prose-block">
-        <ul class="list-disc pl-6 mb-4">
-          <li><strong>Scan at 200 to 300 dpi.</strong> Lower is blurry, and much higher only makes the file slower.</li>
-          <li><strong>Straighten the page.</strong> A tilted page gets more errors. Use <a class="content-link" href="rotate-pdf.html">Rotate PDF</a> if a page is sideways.</li>
-          <li><strong>Choose the right language</strong> and keep the English option when the page has numbers or codes.</li>
-          <li><strong>Photograph in even light.</strong> Shadows and glare cause missing words.</li>
-          <li><strong>Crop away borders and dark edges</strong> with <a class="content-link" href="crop-pdf.html">Crop PDF</a> before you start.</li>
-          <li><strong>Try a larger scan</strong> if small print is wrong.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="troubleshooting">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">OCR not working? Common problems and fixes</h2>
-      <div class="prose-block">
-        <div class="spec-table-wrap">
-          <table class="spec-table">
-            <thead><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr></thead>
-            <tbody>
-              <tr><td>No text found</td><td>Page is blank, too faint, or the wrong language is selected</td><td>Turn on Clean up the scan, pick the correct language, use a sharper image.</td></tr>
-              <tr><td>Strange characters</td><td>Wrong language</td><td>Choose the language of the document, not your own.</td></tr>
-              <tr><td>Words in the wrong order</td><td>Columns or a photo at an angle</td><td>Straighten the page. Columns can be read in two runs by cropping each one.</td></tr>
-              <tr><td>The tool is slow or stops</td><td>Large file on a phone or small device</td><td>Read fewer pages at a time with the pages option, or use a computer.</td></tr>
-              <tr><td>Cannot open the file</td><td>Password-protected or damaged PDF</td><td>Use <a class="content-link" href="unlock-pdf.html">Unlock PDF</a>, or re-save the file.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="max-w-4xl mx-auto py-12 border-t border-slate-200 dark:border-slate-700" id="how-engine-works">
-      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white font-display mb-5">How the Python engine and the OCR engine work together</h2>
-      <div class="prose-block">
-        <p>The page starts Python in a background worker using WebAssembly. Python opens your PDF or picture, draws each page at a reading size, and cleans it up by boosting contrast. Each page picture goes to Tesseract, a text recognition engine that also runs in the browser, which returns every word with its position and a confidence score.</p>
-        <p>Python then does the rest. It adds the words back to your PDF as invisible text in the right place, builds the Word and Excel files, finds the table columns, and prepares the text for translation. Because the whole process is local, the file is never uploaded. Pages that already contain selectable text can be skipped so you keep the original text.</p>
-      </div>
-    </section>
-
-    <section class="max-w-5xl mx-auto pb-12 border-t border-slate-200 dark:border-slate-700 pt-12" id="related-tools">
-      <h2 class="text-2xl font-bold text-center mb-3 text-slate-900 dark:text-white font-display">Related PDF Tools</h2>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 text-center max-w-2xl mx-auto mb-8">Clean up, convert and translate documents without leaving your device.</p>
+    <!-- Related Tools (9 Cards) -->
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700" id="related-tools">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-slate-900 dark:text-white font-display">Related Offline PDF &amp; Conversion Tools</h2>
       <div class="related-grid">
-        <a class="related-card" href="pdf-to-word.html"><strong>PDF to Word</strong><span>Edit a PDF that has real text.</span></a>
-        <a class="related-card" href="pdf-to-excel.html"><strong>PDF to Excel</strong><span>Move tables into a spreadsheet.</span></a>
-        <a class="related-card" href="translate-pdf.html"><strong>Translate PDF</strong><span>Translate PDF text in 25 languages.</span></a>
-        <a class="related-card" href="pdf-editor.html"><strong>Edit PDF</strong><span>Fix words in the original.</span></a>
-        <a class="related-card" href="rotate-pdf.html"><strong>Rotate PDF</strong><span>Straighten sideways pages.</span></a>
-        <a class="related-card" href="crop-pdf.html"><strong>Crop PDF</strong><span>Trim borders before OCR.</span></a>
-        <a class="related-card" href="compress-pdf.html"><strong>Compress PDF</strong><span>Shrink the searchable PDF.</span></a>
-        <a class="related-card" href="unlock-pdf.html"><strong>Unlock PDF</strong><span>Open a protected file first.</span></a>
-        <a class="related-card" href="guides.html"><strong>All Guides</strong><span>How-tos for PDF work.</span></a>
+        <a class="related-card" href="pdf-to-word.html"><strong>PDF to Word</strong><span>Convert selectable PDFs into editable .docx files offline.</span></a>
+        <a class="related-card" href="pdf-to-excel.html"><strong>PDF to Excel</strong><span>Extract tables from native PDFs into clean spreadsheets.</span></a>
+        <a class="related-card" href="translate-pdf.html"><strong>Translate PDF</strong><span>Translate PDFs locally using smart per-language engines.</span></a>
+        <a class="related-card" href="free-ocr-tool/"><strong>Free Offline OCR Guide</strong><span>Tips for clean scans, 25 languages, and high accuracy.</span></a>
+        <a class="related-card" href="rotate-pdf.html"><strong>Rotate PDF</strong><span>Straighten sideways scanned pages permanently before OCR.</span></a>
+        <a class="related-card" href="crop-pdf.html"><strong>Crop PDF</strong><span>Trim dark scanner borders to boost OCR accuracy.</span></a>
+        <a class="related-card" href="compress-pdf.html"><strong>Compress PDF</strong><span>Shrink your Searchable PDF for email or portal limits.</span></a>
+        <a class="related-card" href="unlock-pdf.html"><strong>Unlock PDF</strong><span>Remove a known PDF password before running OCR.</span></a>
+        <a class="related-card" href="pdf-editor.html"><strong>PDF Editor</strong><span>Annotate, highlight, or sign your PDF locally.</span></a>
       </div>
     </section>
 
-    <section class="max-w-4xl mx-auto pb-8 border-t border-slate-200 dark:border-slate-700 pt-12" id="faq">
-      <h2 class="text-2xl font-bold text-center mb-8 text-slate-900 dark:text-white font-display">Frequently Asked Questions About OCR</h2>
+    <!-- FAQ Section (10 Verbatim Matches) -->
+    <section class="max-w-4xl mx-auto py-10 border-t border-slate-200 dark:border-slate-700" id="faq">
+      <h2 class="text-2xl sm:text-3xl font-bold mb-6 text-slate-900 dark:text-white font-display">Frequently Asked Questions About OCR</h2>
       <div class="space-y-3">
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
             <span>How do I make a scanned PDF searchable for free?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Choose the scanned PDF on this page, pick the language of the text and press Start OCR. When it finishes, download the searchable PDF. It looks exactly like your scan, with an invisible text layer added on top, so you can search it, select words and copy them. Everything runs on your device and the file is not uploaded.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Choose your scanned PDF or photo above, select the document language, and click Start OCR. When recognition finishes in a few seconds, click Searchable PDF to download your original scan with an invisible selectable text layer.</p>
         </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Is my file uploaded to a server?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
+            <span>Is my file uploaded to a server during OCR?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Python and the text recognition engine run in your browser. The PDF, the page pictures and the recognised text stay on your device. The tool only downloads its own program files and the language data, and it keeps them for the next visit.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Page rendering, contrast cleanup, text recognition, and Searchable PDF, Word, Excel, and Text exports all run 100% locally in your browser using JavaScript and WebAssembly. Your document never leaves your device.</p>
         </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>What can I download after OCR?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
+            <span>What formats can I download after OCR?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Four things: a searchable PDF (your scan plus hidden text), a Word file (.docx) with the text in editable paragraphs, an Excel file (.xlsx) with one sheet per page and tables split into columns where clear columns were found, and a plain text file (.txt). You can also copy the text straight from the box on the page.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">You can download four formats from a single run: Searchable PDF (.pdf), editable Word (.docx), Excel (.xlsx) with automatic table column detection, and plain Text (.txt), plus 1-click Copy Text.</p>
         </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
+            <span>How fast is offline browser OCR?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Using lightweight fast language packs (~2-4 MB cached after first use) and native Canvas rendering, a typical page finishes in 3 to 6 seconds on desktop browsers with zero heavy runtime downloads.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
+            <span>Which 25 languages are supported?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">English, Hindi, Spanish, French, German, Chinese (Simplified and Traditional), Arabic, Bengali, Portuguese, Russian, Indonesian, Urdu, Japanese, Korean, Turkish, Vietnamese, Italian, Tamil, Telugu, Marathi, Thai, Polish, Dutch, and Persian.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
+            <span>Can it convert a scanned table into an Excel spreadsheet?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. The tool analyzes word coordinates to find vertical column gaps, aligns rows into an Excel (.xlsx) sheet, and stores clean numeric values as real numbers. Always verify totals on tight or merged tables.</p>
+        </details>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
             <span>Can it read handwriting?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Only neat, separate, print-style handwriting, and with mistakes. The engine is built for printed text, so cursive and fast handwriting are often misread. Use a sharp picture taken straight on, turn on the clean-up option, and expect to proofread. For important handwritten documents, always check the result by eye.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Neat, separate block-letter handwriting is partially readable, while cursive or fast notes often contain errors. Keep Clean up the scan checked, photograph straight on in even light, and proofread important details.</p>
         </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Which languages are supported?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
+            <span>Can I translate the extracted text without downloading a huge model?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Twenty-five: English, Chinese (Simplified and Traditional), Hindi, Spanish, Arabic, French, Bengali, Portuguese, Russian, Indonesian, Urdu, German, Japanese, Korean, Turkish, Vietnamese, Italian, Tamil, Telugu, Marathi, Thai, Polish, Dutch and Persian. Pick one main language, and tick the English option if the page also contains English words or numbers.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. On Chrome and Edge, translation uses your browser's built-in Translator API (~15-25 MB per language). On other browsers, it uses lightweight per-language models (~55-75 MB) and asks for confirmation before any large fallback download.</p>
         </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Why does it download language data the first time?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
+            <span>Does it work on phone photos (JPG, PNG, WebP)?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">The recognition engine needs a small data file for each language, usually a few megabytes. It is downloaded once and stored by your browser, so later scans in the same language start faster. Use a good connection the first time.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Select any JPG, PNG, WebP, or BMP photo from your phone or computer. If the photo is sideways, choose 90 or 270 degrees in the Page Orientation dropdown before clicking Start OCR.</p>
         </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Can it turn a table in a scan into an Excel sheet?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
+        <details class="surface-card border rounded-xl p-5 shadow-sm group cursor-pointer">
+          <summary class="flex items-center justify-between gap-3 font-semibold list-none">
+            <span>Does OCR work on password-protected PDFs?</span>
+            <i class="fa-solid fa-chevron-down text-xs text-brand-600 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
           </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes, when the table has clear gaps between its columns. The tool looks for those gaps on each page and puts the words into rows and columns. Numbers become real numbers. Tight tables, merged cells, and tables with lines but no gaps may come out in the wrong columns, so check the totals before you use the sheet.</p>
-        </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Can I translate the text after OCR?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes, as an optional step. Choose a language under Translate the text and an AI model that runs on your device translates it. The first use downloads a model of about 900 MB, which your browser keeps. You can download the translation as Word or text. It is not applied to the searchable PDF or the Excel file.</p>
-        </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Why is the result wrong or full of strange characters?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Most often the wrong language was chosen, the scan is blurry or skewed, or the page has a photo background. Choose the right language, turn on Clean up the scan, and use a sharper, straighter picture at a resolution of at least 200 to 300 dpi. Very small print, stamps and colored backgrounds are the hardest.</p>
-        </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Does it keep the layout in the Word file?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. The Word file contains the text in reading order as normal paragraphs, which is easy to edit. Columns, tables, pictures, headers and fonts are not rebuilt. If the layout matters, keep the searchable PDF, which looks identical to the original.</p>
-        </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>How long does OCR take and is there a page limit?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">A clear page usually takes a few seconds on a modern computer, and longer on a phone. The tool reads up to 200 pages in one file. For a long document, use the pages option to try the first few pages first, or split the PDF with the Split PDF tool.</p>
-        </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Can I use a photo from my phone instead of a PDF?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Choose a JPG, PNG, WebP or BMP picture. Take it in good light, hold the phone straight above the page, and fill the frame. The tool straightens the phone&#x27;s rotation, then reads the text and can give you the same four downloads, including a searchable PDF.</p>
-        </details>
-        <details class="surface-card border rounded-xl p-5 shadow-sm group">
-          <summary class="flex items-center justify-between gap-3 cursor-pointer font-bold text-base text-slate-900 dark:text-white list-none">
-            <span>Does it work on password-protected PDFs?</span>
-            <i class="fa-solid fa-chevron-down text-xs text-slate-400 shrink-0 transition group-open:rotate-180" aria-hidden="true"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. A protected PDF cannot be opened here. If you are allowed to open the file, remove the password first with the Unlock PDF tool, then run OCR.</p>
+          <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">No. Encrypted PDFs must be unlocked first using our offline Unlock PDF tool before running OCR.</p>
         </details>
       </div>
     </section>
@@ -742,8 +932,6 @@
 
   <script src="common.js" defer></script>
   <script src="cloud-import.js" defer></script>
-  <script src="py-tool.js" defer></script>
-  <script src="ocr.js" defer></script>
-
+  <script src="ocr.js?v=2" defer></script>
 </body>
 </html>
